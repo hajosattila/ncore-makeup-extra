@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Brutecore teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.18
+// @version      0.7.19
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -375,7 +375,7 @@
       rotate: 180deg;
     }
     .makeup-other-section {
-      --makeup-footer-accent: var(--makeup-options-accent, currentColor);
+      --makeup-footer-accent: var(--makeup-options-accent, #9abb74);
       display: grid;
       gap: 7px;
     }
@@ -402,6 +402,9 @@
       color: inherit;
       text-decoration: none;
     }
+    .makeup-other-links {
+      gap: 4px;
+    }
     .makeup-other-links a {
       display: grid;
       place-items: center;
@@ -426,11 +429,11 @@
       padding: 8px;
       border: 1px solid color-mix(in srgb, var(--makeup-footer-accent) 24%, transparent);
       border-radius: 4px;
-      background: color-mix(in srgb, var(--makeup-footer-accent) 6%, var(--makeup-options-panel, transparent));
+      background: color-mix(in srgb, var(--makeup-footer-accent) 6%, var(--makeup-options-panel, #282828));
       text-align: left;
     }
     .makeup-other-link:is(:hover, :focus-visible, :active) {
-      background: color-mix(in srgb, var(--makeup-footer-accent) 13%, var(--makeup-options-panel, transparent));
+      background: color-mix(in srgb, var(--makeup-footer-accent) 13%, var(--makeup-options-panel, #282828));
     }
     .makeup-other-cup,
     .makeup-other-open {
