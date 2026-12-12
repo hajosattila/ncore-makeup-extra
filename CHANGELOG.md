@@ -2,6 +2,12 @@
 
 A fontosabb, felhasználóknak látható változások válogatása. A részletes verzióbontás a 0.7-es sorozattal kezdődik, a korábbi fejlesztéseket összefoglalva közöljük. [Git-előzmények](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.26 – Kompaktabb Makeup menü
+
+- Egérrel kompaktabb lett a három nézetgomb, érintőkijelzőn megmaradtak a nagyobb célfelületek.
+- Nézetváltás után a Makeup menü nyitva jelenik meg, a fókusz a kiválasztott nézetre kerül.
+- Az előnézetek egységes, sötétebb hátteret kaptak. A listás minták méretjelölése közelebb került a táblázathoz.
+
 ## 0.7.21 – Projektlábléc és listás előnézetek
 
 - A Makeup menü láblécében a projektnév mellett látszik a telepített verzió. A változásnapló és a GitHub külön ikonról érhető el.

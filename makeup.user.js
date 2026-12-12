@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.26
+// @version      0.7.27
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -2702,18 +2702,22 @@
       const profiles = thanks.querySelectorAll('a[href*="profile.php?id="]').length;
       if (!profiles) return;
 
-      const list = document.createElement('details');
+      const existing = thanks.querySelector(':scope > .makeup-thanks-list');
+      const list = existing || document.createElement('details');
+      const label = existing?.firstElementChild || document.createElement('summary');
+      const names = existing?.lastElementChild || document.createElement('div');
       list.className = 'makeup-thanks-list';
-      const label = document.createElement('summary');
       label.textContent = `Megköszönték (${profiles})`;
-      const names = document.createElement('div');
+
       const button = thanks.querySelector('.g_koszi')?.closest('a');
       const buttonRow = button?.closest('p') || button;
       for (const node of [...thanks.childNodes]) {
-        if (node !== buttonRow && !node.contains(buttonRow)) names.append(node);
+        if (node !== list && node !== buttonRow && !node.contains(buttonRow)) names.append(node);
       }
-      list.append(label, names);
-      thanks.prepend(list);
+      if (!existing) {
+        list.append(label, names);
+        thanks.prepend(list);
+      }
     };
 
     updateList();
