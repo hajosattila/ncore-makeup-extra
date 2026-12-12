@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Brutecore teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.17
+// @version      0.7.18
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -336,8 +336,7 @@
       border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
     }
     .makeup-view-controls label,
-    .makeup-view-choice,
-    .makeup-other-link {
+    .makeup-view-choice {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -349,7 +348,7 @@
       margin: 0;
       accent-color: var(--makeup-options-accent, #9abb74);
     }
-    .makeup-options-panel :is(.makeup-view-choice, .makeup-other-link) {
+    .makeup-options-panel .makeup-view-choice {
       min-height: 34px;
       padding: 6px 8px;
       border-color: transparent;
@@ -358,7 +357,7 @@
       font: inherit;
       text-align: left;
     }
-    .makeup-options-panel :is(.makeup-view-choice, .makeup-other-link):is(:hover, :focus-visible) {
+    .makeup-options-panel .makeup-view-choice:is(:hover, :focus-visible) {
       background: color-mix(in srgb, var(--makeup-options-accent, #9abb74) 17%, transparent);
     }
     .makeup-options-panel .makeup-view-choice[aria-pressed="true"] {
@@ -375,39 +374,89 @@
       opacity: .7;
       rotate: 180deg;
     }
-    .makeup-options-panel .makeup-other-link {
-      box-sizing: border-box;
-      width: 100%;
-      border: 1px solid transparent;
+    .makeup-other-section {
+      --makeup-footer-accent: var(--makeup-options-accent, currentColor);
+      display: grid;
+      gap: 7px;
+    }
+    .makeup-other-meta,
+    .makeup-other-links {
+      display: flex;
+      align-items: center;
+    }
+    .makeup-other-meta {
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .makeup-other-name {
+      font-size: 12px;
+      font-weight: 550;
+    }
+    .makeup-other-version {
+      font-size: 11px;
+      font-weight: 400;
+      opacity: .7;
+      white-space: nowrap;
+    }
+    .makeup-other-section a {
       color: inherit;
       text-decoration: none;
     }
-    .makeup-other-section {
-      display: grid;
-      gap: 4px;
-    }
-    .makeup-other-version,
-    .makeup-other-links {
-      font-size: 11px;
-      color: color-mix(in srgb, currentColor 77%, transparent);
-    }
-    .makeup-other-version {
-      font-variant-numeric: tabular-nums;
-    }
-    .makeup-other-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 2px 12px;
-    }
     .makeup-other-links a {
-      color: inherit;
-      text-underline-offset: 2px;
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+    }
+    .makeup-other-links a:is(:hover, :focus-visible, :active) {
+      background: color-mix(in srgb, var(--makeup-footer-accent) 15%, transparent);
+    }
+    .makeup-other-section a:focus-visible {
+      outline: 1px solid var(--makeup-footer-accent);
+      outline-offset: 2px;
     }
     .makeup-options-panel .makeup-other-link {
-      justify-content: center;
-      min-height: 28px;
-      padding-block: 4px;
+      box-sizing: border-box;
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr) 12px;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px;
+      border: 1px solid color-mix(in srgb, var(--makeup-footer-accent) 24%, transparent);
+      border-radius: 4px;
+      background: color-mix(in srgb, var(--makeup-footer-accent) 6%, var(--makeup-options-panel, transparent));
+      text-align: left;
+    }
+    .makeup-other-link:is(:hover, :focus-visible, :active) {
+      background: color-mix(in srgb, var(--makeup-footer-accent) 13%, var(--makeup-options-panel, transparent));
+    }
+    .makeup-other-cup,
+    .makeup-other-open {
+      display: grid;
+      place-items: center;
+    }
+    .makeup-other-link .makeup-other-cup svg {
+      width: 20px;
+      height: 20px;
+      color: var(--makeup-footer-accent);
+    }
+    .makeup-other-link .makeup-other-open svg {
+      width: 12px;
+      height: 12px;
+      opacity: .65;
+    }
+    .makeup-other-support-text {
+      display: grid;
+      gap: 1px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .makeup-other-support-text small {
       font-size: 11px;
+      font-weight: 400;
+      opacity: .75;
     }
     .makeup-support-dialog {
       box-sizing: border-box;
@@ -704,8 +753,10 @@
     support.href = 'https://ko-fi.com/archttila';
     support.target = '_blank';
     support.rel = 'noopener noreferrer';
-    support.innerHTML = icon('<path d="M4 6h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 7h2a2 2 0 0 1 0 4h-2M3 20h15"/>') +
-      '<span>Hívj meg egy kávéra</span>';
+    support.innerHTML = '<span class="makeup-other-cup">' +
+      icon('<path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 9h2a2 2 0 0 1 0 4h-2M3 21h15M8 3v3m4-3v3"/>') +
+      '</span><span class="makeup-other-support-text"><span>Meghívsz egy kávéra?</span><small>A fejlesztés támogatása</small></span>' +
+      '<span class="makeup-other-open">' + icon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-12 5h6"/>') + '</span>';
     support.setAttribute('aria-haspopup', 'dialog');
     support.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !HTMLDialogElement.prototype.showModal) return;
@@ -747,30 +798,41 @@
     });
     const otherSection = document.createElement('section');
     otherSection.className = 'makeup-other-section';
-    const otherHeading = document.createElement('h2');
-    otherHeading.textContent = 'Névjegy';
-
+    otherSection.setAttribute('aria-label', 'Makeup Extra');
     const projectUrl = 'https://github.com/hajosattila/ncore-makeup-extra';
-    const about = document.createElement('a');
-    about.href = projectUrl;
-    about.target = support.target;
-    about.rel = support.rel;
-    about.textContent = 'GitHub';
+    const github = document.createElement('a');
+    github.href = projectUrl;
+    github.target = support.target;
+    github.rel = support.rel;
+    github.title = 'GitHub';
+    github.setAttribute('aria-label', github.title);
+    github.innerHTML = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.35-1.01.08-2.11 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.43 1.1.16 1.91.08 2.11.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.21c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>';
 
-    const versionInfo = document.createElement('a');
-    versionInfo.href = projectUrl + '/blob/theme/brutecore/CHANGELOG.md';
-    versionInfo.target = support.target;
-    versionInfo.rel = support.rel;
-    versionInfo.textContent = 'Changelog';
-    const version = typeof GM_info !== 'undefined' && GM_info.script?.version;
-    const versionLabel = document.createElement('span');
-    versionLabel.className = 'makeup-other-version';
-    versionLabel.textContent = version ? 'Verzió ' + version : 'Verzió nem elérhető';
-
+    const changelog = document.createElement('a');
+    changelog.href = projectUrl + '/blob/theme/brutecore/CHANGELOG.md';
+    changelog.target = support.target;
+    changelog.rel = support.rel;
+    changelog.title = 'Changelog';
+    changelog.setAttribute('aria-label', changelog.title);
+    changelog.innerHTML = icon('<path d="M3 12a9 9 0 1 1 2.65 6.36M3 6v6h6m3-5v5l3 2"/>');
     const otherLinks = document.createElement('div');
     otherLinks.className = 'makeup-other-links';
-    otherLinks.append(versionInfo, about);
-    otherSection.append(otherHeading, versionLabel, otherLinks, support);
+    otherLinks.append(changelog, github);
+
+    const project = document.createElement('span');
+    project.className = 'makeup-other-name';
+    project.textContent = 'Makeup Extra';
+    const version = typeof GM_info !== 'undefined' && GM_info.script?.version;
+    if (version) {
+      const versionLabel = document.createElement('span');
+      versionLabel.className = 'makeup-other-version';
+      versionLabel.textContent = 'v' + version;
+      project.append(' ', versionLabel);
+    }
+    const meta = document.createElement('div');
+    meta.className = 'makeup-other-meta';
+    meta.append(project, otherLinks);
+    otherSection.append(meta, support);
     controls.append(otherSection);
     panel.append(controls, preview);
     options.append(trigger, panel);
