@@ -1,16 +1,13 @@
 # nCore Makeup Extra – Változásnapló
 
-A fontosabb, felhasználóknak látható változások összefoglalója.
+A fontosabb, felhasználóknak látható változások válogatása. A részletes verzióbontás a 0.7-es sorozattal kezdődik, a korábbi fejlesztéseket összefoglalva közöljük. [Git-előzmények](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
-## 0.7.17 – Tesztverzió
+## 0.7.21 – Projektlábléc és listás előnézetek
 
-- A Makeup menü aljára kompakt Névjegy került, külön Changelog és GitHub linkkel, valamint középre igazított „Hívj meg egy kávéra” sorral.
-- A Széles lista középső mintafájlneve DTS-nél ér véget, hogy egy sorban kiférjen.
-
-## 0.7.16 – Tesztverzió
-
-- A Makeup menü új Egyéb szekciójából elérhető a projekt névjegye, a telepített verzió, a változásnapló és a Ko-fi támogatási ablak.
-- A támogatási sor csészeikonja a menü többi ikonjához és a felirat középvonalához igazodik.
+- A Makeup menü láblécében a projektnév mellett látszik a telepített verzió. A változásnapló és a GitHub külön ikonról érhető el.
+- A témához illeszkedő „Meghívsz egy kávéra?” kártya az oldalon belüli Ko-fi ablakot nyitja meg.
+- A Széles lista és az Eredeti nézet előnézete ugyanazokat a mintaneveket mutatja. Az Eredeti nézet középre igazított, keskenyebb táblázatában a nevek rövidülnek. A Széles listában két név egy sorban kifér, a leghosszabb a következő sorban folytatódik.
+- A névoszlop alatti jelölés mutatja a szélességkülönbséget. A háttér és a kiemelések az aktív témához igazodnak.
 
 ## 0.7.12–0.7.15 – Menü és előnézetek
 
