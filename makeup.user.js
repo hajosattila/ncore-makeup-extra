@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Spookye teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.28
+// @version      0.7.29
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -866,7 +866,7 @@
     support.rel = 'noopener noreferrer';
     support.innerHTML = '<span class="makeup-other-cup">' +
       icon('<path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 9h2a2 2 0 0 1 0 4h-2M3 21h15M8 3v3m4-3v3"/>') +
-      '</span><span class="makeup-other-support-text"><span>Meghívsz egy kávéra?</span><small>A mobilnézet fejlesztésének támogatása</small></span>' +
+      '</span><span class="makeup-other-support-text"><span>Meghívsz egy kávéra?</span><small>Mobilnézet támogatása</small></span>' +
       '<span class="makeup-other-open">' + icon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-12 5h6"/>') + '</span>';
     support.setAttribute('aria-haspopup', 'dialog');
     support.addEventListener('click', event => {
