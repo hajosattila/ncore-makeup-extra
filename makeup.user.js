@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.20
+// @version      0.7.21
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -552,6 +552,9 @@
       font-size: 10px;
       text-overflow: ellipsis;
     }
+    .makeup-preview-diagram:has(> .makeup-preview-table) {
+      background: color-mix(in srgb, var(--makeup-options-panel, #282828) 90%, black);
+    }
     .makeup-preview-table {
       --makeup-preview-accent: var(--makeup-options-accent, #9abb74);
       display: grid;
@@ -746,7 +749,7 @@
     ];
     const sampleRows = [
       ['Interstellar.2014.2160p.UHD.REMUX', '12. 12.', '62 GiB'],
-      ['Alien.1979.1080p.BluRay.x264', '12. 12.', '8 GiB'],
+      ['Alien.1979.1080p.BluRay.x264.DTS', '12. 12.', '8 GiB'],
       ['The.Last.of.Us.S01E03.1080p.WEB-DL.DDP5.1.Atmos.H.264.HuN', '12. 12.', '3 GiB'],
     ];
     const poster = '<svg class="makeup-preview-poster" viewBox="0 0 58 86" aria-hidden="true"><rect width="58" height="86" fill="currentColor" opacity=".34"/><circle cx="29" cy="27" r="13" fill="currentColor" opacity=".83"/><path d="M0 70l24-33 34 39v10H0z" fill="#171c1e" opacity=".85"/></svg>';
