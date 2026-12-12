@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Brutecore teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.32
+// @version      0.7.33
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -2479,6 +2479,24 @@
       gap: 6px 10px;
       margin-top: 6px;
     }
+    .makeup-list {
+      --makeup-filter-surface: #373737;
+    }
+    .makeup-default.makeup-list {
+      --makeup-filter-surface: #454545;
+      --makeup-filter-border: #777;
+    }
+    .makeup-spooky.makeup-list {
+      --makeup-filter-surface: #36291f;
+      --makeup-filter-border: #79513a;
+    }
+    .makeup-xmas.makeup-list {
+      --makeup-filter-surface: #395638;
+      --makeup-filter-border: #607758;
+    }
+    .makeup-release-filter-fields select.makeup-button option {
+      background-color: var(--makeup-filter-surface);
+    }
     .makeup-release-filter-fields select.makeup-button {
       color-scheme: dark;
       appearance: auto;
@@ -2571,8 +2589,8 @@
       overflow: auto;
       padding: 10px;
       color: inherit;
-      background: var(--makeup-options-panel, #252525);
-      border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+      background: var(--makeup-filter-surface);
+      border: 1px solid var(--makeup-filter-border, color-mix(in srgb, currentColor 45%, transparent));
       border-radius: 4px;
     }
     .makeup-blocklist-panel:not([hidden]) {
@@ -2627,13 +2645,9 @@
       color: inherit;
       background: transparent;
     }
-    .makeup-list:has(.makeup-options[data-makeup-options-theme="default"]) .makeup-blocklist-panel {
-      background: #454545;
-      border-color: #777;
-    }
-    .makeup-list:has(.makeup-options[data-makeup-options-theme="default"]) .makeup-blocklist-panel :is(textarea, .makeup-blocklist-search) {
-      background: #393939;
-      border: 1px solid #777;
+    .makeup-blocklist-panel :is(textarea, .makeup-blocklist-search) {
+      background: color-mix(in srgb, var(--makeup-filter-surface) 83%, black);
+      border: 1px solid var(--makeup-filter-border, color-mix(in srgb, currentColor 45%, transparent));
     }
     .makeup-blocklist-panel button[type="submit"] {
       display: block;
