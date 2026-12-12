@@ -2,6 +2,10 @@
 
 A fontosabb, felhasználóknak látható változások válogatása. A részletes verzióbontás a 0.7-es sorozattal kezdődik, a korábbi fejlesztéseket összefoglalva közöljük. [Git-előzmények](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.32 – Megköszönték lista
+
+- Köszönés után a meglévő „Megköszönték” lista frissül. A nevek ismét egyetlen lenyílóból érhetők el.
+
 ## 0.7.31 – Tiltólista és támogatási kártya
 
 - Default témában a lenyitott tiltólista a kiadásszűrő legördülőjéhez igazított szürke hátteret és keretet kapott.
