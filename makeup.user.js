@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.16
+// @version      0.7.17
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -382,13 +382,32 @@
       color: inherit;
       text-decoration: none;
     }
-    .makeup-other-section h2 {
-      margin-bottom: 4px;
+    .makeup-other-section {
+      display: grid;
+      gap: 4px;
+    }
+    .makeup-other-version,
+    .makeup-other-links {
+      font-size: 11px;
+      color: color-mix(in srgb, currentColor 77%, transparent);
     }
     .makeup-other-version {
-      margin-inline-start: auto;
-      opacity: .7;
-      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .makeup-other-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 12px;
+    }
+    .makeup-other-links a {
+      color: inherit;
+      text-underline-offset: 2px;
+    }
+    .makeup-options-panel .makeup-other-link {
+      justify-content: center;
+      min-height: 28px;
+      padding-block: 4px;
+      font-size: 11px;
     }
     .makeup-support-dialog {
       box-sizing: border-box;
@@ -603,7 +622,7 @@
     ];
     const sampleRows = [
       ['Film.2160p.REMUX.TrueHD.Atmos.7.1', '12. 12.', '62 GiB'],
-      ['Film.Cime.2026.1080p.BluRay.DTS.x264', '12. 11.', '8 GiB'],
+      ['Film.Cime.2026.1080p.BluRay.DTS', '12. 11.', '8 GiB'],
       ['Sorozat.Cime.S01E03.1080p.WEB-DL.DDP5.1.H.264.HuN', '12. 10.', '3 GiB'],
     ];
     const poster = '<svg class="makeup-preview-poster" viewBox="0 0 58 86" aria-hidden="true"><rect width="58" height="86" fill="currentColor" opacity=".34"/><circle cx="29" cy="27" r="13" fill="currentColor" opacity=".83"/><path d="M0 70l24-33 34 39v10H0z" fill="#171c1e" opacity=".85"/></svg>';
@@ -686,7 +705,7 @@
     support.target = '_blank';
     support.rel = 'noopener noreferrer';
     support.innerHTML = icon('<path d="M4 6h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 7h2a2 2 0 0 1 0 4h-2M3 20h15"/>') +
-      '<span>Fejlesztés támogatása</span>';
+      '<span>Hívj meg egy kávéra</span>';
     support.setAttribute('aria-haspopup', 'dialog');
     support.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !HTMLDialogElement.prototype.showModal) return;
@@ -729,32 +748,29 @@
     const otherSection = document.createElement('section');
     otherSection.className = 'makeup-other-section';
     const otherHeading = document.createElement('h2');
-    otherHeading.textContent = 'Egyéb';
+    otherHeading.textContent = 'Névjegy';
 
     const projectUrl = 'https://github.com/hajosattila/ncore-makeup-extra';
     const about = document.createElement('a');
-    about.className = support.className;
-    about.href = projectUrl + '#readme';
+    about.href = projectUrl;
     about.target = support.target;
     about.rel = support.rel;
-    about.innerHTML = icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v2"/>') + '<span>Névjegy</span>';
+    about.textContent = 'GitHub';
 
     const versionInfo = document.createElement('a');
-    versionInfo.className = support.className;
     versionInfo.href = projectUrl + '/blob/theme/default/CHANGELOG.md';
     versionInfo.target = support.target;
     versionInfo.rel = support.rel;
-    versionInfo.title = 'Változásnapló megnyitása a GitHubon';
-    versionInfo.innerHTML = icon('<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>') + '<span>Verzióinformáció</span>';
+    versionInfo.textContent = 'Changelog';
     const version = typeof GM_info !== 'undefined' && GM_info.script?.version;
-    if (version) {
-      const versionLabel = document.createElement('span');
-      versionLabel.className = 'makeup-other-version';
-      versionLabel.textContent = version;
-      versionInfo.append(versionLabel);
-    }
+    const versionLabel = document.createElement('span');
+    versionLabel.className = 'makeup-other-version';
+    versionLabel.textContent = version ? 'Verzió ' + version : 'Verzió nem elérhető';
 
-    otherSection.append(otherHeading, about, versionInfo, support);
+    const otherLinks = document.createElement('div');
+    otherLinks.className = 'makeup-other-links';
+    otherLinks.append(versionInfo, about);
+    otherSection.append(otherHeading, versionLabel, otherLinks, support);
     controls.append(otherSection);
     panel.append(controls, preview);
     options.append(trigger, panel);

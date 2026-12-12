@@ -2,6 +2,11 @@
 
 A fontosabb, felhasználóknak látható változások összefoglalója.
 
+## 0.7.17 – Tesztverzió
+
+- A Makeup menü aljára kompakt Névjegy került, külön Changelog és GitHub linkkel, valamint középre igazított „Hívj meg egy kávéra” sorral.
+- A Széles lista középső mintafájlneve DTS-nél ér véget, hogy egy sorban kiférjen.
+
 ## 0.7.16 – Tesztverzió
 
 - A Makeup menü új Egyéb szekciójából elérhető a projekt névjegye, a telepített verzió, a változásnapló és a Ko-fi támogatási ablak.
