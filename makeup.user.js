@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Brutecore teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.33
+// @version      0.7.34
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -17,6 +17,9 @@
 // @match        https://ncore.pro/helpdesk.php*
 // @match        https://ncore.pro/profile.php*
 // @match        https://ncore.pro/hitnrun.php*
+// @match        https://ncore.pro/inbox.php*
+// @match        https://ncore.pro/bookmarks.php*
+// @match        https://ncore.pro/log.php*
 // @downloadURL  https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/brutecore/makeup.user.js
 // @updateURL    https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/brutecore/makeup.user.js
 // @require      https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.3/jquery.min.js
@@ -1010,12 +1013,86 @@
   }
 
   if (location.pathname === '/upload.php') document.body.classList.add('makeup-upload');
-  if (isDefaultTheme && ['/helpdesk.php', '/users.php', '/upload.php'].includes(location.pathname)) {
+  const defaultUtilityPages = ['/wiki.php', '/inbox.php', '/bookmarks.php', '/log.php', '/hitnrun.php', '/profile.php'];
+  if (isDefaultTheme && (defaultUtilityPages.includes(location.pathname) ||
+      ['/helpdesk.php', '/users.php', '/upload.php'].includes(location.pathname))) {
     document.body.classList.add('makeup-native-footer-height');
+  }
+  if (isDefaultTheme && defaultUtilityPages.includes(location.pathname)) {
+    document.body.dataset.makeupUtilityPage = location.pathname.slice(1, -4);
   }
 
   const style = document.createElement('style');
   style.textContent = `
+    [data-makeup-utility-page="wiki"] #wiki_left {
+      box-sizing: border-box;
+      width: calc(100% - min(25%, 220px) - 20px);
+    }
+    [data-makeup-utility-page="wiki"] #wiki_right {
+      width: min(25%, 220px);
+    }
+    [data-makeup-utility-page="wiki"] #wiki_right input {
+      max-width: 100%;
+    }
+    [data-makeup-utility-page="inbox"] :is(.pmlist, .no_pm, .pm_jobb, .pm_header_control, .pm_korabbi, .pm_also, .pm_header_sepa, .pm_sepa, .pm_reply_sepa, .reply_sepa, .reply_textarea) {
+      box-sizing: border-box;
+      width: stretch;
+      max-width: 100%;
+    }
+    [data-makeup-utility-page="inbox"] .pmlist:has(> .pmlist_three) {
+      display: grid;
+      grid-template-columns: minmax(0, 80px) minmax(0, 130px) minmax(0, 1fr);
+      gap: 8px;
+      height: auto;
+      min-height: 40px;
+    }
+    [data-makeup-utility-page="inbox"] .pmlist > :is(.pmlist_one, .pmlist_two, .pmlist_three) {
+      width: auto;
+      height: auto;
+      margin-inline: 0;
+      overflow-wrap: anywhere;
+    }
+    [data-makeup-utility-page="bookmarks"] #profil_left4 {
+      width: calc(100% - min(25%, 200px) - 25px);
+    }
+    [data-makeup-utility-page="bookmarks"] #profil_right3 {
+      width: min(25%, 200px);
+    }
+    [data-makeup-utility-page="bookmarks"] :is(.bookmark_1 a, .bookmark_name_txt),
+    [data-makeup-utility-page="log"] #log td:last-child {
+      overflow-wrap: anywhere;
+    }
+    [data-makeup-utility-page="log"] :is(table#log, table:has(> tbody > #log_head), table:has(> tbody#log)) {
+      width: 100%;
+    }
+    .makeup-default #profil_right :is(.baratok_block, .baratok_block_jelolt) {
+      box-sizing: border-box;
+      width: calc(50% - 8px);
+    }
+    .makeup-default #profil_right .baratok_center {
+      width: calc(100% - 70px);
+      overflow-wrap: anywhere;
+    }
+    :is([data-makeup-utility-page="hitnrun"], .makeup-default.makeup-profile) {
+      --makeup-hnr-columns: minmax(0, 1fr) repeat(7, minmax(0, 9.2%));
+    }
+    .makeup-default :is(.hnr_all, .hnr_all2, .hnr_hl),
+    .makeup-default div:has(> .hnr_tname + .hnr_tstart) {
+      box-sizing: border-box;
+      width: 100%;
+    }
+    .makeup-default :is(.hnr_all, .hnr_all2, .hnr_hl):has(> .hnr_name),
+    .makeup-default div:has(> .hnr_tname + .hnr_tstart) {
+      display: grid;
+      grid-template-columns: var(--makeup-hnr-columns);
+      align-items: center;
+    }
+    .makeup-default :is(.hnr_all, .hnr_all2, .hnr_hl) > [class^="hnr_"],
+    .makeup-default div:has(> .hnr_tname + .hnr_tstart) > [class^="hnr_t"] {
+      width: auto;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
     .makeup-upload #main_tartalom table:has(> tbody > tr > .feltoltes_doboz) {
       width: 100%;
     }
