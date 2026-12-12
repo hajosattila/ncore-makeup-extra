@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Spookye teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.34
+// @version      0.7.35
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -1438,32 +1438,33 @@
       background-repeat: no-repeat !important;
       background-size: 100% 100% !important;
     }
-    .makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany),
-    .makeup-profile #profil_right :is(.box_torrent_mini, .box_torrent_mini2):has(.box_profil_arany2) {
+    .makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany, .box_profil_l),
+    .makeup-profile #profil_right :is(.box_torrent_mini, .box_torrent_mini2, .box_torrent):has(.box_profil_arany2, .box_profil_l2) {
       display: grid;
       grid-template-columns: 58px var(--makeup-profile-stats);
+      align-items: center;
       box-sizing: border-box;
       width: 100%;
       height: auto;
     }
-    .makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany) > div {
+    .makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany, .box_profil_l) > div {
       box-sizing: border-box;
       min-width: 0;
       margin: 0;
     }
-    .makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany) .alcim {
+    .makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany, .box_profil_l) .alcim {
       width: 100%;
       table-layout: fixed;
     }
-    .makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany) .alcim
+    .makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany, .box_profil_l) .alcim
         :is(td:first-child, td:last-child) {
       width: 8px;
     }
-    .makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany) .alcim td:nth-child(2) > div {
+    .makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany, .box_profil_l) .alcim td:nth-child(2) > div {
       width: auto;
       overflow-wrap: anywhere;
     }
-    .makeup-profile #profil_right :is(.box_torrent_mini, .box_torrent_mini2):has(.box_profil_arany2) > .box_alap_img {
+    .makeup-profile #profil_right :is(.box_torrent_mini, .box_torrent_mini2, .box_torrent):has(.box_profil_arany2, .box_profil_l2) > .box_alap_img {
       position: static;
       box-sizing: border-box;
       grid-column: 1;
@@ -1474,7 +1475,7 @@
       padding: 2px;
       text-align: center;
     }
-    .makeup-profile #profil_right .box_nagy_mini:has(.box_profil_arany2) {
+    .makeup-profile #profil_right .box_nagy_mini:has(.box_profil_arany2, .box_profil_l2) {
       display: grid;
       grid-column: 2 / -1;
       grid-row: 1;
@@ -1488,18 +1489,40 @@
       padding: 0;
       border-inline-width: 0;
     }
-    .makeup-profile #profil_right .box_nagy_mini:has(.box_profil_arany2) > div:not(.users_box_sepa),
-    .makeup-profile #profil_right .box_nagy_mini:has(.box_profil_arany2) :is(.torrent_txt_mini, .torrent_txt_mini2) {
+    .makeup-profile #profil_right .box_nagy_mini:has(.box_profil_arany2, .box_profil_l2) > div:not(.users_box_sepa),
+    .makeup-profile #profil_right .box_nagy_mini:has(.box_profil_arany2, .box_profil_l2) :is(.torrent_txt_mini, .torrent_txt_mini2, .box_nev_mini, .box_nev_mini2) {
       width: auto;
       min-width: 0;
       margin: 0;
       padding: 4px 5px;
       overflow-wrap: anywhere;
       white-space: normal;
+      float: none;
     }
-    .makeup-profile #profil_right .box_nagy_mini:has(.box_profil_arany2) :is(.torrent_txt_mini, .torrent_txt_mini2) :is(a, nobr) {
+    .makeup-profile #profil_right .box_nagy_mini:has(.box_profil_arany2, .box_profil_l2) :is(.torrent_txt_mini, .torrent_txt_mini2, .box_nev_mini, .box_nev_mini2) :is(a, nobr) {
       overflow-wrap: anywhere;
       white-space: normal;
+    }
+    .makeup-profile #profil_right :is(
+      .box_alcimek_all:has(.box_profil_l), .box_alcimek_all_mini:has(.box_profil_l),
+      .box_torrent_mini:has(.box_profil_l2), .box_torrent_mini2:has(.box_profil_l2), .box_torrent:has(.box_profil_l2),
+      .box_torrent_all_mini:has(> .box_nagy_mini > .box_profil_l2)
+    ) {
+      --makeup-profile-stats: minmax(0, 1fr) repeat(3, clamp(34px, 5vw, 52px));
+    }
+    .makeup-profile #profil_right .box_torrent_all_mini:has(> .box_alap_img + .box_nagy_mini > .box_profil_l2) {
+      display: grid;
+      grid-template-columns: 58px var(--makeup-profile-stats);
+      align-items: center;
+      width: 100%;
+    }
+    .makeup-profile #profil_right .box_torrent_all_mini:has(> .box_alap_img + .box_nagy_mini > .box_profil_l2) > .box_alap_img {
+      grid-column: 1;
+      margin: 0;
+      text-align: center;
+    }
+    .makeup-profile #profil_right .box_torrent_all_mini > .box_nagy_mini:has(> .box_profil_l2) {
+      grid-row: auto;
     }
     @media (max-width: 700px) {
       .makeup-profile #profil_left {
@@ -2765,6 +2788,10 @@
   }
   if (theme === 'xmas' && location.pathname === '/requests.php') {
     document.querySelectorAll('.box_nev_keres a[title]').forEach(showFullTitle);
+  }
+  if (location.pathname === '/profile.php') {
+    document.querySelectorAll('#profil_right .box_nagy_mini:has(.box_profil_arany2, .box_profil_l2) a[href*="action=details"][title]')
+      .forEach(showFullTitle);
   }
   if (!isTorrents || (!isDetails && !$originalRows.length)) return;
 
