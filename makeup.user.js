@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.26
+// @version      0.7.31
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -416,7 +416,7 @@
       text-decoration: none;
     }
     .makeup-other-links {
-      gap: 4px;
+      gap: 2px;
     }
     .makeup-other-links a {
       display: grid;
@@ -866,7 +866,7 @@
     support.rel = 'noopener noreferrer';
     support.innerHTML = '<span class="makeup-other-cup">' +
       icon('<path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 9h2a2 2 0 0 1 0 4h-2M3 21h15M8 3v3m4-3v3"/>') +
-      '</span><span class="makeup-other-support-text"><span>Meghívsz egy kávéra?</span><small>A fejlesztés támogatása</small></span>' +
+      '</span><span class="makeup-other-support-text"><span>Meghívsz egy kávéra?</span><small>Mobilnézet támogatása</small></span>' +
       '<span class="makeup-other-open">' + icon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-12 5h6"/>') + '</span>';
     support.setAttribute('aria-haspopup', 'dialog');
     support.addEventListener('click', event => {
@@ -2626,6 +2626,14 @@
       margin-block: 6px;
       color: inherit;
       background: transparent;
+    }
+    .makeup-list:has(.makeup-options[data-makeup-options-theme="default"]) .makeup-blocklist-panel {
+      background: #454545;
+      border-color: #777;
+    }
+    .makeup-list:has(.makeup-options[data-makeup-options-theme="default"]) .makeup-blocklist-panel :is(textarea, .makeup-blocklist-search) {
+      background: #393939;
+      border: 1px solid #777;
     }
     .makeup-blocklist-panel button[type="submit"] {
       display: block;
