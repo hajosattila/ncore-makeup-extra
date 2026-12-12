@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.15
+// @version      0.7.16
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -20,6 +20,7 @@
 // @downloadURL  https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/makeup.user.js
 // @updateURL    https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/makeup.user.js
 // @require      https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.3/jquery.min.js
+// @grant        GM_info
 // @grant        GM_log
 // @grant        GM_getValue
 // @grant        GM_setValue
@@ -329,14 +330,14 @@
       text-transform: uppercase;
     }
     .makeup-view-controls h2:not(:first-child),
-    .makeup-support-section {
+    .makeup-other-section {
       margin-top: 5px;
       padding-top: 10px;
       border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
     }
     .makeup-view-controls label,
     .makeup-view-choice,
-    .makeup-support-link {
+    .makeup-other-link {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -348,7 +349,7 @@
       margin: 0;
       accent-color: var(--makeup-options-accent, #9abb74);
     }
-    .makeup-options-panel :is(.makeup-view-choice, .makeup-support-link) {
+    .makeup-options-panel :is(.makeup-view-choice, .makeup-other-link) {
       min-height: 34px;
       padding: 6px 8px;
       border-color: transparent;
@@ -357,7 +358,7 @@
       font: inherit;
       text-align: left;
     }
-    .makeup-options-panel :is(.makeup-view-choice, .makeup-support-link):is(:hover, :focus-visible) {
+    .makeup-options-panel :is(.makeup-view-choice, .makeup-other-link):is(:hover, :focus-visible) {
       background: color-mix(in srgb, var(--makeup-options-accent, #9abb74) 17%, transparent);
     }
     .makeup-options-panel .makeup-view-choice[aria-pressed="true"] {
@@ -374,12 +375,20 @@
       opacity: .7;
       rotate: 180deg;
     }
-    .makeup-options-panel .makeup-support-link {
+    .makeup-options-panel .makeup-other-link {
       box-sizing: border-box;
       width: 100%;
       border: 1px solid transparent;
-      color: color-mix(in srgb, currentColor 82%, transparent);
+      color: inherit;
       text-decoration: none;
+    }
+    .makeup-other-section h2 {
+      margin-bottom: 4px;
+    }
+    .makeup-other-version {
+      margin-inline-start: auto;
+      opacity: .7;
+      white-space: nowrap;
     }
     .makeup-support-dialog {
       box-sizing: border-box;
@@ -672,11 +681,11 @@
       }
     }
     const support = document.createElement('a');
-    support.className = 'makeup-support-link';
+    support.className = 'makeup-other-link';
     support.href = 'https://ko-fi.com/archttila';
     support.target = '_blank';
     support.rel = 'noopener noreferrer';
-    support.innerHTML = icon('<path d="M4 9h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM17 10h2a2 2 0 0 1 0 4h-2M3 21h16M8 3v3m5-3v3"/>') +
+    support.innerHTML = icon('<path d="M4 6h12v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 7h2a2 2 0 0 1 0 4h-2M3 20h15"/>') +
       '<span>Fejlesztés támogatása</span>';
     support.setAttribute('aria-haspopup', 'dialog');
     support.addEventListener('click', event => {
@@ -717,10 +726,36 @@
       document.body.append(dialog);
       dialog.showModal();
     });
-    const supportSection = document.createElement('div');
-    supportSection.className = 'makeup-support-section';
-    supportSection.append(support);
-    controls.append(supportSection);
+    const otherSection = document.createElement('section');
+    otherSection.className = 'makeup-other-section';
+    const otherHeading = document.createElement('h2');
+    otherHeading.textContent = 'Egyéb';
+
+    const projectUrl = 'https://github.com/hajosattila/ncore-makeup-extra';
+    const about = document.createElement('a');
+    about.className = support.className;
+    about.href = projectUrl + '#readme';
+    about.target = support.target;
+    about.rel = support.rel;
+    about.innerHTML = icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v2"/>') + '<span>Névjegy</span>';
+
+    const versionInfo = document.createElement('a');
+    versionInfo.className = support.className;
+    versionInfo.href = projectUrl + '/blob/theme/default/CHANGELOG.md';
+    versionInfo.target = support.target;
+    versionInfo.rel = support.rel;
+    versionInfo.title = 'Változásnapló megnyitása a GitHubon';
+    versionInfo.innerHTML = icon('<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/>') + '<span>Verzióinformáció</span>';
+    const version = typeof GM_info !== 'undefined' && GM_info.script?.version;
+    if (version) {
+      const versionLabel = document.createElement('span');
+      versionLabel.className = 'makeup-other-version';
+      versionLabel.textContent = version;
+      versionInfo.append(versionLabel);
+    }
+
+    otherSection.append(otherHeading, about, versionInfo, support);
+    controls.append(otherSection);
     panel.append(controls, preview);
     options.append(trigger, panel);
     headerControl = options;
