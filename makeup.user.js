@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.19
+// @version      0.7.20
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -553,28 +553,100 @@
       text-overflow: ellipsis;
     }
     .makeup-preview-table {
+      --makeup-preview-accent: var(--makeup-options-accent, #9abb74);
       display: grid;
       grid-template-columns: minmax(0, 1fr) repeat(2, max-content);
-      gap: 3px;
+      gap: 5px 3px;
+      min-height: 194px;
+      padding-block: 3px 8px;
+      align-content: start;
     }
     .makeup-preview-table[data-view="original"] {
-      width: 76%;
+      width: 71%;
       margin-inline: auto;
     }
     .makeup-preview-table .makeup-preview-cell {
+      padding: 5px 6px;
       white-space: nowrap;
     }
     .makeup-preview-table[data-view="list"] .makeup-preview-cell:not(.makeup-preview-value) {
       white-space: normal;
       overflow-wrap: anywhere;
     }
+    .makeup-preview-table .makeup-preview-header {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: subgrid;
+      border-radius: 2px;
+      background: color-mix(in srgb, var(--makeup-preview-accent) 18%, transparent);
+    }
     .makeup-preview-table .makeup-preview-column {
-      background: color-mix(in srgb, var(--makeup-options-accent, #9abb74) 17%, transparent);
+      background: transparent;
       font-weight: 600;
     }
     .makeup-preview-table .makeup-preview-value {
       text-align: center;
       font-variant-numeric: tabular-nums;
+    }
+    .makeup-preview-ruler {
+      grid-column: 1;
+      align-self: start;
+      margin: 20px 4px 0;
+      color: var(--makeup-preview-accent);
+      text-align: center;
+      font-size: 10px;
+      line-height: 1.3;
+    }
+    .makeup-preview-table[data-view="original"] .makeup-preview-ruler {
+      margin-top: 35px;
+      color: inherit;
+      opacity: .7;
+    }
+    .makeup-preview-ruler-line {
+      position: relative;
+      display: block;
+      margin-bottom: 7px;
+      border-top: 1px solid currentColor;
+    }
+    .makeup-preview-ruler-line::before,
+    .makeup-preview-ruler-line::after {
+      position: absolute;
+      top: -4px;
+      width: 6px;
+      height: 6px;
+      border-top: 1px solid currentColor;
+      border-inline-start: 1px solid currentColor;
+      content: '';
+    }
+    .makeup-preview-ruler-line::before {
+      inset-inline-start: 0;
+      rotate: -45deg;
+    }
+    .makeup-preview-ruler-line::after {
+      inset-inline-end: 0;
+      rotate: 135deg;
+    }
+    .makeup-preview-features {
+      display: grid;
+      gap: 5px;
+      margin: 2px 0 4px;
+      padding: 0;
+      list-style: none;
+      color: color-mix(in srgb, var(--makeup-options-accent, #9abb74) 55%, currentColor);
+      font-size: 11px;
+    }
+    .makeup-preview-features[data-view="original"] {
+      color: inherit;
+      opacity: .7;
+    }
+    .makeup-preview-features li {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .makeup-options-panel .makeup-preview-features svg {
+      width: 12px;
+      height: 12px;
     }
     @media (max-width: 620px) {
       .makeup-options-panel {
@@ -665,17 +737,17 @@
     const currentView = !enabled ? 'original' : wideList ? 'list' : 'covers';
     const views = [
       ['covers', 'Borítós nézet', 'Az azonos filmhez vagy sorozathoz tartozó kiadások közös borító alatt jelennek meg.', '<rect x="3" y="3" width="7" height="7"/><path d="M13 4h8m-8 4h8M3 15h18M3 20h18"/>'],
-      ['list', 'Széles lista', 'Minden kiadás külön sorban jelenik meg, több hellyel a teljes fájlnévnek.', '<path d="M7 5h14M7 12h14M7 19h14M3 5h1M3 12h1m-1 7h1"/>'],
-      ['original', 'Eredeti nézet', 'Az nCore tömörebb elrendezésében a hosszú fájlnevek rövidítve jelennek meg.', '<path d="M3 4h18v16H3zM3 9h18M14 9v11M3 14h18"/>'],
+      ['list', 'Széles lista', 'A hosszú release-nevek is teljes egészében olvashatók, szükség esetén több sorban.', '<path d="M7 5h14M7 12h14M7 19h14M3 5h1M3 12h1m-1 7h1"/>'],
+      ['original', 'Eredeti nézet', 'Az nCore eredeti, kompakt elrendezése, korlátozott szélességű névoszloppal.', '<path d="M3 4h18v16H3zM3 9h18M14 9v11M3 14h18"/>'],
     ];
     const sampleGroups = [
       ['Film címe (2026)', '2160p UHD BluRay REMUX', '1080p BluRay x264', '1080p WEB-DL H.264'],
       ['Sorozat címe (2025)', 'S01E03 1080p WEB-DL', 'S01E02 1080p WEB-DL', 'S01E01 1080p WEB-DL'],
     ];
     const sampleRows = [
-      ['Film.2160p.REMUX.TrueHD.Atmos.7.1', '12. 12.', '62 GiB'],
-      ['Film.Cime.2026.1080p.BluRay.DTS', '12. 11.', '8 GiB'],
-      ['Sorozat.Cime.S01E03.1080p.WEB-DL.DDP5.1.H.264.HuN', '12. 10.', '3 GiB'],
+      ['Interstellar.2014.2160p.UHD.REMUX', '12. 12.', '62 GiB'],
+      ['Alien.1979.1080p.BluRay.x264', '12. 12.', '8 GiB'],
+      ['The.Last.of.Us.S01E03.1080p.WEB-DL.DDP5.1.Atmos.H.264.HuN', '12. 12.', '3 GiB'],
     ];
     const poster = '<svg class="makeup-preview-poster" viewBox="0 0 58 86" aria-hidden="true"><rect width="58" height="86" fill="currentColor" opacity=".34"/><circle cx="29" cy="27" r="13" fill="currentColor" opacity=".83"/><path d="M0 70l24-33 34 39v10H0z" fill="#171c1e" opacity=".85"/></svg>';
     const icon = path => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' + path + '</svg>';
@@ -683,13 +755,25 @@
       // The preview contains only the static example data defined above.
       const content = key === 'covers'
         ? sampleGroups.map(([name, ...releases]) => `<div class="makeup-preview-group">${poster}<div><strong>${name}</strong><div class="makeup-preview-releases">${releases.map(release => `<span>${release}</span>`).join('')}</div></div></div>`).join('')
-        : `<div class="makeup-preview-table" data-view="${key}">${[
-            ['Név', 'Feltöltve', 'Méret'], ...sampleRows,
-          ].map((cells, row) => cells
-            .map((cell, column) => `<span class="makeup-preview-cell${row === 0 ? ' makeup-preview-column' : ''}${column ? ' makeup-preview-value' : ''}">${cell}</span>`).join('')
-          ).join('')}</div>`;
-      preview.innerHTML = `<h2>Előnézet</h2><h3>${title}</h3><div class="makeup-preview-diagram" aria-hidden="true">${content}</div><p>${description}</p>`;
+        : renderListPreview(key);
+      const features = key === 'list'
+        ? `<ul class="makeup-preview-features"><li>${icon('<circle cx="12" cy="12" r="8"/><path d="m8 12 3 3 5-6"/>')}Teljes release-nevek</li><li>${icon('<path d="M3 6h18M3 11h13a3 3 0 0 1 0 6h-4m3-3-3 3 3 3M3 17h5"/>')}Automatikus sortörés</li></ul>`
+        : key === 'original' ? '<ul class="makeup-preview-features" data-view="original"><li><span aria-hidden="true">…</span> Csonkolt release-nevek</li></ul>' : '';
+      preview.innerHTML = `<h2>Előnézet</h2><h3>${title}</h3><div class="makeup-preview-diagram" aria-hidden="true">${content}</div>${features}<p>${description}</p>`;
       preview.hidden = false;
+    }
+    function renderListPreview(key) {
+      const headings = ['Név', 'Feltöltve', 'Méret'].map((cell, column) =>
+        `<span class="makeup-preview-cell makeup-preview-column${column ? ' makeup-preview-value' : ''}">${cell}</span>`
+      ).join('');
+      const rows = sampleRows.map(cells => cells.map((cell, column) =>
+        `<span class="makeup-preview-cell${column ? ' makeup-preview-value' : ''}">${cell}</span>`
+      ).join('')).join('');
+      const ruler = key === 'original' ? 'Keskeny névoszlop' : 'Kibővített névoszlop';
+      return `<div class="makeup-preview-table" data-view="${key}">
+        <div class="makeup-preview-header">${headings}</div>${rows}
+        <div class="makeup-preview-ruler"><span class="makeup-preview-ruler-line"></span>${ruler}</div>
+      </div>`;
     }
     for (const view of views) {
       const [key, title, , symbol] = view;
