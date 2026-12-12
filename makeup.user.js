@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.21
+// @version      0.7.22
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -517,7 +517,7 @@
       gap: 8px;
       padding: 8px;
       border-radius: 6px;
-      background: #0004;
+      background: color-mix(in srgb, var(--makeup-options-panel, #282828) 90%, black);
     }
     .makeup-preview-group {
       display: grid;
@@ -551,9 +551,6 @@
       background: #fff1;
       font-size: 10px;
       text-overflow: ellipsis;
-    }
-    .makeup-preview-diagram:has(> .makeup-preview-table) {
-      background: color-mix(in srgb, var(--makeup-options-panel, #282828) 90%, black);
     }
     .makeup-preview-table {
       --makeup-preview-accent: var(--makeup-options-accent, #9abb74);
