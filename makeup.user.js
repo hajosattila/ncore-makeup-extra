@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Spookye teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.23
+// @version      0.7.24
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -775,6 +775,35 @@
         <div class="makeup-preview-ruler"><span class="makeup-preview-ruler-line"></span>${ruler}</div>
       </div>`;
     }
+    const menuRestoreKey = 'ncore-makeup-menu-restore:' + location.pathname + location.search;
+    let restoreControl;
+    try {
+      restoreControl = sessionStorage.getItem(menuRestoreKey);
+      sessionStorage.removeItem(menuRestoreKey);
+    } catch {
+      // The menu still works when the browser blocks session storage.
+    }
+    const isReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+
+    function reloadWithMenu(controlKey) {
+      try {
+        sessionStorage.setItem(menuRestoreKey, controlKey);
+      } catch {
+        // Reload even if the menu state cannot be restored.
+      }
+      location.reload();
+    }
+
+    function restoreMenu(controlKey, control) {
+      if (!isReload || controlKey !== restoreControl) return;
+      requestAnimationFrame(() => {
+        if (!panel.isConnected) return;
+        setOpen(true);
+        panel.getAnimations().forEach(animation => animation.finish());
+        control.focus({ preventScroll: true });
+      });
+    }
+
     for (const view of views) {
       const [key, title, , symbol] = view;
       const choice = document.createElement('button');
@@ -788,17 +817,10 @@
         if (currentView === key) return;
         GM_setValue(enabledKey, key !== 'original');
         if (key !== 'original') GM_setValue(viewKey, key);
-        location.reload();
+        reloadWithMenu('view:' + key);
       });
+      restoreMenu('view:' + key, choice);
       controls.append(choice);
-    }
-    const settingsRestoreKey = 'ncore-makeup-settings-restore:' + location.pathname + location.search;
-    let restoreSetting;
-    try {
-      restoreSetting = sessionStorage.getItem(settingsRestoreKey);
-      sessionStorage.removeItem(settingsRestoreKey);
-    } catch {
-      // The menu still works when the browser blocks session storage.
     }
     if (enabled) {
       const settingsHeading = document.createElement('h2');
@@ -816,21 +838,9 @@
         input.checked = checked;
         input.addEventListener('change', () => {
           GM_setValue(key, input.checked ? onValue : offValue);
-          try {
-            sessionStorage.setItem(settingsRestoreKey, key);
-          } catch {
-            // Reload even if the menu state cannot be restored.
-          }
-          location.reload();
+          reloadWithMenu('setting:' + key);
         });
-        if (key === restoreSetting && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-          requestAnimationFrame(() => {
-            if (!panel.isConnected) return;
-            setOpen(true);
-            panel.getAnimations().forEach(animation => animation.finish());
-            input.focus({ preventScroll: true });
-          });
-        }
+        restoreMenu('setting:' + key, input);
         field.append(input, label);
         controls.append(field);
       }
