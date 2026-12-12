@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.21
+// @version      0.7.26
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -348,14 +348,27 @@
       margin: 0;
       accent-color: var(--makeup-options-accent, #9abb74);
     }
+    .makeup-view-choices {
+      display: grid;
+      gap: 4px;
+    }
     .makeup-options-panel .makeup-view-choice {
-      min-height: 34px;
-      padding: 6px 8px;
+      min-height: 28px;
+      padding: 4px 8px;
       border-color: transparent;
       border-radius: 4px;
       background: transparent;
       font: inherit;
       text-align: left;
+    }
+    @media (any-pointer: coarse) {
+      .makeup-view-choices {
+        gap: 8px;
+      }
+      .makeup-options-panel .makeup-view-choice {
+        min-height: 34px;
+        padding: 6px 8px;
+      }
     }
     .makeup-options-panel .makeup-view-choice:is(:hover, :focus-visible) {
       background: color-mix(in srgb, var(--makeup-options-accent, #9abb74) 17%, transparent);
@@ -552,15 +565,11 @@
       font-size: 10px;
       text-overflow: ellipsis;
     }
-    .makeup-preview-diagram:has(> .makeup-preview-table) {
-      background: color-mix(in srgb, var(--makeup-options-panel, #282828) 90%, black);
-    }
     .makeup-preview-table {
       --makeup-preview-accent: var(--makeup-options-accent, #9abb74);
       display: grid;
       grid-template-columns: minmax(0, 1fr) repeat(2, max-content);
       gap: 5px 3px;
-      min-height: 194px;
       padding-block: 3px 8px;
       align-content: start;
     }
@@ -594,14 +603,13 @@
     .makeup-preview-ruler {
       grid-column: 1;
       align-self: start;
-      margin: 20px 4px 0;
+      margin: 9px 4px 0;
       color: var(--makeup-preview-accent);
       text-align: center;
       font-size: 10px;
       line-height: 1.3;
     }
     .makeup-preview-table[data-view="original"] .makeup-preview-ruler {
-      margin-top: 35px;
       color: inherit;
       opacity: .7;
     }
@@ -778,6 +786,37 @@
         <div class="makeup-preview-ruler"><span class="makeup-preview-ruler-line"></span>${ruler}</div>
       </div>`;
     }
+    const menuRestoreKey = 'ncore-makeup-menu-restore:' + location.pathname + location.search;
+    let restoreControl;
+    try {
+      restoreControl = sessionStorage.getItem(menuRestoreKey);
+      sessionStorage.removeItem(menuRestoreKey);
+    } catch {
+      // The menu still works when the browser blocks session storage.
+    }
+    const isReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+
+    function reloadWithMenu(controlKey) {
+      try {
+        sessionStorage.setItem(menuRestoreKey, controlKey);
+      } catch {
+        // Reload even if the menu state cannot be restored.
+      }
+      location.reload();
+    }
+
+    function restoreMenu(controlKey, control) {
+      if (!isReload || controlKey !== restoreControl) return;
+      requestAnimationFrame(() => {
+        if (!panel.isConnected) return;
+        setOpen(true);
+        panel.getAnimations().forEach(animation => animation.finish());
+        control.focus({ preventScroll: true });
+      });
+    }
+
+    const choices = document.createElement('div');
+    choices.className = 'makeup-view-choices';
     for (const view of views) {
       const [key, title, , symbol] = view;
       const choice = document.createElement('button');
@@ -791,18 +830,12 @@
         if (currentView === key) return;
         GM_setValue(enabledKey, key !== 'original');
         if (key !== 'original') GM_setValue(viewKey, key);
-        location.reload();
+        reloadWithMenu('view:' + key);
       });
-      controls.append(choice);
+      restoreMenu('view:' + key, choice);
+      choices.append(choice);
     }
-    const settingsRestoreKey = 'ncore-makeup-settings-restore:' + location.pathname + location.search;
-    let restoreSetting;
-    try {
-      restoreSetting = sessionStorage.getItem(settingsRestoreKey);
-      sessionStorage.removeItem(settingsRestoreKey);
-    } catch {
-      // The menu still works when the browser blocks session storage.
-    }
+    controls.append(choices);
     if (enabled) {
       const settingsHeading = document.createElement('h2');
       settingsHeading.textContent = 'Beállítások';
@@ -819,21 +852,9 @@
         input.checked = checked;
         input.addEventListener('change', () => {
           GM_setValue(key, input.checked ? onValue : offValue);
-          try {
-            sessionStorage.setItem(settingsRestoreKey, key);
-          } catch {
-            // Reload even if the menu state cannot be restored.
-          }
-          location.reload();
+          reloadWithMenu('setting:' + key);
         });
-        if (key === restoreSetting && performance.getEntriesByType('navigation')[0]?.type === 'reload') {
-          requestAnimationFrame(() => {
-            if (!panel.isConnected) return;
-            setOpen(true);
-            panel.getAnimations().forEach(animation => animation.finish());
-            input.focus({ preventScroll: true });
-          });
-        }
+        restoreMenu('setting:' + key, input);
         field.append(input, label);
         controls.append(field);
       }
