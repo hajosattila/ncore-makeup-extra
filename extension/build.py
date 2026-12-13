@@ -19,7 +19,7 @@ CORE_FILES = (
 )
 EXTENSION_FILES = (
     "background.js", "worker.js", "settings.js", "options.html",
-    "popup/index.html", "popup/ui.css", "popup/ui.js",
+    "popup/index.html", "popup/ui.css", "popup/ui.js", "popup/hu.js",
     "vendor/jquery.min.js", "vendor/jquery.LICENSE.txt",
 )
 
