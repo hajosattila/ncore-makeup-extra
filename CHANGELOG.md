@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.51 – Élő nézetelőnézet
+
+- A nézetgombok fölé mutatva vagy rájuk fókuszálva a menü azonnal jelzi, mely beállítások lesznek elérhetők.
+
 ## 0.7.50 – Nézetfüggetlen Makeup-beállítások
 
 - Az Eredeti nézetben a natív torrentlista és a teljes Makeup menü is elérhető. A reklámelrejtés és az aloldalak javításai tovább működnek.
