@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Spookye teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.58
+// @version      0.7.59
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -69,7 +69,7 @@
   function viewCapabilities(view) {
     return {
       releaseFilters: view === 'covers',
-      blocklist: view !== 'original',
+      blocklist: view === 'covers',
       hideCoverless: view === 'covers',
       hideAds: true,
     };
@@ -3326,10 +3326,7 @@
     }
   }
   $list.append($empty);
-  if (blocklistEnabled) {
-    const $blocklistAnchor = wideList && $header.length ? $header : $list;
-    $blocklistAnchor.append($blocklistFallback);
-  }
+  if (blocklistEnabled) $list.append($blocklistFallback);
   refreshTorrentList();
 
   function normalizeTitle(title) {
@@ -3493,7 +3490,7 @@
   function updateBlocklistFallback() {
     const anchoredHere = activeBlocklistButton?.parentElement === $blocklistFallback[0];
     const hasVisibleTrigger = groups.some(group => group.hasBlocklistTrigger && !group.element.hidden);
-    $blocklistFallback.prop('hidden', !anchoredHere && (hasVisibleTrigger || (!wideList && !blocklist)));
+    $blocklistFallback.prop('hidden', !anchoredHere && (hasVisibleTrigger || !blocklist));
   }
 
   function usableCover(cover) {
