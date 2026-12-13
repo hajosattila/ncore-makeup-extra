@@ -2,6 +2,12 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.60 – Kereső és torrentlista
+
+- A Kereső & Lapozó lenyitott alkategóriái középre igazodnak Borítós nézetben és Széles listában.
+- A Default témacsaládban javult a hosszú torrentnevek sortörése és a rövid találati oldalak magassága.
+- A tiltólista Borítós nézetben aktív. Széles listára váltva a mentett szabályok és a beállítás megmaradnak.
+
 ## 0.7.56 – Biztonsági és adatvédelmi szigorítás
 
 - Támogatott jQuery-verzió, ellenőrzött függőséghash és elkülönített jQuery-példány.

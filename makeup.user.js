@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.56
+// @version      0.7.60
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -69,7 +69,7 @@
   function viewCapabilities(view) {
     return {
       releaseFilters: view === 'covers',
-      blocklist: view !== 'original',
+      blocklist: view === 'covers',
       hideCoverless: view === 'covers',
       hideAds: true,
     };
@@ -1137,7 +1137,7 @@
   }
 
   if (location.pathname === '/upload.php') document.body.classList.add('makeup-upload');
-  if (isDefaultTheme && (utilityPages.includes(location.pathname) ||
+  if (isDefaultTheme && (isTorrents && !isDetails || utilityPages.includes(location.pathname) ||
       ['/helpdesk.php', '/users.php', '/upload.php'].includes(location.pathname))) {
     document.body.classList.add('makeup-native-footer-height');
   }
@@ -2112,6 +2112,10 @@
       box-sizing: border-box;
       width: 100%;
     }
+    .makeup-list #torrents1 #kategoriak div[id$="_resz"]:has(> table),
+    .makeup-list #torrents1 #kategoriak div[id$="_resz"] > table {
+      margin-inline: auto;
+    }
     .makeup-list #torrents1 table, .makeup-details #main_tartalom img {
       max-width: 100%;
     }
@@ -2386,6 +2390,7 @@
       overflow: visible;
     }
     .makeup-list .makeup-entry :is(.torrent_txt, .torrent_txt2) {
+      flex: 1;
       padding: 0;
     }
     :is(.makeup-list .makeup-entry :is(.torrent_txt, .torrent_txt2), .makeup-details #otherlist .box_txt_ownfree) :is(a, nobr) {
@@ -3838,7 +3843,7 @@
     const link = torrent.row.querySelector(releaseLink);
     if (link) {
       showFullTitle(link);
-      if (theme === 'brutecore') {
+      if (theme === 'brutecore' || isDefaultTheme) {
         const label = link.querySelector('nobr') || link;
         const parts = label.textContent.split(/(?<=[._])/);
         label.replaceChildren();
