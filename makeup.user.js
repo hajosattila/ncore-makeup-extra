@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Brutecore teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.50
+// @version      0.7.51
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -68,12 +68,15 @@
   }
   const originalView = currentView === 'original';
   const wideList = currentView === 'list';
-  const capabilities = {
-    releaseFilters: currentView === 'covers',
-    blocklist: !originalView,
-    hideCoverless: !originalView,
-    hideAds: true,
-  };
+  function viewCapabilities(view) {
+    return {
+      releaseFilters: view === 'covers',
+      blocklist: view !== 'original',
+      hideCoverless: view !== 'original',
+      hideAds: true,
+    };
+  }
+  const capabilities = viewCapabilities(currentView);
   const hideAdsKey = 'hideAdBanners';
   const hideCoverlessKey = 'hideCoverless';
   const blocklistEnabledKey = 'blocklistEnabled';
@@ -403,6 +406,9 @@
     .makeup-option-info svg {
       width: 13px;
       height: 13px;
+    }
+    :is(.makeup-option-info, .makeup-options-notice)[hidden] {
+      display: none;
     }
     .makeup-option-tooltip {
       position: absolute;
@@ -808,10 +814,9 @@
     function setOpen(open) {
       trigger.setAttribute('aria-expanded', String(open));
       panel.hidden = !open;
-      preview.hidden = true;
+      resetViewPreview();
       if (open) fitPanel();
     }
-    setOpen(false);
     window.addEventListener('resize', () => {
       if (!panel.hidden) fitPanel();
     });
@@ -826,8 +831,12 @@
     });
     const controls = document.createElement('section');
     controls.className = 'makeup-view-controls';
+    function resetViewPreview() {
+      preview.hidden = true;
+      updateSettingAvailability(currentView);
+    }
     function hidePreviewOutsideViews(event) {
-      if (!event.target.closest('.makeup-view-choice')) preview.hidden = true;
+      if (!event.target.closest('.makeup-view-choice')) resetViewPreview();
     }
     controls.addEventListener('pointerover', hidePreviewOutsideViews);
     controls.addEventListener('focusin', hidePreviewOutsideViews);
@@ -851,6 +860,7 @@
     const poster = '<svg class="makeup-preview-poster" viewBox="0 0 58 86" aria-hidden="true"><rect width="58" height="86" fill="currentColor" opacity=".34"/><circle cx="29" cy="27" r="13" fill="currentColor" opacity=".83"/><path d="M0 70l24-33 34 39v10H0z" fill="#171c1e" opacity=".85"/></svg>';
     const icon = path => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' + path + '</svg>';
     function showPreview([key, title, description]) {
+      updateSettingAvailability(key);
       // The preview contains only the static example data defined above.
       const content = key === 'covers'
         ? sampleGroups.map(([name, ...releases]) => `<div class="makeup-preview-group">${poster}<div><strong>${name}</strong><div class="makeup-preview-releases">${releases.map(release => `<span>${release}</span>`).join('')}</div></div></div>`).join('')
@@ -922,61 +932,75 @@
       restoreMenu('view:' + key, choice);
       choices.append(choice);
     }
+    choices.addEventListener('pointerleave', resetViewPreview);
+    choices.addEventListener('keydown', event => {
+      if (event.key === 'Tab') resetViewPreview();
+    });
+    choices.addEventListener('focusout', event => {
+      if (!choices.contains(event.relatedTarget)) resetViewPreview();
+    });
     controls.append(choices);
     const settingsHeading = document.createElement('h2');
     settingsHeading.textContent = 'Beállítások';
     controls.append(settingsHeading);
     const infoIcon = icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v1"/>');
     const unavailableText = 'Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.';
+    const settingRows = [];
     const settings = [
-      ['Kiadásszűrők engedélyezése', savedReleaseFilters, releaseFiltersKey, capabilities.releaseFilters],
-      ['Tiltólista engedélyezése', savedBlocklist, blocklistEnabledKey, capabilities.blocklist],
-      ['Borító nélküli találatok elrejtése', savedHideCoverless, hideCoverlessKey, capabilities.hideCoverless],
-      ['Reklámok és felhívások elrejtése', savedHideAds, hideAdsKey, capabilities.hideAds],
+      ['Kiadásszűrők engedélyezése', savedReleaseFilters, releaseFiltersKey, 'releaseFilters'],
+      ['Tiltólista engedélyezése', savedBlocklist, blocklistEnabledKey, 'blocklist'],
+      ['Borító nélküli találatok elrejtése', savedHideCoverless, hideCoverlessKey, 'hideCoverless'],
+      ['Reklámok és felhívások elrejtése', savedHideAds, hideAdsKey, 'hideAds'],
     ];
-    for (const [label, checked, key, available] of settings) {
+    for (const [label, checked, key, capability] of settings) {
       const row = document.createElement('div');
       row.className = 'makeup-option-setting';
       const field = document.createElement('label');
       const input = document.createElement('input');
       input.type = 'checkbox';
       input.checked = checked;
-      input.disabled = !available;
       input.addEventListener('change', () => {
-        if (input.disabled) return;
+        if (input.disabled || !capabilities[capability]) return;
         GM_setValue(key, input.checked);
         reloadWithMenu('setting:' + key);
       });
       restoreMenu('setting:' + key, input);
       field.append(input, label);
       row.append(field);
-      if (!available) {
-        const info = document.createElement('button');
-        const tooltip = document.createElement('span');
-        tooltip.id = 'makeup-option-info-' + key;
-        tooltip.className = 'makeup-option-tooltip';
-        tooltip.setAttribute('role', 'tooltip');
-        tooltip.textContent = unavailableText;
-        info.type = 'button';
-        info.className = 'makeup-option-info';
-        info.setAttribute('aria-label', 'Információ – ' + label);
-        info.setAttribute('aria-describedby', tooltip.id);
-        info.setAttribute('aria-expanded', 'false');
-        info.innerHTML = infoIcon;
-        info.addEventListener('click', () => {
-          info.setAttribute('aria-expanded', String(info.getAttribute('aria-expanded') !== 'true'));
-        });
-        info.addEventListener('blur', () => info.setAttribute('aria-expanded', 'false'));
-        row.append(info, tooltip);
-      }
+      const info = document.createElement('button');
+      const tooltip = document.createElement('span');
+      tooltip.id = 'makeup-option-info-' + key;
+      tooltip.className = 'makeup-option-tooltip';
+      tooltip.setAttribute('role', 'tooltip');
+      tooltip.textContent = unavailableText;
+      info.type = 'button';
+      info.className = 'makeup-option-info';
+      info.setAttribute('aria-label', 'Információ – ' + label);
+      info.setAttribute('aria-describedby', tooltip.id);
+      info.setAttribute('aria-expanded', 'false');
+      info.innerHTML = infoIcon;
+      info.addEventListener('click', () => {
+        info.setAttribute('aria-expanded', String(info.getAttribute('aria-expanded') !== 'true'));
+      });
+      info.addEventListener('blur', () => info.setAttribute('aria-expanded', 'false'));
+      row.append(info, tooltip);
+      settingRows.push({ input, info, tooltip, capability });
       controls.append(row);
     }
-    if (settings.some(([, , , available]) => !available)) {
-      const notice = document.createElement('p');
-      notice.className = 'makeup-options-notice';
-      notice.innerHTML = infoIcon + '<span>Egyes funkciók ebben a nézetben nem érhetők el. Beállításaik megmaradnak.</span>';
-      controls.append(notice);
+    const notice = document.createElement('p');
+    notice.className = 'makeup-options-notice';
+    notice.innerHTML = infoIcon + '<span>Egyes funkciók ebben a nézetben nem érhetők el. Beállításaik megmaradnak.</span>';
+    controls.append(notice);
+
+    function updateSettingAvailability(view) {
+      const available = viewCapabilities(view);
+      for (const { input, info, tooltip, capability } of settingRows) {
+        input.disabled = available[capability] === false;
+        info.hidden = tooltip.hidden = !input.disabled;
+      }
+      notice.hidden = settingRows.every(({ input }) => !input.disabled);
     }
+    setOpen(false);
     const support = document.createElement('a');
     support.className = 'makeup-other-link';
     support.href = 'https://ko-fi.com/archttila';
