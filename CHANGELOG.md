@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.44 – Hit and Run fejlécszélek
+
+- A fejléc két széle az adatsorok keretéhez igazodik.
+
 ## 0.7.43 – A Hit and Run fejléc igazítása
 
 - A natív fejléc és az adatsorok azonos oszlopszélességet használnak, a plusz helyet a névoszlop kapja.
