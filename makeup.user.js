@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.37
+// @version      0.7.38
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -1103,43 +1103,53 @@
     [data-makeup-utility-page="hitnrun"] {
       --makeup-hnr-columns: minmax(0, 1fr) repeat(7, minmax(0, 8%));
     }
-    [data-makeup-utility-page="hitnrun"] :is(.makeup-hnr-container, .makeup-hnr-row) {
+    [data-makeup-utility-page="hitnrun"] :is([data-makeup-hnr-container], [data-makeup-hnr-row]) {
       box-sizing: border-box;
       width: 100% !important;
       max-width: 100% !important;
     }
-    [data-makeup-utility-page="hitnrun"] table.makeup-hnr-container {
+    [data-makeup-utility-page="hitnrun"] table[data-makeup-hnr-container] {
       table-layout: fixed;
     }
-    [data-makeup-utility-page="hitnrun"] .makeup-hnr-row {
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row] {
       display: grid !important;
       grid-template-columns: var(--makeup-hnr-columns);
       align-items: center;
-      float: none;
+      float: none !important;
       height: auto;
-      padding-inline: 3px;
-      border-inline-width: 1px;
+      padding: 3px;
+      border-width: 1px;
+      border-style: solid;
     }
-    [data-makeup-utility-page="hitnrun"] .makeup-hnr-heading {
-      border-inline-style: solid;
-      border-inline-color: transparent;
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] {
+      border-color: transparent;
+      padding-block: 0;
       min-height: 25px;
     }
-    [data-makeup-utility-page="hitnrun"] .makeup-hnr-row > *,
-    [data-makeup-utility-page="hitnrun"] .makeup-hnr-row :is(.alcim, [class^="hnr_"]) {
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row] > *,
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row] :is(.alcim, [class^="hnr_"]) {
       box-sizing: border-box;
       width: auto !important;
       max-width: 100%;
       min-width: 0;
       float: none;
     }
-    [data-makeup-utility-page="hitnrun"] .makeup-hnr-row .alcim {
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] .alcim {
       width: 100% !important;
+      table-layout: fixed;
+    }
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] .alcim td:has(.alcim_bal, .alcim_jobb) {
+      width: 8px;
+    }
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] :is([class^="hnr_t"], .alcim td) {
+      text-align: center;
     }
     [data-makeup-utility-page="hitnrun"] .hnr_name,
-    [data-makeup-utility-page="hitnrun"] .hnr_name :is(a, nobr) {
+    [data-makeup-utility-page="hitnrun"] .hnr_name :is(a, nobr, span, div) {
       white-space: normal !important;
+      overflow: visible !important;
       overflow-wrap: anywhere;
+      max-width: 100% !important;
       text-align: left;
     }
     .makeup-default.makeup-profile {
@@ -2892,16 +2902,17 @@
       while (row && row !== content && !row.querySelector(lastColumn)) row = row.parentElement;
       if (!row || row === content || row.children.length !== 8) return;
 
-      row.classList.add('makeup-hnr-row');
-      if (heading) row.classList.add('makeup-hnr-heading');
+      // Native hover handlers can replace the whole class attribute.
+      row.dataset.makeupHnrRow = heading ? 'heading' : 'entry';
       for (let container = row.parentElement; container !== content; container = container.parentElement) {
-        container.classList.add('makeup-hnr-container');
+        container.dataset.makeupHnrContainer = '';
       }
 
       if (heading) return;
-      const link = cell.querySelector('a[href*="action=details"]');
-      const label = link?.querySelector('nobr') || link;
-      const fullName = link?.title || label?.title || cell.title;
+      const link = cell.querySelector('a[href*="action=details"]') || cell.querySelector('a');
+      const label = link?.querySelector('nobr, span') || link;
+      const fullName = link?.title || label?.title || cell.title ||
+        cell.querySelector('[title]:not(img)')?.title;
       if (label && fullName && /(?:\.\.\.|…)\s*$/.test(label.textContent.trim())) {
         label.textContent = fullName;
       }
