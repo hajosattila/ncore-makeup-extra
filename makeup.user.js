@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.54
+// @version      0.7.55
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -830,12 +830,12 @@
     controls.addEventListener('pointerover', hidePreviewOutsideViews);
     controls.addEventListener('focusin', hidePreviewOutsideViews);
     const viewHeading = document.createElement('h2');
-    viewHeading.textContent = 'Nézet';
+    viewHeading.textContent = 'Elrendezés';
     controls.append(viewHeading);
     const views = [
-      ['covers', 'Borítós nézet', 'Az azonos filmhez vagy sorozathoz tartozó kiadások közös borító alatt jelennek meg.', '<rect x="3" y="3" width="7" height="7"/><path d="M13 4h8m-8 4h8M3 15h18M3 20h18"/>'],
-      ['list', 'Széles lista', 'A hosszú release-nevek is teljes egészében olvashatók, szükség esetén több sorban.', '<path d="M7 5h14M7 12h14M7 19h14M3 5h1M3 12h1m-1 7h1"/>'],
-      ['original', 'Eredeti nézet', 'Az nCore eredeti elrendezése a torrentlistán és az aloldalakon. A reklámelrejtés továbbra is elérhető.', '<path d="M3 4h18v16H3zM3 9h18M14 9v11M3 14h18"/>'],
+      ['covers', 'Borítós nézet', 'A torrentlista borítókkal jelenik meg. Az aloldalakon a Makeup szélesített elrendezése aktív.', '<rect x="3" y="3" width="7" height="7"/><path d="M13 4h8m-8 4h8M3 15h18M3 20h18"/>'],
+      ['list', 'Széles lista', 'A torrentlista tömör, széles listaként jelenik meg. Az aloldalakon a Makeup elrendezése aktív.', '<path d="M7 5h14M7 12h14M7 19h14M3 5h1M3 12h1m-1 7h1"/>'],
+      ['original', 'Eredeti nézet', 'Az nCore eredeti elrendezése a torrentlistán és az aloldalakon. A Makeup menü és a reklámelrejtés továbbra is elérhető.', '<path d="M3 4h18v16H3zM3 9h18M14 9v11M3 14h18"/>'],
     ];
     const sampleGroups = [
       ['Film címe (2026)', '2160p UHD BluRay REMUX', '1080p BluRay x264', '1080p WEB-DL H.264'],
