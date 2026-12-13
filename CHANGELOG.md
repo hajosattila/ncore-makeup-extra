@@ -2,6 +2,11 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.36 – Szélesebb aloldalak
+
+- A Makeup a Könyvjelzők, az Üzenetek és a Napló oldalán is betöltődik.
+- Default témán az aloldalak szélesebb kerethez igazodnak. A Könyvjelzők és a Hit and Run listájában több hely jut a torrentneveknek, a profilon pedig igazodnak az aktív és a feltöltött torrentek oszlopai.
+
 ## 0.7.33 – Témához igazított tiltólista
 
 - A „Tartalom elrejtése” lenyíló panelje a kiadásszűrő opcióival közös, témához igazított színpalettát használ.
