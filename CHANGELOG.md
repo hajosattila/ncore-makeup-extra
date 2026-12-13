@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.59 – Tiltólista elérhetősége
+
+- A tiltólista csak Borítós nézetben aktív. Széles listában az opció szünetel, a mentett szabályok és beállítás megmaradnak.
+
 ## 0.7.58 – Tiltólista a Böngésző fejlécében
 
 - Széles listában a Tiltólista a találatok fölötti fejlécből nyitható meg.
