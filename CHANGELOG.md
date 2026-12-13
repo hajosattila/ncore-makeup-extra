@@ -2,6 +2,11 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.57 – Széles lista és keresési találatok
+
+- A tiltólista Széles listában üres állapotban is megnyitható.
+- A Default témacsaládban javult a hosszú torrentnevek sortörése és a rövid találati oldalak magassága.
+
 ## 0.7.56 – Biztonsági és adatvédelmi szigorítás
 
 - Támogatott jQuery-verzió, ellenőrzött függőséghash és elkülönített jQuery-példány.
