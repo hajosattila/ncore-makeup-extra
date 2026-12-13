@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.55 – Elrendezésválasztás a Makeup menüben
+
+- Az Elrendezés menü előnézetei jelzik, hogyan jelenik meg a torrentlista és az aloldalak a kiválasztott elrendezésben.
+
 ## 0.7.54 – Natív aloldalak Eredeti nézetben
 
 - Eredeti nézetben az aloldalak is az nCore natív elrendezését használják. A Makeup menü, a reklámelrejtés és a mentett beállítások elérhetők maradnak.
