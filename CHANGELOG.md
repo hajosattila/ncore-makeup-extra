@@ -2,6 +2,11 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.50 – Nézetfüggetlen Makeup-beállítások
+
+- Az Eredeti nézetben a natív torrentlista és a teljes Makeup menü is elérhető. A reklámelrejtés és az aloldalak javításai tovább működnek.
+- A nézetváltás megőrzi a funkciók mentett állapotát. Az adott nézetben szünetelő beállítások mellett információs ikon jelenik meg.
+
 ## 0.7.33 – Témához igazított tiltólista
 
 - A „Tartalom elrejtése” lenyíló panelje a kiadásszűrő opcióival közös, témához igazított színpalettát használ.
