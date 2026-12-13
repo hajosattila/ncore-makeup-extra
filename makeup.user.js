@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.59
+// @version      0.7.60
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -2075,6 +2075,10 @@
     .makeup-details #main_tartalom :is(.fobox_fej, .fobox_fej_t, .fobox_fej_b, .fobox_tartalom_t, .fobox_tartalom, .fobox_tartalom_alone, .fobox_lab) {
       box-sizing: border-box;
       width: 100%;
+    }
+    .makeup-list #torrents1 #kategoriak div[id$="_resz"]:has(> table),
+    .makeup-list #torrents1 #kategoriak div[id$="_resz"] > table {
+      margin-inline: auto;
     }
     .makeup-list #torrents1 table, .makeup-details #main_tartalom img {
       max-width: 100%;
