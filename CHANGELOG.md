@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.39 – Hit and Run fejléc és torrentnevek
+
+- A Hit and Run fejléc háttere kitölti az oszlopokat, a torrentnevek balra igazodnak. A teljes név megjelenik, ha elérhető az oldal metaadataiban.
+
 ## 0.7.38 – Stabil Hit and Run sorok
 
 - A Hit and Run sorai egérmozgás közben is megtartják a szélességüket. Az oszlopfejlécek az értékek fölé igazodnak, a hosszú torrentnevek törhetők.
