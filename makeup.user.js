@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Spookye teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.44
+// @version      0.7.45
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -51,7 +51,8 @@
   const isDetails = isTorrents && params.get('action') === 'details';
   const isForum = location.pathname === '/forum.php';
   const isRequests = location.pathname === '/requests.php';
-  const spookySitePages = ['/', '/index.php', '/upload.php', '/recommended.php', '/wiki.php', '/helpdesk.php', '/users.php', '/profile.php'];
+  const utilityPages = ['/wiki.php', '/inbox.php', '/bookmarks.php', '/log.php', '/hitnrun.php', '/profile.php'];
+  const spookySitePages = ['/', '/index.php', '/upload.php', '/recommended.php', '/helpdesk.php', '/users.php', ...utilityPages];
   if (isSpooky && !isTorrents && !isForum && !isRequests && !spookySitePages.includes(location.pathname)) return;
 
   const enabledKey = 'makeupEnabled';
@@ -1013,12 +1014,11 @@
   }
 
   if (location.pathname === '/upload.php') document.body.classList.add('makeup-upload');
-  const defaultUtilityPages = ['/wiki.php', '/inbox.php', '/bookmarks.php', '/log.php', '/hitnrun.php', '/profile.php'];
-  if (isDefaultTheme && (defaultUtilityPages.includes(location.pathname) ||
+  if (isDefaultTheme && (utilityPages.includes(location.pathname) ||
       ['/helpdesk.php', '/users.php', '/upload.php'].includes(location.pathname))) {
     document.body.classList.add('makeup-native-footer-height');
   }
-  if (isDefaultTheme && defaultUtilityPages.includes(location.pathname)) {
+  if ((isDefaultTheme || isSpooky) && utilityPages.includes(location.pathname)) {
     document.body.dataset.makeupUtilityPage = location.pathname.slice(1, -4);
   }
 
@@ -1092,11 +1092,14 @@
     [data-makeup-utility-page="log"] :is(table#log, table:has(> tbody > #log_head), table:has(> tbody#log)) {
       width: 100%;
     }
-    .makeup-default #profil_right :is(.baratok_block, .baratok_block_jelolt) {
+    [data-makeup-utility-page="profile"] #profil_right :is(.baratok_block, .baratok_block_jelolt) {
       box-sizing: border-box;
       width: calc(50% - 8px);
     }
-    .makeup-default #profil_right .baratok_center {
+    .makeup-spooky[data-makeup-utility-page="profile"] #profil_right :is(.baratok_block, .baratok_block_jelolt) {
+      width: calc(50% - 10px);
+    }
+    [data-makeup-utility-page="profile"] #profil_right .baratok_center {
       width: calc(100% - 70px);
       overflow-wrap: anywhere;
     }
@@ -1104,6 +1107,9 @@
       box-sizing: border-box;
       width: 100% !important;
       max-width: 100% !important;
+    }
+    .makeup-spooky[data-makeup-utility-page="hitnrun"] [data-makeup-hnr-columns="heading"] {
+      margin-inline: 0;
     }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-columns] {
       display: flex;
@@ -2880,7 +2886,7 @@
     document.querySelectorAll('#profil_right .box_nagy_mini:has(.box_profil_arany2, .box_profil_l2) a[href*="action=details"][title]')
       .forEach(showFullTitle);
   }
-  if (isDefaultTheme && location.pathname === '/bookmarks.php') {
+  if (document.body.dataset.makeupUtilityPage === 'bookmarks') {
     document.querySelectorAll('.bookmark_1 a[href*="action=details"][title]').forEach(showFullTitle);
   }
   if (document.body.dataset.makeupUtilityPage === 'hitnrun') {
