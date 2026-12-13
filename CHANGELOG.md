@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.58 – Tiltólista a Böngésző fejlécében
+
+- Széles listában a Tiltólista a találatok fölötti fejlécből nyitható meg.
+
 ## 0.7.57 – Széles lista és keresési találatok
 
 - A tiltólista Széles listában üres állapotban is megnyitható.
