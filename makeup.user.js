@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Brutecore teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.38
+// @version      0.7.39
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -1134,23 +1134,41 @@
       min-width: 0;
       float: none;
     }
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] > * {
+      display: grid;
+      align-items: center;
+      min-height: 21px;
+      background: var(--makeup-hnr-heading-background, none);
+      border-inline-end: 1px solid var(--makeup-options-border, currentColor);
+      text-align: center;
+    }
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] > :last-child {
+      border-inline-end: 0;
+    }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] .alcim {
       width: 100% !important;
       table-layout: fixed;
     }
-    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] .alcim td:has(.alcim_bal, .alcim_jobb) {
-      width: 8px;
-    }
-    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] :is([class^="hnr_t"], .alcim td) {
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] :is(.alcim, .alcim td, [class^="hnr_t"]) {
+      background: none !important;
       text-align: center;
     }
-    [data-makeup-utility-page="hitnrun"] .hnr_name,
-    [data-makeup-utility-page="hitnrun"] .hnr_name :is(a, nobr, span, div) {
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] .alcim td:has(.alcim_bal, .alcim_jobb) {
+      display: none;
+    }
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row] > :first-child,
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-name],
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-name] :is(a, nobr, span, div),
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] > :first-child :is(.hnr_tname, td:has(.hnr_tname)) {
+      text-align: left !important;
       white-space: normal !important;
       overflow: visible !important;
       overflow-wrap: anywhere;
       max-width: 100% !important;
-      text-align: left;
+    }
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row] > :first-child {
+      padding-inline: 5px;
+      justify-self: stretch;
     }
     .makeup-default.makeup-profile {
       --makeup-hnr-columns: minmax(0, 1fr) repeat(7, minmax(0, 9.2%));
@@ -2903,6 +2921,14 @@
       if (!row || row === content || row.children.length !== 8) return;
 
       // Native hover handlers can replace the whole class attribute.
+      if (heading) {
+        const nativeHeading = row.querySelector('.alcim');
+        if (nativeHeading) {
+          row.style.setProperty('--makeup-hnr-heading-background', getComputedStyle(nativeHeading).background);
+        }
+      } else {
+        cell.dataset.makeupHnrName = '';
+      }
       row.dataset.makeupHnrRow = heading ? 'heading' : 'entry';
       for (let container = row.parentElement; container !== content; container = container.parentElement) {
         container.dataset.makeupHnrContainer = '';
@@ -2910,12 +2936,16 @@
 
       if (heading) return;
       const link = cell.querySelector('a[href*="action=details"]') || cell.querySelector('a');
-      const label = link?.querySelector('nobr, span') || link;
-      const fullName = link?.title || label?.title || cell.title ||
-        cell.querySelector('[title]:not(img)')?.title;
-      if (label && fullName && /(?:\.\.\.|…)\s*$/.test(label.textContent.trim())) {
-        label.textContent = fullName;
-      }
+      const label = link?.querySelector('nobr, span') || link || cell;
+      const shortened = label.textContent.trim();
+      const prefix = shortened.replace(/(?:\.{2,}|…)\s*$/, '');
+      if (prefix === shortened || !prefix) return;
+
+      const nameSources = [label, link, cell, row, ...cell.querySelectorAll('[title], [data-title], [data-original-title], [aria-label]')];
+      const fullName = nameSources.flatMap(node => node ? [
+        node.getAttribute('title'), node.dataset.title, node.dataset.originalTitle, node.getAttribute('aria-label'),
+      ] : []).map(value => value?.trim()).find(value => value?.startsWith(prefix) && value.length > shortened.length);
+      if (fullName) label.textContent = fullName;
     });
   }
   if (isDefaultTheme && location.pathname === '/profile.php') {
