@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="hu">
+<meta charset="utf-8">
+<title>nCore Makeup Extra – Beállítások</title>
+<link rel="stylesheet" href="ui.css">
+<script defer src="settings.js"></script>
+<script defer src="ui.js"></script>
+<body>
+<main>
+<header><img src="icons/48.png" width="36" height="36" alt=""><h1>nCore Makeup Extra</h1></header>
+<section><h2>Biztonsági mentés</h2>
+<p>A JSON-fájl a beállításokat és a tiltólistát tartalmazza.</p>
+<nav><button data-export>Exportálás</button><button data-import>Importálás</button></nav></section>
+<section><h2>Szinkronizálás</h2>
+<label class="row">Beállítások szinkronizálása<input type="checkbox" id="sync"></label>
+<p>A böngészőfiók azonos böngészőn belül szinkronizál. Chrome és Firefox között a JSON-fájl használható. A tiltólista helyben marad.</p></section>
+<section><h2>Hibajelentés</h2>
+<form id="report">
+<label for="summary">Mi történt?</label><input id="summary" required maxlength="120">
+<label for="steps">Milyen lépésekkel ismételhető meg?</label><textarea id="steps" rows="4" required maxlength="1500"></textarea>
+<button>Hibajelentés megnyitása a GitHubon</button>
+</form></section>
+<details><summary>Változások</summary><pre id="changes"></pre></details>
+<p role="status"></p><footer class="version"></footer>
+</main>
+</body>
+</html>

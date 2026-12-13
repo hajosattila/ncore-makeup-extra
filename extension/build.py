@@ -9,7 +9,7 @@ ROOT = EXTENSION.parent
 DIST = EXTENSION / "dist"
 
 
-def build():
+def build(target):
     source = (ROOT / "makeup.user.js").read_text(encoding="utf-8")
     header, body = source.split("// ==/UserScript==", 1)
     version = re.search(r"^// @version\s+(\S+)$", header, re.MULTILINE)[1]
@@ -35,15 +35,17 @@ def build():
     manifest = {
         "manifest_version": 3,
         "name": "nCore Makeup Extra",
-        "version": version,
+        "version": version + ".1",
+        "action": {"default_popup": "popup.html"},
+        "options_ui": {"page": "options.html", "open_in_tab": True},
         "description": "Szélesebb nCore-felület, IMDb-alapú találatcsoportosítás és kiadásszűrők.",
         "icons": icon_paths,
         "permissions": ["storage"],
         "host_permissions": ["https://v3.sg.media-imdb.com/*"],
-        "background": {"service_worker": "background.js"},
+        "background": {"service_worker": "worker.js"},
         "content_scripts": [{
             "matches": matches,
-            "js": ["vendor/jquery.min.js", "makeup.js"],
+            "js": ["settings.js", "vendor/jquery.min.js", "makeup.js"],
             "run_at": "document_idle",
         }],
         "web_accessible_resources": [{
@@ -51,21 +53,30 @@ def build():
             "matches": ["https://ncore.pro/*"],
         }],
     }
+    if target == "firefox":
+        manifest["background"] = {"scripts": ["settings.js", "background.js"]}
+        manifest["browser_specific_settings"] = {"gecko": {
+            "id": "ncore-makeup-extra@hajosattila.github.io",
+            "strict_min_version": "140.0",
+            "data_collection_permissions": {"required": ["websiteActivity"]},
+        }}
     content = (EXTENSION / "compat.js").read_text(encoding="utf-8")
     content = content.replace("  // The build inserts the userscript body here.\n", body)
     DIST.mkdir(exist_ok=True)
-    package = DIST / f"ncore-makeup-extra-chrome-{version}.zip"
+    package = DIST / f"ncore-makeup-extra-{target}-{version}.1.zip"
     with ZipFile(package, "w", ZIP_DEFLATED) as archive:
         archive.writestr("manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
         archive.writestr("makeup.js", content)
         archive.write(ROOT / "LICENSE", "LICENSE")
+        archive.write(ROOT / "CHANGELOG.md", "CHANGELOG.md")
         archive.write(ROOT / "fonts/creepster/OFL.txt", "fonts/creepster/OFL.txt")
         for path in assets:
             archive.write(ROOT / path, path)
-        for path in ("background.js", "vendor/jquery.min.js", "vendor/jquery.LICENSE.txt", *icon_paths.values()):
+        for path in ("worker.js", "background.js", "settings.js", "popup.html", "options.html", "ui.js", "ui.css", "vendor/jquery.min.js", "vendor/jquery.LICENSE.txt", *icon_paths.values()):
             archive.write(EXTENSION / path, path)
     print(package)
 
 
 if __name__ == "__main__":
-    build()
+    for target in ("chrome", "firefox"):
+        build(target)

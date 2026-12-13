@@ -1,0 +1,21 @@
+:root { color-scheme: dark; font: 14px system-ui, sans-serif; background: #222230; color: #e4e6f4; accent-color: #9acd78; }
+body { margin: 0; }
+body.popup { width: 360px; }
+main { max-width: 700px; margin: auto; padding: 16px; }
+header, .row, nav { display: flex; align-items: center; gap: 10px; }
+header { padding-bottom: 12px; border-bottom: 1px solid #383849; }
+h1 { margin: 0; font-size: 17px; }
+h2 { font-size: 16px; }
+.row { justify-content: space-between; min-height: 34px; }
+fieldset { border: 0; padding: 0; margin: 10px 0; }
+legend, footer { color: #b6bad2; }
+#views { background: #1c1c28; border-radius: 8px; padding: 0 8px; }
+nav { flex-wrap: wrap; }
+button, textarea, #summary { font: inherit; color: inherit; background: #303044; border: 1px solid #606079; border-radius: 6px; padding: 7px; }
+button, summary { cursor: pointer; }
+:focus-visible { outline: 2px solid #a8d88c; outline-offset: 2px; }
+section { border-bottom: 1px solid #383849; padding-bottom: 14px; }
+form { display: grid; gap: 8px; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+[role=status]:empty { display: none; }
+footer, details { margin-top: 12px; }

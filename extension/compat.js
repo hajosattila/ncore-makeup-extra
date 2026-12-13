@@ -4,6 +4,12 @@
   if (!document.getElementById('main_all')) return;
 
   const values = await chrome.storage.local.get(null);
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== "local") return;
+    if (Object.keys(changes).some(key => Object.hasOwn(backupDefaults, key) &&
+        changes[key].newValue !== values[key])) location.reload();
+  });
+  if (values.enabled === false) return;
   const GM_info = { script: { version: chrome.runtime.getManifest().version } };
 
   function GM_getValue(key, fallback) {
