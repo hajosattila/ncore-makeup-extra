@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Spookye teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.56
+// @version      0.7.57
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -1137,7 +1137,7 @@
   }
 
   if (location.pathname === '/upload.php') document.body.classList.add('makeup-upload');
-  if (isDefaultTheme && (utilityPages.includes(location.pathname) ||
+  if (isDefaultTheme && (isTorrents && !isDetails || utilityPages.includes(location.pathname) ||
       ['/helpdesk.php', '/users.php', '/upload.php'].includes(location.pathname))) {
     document.body.classList.add('makeup-native-footer-height');
   }
@@ -2367,6 +2367,7 @@
       overflow: visible;
     }
     .makeup-list .makeup-entry :is(.torrent_txt, .torrent_txt2) {
+      flex: 1;
       padding: 0;
     }
     :is(.makeup-list .makeup-entry :is(.torrent_txt, .torrent_txt2), .makeup-details #otherlist .box_txt_ownfree) :is(a, nobr) {
@@ -3489,7 +3490,7 @@
   function updateBlocklistFallback() {
     const anchoredHere = activeBlocklistButton?.parentElement === $blocklistFallback[0];
     const hasVisibleTrigger = groups.some(group => group.hasBlocklistTrigger && !group.element.hidden);
-    $blocklistFallback.prop('hidden', !anchoredHere && (hasVisibleTrigger || !blocklist));
+    $blocklistFallback.prop('hidden', !anchoredHere && (hasVisibleTrigger || (!wideList && !blocklist)));
   }
 
   function usableCover(cover) {
@@ -3819,7 +3820,7 @@
     const link = torrent.row.querySelector(releaseLink);
     if (link) {
       showFullTitle(link);
-      if (theme === 'brutecore') {
+      if (theme === 'brutecore' || isDefaultTheme) {
         const label = link.querySelector('nobr') || link;
         const parts = label.textContent.split(/(?<=[._])/);
         label.replaceChildren();
