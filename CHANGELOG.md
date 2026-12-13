@@ -1,4 +1,6 @@
-# nCore Makeup Extra – Változásnapló · [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
+# nCore Makeup Extra – Változásnapló
+
+[Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
 ## 0.7.49 – Szélesebb aloldalak Brutecore témán
 
