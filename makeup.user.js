@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.57
+// @version      0.7.58
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -3287,7 +3287,10 @@
     }
   }
   $list.append($empty);
-  if (blocklistEnabled) $list.append($blocklistFallback);
+  if (blocklistEnabled) {
+    const $blocklistAnchor = wideList && $header.length ? $header : $list;
+    $blocklistAnchor.append($blocklistFallback);
+  }
   refreshTorrentList();
 
   function normalizeTitle(title) {
