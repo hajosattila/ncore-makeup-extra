@@ -12,15 +12,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 extension/build.py
+      - run: npm run check:userscript
       - run: |
-          for zip in extension/dist/*.zip; do
+          for zip in dist/*.zip; do
             unzip -t "$zip"
             target="$(mktemp -d)"
             unzip -q "$zip" -d "$target"
-            for script in "$target"/*.js; do node --check "$script"; done
+            find "$target" -name "*.js" -print0 | xargs -0 -n1 node --check
           done
       - uses: actions/upload-artifact@v4
         with:
           name: browser-extensions
-          path: extension/dist/*.zip
+          path: dist/*

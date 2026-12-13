@@ -1,11 +1,11 @@
 'use strict';
 
-const local = chrome.storage.local;
+const local = extensionApi.storage.local;
 const project = 'https://github.com/hajosattila/ncore-makeup-extra';
 const status = document.querySelector('[role=status]');
 const controls = [...document.querySelectorAll('input[name]')];
 const sync = document.querySelector('#sync');
-const version = chrome.runtime.getManifest().version;
+const version = extensionApi.runtime.getManifest().version;
 document.querySelector('.version').textContent = 'v' + version + ' · Archttila';
 
 async function render() {
@@ -38,7 +38,7 @@ for (const control of controls) {
     await render();
   }));
 }
-chrome.storage.onChanged.addListener(() => render().catch(console.error));
+extensionApi.storage.onChanged.addListener(() => render().catch(console.error));
 
 document.querySelector('[data-export]').addEventListener('click', run(async () => {
   const settings = { ...backupDefaults, ...await local.get(Object.keys(backupDefaults)) };
@@ -71,14 +71,14 @@ file.addEventListener('change', run(async () => {
   await render();
 }));
 
-document.querySelector('#options')?.addEventListener('click', run(() => chrome.runtime.openOptionsPage()));
+document.querySelector('#options')?.addEventListener('click', run(() => extensionApi.runtime.openOptionsPage()));
 sync?.addEventListener('change', run(async () => {
   sync.disabled = true;
   try {
     if (sync.checked) {
-      const remote = validateSettings(await chrome.storage.sync.get(Object.keys(preferences)), preferences);
+      const remote = validateSettings(await extensionApi.storage.sync.get(Object.keys(preferences)), preferences);
       const current = await local.get(Object.keys(preferences));
-      await chrome.storage.sync.set({ ...preferences, ...current, ...remote });
+      await extensionApi.storage.sync.set({ ...preferences, ...current, ...remote });
       await local.set({ ...remote, syncEnabled: true, torrentBrowserViewMigrated: true });
     } else {
       await local.set({ syncEnabled: false });
@@ -93,13 +93,13 @@ document.querySelector('#report')?.addEventListener('submit', run(async event =>
   const url = new URL(project + '/issues/new');
   url.searchParams.set('title', document.querySelector('#summary').value);
   url.searchParams.set('body', 'Bővítményverzió: ' + version + '\n\n' + document.querySelector('#steps').value);
-  await chrome.tabs.create({ url: url.href });
+  await extensionApi.tabs.create({ url: url.href });
 }));
 
 const changes = document.querySelector('#changes');
 if (changes) {
-  fetch('CHANGELOG.md').then(response => response.text()).then(text => {
-    changes.textContent = '0.7.60.1 – Bővítménymenü, mentés, szinkronizálás és Firefox-csomag.\n\n' + text;
+  fetch(extensionApi.runtime.getURL('CHANGELOG.md')).then(response => response.text()).then(text => {
+    changes.textContent = '0.7.60.2 – A tervet követő böngészőmenü és közös build.\n0.7.60.1 – Mentés, szinkronizálás és Firefox-csomag.\n\n' + text;
   }).catch(console.error);
 }
 render().catch(console.error);

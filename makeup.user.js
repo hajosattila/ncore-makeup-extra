@@ -31,9 +31,10 @@
 // @noframes
 // ==/UserScript==
 
-(function () {
-  'use strict';
+(() => {
+'use strict';
 
+function runMakeup(platform) {
   // Keep the userscript dependency separate from nCore's page-level jQuery.
   const $ = jQuery.noConflict(true);
 
@@ -55,14 +56,14 @@
 
   const viewKey = 'torrentBrowserView';
   const migrationKey = 'torrentBrowserViewMigrated';
-  const savedView = GM_getValue(viewKey, 'covers');
+  const savedView = platform.getValue(viewKey, 'covers');
   let currentView = ['covers', 'list', 'original'].includes(savedView) ? savedView : 'covers';
-  if (!GM_getValue(migrationKey, false)) {
-    if (GM_getValue('makeupEnabled', true) === false) {
+  if (!platform.getValue(migrationKey, false)) {
+    if (platform.getValue('makeupEnabled', true) === false) {
       currentView = 'original';
-      GM_setValue(viewKey, currentView);
+      platform.setValue(viewKey, currentView);
     }
-    GM_setValue(migrationKey, true);
+    platform.setValue(migrationKey, true);
   }
   const originalView = currentView === 'original';
   const wideList = currentView === 'list';
@@ -79,10 +80,10 @@
   const hideCoverlessKey = 'hideCoverless';
   const blocklistEnabledKey = 'blocklistEnabled';
   const releaseFiltersKey = 'releaseFiltersEnabled';
-  const savedHideAds = GM_getValue(hideAdsKey, false);
-  const savedHideCoverless = GM_getValue(hideCoverlessKey, false);
-  const savedBlocklist = GM_getValue(blocklistEnabledKey, true);
-  const savedReleaseFilters = GM_getValue(releaseFiltersKey, true);
+  const savedHideAds = platform.getValue(hideAdsKey, false);
+  const savedHideCoverless = platform.getValue(hideCoverlessKey, false);
+  const savedBlocklist = platform.getValue(blocklistEnabledKey, true);
+  const savedReleaseFilters = platform.getValue(releaseFiltersKey, true);
   const hideAds = savedHideAds && capabilities.hideAds;
   const hideCoverless = savedHideCoverless && capabilities.hideCoverless;
   const blocklistEnabled = savedBlocklist && capabilities.blocklist;
@@ -93,7 +94,7 @@
   toggle.textContent = originalView ? 'Makeup nézet' : 'Eredeti nézet';
   toggle.classList.toggle('makeup-toggle-active', !originalView);
   toggle.addEventListener('click', async () => {
-    await GM_setValue(viewKey, originalView ? 'covers' : 'original');
+    await platform.setValue(viewKey, originalView ? 'covers' : 'original');
     location.reload();
   });
 
@@ -153,7 +154,7 @@
     }
     @font-face {
       font-family: Creepster;
-      src: url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/fonts/creepster/Creepster-Regular.ttf") format("truetype");
+      src: url("${platform.asset("fonts/creepster/Creepster-Regular.ttf")}") format("truetype");
       font-style: normal;
       font-weight: 400;
       font-display: swap;
@@ -914,7 +915,7 @@
       choice.addEventListener('focus', () => showPreview(view));
       choice.addEventListener('click', async () => {
         if (currentView === key) return;
-        await GM_setValue(viewKey, key);
+        await platform.setValue(viewKey, key);
         reloadWithMenu('view:' + key);
       });
       restoreMenu('view:' + key, choice);
@@ -949,7 +950,7 @@
       input.checked = checked;
       input.addEventListener('change', async () => {
         if (input.disabled || !capabilities[capability]) return;
-        await GM_setValue(key, input.checked);
+        await platform.setValue(key, input.checked);
         reloadWithMenu('setting:' + key);
       });
       restoreMenu('setting:' + key, input);
@@ -1061,7 +1062,7 @@
     const project = document.createElement('span');
     project.className = 'makeup-other-name';
     project.textContent = 'Makeup Extra';
-    const version = typeof GM_info !== 'undefined' && GM_info.script?.version;
+    const version = platform.version;
     if (version) {
       const versionLabel = document.createElement('span');
       versionLabel.className = 'makeup-other-version';
@@ -1106,7 +1107,6 @@
     window.addEventListener('resize', alignOptions);
     alignOptions();
   }
-
   const isDefaultTheme = theme === 'default' || theme === 'ncold' || theme === 'nspring' || theme === 'xmas';
 
   if (originalView) return;
@@ -1419,18 +1419,18 @@
       /* The original red surround extends 1397 px from each edge of the green frame. */
       --makeup-xmas-surround-offset: calc(var(--makeup-site-width) / 2 + var(--makeup-site-gutter) + 698.5px);
       background:
-        url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/images/xmas-surround-left.png")
+        url("${platform.asset("images/xmas-surround-left.png")}")
           calc(50% - var(--makeup-xmas-surround-offset)) top repeat-y,
-        url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/images/xmas-surround-right.png")
+        url("${platform.asset("images/xmas-surround-right.png")}")
           calc(50% + var(--makeup-xmas-surround-offset)) top repeat-y,
-        url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/images/xmas-page-tile.png")
+        url("${platform.asset("images/xmas-page-tile.png")}")
           center top repeat;
     }
     .makeup-xmas #container {
       background:
-        url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/images/xmas-frame-left.png")
+        url("${platform.asset("images/xmas-frame-left.png")}")
           left top / var(--makeup-site-gutter) 54px repeat-y,
-        url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/images/xmas-frame-right.png")
+        url("${platform.asset("images/xmas-frame-right.png")}")
           right top / var(--makeup-site-gutter) 54px repeat-y,
         #173f17;
     }
@@ -3278,7 +3278,7 @@
   const $empty = $('<div class="makeup-empty" hidden>A szűrők az összes itteni találatot elrejtik.</div>');
   const imdbRulePattern = /^((?:ch|co|ev|nm|tt)\d{7,}(?:\/\d{4}(?:-\d)?)?)(?:\s+\((.*)\))?$/i;
   const blocklistKey = 'blocklist';
-  let blocklist = blocklistEnabled ? GM_getValue(blocklistKey, '') : '';
+  let blocklist = blocklistEnabled ? platform.getValue(blocklistKey, '') : '';
   let blockedIds = new Set();
   let blockedKeywords = [];
   let activeBlocklistButton;
@@ -3372,7 +3372,7 @@
 
   function saveBlocklist(value) {
     blocklist = value.trim();
-    GM_setValue(blocklistKey, blocklist);
+    platform.setValue(blocklistKey, blocklist);
     readBlocklist();
     if (activeBlocklistButton) {
       keepFilterPosition(activeBlocklistButton, () => {
@@ -3433,13 +3433,13 @@
 
   function lookupBlocklistYear(id) {
     id = id.toLowerCase();
-    if (!/^tt\d{7,}$/.test(id) || typeof GM_xmlhttpRequest !== 'function') return Promise.resolve();
+    if (!/^tt\d{7,}$/.test(id) || !platform.request) return Promise.resolve();
     const cacheKey = 'blocklistImdbYear:' + id;
-    const cached = GM_getValue(cacheKey, null);
+    const cached = platform.getValue(cacheKey, null);
     if (Number.isInteger(cached)) return Promise.resolve(cached);
     if (!imdbYearRequests.has(id)) {
       const request = imdbYearQueue.then(() => new Promise(resolve => {
-        GM_xmlhttpRequest({
+        platform.request({
           method: 'GET',
           url: 'https://v3.sg.media-imdb.com/suggestion/t/' + id + '.json',
           anonymous: true,
@@ -3451,7 +3451,7 @@
               ? matches.find(entry => entry.id === id)?.y
               : undefined;
             if (Number.isInteger(year) && year >= 1800 && year <= 2100) {
-              GM_setValue(cacheKey, year);
+              platform.setValue(cacheKey, year);
               resolve(year);
             } else {
               resolve();
@@ -3997,4 +3997,16 @@
     const detail = $('<div class="torrent_lenyilo" style="display:none">').attr('id', id)[0];
     return { row: $row[0], detail, title };
   }
+}
+
+runMakeup({
+  version: typeof GM_info !== 'undefined' ? GM_info.script?.version : undefined,
+  getValue: (key, fallback) => GM_getValue(key, fallback),
+  setValue: (key, value) => GM_setValue(key, value),
+  request: typeof GM_xmlhttpRequest === 'function' ? options => GM_xmlhttpRequest(options) : undefined,
+  asset(path) {
+    const branch = path.startsWith('images/') ? 'theme/default' : 'main';
+    return 'https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/' + branch + '/' + path;
+  },
+});
 })();

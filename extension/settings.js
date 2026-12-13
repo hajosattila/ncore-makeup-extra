@@ -1,5 +1,7 @@
 'use strict';
 
+const extensionApi = globalThis.browser ?? globalThis.chrome;
+
 const preferences = {
   enabled: true,
   torrentBrowserView: 'covers',

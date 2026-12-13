@@ -1,0 +1,9 @@
+{
+  "name": "ncore-makeup-extra",
+  "private": true,
+  "scripts": {
+    "build": "python3 extension/build.py",
+    "update:userscript": "python3 extension/build.py --write-userscript",
+    "check:userscript": "python3 extension/build.py --check-userscript"
+  }
+}

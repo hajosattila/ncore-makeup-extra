@@ -1,13 +1,28 @@
-# nCore Makeup Extra Chrome-bővítmény
+# nCore Makeup Extra böngészőbővítmény
 
-A Manifest V3 csomag elkészítéséhez futtasd a repó gyökeréből a `python3 extension/build.py` parancsot. A verziózott ZIP az `extension/dist/` könyvtárba kerül. A buildhez Python 3 és a repóban található fájlok elegendők.
+A repó gyökeréből az `npm run build` előállítja a három kiadási fájlt. Ugyanez közvetlenül a `python3 extension/build.py` paranccsal is futtatható. A build csak a repó fájljait és a Python 3 standard könyvtárát használja.
 
-Helyi ellenőrzéshez csomagold ki a ZIP-et, és a `chrome://extensions` oldalon fejlesztői módban töltsd be a kicsomagolt mappát. Ha ugyanazon a böngészőprofilon telepítve van a userscript, a próba idejére kapcsold ki a userscript-kezelőben.
+| Kiadás | Fájl |
+| --- | --- |
+| Userscript | `dist/makeup.user.js` |
+| Chrome, Ungoogled Chromium, Edge, Brave, Vivaldi | `dist/chromium.zip` |
+| Firefox | `dist/firefox.zip` |
 
-A bővítmény az nCore meglévő Elrendezés menüjében kezelhető. A Chrome saját helyi tárhelyén tárolja a nézetet, a kapcsolókat, a tiltólistát és az IMDb-évszámok gyorsítótárát. A userscriptben korábban mentett beállításokat a Chrome-bővítmény külön tárhelye nem veszi át. A tiltólistában megjelenített évszám lekéréséhez a bővítmény az adott IMDb-azonosítót küldi az IMDb lekérdező végpontjára, hitelesítési adatok nélkül.
+## Forrás és build
 
-A build Firefox ZIP-et is készít. Firefoxban az `about:debugging#/runtime/this-firefox` oldalon az ideiglenes kiegészítő betöltésénél válaszd ki a kicsomagolt `manifest.json` fájlt. A felület a böngésző eszköztárából nyitható meg.
+- `src/core/` — indulás és közös beállítások.
+- `src/themes/` — témák megjelenése és oldalfüggő viselkedése.
+- `src/features/` — az oldalba épített menü és a torrentfunkciók.
+- `src/adapters/` — a userscript-kezelő és a WebExtension API hívásai, valamint a userscript fejléce.
+- `extension/manifest.json`, `extension/background.js`, `extension/popup/` — a Manifest V3 belépési pontjai és az eszköztármenü. A build a Firefoxhoz háttérszkriptet, Chromiumhoz service workert állít be.
+- `dist/` — generált csomagok. A gyökérben lévő `makeup.user.js` szintén generált, a meglévő közvetlen telepítési és frissítési URL-ek ezt használják.
 
-A beállítások és a tiltólista JSON-ba menthetők. A választható szinkronizálás az adott böngésző fiókját használja és a nézetet, valamint a kapcsolókat szinkronizálja. Bekapcsoláskor a korábban szinkronizált értékek elsőbbséget kapnak. A tiltólista átvitelére a JSON-mentés használható.
+A közös forrásfájlok egy zárt JavaScript-hatókörbe kerülnek az eredeti indulási sorrendben. Forrásmódosítás után az `npm run update:userscript` frissíti a gyökérben lévő telepítőfájlt is. A GitHub Actions ellenőrzi ennek egyezését, majd mindhárom kiadást a futáshoz csatolja.
 
-A GitHub Actions mindkét ZIP-et előállítja és a futás mellékleteként tárolja. Az áruházi beküldéshez külön fejlesztői fiók szükséges.
+## Kipróbálás
+
+Chromiumban csomagold ki a ZIP-et, és a `chrome://extensions` oldalon fejlesztői módban töltsd be a kicsomagolt mappát. Firefoxban az `about:debugging#/runtime/this-firefox` oldalon válaszd ki a kicsomagolt `manifest.json` fájlt az ideiglenes kiegészítő betöltésekor. Ha a userscript is telepítve van, kapcsold ki a próba idejére.
+
+A bővítmény a böngésző eszköztárából és az nCore meglévő Elrendezés menüjéből kezelhető. A beállításait külön helyi adatbázisban tárolja. A böngészőfiókkal a nézet és a kapcsolók szinkronizálhatók a böngésző megfelelő példányai között. Bekapcsoláskor a korábban szinkronizált értékek elsőbbséget kapnak. A teljes beállításkészlet a tiltólistával együtt JSON-fájlba exportálható, többek között Chrome és Firefox közötti átvitelhez.
+
+A tiltólistában megjelenített évszám lekéréséhez a bővítmény az adott IMDb-azonosítót küldi az IMDb lekérdező végpontjára, hitelesítési adatok nélkül.

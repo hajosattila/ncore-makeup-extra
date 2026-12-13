@@ -45,3 +45,7 @@ Kattints egy előnézetre a teljes méretű kép megnyitásához.
 Az nCore Makeup Extra Victoare ncore-makeup userscriptjének önálló továbbfejlesztése.
 
 [Eredeti projekt](https://github.com/Victoare/ncore-makeup) · [MIT licenc](LICENSE)
+
+## Böngészőbővítmény fejlesztése
+
+A userscript, a Chromium-bővítmény és a Firefox-bővítmény közös forrásból készül a `src/` könyvtárból. A build és a helyi telepítés leírása a [bővítmény dokumentációjában](extension/README.md) található.

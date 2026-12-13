@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "nCore Makeup Extra",
+  "version": "0.7.60.2",
+  "description": "Szélesebb nCore-felület, IMDb-alapú találatcsoportosítás és kiadásszűrők.",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "popup/index.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://v3.sg.media-imdb.com/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ncore.pro/torrents.php*",
+        "https://ncore.pro/",
+        "https://ncore.pro/index.php*",
+        "https://ncore.pro/upload.php*",
+        "https://ncore.pro/requests.php*",
+        "https://ncore.pro/recommended.php*",
+        "https://ncore.pro/forum.php*",
+        "https://ncore.pro/wiki.php*",
+        "https://ncore.pro/users.php*",
+        "https://ncore.pro/helpdesk.php*",
+        "https://ncore.pro/profile.php*",
+        "https://ncore.pro/hitnrun.php*",
+        "https://ncore.pro/inbox.php*",
+        "https://ncore.pro/bookmarks.php*",
+        "https://ncore.pro/log.php*"
+      ],
+      "js": [
+        "settings.js",
+        "vendor/jquery.min.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/creepster/Creepster-Regular.ttf",
+        "images/xmas-frame-left.png",
+        "images/xmas-frame-right.png",
+        "images/xmas-page-tile.png",
+        "images/xmas-surround-left.png",
+        "images/xmas-surround-right.png"
+      ],
+      "matches": [
+        "https://ncore.pro/*"
+      ]
+    }
+  ]
+}
