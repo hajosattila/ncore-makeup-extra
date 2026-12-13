@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.42
+// @version      0.7.43
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -1100,6 +1100,11 @@
       width: calc(100% - 70px);
       overflow-wrap: anywhere;
     }
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-container] {
+      box-sizing: border-box;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-columns] {
       display: flex;
       align-items: center;
@@ -1109,6 +1114,11 @@
     }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-columns="heading"] {
       padding-inline: var(--makeup-hnr-row-inset);
+    }
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-columns="heading"] > * {
+      box-sizing: border-box;
+      height: auto;
+      margin-inline: 0;
     }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-columns] > * {
       box-sizing: border-box;
@@ -1120,8 +1130,12 @@
     }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-columns="heading"] .alcim {
       width: 100%;
+      table-layout: fixed;
     }
-    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-columns="heading"] .hnr_tname {
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-columns="heading"] .alcim td:has(.alcim_bal, .alcim_jobb) {
+      width: 8px;
+    }
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-columns="heading"] .alcim td:nth-child(2) > div {
       width: auto;
     }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-columns="entry"] .hnr_tname :is(a, nobr) {
@@ -2878,13 +2892,15 @@
       const nativeStyle = getComputedStyle(firstRow);
       const inset = parseFloat(nativeStyle.paddingLeft) + parseFloat(nativeStyle.borderLeftWidth);
       const widths = [...firstRow.children].map(cell => cell.getBoundingClientRect().width);
-      const heading = [...document.querySelectorAll('#main_tartalom .hnr_tname')]
-        .map(cell => cell.closest('.box_alcimek_all, .box_alcimek_all_mini') || cell.parentElement)
-        .find(row => !rows.includes(row) && row.children.length === 8 && row.querySelector('.hnr_tratio'));
+      const heading = [...document.querySelectorAll('#main_tartalom .box_alcimek_all:has(.hnr_name):has(.hnr_ratio)')]
+        .find(row => row.children.length === 8);
 
       for (const row of heading ? [...rows, heading] : rows) {
         row.dataset.makeupHnrColumns = row === heading ? 'heading' : 'entry';
         row.style.setProperty('--makeup-hnr-row-inset', inset + 'px');
+        for (let parent = row.parentElement; parent && parent.id !== 'main_tartalom'; parent = parent.parentElement) {
+          parent.dataset.makeupHnrContainer = '';
+        }
         [...row.children].forEach((cell, index) => {
           cell.style.setProperty('--makeup-hnr-column', widths[index] + 'px');
         });
