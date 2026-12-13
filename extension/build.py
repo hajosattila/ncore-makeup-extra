@@ -28,9 +28,11 @@ def read(path):
     return path.read_text(encoding="utf-8")
 
 
-def bundle(adapter):
+def bundle(adapter, entry=None):
     core = "\n".join(read(SOURCE / path).rstrip() for path in CORE_FILES)
     code = read(SOURCE / "adapters" / f"{adapter}.js")
+    if entry:
+        code += "\n" + read(entry)
     return (
         "(() => {\n'use strict';\n\nfunction runMakeup(platform) {\n"
         + core + "\n}\n\n" + code + "})();\n"
@@ -84,7 +86,7 @@ def main():
 
     DIST.mkdir(exist_ok=True)
     (DIST / "makeup.user.js").write_text(userscript, encoding="utf-8", newline="\n")
-    content = bundle("extension")
+    content = bundle("extension", EXTENSION / "content.js")
     for target in ("chromium", "firefox"):
         package(target, content, metadata)
     print("dist/makeup.user.js, dist/chromium.zip, dist/firefox.zip")

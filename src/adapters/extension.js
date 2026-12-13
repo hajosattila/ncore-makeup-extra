@@ -1,8 +1,4 @@
-(async function () {
-  'use strict';
-
-  if (!document.getElementById('main_all')) return;
-
+async function createExtensionPlatform() {
   const values = await extensionApi.storage.local.get(null);
   extensionApi.storage.onChanged.addListener((changes, area) => {
     if (area !== "local") return;
@@ -35,11 +31,11 @@
     }
   }
 
-  runMakeup({
+  return {
     version: extensionApi.runtime.getManifest().version,
     getValue,
     setValue,
     request,
     asset: path => extensionApi.runtime.getURL(path),
-  });
-})().catch(console.error);
+  };
+}

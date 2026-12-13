@@ -14,7 +14,7 @@ A repó gyökeréből az `npm run build` előállítja a három kiadási fájlt.
 - `src/themes/` — témák megjelenése és oldalfüggő viselkedése.
 - `src/features/` — az oldalba épített menü és a torrentfunkciók.
 - `src/adapters/` — a userscript-kezelő és a WebExtension API hívásai, valamint a userscript fejléce.
-- `extension/manifest.json`, `extension/background.js`, `extension/popup/` — a Manifest V3 belépési pontjai és az eszköztármenü. A build a Firefoxhoz háttérszkriptet, Chromiumhoz service workert állít be.
+- `extension/manifest.json`, `extension/content.js`, `extension/background.js`, `extension/popup/` — a Manifest V3 belépési pontjai és az eszköztármenü. A build a Firefoxhoz háttérszkriptet, Chromiumhoz service workert állít be.
 - `dist/` — generált csomagok. A gyökérben lévő `makeup.user.js` szintén generált, a meglévő közvetlen telepítési és frissítési URL-ek ezt használják.
 
 A közös forrásfájlok egy zárt JavaScript-hatókörbe kerülnek az eredeti indulási sorrendben. Forrásmódosítás után az `npm run update:userscript` frissíti a gyökérben lévő telepítőfájlt is. A GitHub Actions ellenőrzi ennek egyezését, majd mindhárom kiadást a futáshoz csatolja.
