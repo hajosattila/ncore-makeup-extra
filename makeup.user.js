@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Spookye teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.55
+// @version      0.7.56
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -22,22 +22,20 @@
 // @match        https://ncore.pro/log.php*
 // @downloadURL  https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/spooky/makeup.user.js
 // @updateURL    https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/spooky/makeup.user.js
-// @require      https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.3/jquery.min.js
+// @require      https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js#sha256=OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=
 // @grant        GM_info
-// @grant        GM_log
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_xmlhttpRequest
 // @connect      v3.sg.media-imdb.com
+// @noframes
 // ==/UserScript==
-
-/* DEVNOTE:
-   Due to greasemonkey, it needs the "require-jquery", but with it added, the page's fancybox stopped working on chrome
-   needed to add "grant GM_log" which somehow fixes the issue.
-*/
 
 (function () {
   'use strict';
+
+  // Keep the userscript dependency separate from nCore's page-level jQuery.
+  const $ = jQuery.noConflict(true);
 
   if (!document.getElementById('main_all')) return;
 
@@ -996,6 +994,10 @@
       '<span class="makeup-other-open">' + icon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-12 5h6"/>') + '</span>';
     support.setAttribute('aria-haspopup', 'dialog');
     support.addEventListener('click', event => {
+      if (!event.isTrusted) {
+        event.preventDefault();
+        return;
+      }
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !HTMLDialogElement.prototype.showModal) return;
       event.preventDefault();
       setOpen(false);
@@ -3182,6 +3184,38 @@
     return link?.getAttribute('href')?.match(/[?&]id=(\d+)(?:[&#]|$)/)?.[1];
   }
 
+  function mediaUrl(source, kind) {
+    if (!source) return undefined;
+    let url;
+    try {
+      url = new URL(source, location.origin);
+    } catch {
+      return undefined;
+    }
+    if (url.protocol !== 'https:' || url.username || url.password || url.port || url.hash) return undefined;
+    if (kind === 'cover') {
+      return url.hostname === 'nc-img.burst.sh' &&
+        /^\/covers\/[A-Za-z0-9_-]+$/.test(url.pathname) &&
+        (!url.search || /^\?\d+$/.test(url.search)) ? url.href : undefined;
+    }
+    if ((url.hostname === 'static.ncore.pro' || url.hostname === 'ncore.pro') &&
+        /^\/styles\/[a-z0-9_-]+\/ico\/[a-z0-9_.-]+\.(?:png|gif|jpe?g|webp|svg)$/i.test(url.pathname)) {
+      // Theme icons do not need query parameters.
+      url.search = '';
+      return url.href;
+    }
+    return undefined;
+  }
+
+  function createImage(source, alt, title = '') {
+    const image = document.createElement('img');
+    image.alt = alt;
+    if (title) image.title = title;
+    image.referrerPolicy = 'no-referrer';
+    if (source) image.src = source;
+    return image;
+  }
+
   const releaseLink = 'a[onclick^="torrent("]';
   const torrentRows = $originalRows.get().map((row) => {
     const $row = $(row);
@@ -3191,7 +3225,7 @@
       id: torrentId(link),
       detail: $row.nextUntil('.box_torrent', '.torrent_lenyilo, .torrent_lenyilo2').first()[0],
       imdbId: (($row.find('.infolink').attr('href') || '').match(/\/(ev\d{7}\/\d{4}(?:-\d)?|(?:ch|co|ev|nm|tt)\d{7,})/i) || [])[1]?.toLowerCase() || '',
-      cover: (($row.find('img.infobar_ico').attr('onmouseover') || '').match(/'([^']*)'/) || [])[1],
+      cover: mediaUrl($row.find('img.infobar_ico').attr('onmouseover')?.match(/'([^']*)'/)?.[1], 'cover'),
       title: link ? link.title || link.textContent.trim() : '',
       uploaded: Date.parse(($row.find('.box_feltoltve2').html() || '').replace(/<br\s*\/?>/i, 'T')),
     };
@@ -3539,7 +3573,9 @@
     groups.push(group);
 
     if (hasCovers && (first.imdbId || first.cover)) {
-      group.cover = $('<img alt="" hidden>').appendTo($cover)[0];
+      group.cover = createImage(undefined, '');
+      group.cover.hidden = true;
+      $cover.append(group.cover);
       group.cover.addEventListener('error', () => {
         const failed = group.cover.getAttribute('src');
         if (!failed || failedCovers.has(failed)) return;
@@ -3852,9 +3888,12 @@
     $button.prop('disabled', true);
     $feedback.text('Betöltés…');
 
-    $.get('ajax.php', { action: 'other_versions', id: group.imdbId.slice(2), fid: id, details: 1 }, null, 'html')
+    $.get(location.origin + '/ajax.php', { action: 'other_versions', id: group.imdbId.slice(2), fid: id, details: 1 }, null, 'html')
       .done((html) => {
-        const response = new DOMParser().parseFromString(html, 'text/html');
+        // A template keeps response resources and scripts inert while extracting text and IDs.
+        const template = document.createElement('template');
+        template.innerHTML = html;
+        const response = template.content;
         const rows = response.querySelectorAll('.box_torrent_mini, .box_torrent_mini2');
         const initialLength = group.entries.length;
         let hasRelease = false;
@@ -3919,10 +3958,8 @@
     $row.find('.torrent_konyvjelzo2').attr('onclick', `konyvjelzo('${id}');`);
 
     const icon = source.querySelector('.box_alap_img img');
-    if (icon) {
-      $('<img>').attr({ src: icon.getAttribute('src'), alt: icon.alt, title: icon.title })
-        .appendTo($row.find('.box_alap_img'));
-    }
+    const iconUrl = mediaUrl(icon?.getAttribute('src'), 'icon');
+    if (iconUrl) $row.find('.box_alap_img').append(createImage(iconUrl, icon.alt, icon.title));
     const uploaded = source.querySelector('.box_feltoltve_other_short, .box_feltoltve2_short, .box_feltoltve2');
     if (uploaded) {
       const $date = $row.find('.box_feltoltve2');
