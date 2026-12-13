@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Spookye teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.35
+// @version      0.7.36
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -1058,9 +1058,36 @@
     [data-makeup-utility-page="bookmarks"] #profil_right3 {
       width: min(25%, 200px);
     }
-    [data-makeup-utility-page="bookmarks"] :is(.bookmark_1 a, .bookmark_name_txt),
+    [data-makeup-utility-page="bookmarks"] :is(#profil_left4, #profil_right3)
+        :is(.userbox_fej, .userbox_fej2, .userbox_fej_mini, .userbox_fej_mini2, .lista_mini_fej) {
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+    }
+    [data-makeup-utility-page="bookmarks"] table:has(> :is(tbody, thead) > tr > .bookmark_1) {
+      width: 100%;
+    }
+    [data-makeup-utility-page="bookmarks"] tr:has(> .bookmark_1) > td:nth-child(-n+2):has(~ .bookmark_1) {
+      width: 1%;
+      padding-inline: 8px;
+      white-space: nowrap;
+    }
+    [data-makeup-utility-page="bookmarks"] .bookmark_1 {
+      width: auto;
+    }
+    [data-makeup-utility-page="bookmarks"] .bookmark_2 {
+      width: clamp(94px, 14vw, 148px);
+    }
+    [data-makeup-utility-page="bookmarks"] #profil_right3 input {
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+    [data-makeup-utility-page="bookmarks"] .bookmark_1 .bookmark_name {
+      max-width: calc(100% - 44px);
+    }
+    [data-makeup-utility-page="bookmarks"] .bookmark_1 :is(a, nobr, .bookmark_name_txt),
     [data-makeup-utility-page="log"] #log td:last-child {
       overflow-wrap: anywhere;
+      white-space: normal;
     }
     [data-makeup-utility-page="log"] :is(table#log, table:has(> tbody > #log_head), table:has(> tbody#log)) {
       width: 100%;
@@ -1076,10 +1103,28 @@
     :is([data-makeup-utility-page="hitnrun"], .makeup-default.makeup-profile) {
       --makeup-hnr-columns: minmax(0, 1fr) repeat(7, minmax(0, 9.2%));
     }
+    :is([data-makeup-utility-page="hitnrun"], .makeup-default.makeup-profile)
+        :is(.hnr_torrents, table:has(> tbody > tr > .hnr_name)) {
+      box-sizing: border-box;
+      width: 100% !important;
+    }
+    :is([data-makeup-utility-page="hitnrun"], .makeup-default.makeup-profile)
+        :is(.box_alcimek_all, .box_alcimek_all_mini):has(.hnr_tname) {
+      display: grid;
+      grid-template-columns: var(--makeup-hnr-columns);
+      width: 100%;
+    }
+    :is([data-makeup-utility-page="hitnrun"], .makeup-default.makeup-profile)
+        :is(.box_alcimek_all, .box_alcimek_all_mini):has(.hnr_tname) :is(.alcim, [class^="hnr_t"]) {
+      width: 100%;
+      box-sizing: border-box;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
     .makeup-default :is(.hnr_all, .hnr_all2, .hnr_hl),
     .makeup-default div:has(> .hnr_tname + .hnr_tstart) {
       box-sizing: border-box;
-      width: 100%;
+      width: 100% !important;
     }
     .makeup-default :is(.hnr_all, .hnr_all2, .hnr_hl):has(> .hnr_name),
     .makeup-default div:has(> .hnr_tname + .hnr_tstart) {
@@ -2792,6 +2837,12 @@
   if (location.pathname === '/profile.php') {
     document.querySelectorAll('#profil_right .box_nagy_mini:has(.box_profil_arany2, .box_profil_l2) a[href*="action=details"][title]')
       .forEach(showFullTitle);
+  }
+  if (isDefaultTheme && location.pathname === '/bookmarks.php') {
+    document.querySelectorAll('.bookmark_1 a[href*="action=details"][title]').forEach(showFullTitle);
+  }
+  if (isDefaultTheme && (location.pathname === '/hitnrun.php' || location.pathname === '/profile.php')) {
+    document.querySelectorAll('.hnr_name a[href*="action=details"][title]').forEach(showFullTitle);
   }
   if (!isTorrents || (!isDetails && !$originalRows.length)) return;
 
