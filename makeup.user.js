@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Spookye teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.53
+// @version      0.7.54
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -836,7 +836,7 @@
     const views = [
       ['covers', 'Borítós nézet', 'Az azonos filmhez vagy sorozathoz tartozó kiadások közös borító alatt jelennek meg.', '<rect x="3" y="3" width="7" height="7"/><path d="M13 4h8m-8 4h8M3 15h18M3 20h18"/>'],
       ['list', 'Széles lista', 'A hosszú release-nevek is teljes egészében olvashatók, szükség esetén több sorban.', '<path d="M7 5h14M7 12h14M7 19h14M3 5h1M3 12h1m-1 7h1"/>'],
-      ['original', 'Eredeti nézet', 'Az nCore eredeti, kompakt torrentlistája. A nézetfüggetlen beállítások továbbra is működnek.', '<path d="M3 4h18v16H3zM3 9h18M14 9v11M3 14h18"/>'],
+      ['original', 'Eredeti nézet', 'Az nCore eredeti elrendezése a torrentlistán és az aloldalakon. A reklámelrejtés továbbra is elérhető.', '<path d="M3 4h18v16H3zM3 9h18M14 9v11M3 14h18"/>'],
     ];
     const sampleGroups = [
       ['Film címe (2026)', '2160p UHD BluRay REMUX', '1080p BluRay x264', '1080p WEB-DL H.264'],
@@ -1091,7 +1091,7 @@
     document.getElementById('main_all').prepend(headerControl);
   }
 
-  if (!infoBar && originalView && isTorrents && !isDetails && theme === 'brutecore' && header) {
+  if (!infoBar && originalView && theme === 'brutecore' && header) {
     const content = document.getElementById('main_tartalom') || document.getElementById('main_all');
     const alignOptions = () => {
       const headerRight = header.getBoundingClientRect().right;
@@ -1107,8 +1107,9 @@
 
   const isDefaultTheme = theme === 'default' || theme === 'ncold' || theme === 'nspring' || theme === 'xmas';
 
+  if (originalView) return;
   if (isDetails) collapseThankYouList();
-  if (!theme || (originalView && isTorrents && !isDetails)) return;
+  if (!theme) return;
 
   const $list = isTorrents ? $('.box_torrent_all').first() : $();
   const $originalRows = $list.children('.box_torrent');
