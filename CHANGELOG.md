@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.43 – A Hit and Run fejléc igazítása
+
+- A natív fejléc és az adatsorok azonos oszlopszélességet használnak, a plusz helyet a névoszlop kapja.
+
 ## 0.7.42 – Natív Hit and Run sorok
 
 - A széles H&R lista az nCore eredeti sorstílusát használja. A teljes torrentnév a natív hivatkozásból jelenik meg, további adatlapkérés nélkül.
