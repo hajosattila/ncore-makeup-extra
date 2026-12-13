@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Spookye teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.40
+// @version      0.7.41
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -1127,15 +1127,30 @@
       border: 0 !important;
       text-align: center;
     }
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="entry"] {
+      background-color: var(--makeup-hnr-stripe, transparent) !important;
+      padding-block: 2px;
+    }
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="entry"]:hover {
+      background-color: var(--makeup-hnr-hover, var(--makeup-hnr-stripe)) !important;
+    }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] {
       min-height: 25px;
-      background: var(--makeup-hnr-heading-background, none);
-      background-size: auto 100%;
+      padding-block: 1px;
+      column-gap: 0;
     }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] * {
       background: none !important;
       border: 0 !important;
       text-align: center;
+    }
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] > * {
+      display: grid;
+      align-items: center;
+      min-height: 21px;
+      background: var(--makeup-hnr-heading-background, linear-gradient(#666, #414141)) !important;
+      background-size: auto 100% !important;
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%);
     }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] .alcim {
       float: none;
@@ -2909,6 +2924,15 @@
   if (document.body.dataset.makeupUtilityPage === 'hitnrun') {
     const missingNames = new Map();
     const content = document.querySelector('#main_tartalom');
+    const sample = document.createElement('div');
+    sample.hidden = true;
+    content?.append(sample);
+    const colors = ['hnr_all', 'hnr_all2', 'hnr_hl'].map(className => {
+      sample.className = className;
+      return getComputedStyle(sample).backgroundColor;
+    });
+    sample.remove();
+    let rowIndex = 0;
     content?.querySelectorAll('.hnr_name, .hnr_tname').forEach(cell => {
       const heading = cell.classList.contains('hnr_tname');
       const lastColumn = heading ? '.hnr_tratio' : '.hnr_ratio';
@@ -2919,11 +2943,12 @@
       // Native hover handlers can replace the whole class attribute.
       if (heading) {
         const nativeHeading = row.querySelector('.alcim');
-        if (nativeHeading) {
-          row.style.setProperty('--makeup-hnr-heading-background', getComputedStyle(nativeHeading).background);
-        }
+        const image = nativeHeading && getComputedStyle(nativeHeading).backgroundImage;
+        if (image && image !== 'none') row.style.setProperty('--makeup-hnr-heading-background', image);
       } else {
         cell.dataset.makeupHnrName = '';
+        row.style.setProperty('--makeup-hnr-stripe', colors[rowIndex++ % 2]);
+        row.style.setProperty('--makeup-hnr-hover', colors[2]);
       }
       row.dataset.makeupHnrRow = heading ? 'heading' : 'entry';
       for (let container = row.parentElement; container !== content; container = container.parentElement) {
