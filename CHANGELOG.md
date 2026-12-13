@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.53 – Borító nélküli találatok
+
+- A borító nélküli találatok elrejtése Borítós nézetben működik. Másik nézetre váltva a korábbi beállítás megmarad.
+
 ## 0.7.52 – Stabilabb Makeup menü
 
 - Az elérhetőséget a beállítások melletti infóikonok jelzik, így az előnézet váltásakor a menü magassága állandó marad.
