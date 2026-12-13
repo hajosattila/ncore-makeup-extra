@@ -24,12 +24,12 @@ Kattints egy előnézetre a teljes méretű kép megnyitásához.
 
 <table>
   <tr>
-    <td width="50%" align="center" valign="top"><strong>Csoportosított keresési találatok</strong><br><a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/csoportositott-keresesi-talalatok.png"><img src="images/csoportositott-keresesi-talalatok.png" alt="A Cliffhanger kiadásai közös borító alatt" width="350"></a></td>
-    <td width="50%" align="center" valign="top"><strong>Dinamikus szűrők</strong><br><a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/dinamikus-szurok.png"><img src="images/dinamikus-szurok.png" alt="Lenyitott kiadásszűrők a borítós torrentlistában" width="350"></a></td>
+    <td width="50%" align="center" valign="top"><strong>Csoportosított keresési találatok</strong><br><a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/csoportositott_keresesi_talalatok.png"><img src="images/csoportositott_keresesi_talalatok.png" alt="A Cliffhanger kiadásai közös borító alatt" width="350"></a></td>
+    <td width="50%" align="center" valign="top"><strong>Dinamikus szűrők</strong><br><a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/dinamikus_szurok.png"><img src="images/dinamikus_szurok.png" alt="Lenyitott kiadásszűrők a borítós torrentlistában" width="350"></a></td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top"><strong>További kiadások</strong><br><a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/mas-verziok-keresese.png"><img src="images/mas-verziok-keresese.png" alt="Egy IMDb-csoport további betöltött kiadásai" width="350"></a></td>
-    <td width="50%" align="center" valign="top"><strong>Tiltólista</strong><br><a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/tiltolista-es-boritoszuro.png"><img src="images/tiltolista-es-boritoszuro.png" alt="A tiltólista megnyitott kezelője a borítós nézetben" width="350"></a></td>
+    <td width="50%" align="center" valign="top"><strong>További kiadások</strong><br><a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/tovabbi_kiadasok.png"><img src="images/tovabbi_kiadasok.png" alt="Egy IMDb-csoport további betöltött kiadásai" width="350"></a></td>
+    <td width="50%" align="center" valign="top"><strong>Tiltólista</strong><br><a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/tiltolista.png"><img src="images/tiltolista.png" alt="A tiltólista megnyitott kezelője a borítós nézetben" width="350"></a></td>
   </tr>
 </table>
 
