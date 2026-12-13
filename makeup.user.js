@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.49
+// @version      0.7.55
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -55,30 +55,53 @@
   const spookySitePages = ['/', '/index.php', '/upload.php', '/recommended.php', '/helpdesk.php', '/users.php', ...utilityPages];
   if (isSpooky && !isTorrents && !isForum && !isRequests && !spookySitePages.includes(location.pathname)) return;
 
-  const enabledKey = 'makeupEnabled';
-  const hideAdsKey = 'hideAdBanners';
-  const hideAds = GM_getValue(hideAdsKey, false);
-  const hideCoverlessKey = 'hideCoverless';
   const viewKey = 'torrentBrowserView';
+  const migrationKey = 'torrentBrowserViewMigrated';
+  const savedView = GM_getValue(viewKey, 'covers');
+  let currentView = ['covers', 'list', 'original'].includes(savedView) ? savedView : 'covers';
+  if (!GM_getValue(migrationKey, false)) {
+    if (GM_getValue('makeupEnabled', true) === false) {
+      currentView = 'original';
+      GM_setValue(viewKey, currentView);
+    }
+    GM_setValue(migrationKey, true);
+  }
+  const originalView = currentView === 'original';
+  const wideList = currentView === 'list';
+  function viewCapabilities(view) {
+    return {
+      releaseFilters: view === 'covers',
+      blocklist: view !== 'original',
+      hideCoverless: view === 'covers',
+      hideAds: true,
+    };
+  }
+  const capabilities = viewCapabilities(currentView);
+  const hideAdsKey = 'hideAdBanners';
+  const hideCoverlessKey = 'hideCoverless';
   const blocklistEnabledKey = 'blocklistEnabled';
-  const blocklistEnabled = GM_getValue(blocklistEnabledKey, true);
   const releaseFiltersKey = 'releaseFiltersEnabled';
-  const enabled = GM_getValue(enabledKey, true);
-  const wideList = GM_getValue(viewKey, 'covers') === 'list';
-  const releaseFiltersEnabled = GM_getValue(releaseFiltersKey, true);
+  const savedHideAds = GM_getValue(hideAdsKey, false);
+  const savedHideCoverless = GM_getValue(hideCoverlessKey, false);
+  const savedBlocklist = GM_getValue(blocklistEnabledKey, true);
+  const savedReleaseFilters = GM_getValue(releaseFiltersKey, true);
+  const hideAds = savedHideAds && capabilities.hideAds;
+  const hideCoverless = savedHideCoverless && capabilities.hideCoverless;
+  const blocklistEnabled = savedBlocklist && capabilities.blocklist;
+  const releaseFiltersEnabled = savedReleaseFilters && capabilities.releaseFilters;
   const toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'makeup-toggle';
-  toggle.textContent = enabled ? 'Eredeti nézet' : 'Makeup nézet';
-  toggle.classList.toggle('makeup-toggle-active', enabled);
+  toggle.textContent = originalView ? 'Makeup nézet' : 'Eredeti nézet';
+  toggle.classList.toggle('makeup-toggle-active', !originalView);
   toggle.addEventListener('click', () => {
-    GM_setValue(enabledKey, !enabled);
+    GM_setValue(viewKey, originalView ? 'covers' : 'original');
     location.reload();
   });
 
   const toggleStyle = document.createElement('style');
-  document.body.classList.toggle('makeup-hide-ads', enabled && hideAds && Boolean(theme));
-  if (enabled && hideAds && theme) {
+  document.body.classList.toggle('makeup-hide-ads', hideAds && Boolean(theme));
+  if (hideAds && theme) {
     for (const link of document.querySelectorAll('#main_tartalom a.premium[href="premium.php"]')) {
       if (link.textContent.trim() === 'PRÉMIUM AKCIÓ, KLIKK!') {
         link.classList.add('makeup-premium-promo');
@@ -351,6 +374,64 @@
     .makeup-view-controls input[type="checkbox"] {
       margin: 0;
       accent-color: var(--makeup-options-accent, #9abb74);
+    }
+    .makeup-option-setting {
+      position: relative;
+    }
+    .makeup-option-setting label:has(input:disabled) {
+      color: color-mix(in srgb, currentColor 74%, var(--makeup-options-panel, #282828));
+      cursor: default;
+    }
+    .makeup-option-setting input:disabled {
+      opacity: .7;
+    }
+    .makeup-option-info {
+      position: absolute;
+      inset: 50% 0 auto auto;
+      translate: 0 -50%;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 0;
+      border-radius: 3px;
+      background: none;
+      color: color-mix(in srgb, currentColor 72%, var(--makeup-options-panel, #282828));
+      cursor: help;
+    }
+    .makeup-option-info:focus-visible {
+      outline: 1px solid var(--makeup-options-accent, currentColor);
+    }
+    .makeup-option-info svg {
+      width: 13px;
+      height: 13px;
+    }
+    .makeup-option-info[hidden] {
+      display: none;
+    }
+    .makeup-option-tooltip {
+      position: absolute;
+      z-index: 1;
+      inset: 100% 0 auto auto;
+      width: max-content;
+      max-width: 100%;
+      box-sizing: border-box;
+      visibility: hidden;
+      padding: 6px 8px;
+      border: 1px solid var(--makeup-options-border, currentColor);
+      border-radius: 4px;
+      background: var(--makeup-options-panel, #282828);
+      font-size: 11px;
+      pointer-events: none;
+    }
+    .makeup-option-info:is(:focus-visible, [aria-expanded="true"]) + .makeup-option-tooltip {
+      visibility: visible;
+    }
+    @media (hover: hover) {
+      .makeup-option-info:hover + .makeup-option-tooltip {
+        visibility: visible;
+      }
     }
     .makeup-view-choices {
       display: grid;
@@ -699,7 +780,7 @@
     const trigger = document.createElement('button');
     trigger.type = 'button';
     trigger.className = 'makeup-toggle';
-    trigger.classList.toggle('makeup-toggle-active', enabled);
+    trigger.classList.toggle('makeup-toggle-active', !originalView);
     trigger.textContent = 'Makeup';
     if (theme === 'xmas') {
       const gift = document.createElement('span');
@@ -723,10 +804,9 @@
     function setOpen(open) {
       trigger.setAttribute('aria-expanded', String(open));
       panel.hidden = !open;
-      preview.hidden = true;
+      resetViewPreview();
       if (open) fitPanel();
     }
-    setOpen(false);
     window.addEventListener('resize', () => {
       if (!panel.hidden) fitPanel();
     });
@@ -741,19 +821,22 @@
     });
     const controls = document.createElement('section');
     controls.className = 'makeup-view-controls';
+    function resetViewPreview() {
+      preview.hidden = true;
+      updateSettingAvailability(currentView);
+    }
     function hidePreviewOutsideViews(event) {
-      if (!event.target.closest('.makeup-view-choice')) preview.hidden = true;
+      if (!event.target.closest('.makeup-view-choice')) resetViewPreview();
     }
     controls.addEventListener('pointerover', hidePreviewOutsideViews);
     controls.addEventListener('focusin', hidePreviewOutsideViews);
     const viewHeading = document.createElement('h2');
-    viewHeading.textContent = 'Nézet';
+    viewHeading.textContent = 'Elrendezés';
     controls.append(viewHeading);
-    const currentView = !enabled ? 'original' : wideList ? 'list' : 'covers';
     const views = [
-      ['covers', 'Borítós nézet', 'Az azonos filmhez vagy sorozathoz tartozó kiadások közös borító alatt jelennek meg.', '<rect x="3" y="3" width="7" height="7"/><path d="M13 4h8m-8 4h8M3 15h18M3 20h18"/>'],
-      ['list', 'Széles lista', 'A hosszú release-nevek is teljes egészében olvashatók, szükség esetén több sorban.', '<path d="M7 5h14M7 12h14M7 19h14M3 5h1M3 12h1m-1 7h1"/>'],
-      ['original', 'Eredeti nézet', 'Az nCore eredeti, kompakt elrendezése, korlátozott szélességű névoszloppal.', '<path d="M3 4h18v16H3zM3 9h18M14 9v11M3 14h18"/>'],
+      ['covers', 'Borítós nézet', 'A torrentlista borítókkal jelenik meg. Az aloldalakon a Makeup szélesített elrendezése aktív.', '<rect x="3" y="3" width="7" height="7"/><path d="M13 4h8m-8 4h8M3 15h18M3 20h18"/>'],
+      ['list', 'Széles lista', 'A torrentlista tömör, széles listaként jelenik meg. Az aloldalakon a Makeup elrendezése aktív.', '<path d="M7 5h14M7 12h14M7 19h14M3 5h1M3 12h1m-1 7h1"/>'],
+      ['original', 'Eredeti nézet', 'Az nCore eredeti elrendezése a torrentlistán és az aloldalakon. A Makeup menü és a reklámelrejtés továbbra is elérhető.', '<path d="M3 4h18v16H3zM3 9h18M14 9v11M3 14h18"/>'],
     ];
     const sampleGroups = [
       ['Film címe (2026)', '2160p UHD BluRay REMUX', '1080p BluRay x264', '1080p WEB-DL H.264'],
@@ -767,6 +850,7 @@
     const poster = '<svg class="makeup-preview-poster" viewBox="0 0 58 86" aria-hidden="true"><rect width="58" height="86" fill="currentColor" opacity=".34"/><circle cx="29" cy="27" r="13" fill="currentColor" opacity=".83"/><path d="M0 70l24-33 34 39v10H0z" fill="#171c1e" opacity=".85"/></svg>';
     const icon = path => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' + path + '</svg>';
     function showPreview([key, title, description]) {
+      updateSettingAvailability(key);
       // The preview contains only the static example data defined above.
       const content = key === 'covers'
         ? sampleGroups.map(([name, ...releases]) => `<div class="makeup-preview-group">${poster}<div><strong>${name}</strong><div class="makeup-preview-releases">${releases.map(release => `<span>${release}</span>`).join('')}</div></div></div>`).join('')
@@ -832,37 +916,75 @@
       choice.addEventListener('focus', () => showPreview(view));
       choice.addEventListener('click', () => {
         if (currentView === key) return;
-        GM_setValue(enabledKey, key !== 'original');
-        if (key !== 'original') GM_setValue(viewKey, key);
+        GM_setValue(viewKey, key);
         reloadWithMenu('view:' + key);
       });
       restoreMenu('view:' + key, choice);
       choices.append(choice);
     }
+    choices.addEventListener('pointerleave', resetViewPreview);
+    choices.addEventListener('keydown', event => {
+      if (event.key === 'Tab') resetViewPreview();
+    });
+    choices.addEventListener('focusout', event => {
+      if (!choices.contains(event.relatedTarget)) resetViewPreview();
+    });
     controls.append(choices);
-    if (enabled) {
-      const settingsHeading = document.createElement('h2');
-      settingsHeading.textContent = 'Beállítások';
-      controls.append(settingsHeading);
-      for (const [label, checked, key, onValue, offValue] of [
-        ['Kiadásszűrők engedélyezése', releaseFiltersEnabled, releaseFiltersKey, true, false],
-        ['Tiltólista engedélyezése', blocklistEnabled, blocklistEnabledKey, true, false],
-        ['Borító nélküli találatok elrejtése', GM_getValue(hideCoverlessKey, false), hideCoverlessKey, true, false],
-        ['Reklámok és felhívások elrejtése', hideAds, hideAdsKey, true, false],
-      ]) {
-        const field = document.createElement('label');
-        const input = document.createElement('input');
-        input.type = 'checkbox';
-        input.checked = checked;
-        input.addEventListener('change', () => {
-          GM_setValue(key, input.checked ? onValue : offValue);
-          reloadWithMenu('setting:' + key);
-        });
-        restoreMenu('setting:' + key, input);
-        field.append(input, label);
-        controls.append(field);
+    const settingsHeading = document.createElement('h2');
+    settingsHeading.textContent = 'Beállítások';
+    controls.append(settingsHeading);
+    const infoIcon = icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v1"/>');
+    const unavailableText = 'Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.';
+    const settingRows = [];
+    const settings = [
+      ['Kiadásszűrők engedélyezése', savedReleaseFilters, releaseFiltersKey, 'releaseFilters'],
+      ['Tiltólista engedélyezése', savedBlocklist, blocklistEnabledKey, 'blocklist'],
+      ['Borító nélküli találatok elrejtése', savedHideCoverless, hideCoverlessKey, 'hideCoverless'],
+      ['Reklámok és felhívások elrejtése', savedHideAds, hideAdsKey, 'hideAds'],
+    ];
+    for (const [label, checked, key, capability] of settings) {
+      const row = document.createElement('div');
+      row.className = 'makeup-option-setting';
+      const field = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.checked = checked;
+      input.addEventListener('change', () => {
+        if (input.disabled || !capabilities[capability]) return;
+        GM_setValue(key, input.checked);
+        reloadWithMenu('setting:' + key);
+      });
+      restoreMenu('setting:' + key, input);
+      field.append(input, label);
+      row.append(field);
+      const info = document.createElement('button');
+      const tooltip = document.createElement('span');
+      tooltip.id = 'makeup-option-info-' + key;
+      tooltip.className = 'makeup-option-tooltip';
+      tooltip.setAttribute('role', 'tooltip');
+      tooltip.textContent = unavailableText;
+      info.type = 'button';
+      info.className = 'makeup-option-info';
+      info.setAttribute('aria-label', 'Információ – ' + label);
+      info.setAttribute('aria-describedby', tooltip.id);
+      info.setAttribute('aria-expanded', 'false');
+      info.innerHTML = infoIcon;
+      info.addEventListener('click', () => {
+        info.setAttribute('aria-expanded', String(info.getAttribute('aria-expanded') !== 'true'));
+      });
+      info.addEventListener('blur', () => info.setAttribute('aria-expanded', 'false'));
+      row.append(info, tooltip);
+      settingRows.push({ input, info, tooltip, capability });
+      controls.append(row);
+    }
+    function updateSettingAvailability(view) {
+      const available = viewCapabilities(view);
+      for (const { input, info, tooltip, capability } of settingRows) {
+        input.disabled = available[capability] === false;
+        info.hidden = tooltip.hidden = !input.disabled;
       }
     }
+    setOpen(false);
     const support = document.createElement('a');
     support.className = 'makeup-other-link';
     support.href = 'https://ko-fi.com/archttila';
@@ -969,7 +1091,7 @@
     document.getElementById('main_all').prepend(headerControl);
   }
 
-  if (!infoBar && !enabled && theme === 'brutecore' && header) {
+  if (!infoBar && originalView && theme === 'brutecore' && header) {
     const content = document.getElementById('main_tartalom') || document.getElementById('main_all');
     const alignOptions = () => {
       const headerRight = header.getBoundingClientRect().right;
@@ -983,10 +1105,9 @@
     alignOptions();
   }
 
-  if (!enabled) return;
-
   const isDefaultTheme = theme === 'default' || theme === 'ncold' || theme === 'nspring' || theme === 'xmas';
 
+  if (originalView) return;
   if (isDetails) collapseThankYouList();
   if (!theme) return;
 
@@ -3113,7 +3234,6 @@
     $headings.children('.box_alap').last().removeClass('box_alap').addClass('box_alap_utolso');
   }
 
-  const hideCoverless = GM_getValue(hideCoverlessKey, false);
   const $header = $browser.children('.lista_fej').addClass('makeup-browser-header');
   $header.contents().wrapAll('<span class="makeup-browser-title"></span>');
   const $empty = $('<div class="makeup-empty" hidden>A szűrők az összes itteni találatot elrejtik.</div>');
