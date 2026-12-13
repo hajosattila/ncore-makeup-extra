@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Brutecore teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.48
+// @version      0.7.49
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -1099,12 +1099,26 @@
     .makeup-spooky[data-makeup-utility-page="profile"] #profil_right :is(.baratok_block, .baratok_block_jelolt) {
       width: calc(50% - 10px);
     }
-    .makeup-brutecore[data-makeup-utility-page="profile"] #profil_right :is(.baratok_block, .baratok_block_jelolt) {
-      width: calc(50% - 20px);
-    }
     [data-makeup-utility-page="profile"] #profil_right .baratok_center {
       width: calc(100% - 70px);
       overflow-wrap: anywhere;
+    }
+    .makeup-brutecore[data-makeup-utility-page="profile"] #profil_right :is(.baratok_block, .baratok_block_jelolt) {
+      position: relative;
+      width: calc(50% - 20px);
+    }
+    .makeup-brutecore[data-makeup-utility-page="profile"] #profil_right .baratok_center {
+      box-sizing: border-box;
+      width: calc(100% - 60px);
+      height: auto;
+      min-height: 80px;
+    }
+    .makeup-brutecore[data-makeup-utility-page="profile"] #profil_right :is(.baratok_block, .baratok_block_jelolt):has(.baratok_add, .baratok_del) .baratok_center {
+      padding-inline-end: 26px;
+    }
+    .makeup-brutecore[data-makeup-utility-page="profile"] #profil_right :is(.baratok_add, .baratok_del) {
+      inset: 7px 5px auto auto;
+      margin: 0;
     }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-container] {
       box-sizing: border-box;
