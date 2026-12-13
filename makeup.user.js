@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.39
+// @version      0.7.40
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -1118,43 +1118,36 @@
       float: none !important;
       height: auto;
       padding: 3px;
-      border-width: 1px;
-      border-style: solid;
+      border: 0 !important;
     }
-    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] {
-      border-color: transparent;
-      padding-block: 0;
-      min-height: 25px;
-    }
-    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row] > *,
-    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row] :is(.alcim, [class^="hnr_"]) {
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row] > * {
       box-sizing: border-box;
       width: auto !important;
-      max-width: 100%;
       min-width: 0;
-      float: none;
-    }
-    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] > * {
-      display: grid;
-      align-items: center;
-      min-height: 21px;
-      background: var(--makeup-hnr-heading-background, none);
-      border-inline-end: 1px solid var(--makeup-options-border, currentColor);
+      border: 0 !important;
       text-align: center;
     }
-    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] > :last-child {
-      border-inline-end: 0;
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] {
+      min-height: 25px;
+      background: var(--makeup-hnr-heading-background, none);
+      background-size: auto 100%;
+    }
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] * {
+      background: none !important;
+      border: 0 !important;
+      text-align: center;
     }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] .alcim {
+      float: none;
       width: 100% !important;
       table-layout: fixed;
     }
-    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] :is(.alcim, .alcim td, [class^="hnr_t"]) {
-      background: none !important;
-      text-align: center;
-    }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] .alcim td:has(.alcim_bal, .alcim_jobb) {
       display: none;
+    }
+    [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row="heading"] [class^="hnr_t"] {
+      float: none;
+      width: auto !important;
     }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row] > :first-child,
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-name],
@@ -1164,6 +1157,8 @@
       white-space: normal !important;
       overflow: visible !important;
       overflow-wrap: anywhere;
+      text-overflow: clip;
+      width: auto !important;
       max-width: 100% !important;
     }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-row] > :first-child {
@@ -2912,6 +2907,7 @@
     document.querySelectorAll('.bookmark_1 a[href*="action=details"][title]').forEach(showFullTitle);
   }
   if (document.body.dataset.makeupUtilityPage === 'hitnrun') {
+    const missingNames = new Map();
     const content = document.querySelector('#main_tartalom');
     content?.querySelectorAll('.hnr_name, .hnr_tname').forEach(cell => {
       const heading = cell.classList.contains('hnr_tname');
@@ -2945,13 +2941,59 @@
       const fullName = nameSources.flatMap(node => node ? [
         node.getAttribute('title'), node.dataset.title, node.dataset.originalTitle, node.getAttribute('aria-label'),
       ] : []).map(value => value?.trim()).find(value => value?.startsWith(prefix) && value.length > shortened.length);
-      if (fullName) label.textContent = fullName;
+      if (fullName) {
+        label.textContent = fullName;
+        return;
+      }
+
+      if (!link?.href) return;
+      const details = new URL(link.href);
+      const id = details.searchParams.get('id');
+      if (details.origin !== location.origin || details.pathname !== '/torrents.php' ||
+          details.searchParams.get('action') !== 'details' || !/^\d+$/.test(id || '')) return;
+      if (!missingNames.has(id)) missingNames.set(id, []);
+      missingNames.get(id).push({ label, prefix, shortened });
     });
+    if (missingNames.size) void fillHitAndRunNames(missingNames);
   }
   if (isDefaultTheme && location.pathname === '/profile.php') {
     document.querySelectorAll('.hnr_name a[href*="action=details"][title]').forEach(showFullTitle);
   }
   if (!isTorrents || (!isDetails && !$originalRows.length)) return;
+
+  async function fillHitAndRunNames(missingNames) {
+    // Read one details page at a time for names that were already shortened in the list HTML.
+    for (const [id, entries] of missingNames) {
+      const storageKey = 'ncore-makeup-torrent-title:' + id;
+      const matches = (name, { prefix, shortened }) =>
+        name?.startsWith(prefix) && name.length > shortened.length;
+
+      let name;
+      try { name = sessionStorage.getItem(storageKey); } catch { /* Storage can be disabled. */ }
+      if (!entries.some(entry => matches(name, entry))) {
+        try {
+          const response = await fetch('/torrents.php?action=details&id=' + id, {
+            mode: 'same-origin',
+            redirect: 'error',
+            signal: AbortSignal.timeout(8000),
+          });
+          if (response.status === 401 || response.status === 403 || response.status === 429) return;
+          if (!response.ok) continue;
+          const page = document.createElement('template');
+          page.innerHTML = await response.text();
+          name = page.content.querySelector('#details1 .torrent_reszletek_cim')?.textContent.trim();
+        } catch {
+          continue;
+        }
+        if (!entries.some(entry => matches(name, entry))) continue;
+        try { sessionStorage.setItem(storageKey, name); } catch { /* Storage can be disabled. */ }
+      }
+
+      for (const entry of entries) {
+        if (matches(name, entry)) entry.label.textContent = name;
+      }
+    }
+  }
 
   function showFullTitle(link) {
     if (!link.title) return;
