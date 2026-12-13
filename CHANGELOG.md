@@ -1,4 +1,10 @@
-# nCore Makeup Extra – Változásnapló · [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
+# nCore Makeup Extra – Változásnapló
+
+[Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
+
+## 0.7.52 – Stabilabb Makeup menü
+
+- Az elérhetőséget a beállítások melletti infóikonok jelzik, így az előnézet váltásakor a menü magassága állandó marad.
 
 ## 0.7.51 – Élő nézetelőnézet
 

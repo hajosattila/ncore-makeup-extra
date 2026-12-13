@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.51
+// @version      0.7.52
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -406,7 +406,7 @@
       width: 13px;
       height: 13px;
     }
-    :is(.makeup-option-info, .makeup-options-notice)[hidden] {
+    .makeup-option-info[hidden] {
       display: none;
     }
     .makeup-option-tooltip {
@@ -431,16 +431,6 @@
       .makeup-option-info:hover + .makeup-option-tooltip {
         visibility: visible;
       }
-    }
-    .makeup-options-notice {
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-      margin: 0;
-      padding: 6px 8px;
-      border-radius: 4px;
-      background: color-mix(in srgb, var(--makeup-options-accent, currentColor) 5%, var(--makeup-options-panel, #282828));
-      font-size: 11px;
     }
     .makeup-view-choices {
       display: grid;
@@ -986,18 +976,12 @@
       settingRows.push({ input, info, tooltip, capability });
       controls.append(row);
     }
-    const notice = document.createElement('p');
-    notice.className = 'makeup-options-notice';
-    notice.innerHTML = infoIcon + '<span>Egyes funkciók ebben a nézetben nem érhetők el. Beállításaik megmaradnak.</span>';
-    controls.append(notice);
-
     function updateSettingAvailability(view) {
       const available = viewCapabilities(view);
       for (const { input, info, tooltip, capability } of settingRows) {
         input.disabled = available[capability] === false;
         info.hidden = tooltip.hidden = !input.disabled;
       }
-      notice.hidden = settingRows.every(({ input }) => !input.disabled);
     }
     setOpen(false);
     const support = document.createElement('a');
