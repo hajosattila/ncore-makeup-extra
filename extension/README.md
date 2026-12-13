@@ -23,6 +23,6 @@ A közös forrásfájlok egy zárt JavaScript-hatókörbe kerülnek az eredeti i
 
 Chromiumban csomagold ki a ZIP-et, és a `chrome://extensions` oldalon fejlesztői módban töltsd be a kicsomagolt mappát. Firefoxban az `about:debugging#/runtime/this-firefox` oldalon válaszd ki a kicsomagolt `manifest.json` fájlt az ideiglenes kiegészítő betöltésekor. Ha a userscript is telepítve van, kapcsold ki a próba idejére.
 
-A bővítmény a böngésző eszköztárából és az nCore meglévő Elrendezés menüjéből kezelhető. A beállításait külön helyi adatbázisban tárolja. A böngészőfiókkal a nézet és a kapcsolók szinkronizálhatók a böngésző megfelelő példányai között. Bekapcsoláskor a korábban szinkronizált értékek elsőbbséget kapnak. A teljes beállításkészlet a tiltólistával együtt JSON-fájlba exportálható, többek között Chrome és Firefox közötti átvitelhez.
+A bővítmény beállításai a böngésző eszköztárából érhetők el. A userscript az nCore fejlécében használja az Elrendezés menüt. A beállításait külön helyi adatbázisban tárolja. A böngészőfiókkal a nézet és a kapcsolók szinkronizálhatók a böngésző megfelelő példányai között. Bekapcsoláskor a korábban szinkronizált értékek elsőbbséget kapnak. A teljes beállításkészlet a tiltólistával együtt JSON-fájlba exportálható, többek között Chrome és Firefox közötti átvitelhez.
 
 A tiltólistában megjelenített évszám lekéréséhez a bővítmény az adott IMDb-azonosítót küldi az IMDb lekérdező végpontjára, hitelesítési adatok nélkül.

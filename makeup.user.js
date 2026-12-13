@@ -88,17 +88,7 @@ function runMakeup(platform) {
   const hideCoverless = savedHideCoverless && capabilities.hideCoverless;
   const blocklistEnabled = savedBlocklist && capabilities.blocklist;
   const releaseFiltersEnabled = savedReleaseFilters && capabilities.releaseFilters;
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'makeup-toggle';
-  toggle.textContent = originalView ? 'Makeup nézet' : 'Eredeti nézet';
-  toggle.classList.toggle('makeup-toggle-active', !originalView);
-  toggle.addEventListener('click', async () => {
-    await platform.setValue(viewKey, originalView ? 'covers' : 'original');
-    location.reload();
-  });
-
-  const toggleStyle = document.createElement('style');
+  const pageControlStyle = document.createElement('style');
   document.body.classList.toggle('makeup-hide-ads', hideAds && Boolean(theme));
   if (hideAds && theme) {
     for (const link of document.querySelectorAll('#main_tartalom a.premium[href="premium.php"]')) {
@@ -112,7 +102,7 @@ function runMakeup(platform) {
       }
     }
   }
-  toggleStyle.textContent = `
+  pageControlStyle.textContent = `
     .makeup-spooky .infocsik:has(> a[href="premium.php"]):has(> a[href="discord.php"]) {
       box-sizing: border-box;
       width: min(460px, 85vw);
@@ -134,6 +124,27 @@ function runMakeup(platform) {
     .makeup-hide-ads #main_tartalom .hr_stuff:has(+ * > .banner:not(:is(.torrent_leiras, .hsz_jobb_comment) *)) {
       display: none !important;
     }
+    .makeup-thanks-list summary {
+      cursor: pointer;
+      width: fit-content;
+    }
+    .makeup-thanks-list summary + div {
+      margin-top: 6px;
+    }
+  `;
+  document.head.append(pageControlStyle);
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'makeup-toggle';
+  toggle.textContent = originalView ? 'Makeup nézet' : 'Eredeti nézet';
+  toggle.classList.toggle('makeup-toggle-active', !originalView);
+  toggle.addEventListener('click', async () => {
+    await platform.setValue(viewKey, originalView ? 'covers' : 'original');
+    location.reload();
+  });
+
+  const toggleStyle = document.createElement('style');
+  toggleStyle.textContent = `
     :is(#fej_fejlec, #fej_fejlec_bg):has(> :is(.makeup-toggle, .makeup-options)) {
       position: relative;
     }
@@ -276,13 +287,6 @@ function runMakeup(platform) {
     .makeup-toggle:focus-visible {
       outline: 2px solid #eee;
       outline-offset: 2px;
-    }
-    .makeup-thanks-list summary {
-      cursor: pointer;
-      width: fit-content;
-    }
-    .makeup-thanks-list summary + div {
-      margin-top: 6px;
     }
   `;
   toggleStyle.textContent += `

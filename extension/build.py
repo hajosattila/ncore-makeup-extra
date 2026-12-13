@@ -13,6 +13,7 @@ DIST = ROOT / "dist"
 # These files share one private scope. The order follows the page's startup sequence.
 CORE_FILES = (
     "core/start.js",
+    "features/page-controls.js",
     "features/header.js",
     "themes/site.js",
     "features/torrents.js",
@@ -29,7 +30,11 @@ def read(path):
 
 
 def bundle(adapter, entry=None):
-    core = "\n".join(read(SOURCE / path).rstrip() for path in CORE_FILES)
+    shared_files = (
+        path for path in CORE_FILES
+        if adapter == "userscript" or path != "features/header.js"
+    )
+    core = "\n".join(read(SOURCE / path).rstrip() for path in shared_files)
     code = read(SOURCE / "adapters" / f"{adapter}.js")
     if entry:
         code += "\n" + read(entry)
@@ -63,7 +68,7 @@ def package(target, content, metadata):
     with ZipFile(DIST / f"{target}.zip", "w") as archive:
         add(archive, "manifest.json", json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
         add(archive, "content.js", content)
-        for path in ("LICENSE", "CHANGELOG.md", "fonts/creepster/OFL.txt", *assets):
+        for path in ("LICENSE", "CHANGELOG.md", *assets):
             add(archive, path, (ROOT / path).read_bytes())
         for path in (*EXTENSION_FILES, *manifest["icons"].values()):
             if path != "worker.js" or target == "chromium":
