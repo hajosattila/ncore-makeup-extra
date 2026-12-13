@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Brutecore teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.44
+// @version      0.7.48
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -51,7 +51,8 @@
   const isDetails = isTorrents && params.get('action') === 'details';
   const isForum = location.pathname === '/forum.php';
   const isRequests = location.pathname === '/requests.php';
-  const spookySitePages = ['/', '/index.php', '/upload.php', '/recommended.php', '/wiki.php', '/helpdesk.php', '/users.php', '/profile.php'];
+  const utilityPages = ['/wiki.php', '/inbox.php', '/bookmarks.php', '/log.php', '/hitnrun.php', '/profile.php'];
+  const spookySitePages = ['/', '/index.php', '/upload.php', '/recommended.php', '/helpdesk.php', '/users.php', ...utilityPages];
   if (isSpooky && !isTorrents && !isForum && !isRequests && !spookySitePages.includes(location.pathname)) return;
 
   const enabledKey = 'makeupEnabled';
@@ -1013,12 +1014,11 @@
   }
 
   if (location.pathname === '/upload.php') document.body.classList.add('makeup-upload');
-  const defaultUtilityPages = ['/wiki.php', '/inbox.php', '/bookmarks.php', '/log.php', '/hitnrun.php', '/profile.php'];
-  if (isDefaultTheme && (defaultUtilityPages.includes(location.pathname) ||
+  if (isDefaultTheme && (utilityPages.includes(location.pathname) ||
       ['/helpdesk.php', '/users.php', '/upload.php'].includes(location.pathname))) {
     document.body.classList.add('makeup-native-footer-height');
   }
-  if (isDefaultTheme && defaultUtilityPages.includes(location.pathname)) {
+  if ((isDefaultTheme || isSpooky || theme === 'brutecore') && utilityPages.includes(location.pathname)) {
     document.body.dataset.makeupUtilityPage = location.pathname.slice(1, -4);
   }
 
@@ -1085,18 +1085,24 @@
       max-width: calc(100% - 44px);
     }
     [data-makeup-utility-page="bookmarks"] .bookmark_1 :is(a, nobr, .bookmark_name_txt),
-    [data-makeup-utility-page="log"] #log td:last-child {
+    [data-makeup-utility-page="log"] :is(table#log, table:has(> tbody > #log_head), table:has(> tbody#log)) td:last-child {
       overflow-wrap: anywhere;
       white-space: normal;
     }
     [data-makeup-utility-page="log"] :is(table#log, table:has(> tbody > #log_head), table:has(> tbody#log)) {
-      width: 100%;
+      width: 100% !important;
     }
-    .makeup-default #profil_right :is(.baratok_block, .baratok_block_jelolt) {
+    [data-makeup-utility-page="profile"] #profil_right :is(.baratok_block, .baratok_block_jelolt) {
       box-sizing: border-box;
       width: calc(50% - 8px);
     }
-    .makeup-default #profil_right .baratok_center {
+    .makeup-spooky[data-makeup-utility-page="profile"] #profil_right :is(.baratok_block, .baratok_block_jelolt) {
+      width: calc(50% - 10px);
+    }
+    .makeup-brutecore[data-makeup-utility-page="profile"] #profil_right :is(.baratok_block, .baratok_block_jelolt) {
+      width: calc(50% - 20px);
+    }
+    [data-makeup-utility-page="profile"] #profil_right .baratok_center {
       width: calc(100% - 70px);
       overflow-wrap: anywhere;
     }
@@ -1104,6 +1110,20 @@
       box-sizing: border-box;
       width: 100% !important;
       max-width: 100% !important;
+    }
+    .makeup-spooky[data-makeup-utility-page="hitnrun"] .hnr_torrents[data-makeup-hnr-container]:has(> [data-makeup-hnr-columns="entry"]) {
+      position: relative;
+      border-bottom-color: transparent;
+    }
+    .makeup-spooky[data-makeup-utility-page="hitnrun"] .hnr_torrents[data-makeup-hnr-container]:has(> [data-makeup-hnr-columns="entry"])::after {
+      content: '';
+      position: absolute;
+      inset: auto 6px -1px 0;
+      border-bottom: 1px solid #1f0d03;
+      pointer-events: none;
+    }
+    .makeup-spooky[data-makeup-utility-page="hitnrun"] [data-makeup-hnr-columns="heading"] {
+      margin-inline: 0;
     }
     [data-makeup-utility-page="hitnrun"] [data-makeup-hnr-columns] {
       display: flex;
@@ -1604,6 +1624,8 @@
       width: 100%;
     }
     .makeup-profile #profil_right .box_torrent_all_mini:has(> .box_alap_img + .box_nagy_mini > .box_profil_l2) > .box_alap_img {
+      position: static;
+      height: auto;
       grid-column: 1;
       margin: 0;
       text-align: center;
@@ -2427,16 +2449,38 @@
       grid-column: 1 / -1;
       margin: 3px 0;
     }
-    .makeup-spooky.makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany),
-    .makeup-spooky.makeup-profile #profil_right :is(.box_torrent_mini, .box_torrent_mini2):has(.box_profil_arany2) {
+    .makeup-spooky.makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany, .box_profil_l),
+    .makeup-spooky.makeup-profile #profil_right :is(.box_torrent_mini, .box_torrent_mini2):has(.box_profil_arany2, .box_profil_l2) {
       margin-inline: 0;
     }
-    .makeup-spooky.makeup-profile #profil_right .box_alcimek_all_mini:has(.box_profil_arany) > div {
+    .makeup-spooky.makeup-profile #profil_right .box_alcimek_all_mini:has(.box_profil_arany, .box_profil_l) > div {
       height: auto;
     }
-    .makeup-spooky.makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany) .alcim :is(td:first-child, td:last-child),
-    .makeup-spooky.makeup-profile #profil_right .box_nagy_mini:has(.box_profil_arany2) > .users_box_sepa {
+    .makeup-spooky.makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany, .box_profil_l) .alcim :is(td:first-child, td:last-child),
+    .makeup-spooky.makeup-profile #profil_right .box_nagy_mini:has(.box_profil_arany2, .box_profil_l2) > .users_box_sepa {
       display: none;
+    }
+    .makeup-spooky.makeup-profile #profil_right .box_nagy_mini:has(> .box_profil_l2)
+        > :is(.box_profil_nev2, .box_profil_d2, .box_profil_s2, .box_profil_l2) {
+      grid-row: 1;
+    }
+    .makeup-spooky.makeup-profile #profil_right .box_nagy_mini:has(> .box_profil_l2) > .box_profil_nev2 {
+      grid-column: 1;
+    }
+    .makeup-spooky.makeup-profile #profil_right .box_nagy_mini:has(> .box_profil_l2) > .box_profil_d2 {
+      grid-column: 2;
+    }
+    .makeup-spooky.makeup-profile #profil_right .box_nagy_mini:has(> .box_profil_l2) > .box_profil_s2 {
+      grid-column: 3;
+    }
+    .makeup-spooky.makeup-profile #profil_right .box_nagy_mini:has(> .box_profil_l2) > .box_profil_l2 {
+      grid-column: 4;
+    }
+    .makeup-spooky.makeup-profile #profil_right .box_nagy_mini:has(> .box_profil_l2) > div:empty:not([class^="box_profil_"]) {
+      display: none;
+    }
+    .makeup-spooky.makeup-profile #profil_right .box_alcimek_all_mini:has(.box_profil_l) .box_profil_tipus {
+      white-space: nowrap;
     }
     .makeup-spooky.makeup-site-page #main_all #main_tartalom :is(.fobox_all, .fobox_all_alone, .lista_all, .commentbox_all) {
       width: var(--makeup-spooky-panel-width);
@@ -2880,7 +2924,7 @@
     document.querySelectorAll('#profil_right .box_nagy_mini:has(.box_profil_arany2, .box_profil_l2) a[href*="action=details"][title]')
       .forEach(showFullTitle);
   }
-  if (isDefaultTheme && location.pathname === '/bookmarks.php') {
+  if (document.body.dataset.makeupUtilityPage === 'bookmarks') {
     document.querySelectorAll('.bookmark_1 a[href*="action=details"][title]').forEach(showFullTitle);
   }
   if (document.body.dataset.makeupUtilityPage === 'hitnrun') {
