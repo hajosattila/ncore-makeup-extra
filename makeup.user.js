@@ -92,8 +92,8 @@
   toggle.className = 'makeup-toggle';
   toggle.textContent = originalView ? 'Makeup nézet' : 'Eredeti nézet';
   toggle.classList.toggle('makeup-toggle-active', !originalView);
-  toggle.addEventListener('click', () => {
-    GM_setValue(viewKey, originalView ? 'covers' : 'original');
+  toggle.addEventListener('click', async () => {
+    await GM_setValue(viewKey, originalView ? 'covers' : 'original');
     location.reload();
   });
 
@@ -912,9 +912,9 @@
       choice.setAttribute('aria-pressed', String(currentView === key));
       choice.addEventListener('pointerenter', () => showPreview(view));
       choice.addEventListener('focus', () => showPreview(view));
-      choice.addEventListener('click', () => {
+      choice.addEventListener('click', async () => {
         if (currentView === key) return;
-        GM_setValue(viewKey, key);
+        await GM_setValue(viewKey, key);
         reloadWithMenu('view:' + key);
       });
       restoreMenu('view:' + key, choice);
@@ -947,9 +947,9 @@
       const input = document.createElement('input');
       input.type = 'checkbox';
       input.checked = checked;
-      input.addEventListener('change', () => {
+      input.addEventListener('change', async () => {
         if (input.disabled || !capabilities[capability]) return;
-        GM_setValue(key, input.checked);
+        await GM_setValue(key, input.checked);
         reloadWithMenu('setting:' + key);
       });
       restoreMenu('setting:' + key, input);
