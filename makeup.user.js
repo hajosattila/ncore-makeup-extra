@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Spookye teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.45
+// @version      0.7.46
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -1085,12 +1085,12 @@
       max-width: calc(100% - 44px);
     }
     [data-makeup-utility-page="bookmarks"] .bookmark_1 :is(a, nobr, .bookmark_name_txt),
-    [data-makeup-utility-page="log"] #log td:last-child {
+    [data-makeup-utility-page="log"] :is(table#log, table:has(> tbody > #log_head), table:has(> tbody#log)) td:last-child {
       overflow-wrap: anywhere;
       white-space: normal;
     }
     [data-makeup-utility-page="log"] :is(table#log, table:has(> tbody > #log_head), table:has(> tbody#log)) {
-      width: 100%;
+      width: 100% !important;
     }
     [data-makeup-utility-page="profile"] #profil_right :is(.baratok_block, .baratok_block_jelolt) {
       box-sizing: border-box;
@@ -2433,15 +2433,15 @@
       grid-column: 1 / -1;
       margin: 3px 0;
     }
-    .makeup-spooky.makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany),
-    .makeup-spooky.makeup-profile #profil_right :is(.box_torrent_mini, .box_torrent_mini2):has(.box_profil_arany2) {
+    .makeup-spooky.makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany, .box_profil_l),
+    .makeup-spooky.makeup-profile #profil_right :is(.box_torrent_mini, .box_torrent_mini2):has(.box_profil_arany2, .box_profil_l2) {
       margin-inline: 0;
     }
-    .makeup-spooky.makeup-profile #profil_right .box_alcimek_all_mini:has(.box_profil_arany) > div {
+    .makeup-spooky.makeup-profile #profil_right .box_alcimek_all_mini:has(.box_profil_arany, .box_profil_l) > div {
       height: auto;
     }
-    .makeup-spooky.makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany) .alcim :is(td:first-child, td:last-child),
-    .makeup-spooky.makeup-profile #profil_right .box_nagy_mini:has(.box_profil_arany2) > .users_box_sepa {
+    .makeup-spooky.makeup-profile #profil_right :is(.box_alcimek_all, .box_alcimek_all_mini):has(.box_profil_arany, .box_profil_l) .alcim :is(td:first-child, td:last-child),
+    .makeup-spooky.makeup-profile #profil_right .box_nagy_mini:has(.box_profil_arany2, .box_profil_l2) > .users_box_sepa {
       display: none;
     }
     .makeup-spooky.makeup-site-page #main_all #main_tartalom :is(.fobox_all, .fobox_all_alone, .lista_all, .commentbox_all) {
