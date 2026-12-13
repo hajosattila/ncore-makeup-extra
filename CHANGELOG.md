@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.54 – Natív aloldalak Eredeti nézetben
+
+- Eredeti nézetben az aloldalak is az nCore natív elrendezését használják. A Makeup menü, a reklámelrejtés és a mentett beállítások elérhetők maradnak.
+
 ## 0.7.53 – Borító nélküli találatok
 
 - A borító nélküli találatok elrejtése Borítós nézetben működik. Másik nézetre váltva a korábbi beállítás megmarad.
