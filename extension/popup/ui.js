@@ -99,7 +99,7 @@ document.querySelector('#report')?.addEventListener('submit', run(async event =>
 const changes = document.querySelector('#changes');
 if (changes) {
   fetch(extensionApi.runtime.getURL('CHANGELOG.md')).then(response => response.text()).then(text => {
-    changes.textContent = '0.7.60.2 – A tervet követő böngészőmenü és közös build.\n0.7.60.1 – Mentés, szinkronizálás és Firefox-csomag.\n\n' + text;
+    changes.textContent = '0.7.60.3 – Popupméret, magyar feliratok és térközök.\n0.7.60.2 – A tervet követő böngészőmenü és közös build.\n0.7.60.1 – Mentés, szinkronizálás és Firefox-csomag.\n\n' + text;
   }).catch(console.error);
 }
 render().catch(console.error);
