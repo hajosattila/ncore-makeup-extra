@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.60 – Kereső alkategóriái
+
+- A Kereső & Lapozó lenyitott alkategóriái középre igazodnak a Borítós nézetben és a Széles listában.
+
 ## 0.7.59 – Tiltólista elérhetősége
 
 - A tiltólista csak Borítós nézetben aktív. Széles listában az opció szünetel, a mentett szabályok és beállítás megmaradnak.
