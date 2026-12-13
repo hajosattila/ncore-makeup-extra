@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.37 – Hit and Run
+
+- A Default témacsaládban a Hit and Run táblázata igazodik a széles kerethez. A fejléc és az adatsorok közös oszlopkiosztást használnak.
+
 ## 0.7.36 – Szélesebb aloldalak
 
 - A Makeup a Könyvjelzők, az Üzenetek és a Napló oldalán is betöltődik.
