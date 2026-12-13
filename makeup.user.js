@@ -22,22 +22,19 @@
 // @match        https://ncore.pro/log.php*
 // @downloadURL  https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/brutecore/makeup.user.js
 // @updateURL    https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/brutecore/makeup.user.js
-// @require      https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.3/jquery.min.js
+// @require      https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js#sha256=OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=
 // @grant        GM_info
-// @grant        GM_log
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_xmlhttpRequest
 // @connect      v3.sg.media-imdb.com
 // ==/UserScript==
 
-/* DEVNOTE:
-   Due to greasemonkey, it needs the "require-jquery", but with it added, the page's fancybox stopped working on chrome
-   needed to add "grant GM_log" which somehow fixes the issue.
-*/
-
 (function () {
   'use strict';
+
+  // Keep the userscript dependency separate from nCore's page-level jQuery.
+  const $ = jQuery.noConflict(true);
 
   if (!document.getElementById('main_all')) return;
 
