@@ -2,6 +2,14 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.65 – Kompakt Makeup menü és tiltólista a Széles listában
+
+- A Borítós nézet és a Széles lista témához igazodó kártyaként választható a kompaktabb Makeup menüben.
+- Nézetváltás után az aktív kártyán egyetlen kijelölőkeret látszik. A korábban mentett Eredeti nézet Borítós nézetre vált, a többi beállítás megmarad.
+- A változásnapló ikonja 5 px-szel közelebb került a GitHub ikonhoz.
+- Széles listában a Tiltólista a Böngésző fejlécéből nyitható meg. A Feltöltő cellában lévő szem ikon külön sor nélkül rejti el a tartalmat.
+- IMDb-azonosító nélkül az elrejtés a teljes release-nevet használja kézi szabályként.
+
 ## 0.7.60 – Kereső és torrentlista
 
 - A Kereső & Lapozó lenyitott alkategóriái középre igazodnak Borítós nézetben és Széles listában.
