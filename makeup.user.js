@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Brutecore teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.63
+// @version      0.7.64
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -56,14 +56,9 @@
   const viewKey = 'torrentBrowserView';
   const migrationKey = 'torrentBrowserViewMigrated';
   const savedView = GM_getValue(viewKey, 'covers');
-  let currentView = ['covers', 'list', 'original'].includes(savedView) ? savedView : 'covers';
-  if (!GM_getValue(migrationKey, false)) {
-    if (GM_getValue('makeupEnabled', true) === false) {
-      currentView = 'original';
-      GM_setValue(viewKey, currentView);
-    }
-    GM_setValue(migrationKey, true);
-  }
+  const currentView = savedView === 'list' ? 'list' : 'covers';
+  if (savedView === 'original') GM_setValue(viewKey, currentView);
+  if (!GM_getValue(migrationKey, false)) GM_setValue(migrationKey, true);
   const originalView = currentView === 'original';
   const wideList = currentView === 'list';
   function viewCapabilities(view) {
@@ -316,10 +311,10 @@
       position: absolute;
       inset: calc(100% + 5px) 0 auto auto;
       display: grid;
-      grid-template-columns: minmax(0, 334px) minmax(0, 248px);
+      grid-template-columns: minmax(0, 1fr);
       align-items: start;
       gap: 8px;
-      width: min(590px, calc(100vw - 24px));
+      width: min(378px, calc(100vw - 24px));
       text-align: left;
       color: #eee;
       translate: var(--makeup-panel-offset, 0px) 0;
@@ -327,7 +322,7 @@
     .makeup-options-panel[hidden] {
       display: none;
     }
-    :is(.makeup-view-controls, .makeup-view-preview) {
+    .makeup-view-controls {
       display: grid;
       align-content: start;
       gap: 8px;
@@ -337,15 +332,6 @@
       border-radius: 6px;
       background: var(--makeup-options-panel, #282828);
       font: 400 12px/1.45 system-ui, sans-serif;
-    }
-    .makeup-view-controls {
-      grid-area: 1 / 2;
-    }
-    .makeup-view-preview {
-      grid-area: 1 / 1;
-    }
-    .makeup-view-preview[hidden] {
-      visibility: hidden;
     }
     .makeup-options-panel h2 {
       margin: 0;
@@ -433,42 +419,50 @@
     }
     .makeup-view-choices {
       display: grid;
-      gap: 4px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      --makeup-card-accent: var(--makeup-options-accent, #9abb74);
     }
     .makeup-options-panel .makeup-view-choice {
-      min-height: 28px;
-      padding: 4px 8px;
-      border-color: transparent;
-      border-radius: 4px;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 6px;
+      min-width: 0;
+      min-height: 0;
+      padding: 8px 6px;
+      border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+      border-radius: 6px;
       background: transparent;
+      color: inherit;
       font: inherit;
-      text-align: left;
+      text-align: center;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
-    @media (any-pointer: coarse) {
-      .makeup-view-choices {
-        gap: 8px;
-      }
-      .makeup-options-panel .makeup-view-choice {
-        min-height: 34px;
-        padding: 6px 8px;
-      }
+    .makeup-options-panel .makeup-view-choice svg {
+      width: 100%;
+      height: clamp(40px, 13vw, 76px);
+      opacity: .63;
     }
     .makeup-options-panel .makeup-view-choice:is(:hover, :focus-visible) {
-      background: color-mix(in srgb, var(--makeup-options-accent, #9abb74) 17%, transparent);
+      background: color-mix(in srgb, var(--makeup-card-accent) 9%, transparent);
+      border-color: var(--makeup-card-accent);
+    }
+    .makeup-options-panel .makeup-view-choice:focus-visible {
+      outline: 2px solid var(--makeup-card-accent);
+      outline-offset: 2px;
     }
     .makeup-options-panel .makeup-view-choice[aria-pressed="true"] {
-      border-color: var(--makeup-options-accent, #9abb74);
-      background: color-mix(in srgb, var(--makeup-options-accent, #9abb74) 13%, transparent);
+      border-color: var(--makeup-card-accent);
+      background: color-mix(in srgb, var(--makeup-card-accent) 13%, transparent);
+      color: var(--makeup-card-accent);
     }
+    .makeup-options-panel .makeup-view-choice[aria-pressed="true"] svg { opacity: 1; }
     .makeup-options-panel svg {
       width: 14px;
       height: 14px;
       flex: none;
-    }
-    .makeup-view-choice .makeup-view-arrow {
-      margin-inline-start: auto;
-      opacity: .7;
-      rotate: 180deg;
     }
     .makeup-other-section {
       --makeup-footer-accent: var(--makeup-options-accent, #9abb74);
@@ -508,6 +502,7 @@
       height: 28px;
       border-radius: 4px;
     }
+    .makeup-other-links a:first-child svg { translate: 5px 0; }
     .makeup-other-links a:is(:hover, :focus-visible, :active) {
       background: color-mix(in srgb, var(--makeup-footer-accent) 15%, transparent);
     }
@@ -598,164 +593,8 @@
       border-radius: 4px;
       background: #fff;
     }
-    .makeup-view-preview h3,
-    .makeup-view-preview p {
-      margin: 0;
-    }
-    .makeup-view-preview h3 {
-      font-size: 13px;
-    }
-    .makeup-view-preview p {
-      opacity: .85;
-    }
-    .makeup-preview-diagram {
-      display: grid;
-      gap: 8px;
-      padding: 8px;
-      border-radius: 6px;
-      background: #0004;
-    }
-    .makeup-preview-group {
-      display: grid;
-      grid-template-columns: 58px minmax(0, 1fr);
-      gap: 10px;
-      padding: 7px;
-      border-radius: 5px;
-      background: #fff1;
-    }
-    .makeup-options-panel .makeup-preview-poster {
-      width: 100%;
-      height: auto;
-      align-self: stretch;
-      border-radius: 3px;
-      color: var(--makeup-options-accent, #9abb74);
-    }
-    .makeup-preview-group:nth-child(even) .makeup-preview-poster {
-      color: color-mix(in srgb, var(--makeup-options-accent, #9abb74) 55%, #c28063);
-    }
-    .makeup-preview-releases {
-      display: grid;
-      gap: 3px;
-      margin-top: 5px;
-    }
-    .makeup-preview-releases span,
-    .makeup-preview-cell {
-      display: block;
-      overflow: hidden;
-      padding: 3px 4px;
-      border-radius: 2px;
-      background: #fff1;
-      font-size: 10px;
-      text-overflow: ellipsis;
-    }
-    .makeup-preview-table {
-      --makeup-preview-accent: var(--makeup-options-accent, #9abb74);
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) repeat(2, max-content);
-      gap: 5px 3px;
-      padding-block: 3px 8px;
-      align-content: start;
-    }
-    .makeup-preview-table[data-view="original"] {
-      width: 71%;
-      margin-inline: auto;
-    }
-    .makeup-preview-table .makeup-preview-cell {
-      padding: 5px 6px;
-      white-space: nowrap;
-    }
-    .makeup-preview-table[data-view="list"] .makeup-preview-cell:not(.makeup-preview-value) {
-      white-space: normal;
-      overflow-wrap: anywhere;
-    }
-    .makeup-preview-table .makeup-preview-header {
-      grid-column: 1 / -1;
-      display: grid;
-      grid-template-columns: subgrid;
-      border-radius: 2px;
-      background: color-mix(in srgb, var(--makeup-preview-accent) 18%, transparent);
-    }
-    .makeup-preview-table .makeup-preview-column {
-      background: transparent;
-      font-weight: 600;
-    }
-    .makeup-preview-table .makeup-preview-value {
-      text-align: center;
-      font-variant-numeric: tabular-nums;
-    }
-    .makeup-preview-ruler {
-      grid-column: 1;
-      align-self: start;
-      margin: 9px 4px 0;
-      color: var(--makeup-preview-accent);
-      text-align: center;
-      font-size: 10px;
-      line-height: 1.3;
-    }
-    .makeup-preview-table[data-view="original"] .makeup-preview-ruler {
-      color: inherit;
-      opacity: .7;
-    }
-    .makeup-preview-ruler-line {
-      position: relative;
-      display: block;
-      margin-bottom: 7px;
-      border-top: 1px solid currentColor;
-    }
-    .makeup-preview-ruler-line::before,
-    .makeup-preview-ruler-line::after {
-      position: absolute;
-      top: -4px;
-      width: 6px;
-      height: 6px;
-      border-top: 1px solid currentColor;
-      border-inline-start: 1px solid currentColor;
-      content: '';
-    }
-    .makeup-preview-ruler-line::before {
-      inset-inline-start: 0;
-      rotate: -45deg;
-    }
-    .makeup-preview-ruler-line::after {
-      inset-inline-end: 0;
-      rotate: 135deg;
-    }
-    .makeup-preview-features {
-      display: grid;
-      gap: 5px;
-      margin: 2px 0 4px;
-      padding: 0;
-      list-style: none;
-      color: color-mix(in srgb, var(--makeup-options-accent, #9abb74) 55%, currentColor);
-      font-size: 11px;
-    }
-    .makeup-preview-features[data-view="original"] {
-      color: inherit;
-      opacity: .7;
-    }
-    .makeup-preview-features li {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .makeup-options-panel .makeup-preview-features svg {
-      width: 12px;
-      height: 12px;
-    }
-    @media (max-width: 620px) {
-      .makeup-options-panel {
-        width: min(340px, calc(100vw - 24px));
-        grid-template-columns: minmax(0, 1fr);
-      }
-      :is(.makeup-view-controls, .makeup-view-preview) {
-        grid-area: auto;
-      }
-      .makeup-view-choice .makeup-view-arrow {
-        rotate: 90deg;
-      }
-    }
     @media (prefers-reduced-motion: no-preference) {
-      :is(.makeup-options-panel, .makeup-blocklist-panel, .makeup-view-preview):not([hidden]) {
+      :is(.makeup-options-panel, .makeup-blocklist-panel):not([hidden]) {
         animation: makeup-open-panel 180ms ease-out;
       }
     }
@@ -790,9 +629,6 @@
     const panel = document.createElement('div');
     panel.className = 'makeup-options-panel';
     panel.id = 'makeup-options-panel';
-    const preview = document.createElement('section');
-    preview.className = 'makeup-view-preview';
-    preview.setAttribute('aria-label', 'Nézet előnézete');
     function fitPanel() {
       panel.style.removeProperty('--makeup-panel-offset');
       const bounds = panel.getBoundingClientRect();
@@ -820,7 +656,6 @@
     const controls = document.createElement('section');
     controls.className = 'makeup-view-controls';
     function resetViewPreview() {
-      preview.hidden = true;
       updateSettingAvailability(currentView);
     }
     function hidePreviewOutsideViews(event) {
@@ -832,46 +667,10 @@
     viewHeading.textContent = 'Elrendezés';
     controls.append(viewHeading);
     const views = [
-      ['covers', 'Borítós nézet', 'A torrentlista borítókkal jelenik meg. Az aloldalakon a Makeup szélesített elrendezése aktív.', '<rect x="3" y="3" width="7" height="7"/><path d="M13 4h8m-8 4h8M3 15h18M3 20h18"/>'],
-      ['list', 'Széles lista', 'A torrentlista tömör, széles listaként jelenik meg. Az aloldalakon a Makeup elrendezése aktív.', '<path d="M7 5h14M7 12h14M7 19h14M3 5h1M3 12h1m-1 7h1"/>'],
-      ['original', 'Eredeti nézet', 'Az nCore eredeti elrendezése a torrentlistán és az aloldalakon. A Makeup menü és a reklámelrejtés továbbra is elérhető.', '<path d="M3 4h18v16H3zM3 9h18M14 9v11M3 14h18"/>'],
+      ['covers', 'Borítós nézet', '<path fill="currentColor" stroke="none" opacity=".7" d="M7 8h13v12H7zm0 17h13v12H7zm0 17h13v12H7z"/><path d="M27 9h66m-66 5h47m-47 4h59m-59 8h61m-61 5h44m-44 4h62m-62 8h66m-66 5h43m-43 4h58"/>'],
+      ['list', 'Széles lista', '<path d="M7 9h86M7 14h75M7 19h85M7 28h86M7 33h73M7 38h86M7 46h86M7 51h80M7 56h86"/>'],
     ];
-    const sampleGroups = [
-      ['Film címe (2026)', '2160p UHD BluRay REMUX', '1080p BluRay x264', '1080p WEB-DL H.264'],
-      ['Sorozat címe (2025)', 'S01E03 1080p WEB-DL', 'S01E02 1080p WEB-DL', 'S01E01 1080p WEB-DL'],
-    ];
-    const sampleRows = [
-      ['Interstellar.2014.2160p.UHD.REMUX', '12. 12.', '62 GiB'],
-      ['Alien.1979.1080p.BluRay.x264.DTS', '12. 12.', '8 GiB'],
-      ['The.Last.of.Us.S01E03.1080p.WEB-DL.DDP5.1.Atmos.H.264.HuN', '12. 12.', '3 GiB'],
-    ];
-    const poster = '<svg class="makeup-preview-poster" viewBox="0 0 58 86" aria-hidden="true"><rect width="58" height="86" fill="currentColor" opacity=".34"/><circle cx="29" cy="27" r="13" fill="currentColor" opacity=".83"/><path d="M0 70l24-33 34 39v10H0z" fill="#171c1e" opacity=".85"/></svg>';
     const icon = path => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' + path + '</svg>';
-    function showPreview([key, title, description]) {
-      updateSettingAvailability(key);
-      // The preview contains only the static example data defined above.
-      const content = key === 'covers'
-        ? sampleGroups.map(([name, ...releases]) => `<div class="makeup-preview-group">${poster}<div><strong>${name}</strong><div class="makeup-preview-releases">${releases.map(release => `<span>${release}</span>`).join('')}</div></div></div>`).join('')
-        : renderListPreview(key);
-      const features = key === 'list'
-        ? `<ul class="makeup-preview-features"><li>${icon('<circle cx="12" cy="12" r="8"/><path d="m8 12 3 3 5-6"/>')}Teljes release-nevek</li><li>${icon('<path d="M3 6h18M3 11h13a3 3 0 0 1 0 6h-4m3-3-3 3 3 3M3 17h5"/>')}Automatikus sortörés</li></ul>`
-        : key === 'original' ? '<ul class="makeup-preview-features" data-view="original"><li><span aria-hidden="true">…</span> Csonkolt release-nevek</li></ul>' : '';
-      preview.innerHTML = `<h2>Előnézet</h2><h3>${title}</h3><div class="makeup-preview-diagram" aria-hidden="true">${content}</div>${features}<p>${description}</p>`;
-      preview.hidden = false;
-    }
-    function renderListPreview(key) {
-      const headings = ['Név', 'Feltöltve', 'Méret'].map((cell, column) =>
-        `<span class="makeup-preview-cell makeup-preview-column${column ? ' makeup-preview-value' : ''}">${cell}</span>`
-      ).join('');
-      const rows = sampleRows.map(cells => cells.map((cell, column) =>
-        `<span class="makeup-preview-cell${column ? ' makeup-preview-value' : ''}">${cell}</span>`
-      ).join('')).join('');
-      const ruler = key === 'original' ? 'Keskeny névoszlop' : 'Kibővített névoszlop';
-      return `<div class="makeup-preview-table" data-view="${key}">
-        <div class="makeup-preview-header">${headings}</div>${rows}
-        <div class="makeup-preview-ruler"><span class="makeup-preview-ruler-line"></span>${ruler}</div>
-      </div>`;
-    }
     const menuRestoreKey = 'ncore-makeup-menu-restore:' + location.pathname + location.search;
     let restoreControl;
     try {
@@ -904,14 +703,14 @@
     const choices = document.createElement('div');
     choices.className = 'makeup-view-choices';
     for (const view of views) {
-      const [key, title, , symbol] = view;
+      const [key, title, symbol] = view;
       const choice = document.createElement('button');
       choice.type = 'button';
       choice.className = 'makeup-toggle makeup-view-choice';
-      choice.innerHTML = icon(symbol) + '<span>' + title + '</span><span class="makeup-view-arrow" aria-hidden="true">›</span>';
+      choice.innerHTML = '<svg viewBox="0 0 100 62" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="98" height="60" rx="4"/>' + symbol + '</svg><span>' + title + '</span>';
       choice.setAttribute('aria-pressed', String(currentView === key));
-      choice.addEventListener('pointerenter', () => showPreview(view));
-      choice.addEventListener('focus', () => showPreview(view));
+      choice.addEventListener('pointerenter', () => updateSettingAvailability(key));
+      choice.addEventListener('focus', () => updateSettingAvailability(key));
       choice.addEventListener('click', () => {
         if (currentView === key) return;
         GM_setValue(viewKey, key);
@@ -1073,7 +872,7 @@
     meta.append(project, otherLinks);
     otherSection.append(meta, support);
     controls.append(otherSection);
-    panel.append(controls, preview);
+    panel.append(controls);
     options.append(trigger, panel);
     headerControl = options;
   }
