@@ -1,0 +1,119 @@
+# nCore Makeup Extra – Változásnapló
+
+[Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
+
+## 0.7.60 – Kereső és torrentlista
+
+- A Kereső & Lapozó lenyitott alkategóriái középre igazodnak Borítós nézetben és Széles listában.
+- A Default témacsaládban javult a hosszú torrentnevek sortörése és a rövid találati oldalak magassága.
+- A tiltólista Borítós nézetben aktív. Széles listára váltva a mentett szabályok és a beállítás megmaradnak.
+
+## 0.7.56 – Biztonsági és adatvédelmi szigorítás
+
+- Támogatott jQuery-verzió, ellenőrzött függőséghash és elkülönített jQuery-példány.
+- Engedélyezett képforrások, referrer nélküli képbetöltés és a további kiadások HTML-válaszának elkülönített feldolgozása.
+- Szűkebb futtatási jogosultságok és felhasználói aktiváláshoz kötött Ko-fi beágyazás.
+
+## 0.7.55 – Elrendezésválasztás a Makeup menüben
+
+- Az Elrendezés menü előnézetei jelzik, hogy a választás a torrentlistára és az aloldalakra is vonatkozik. Eredeti nézetben az nCore natív elrendezése jelenik meg, a Makeup menü és a reklámelrejtés továbbra is elérhető.
+- Rámutatáskor és billentyűzetes fókusznál a menü előre jelzi a választott elrendezésben elérhető funkciókat. Az inaktív beállítások megőrzik a korábbi állapotukat.
+- A kiadásszűrők és a borító nélküli találatok elrejtése Borítós nézetben, a tiltólista Borítós nézetben és Széles listában érhető el.
+
+## 0.7.49 – Szélesebb aloldalak Brutecore témán
+
+- A Könyvjelzők, a Napló, az Üzenetek, a Wiki, a Barátok és a Hit and Run Brutecore témán is a széles elrendezéshez igazodik.
+- A Barátok kártyáin az adatok az avatar mellett maradnak, a művelet gombja a kártya jobb széléhez igazodik.
+- A feltöltött torrentek típusikonjai a saját sorukban maradnak a profilon.
+
+## 0.7.47 – Szélesebb aloldalak Spookye témán
+
+- A Könyvjelzők, a Napló, az Üzenetek, a Wiki, a Barátok és a Hit and Run Spookye témán is a széles elrendezéshez igazodik.
+- A Hit and Run megőrzi a téma fejlécét és sorstílusát. A fejléc és az adatsorok szélei igazodnak, a teljes torrentnevek külön adatlaplekérés nélkül jelennek meg.
+- A feltöltött torrentek listájában a letöltések, a seedelők és a letöltők számai a megfelelő oszlopba kerülnek.
+
+## 0.7.44 – Hit and Run fejlécszélek
+
+- A fejléc két széle az adatsorok keretéhez igazodik.
+
+## 0.7.43 – A Hit and Run fejléc igazítása
+
+- A natív fejléc és az adatsorok azonos oszlopszélességet használnak, a plusz helyet a névoszlop kapja.
+
+## 0.7.42 – Natív Hit and Run sorok
+
+- A széles H&R lista az nCore eredeti sorstílusát használja. A teljes torrentnév a natív hivatkozásból jelenik meg, további adatlapkérés nélkül.
+
+## 0.7.41 – Hit and Run megjelenés
+
+- A Hit and Run széles táblázata ismét a téma váltakozó sorháttérszíneit használja, a fejléc háttere kitölti az oszlopokat.
+
+## 0.7.40 – Teljes nevek a Hit and Run listában
+
+- A Hit and Run táblázat fejlécének háttere egybefüggő, a sorokból eltűntek a függőleges elválasztók.
+- Ha a lista csak rövidített nevet ad meg, a Makeup az adott torrent adatlapjáról tölti be a teljes nevet, és a munkamenetben megjegyzi.
+
+## 0.7.39 – Hit and Run fejléc és torrentnevek
+
+- A Hit and Run fejléc háttere kitölti az oszlopokat, a torrentnevek balra igazodnak. A teljes név megjelenik, ha elérhető az oldal metaadataiban.
+
+## 0.7.38 – Stabil Hit and Run sorok
+
+- A Hit and Run sorai egérmozgás közben is megtartják a szélességüket. Az oszlopfejlécek az értékek fölé igazodnak, a hosszú torrentnevek törhetők.
+
+## 0.7.37 – Hit and Run
+
+- A Default témacsaládban a Hit and Run táblázata igazodik a széles kerethez. A fejléc és az adatsorok közös oszlopkiosztást használnak.
+
+## 0.7.36 – Szélesebb aloldalak
+
+- A Makeup a Könyvjelzők, az Üzenetek és a Napló oldalán is betöltődik.
+- Default témán az aloldalak szélesebb kerethez igazodnak. A Könyvjelzők és a Hit and Run listájában több hely jut a torrentneveknek, a profilon pedig igazodnak az aktív és a feltöltött torrentek oszlopai.
+
+## 0.7.33 – Témához igazított tiltólista
+
+- A „Tartalom elrejtése” lenyíló panelje a kiadásszűrő opcióival közös, témához igazított színpalettát használ.
+
+## 0.7.32 – Megköszönték lista
+
+- Köszönés után a meglévő „Megköszönték” lista frissül. A nevek ismét egyetlen lenyílóból érhetők el.
+
+## 0.7.31 – Tiltólista és támogatási kártya
+
+- Default témában a lenyitott tiltólista a kiadásszűrő legördülőjéhez igazított szürke hátteret és keretet kapott.
+- A Ko-fi kártya alcíme „Mobilnézet támogatása”. A Changelog és GitHub ikon közelebb került egymáshoz.
+
+## 0.7.26 – Kompaktabb Makeup menü
+
+- Egérrel kompaktabb lett a három nézetgomb, érintőkijelzőn megmaradtak a nagyobb célfelületek.
+- Nézetváltás után a Makeup menü nyitva jelenik meg, a fókusz a kiválasztott nézetre kerül.
+- Az előnézetek egységes, sötétebb hátteret kaptak. A listás minták méretjelölése közelebb került a táblázathoz.
+
+## 0.7.21 – Projektlábléc és listás előnézetek
+
+- A Makeup menü láblécében a projektnév mellett látszik a telepített verzió. A változásnapló és a GitHub külön ikonról érhető el.
+- A témához illeszkedő „Meghívsz egy kávéra?” kártya az oldalon belüli Ko-fi ablakot nyitja meg.
+- A Széles lista és az Eredeti nézet előnézete ugyanazokat a mintaneveket mutatja. Az Eredeti nézet középre igazított, keskenyebb táblázatában a nevek rövidülnek. A Széles listában két név egy sorban kifér, a leghosszabb a következő sorban folytatódik.
+- A névoszlop alatti jelölés mutatja a szélességkülönbséget. A háttér és a kiemelések az aktív témához igazodnak.
+
+## 0.7.12–0.7.15 – Menü és előnézetek
+
+- A menü újratöltés után is nyitva jelenik meg, ha egy beállítást módosítasz. A fókusz visszakerül az átállított kapcsolóra.
+- Egyértelműbbek lettek a kiadásszűrők és a tiltólista kapcsolói. A reklámelrejtés a beállítások végére került.
+- A listás előnézetek a Név, Feltöltve, Méret sorrendet követik. A mintanevek megmutatják az Eredeti nézet rövidítését és a Széles lista sortörését is.
+- A Ko-fi űrlap az oldalon belüli ablakban nyílik meg, a Ko-fi oldal pedig külön lapon is elérhető innen.
+
+## 0.7.0–0.7.1 – Új Makeup menü
+
+- A Borítós, a Széles lista és az Eredeti nézet saját előnézetet kapott. Az előnézet egérrel és billentyűzettel is megjeleníthető.
+- Egy csoport alapból legfeljebb öt kiadást mutat. A kiadásszűrők az összecsukott kiadások között is keresnek.
+- A feltételezett teljes lemezről szóló jelzés aktív kiadásszűréskor látható.
+- Brutecore témában a hosszú nevek jobban kihasználják a névoszlopot, és a hover-jelölés helyben marad. Az „Új” ikon a kérdőjel vagy a pipa előtt jelenik meg.
+- Ko-fi támogatás a Makeup menüből és a GitHub projektoldalról.
+
+## 0.6.171-ig – Főbb korábbi változások
+
+- IMDb-alapú borítós csoportosítás, önálló Széles lista és visszaváltható Eredeti nézet.
+- Kombinálható kiadásszűrők, többek között évad, epizód, felbontás, forrás, kiadástípus, dinamika és release szerint.
+- Kereshető tiltólista mentett IMDb-azonosítókkal és kulcsszavakkal. A borító nélküli találatok és az ismert reklámok külön kapcsolóval rejthetők el.
+- Spookye és xMaS tématámogatás, témafüggő fejléc- és láblécjavítások, valamint egységesebb feltöltési űrlap.
