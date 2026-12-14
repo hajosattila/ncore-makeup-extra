@@ -12,6 +12,6 @@ Ha szívesen támogatnád a fejlesztést, [meghívhatsz egy kávéra a Ko-fi-on]
 
 ## Tesztelés
 
-A prototípus a userscriptben fut. A mobilkártyák a torrentlista meglévő IMDb-csoportjait és release-adatait használják. A csoport adatlapja az aktuálisan megjeleníthető kiadásokat mutatja. Háttérképet, cselekményleírást és szereplőlistát nem kér le.
+A prototípus a userscriptben fut. A mobilkártyák a torrentlista meglévő IMDb-csoportjait és release-adatait használják. A csoport adatlapja az aktuálisan megjeleníthető kiadásokat mutatja. Az Ismertető megnyitásakor az nCore adatlapjáról tölti be az ott elérhető leírást és filmadatokat. A széles fejléc a meglévő posztert használja.
 
 A bejelentkezett nCore felületen érdemes külön ellenőrizni a keresés beküldését, a kategória- és címkeszűrést, a lapozást, a további kiadások lekérését és a könyvjelző mentését. Androidon és iOS-en ellenőrizendő a virtuális billentyűzet, a tájolásváltás és a készülék vissza gombja. A böngészőbővítménybe a mobilfelület még nincs bekötve.

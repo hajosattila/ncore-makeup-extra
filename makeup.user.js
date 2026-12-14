@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (mobil teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.8.1
+// @version      0.8.2
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -3225,6 +3225,9 @@
       grid-template-columns: minmax(0, 1fr);
       align-content: start;
       height: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
       margin: 0;
     }
     .makeup-mobile :is(.makeup-mobile-poster, .makeup-mobile-cover) {
@@ -3243,6 +3246,63 @@
       object-fit: cover;
     }
     .makeup-mobile .makeup-mobile-card small { display: block; margin-top: 4px; color: var(--mobile-muted); }
+    .makeup-mobile[data-makeup-mobile-mode="grid"] .makeup-mobile-card {
+      grid-template-rows: auto minmax(36px, auto);
+    }
+    .makeup-mobile[data-makeup-mobile-mode="grid"] .makeup-mobile-card small:not(.makeup-mobile-count) { display: none; }
+    .makeup-mobile .makeup-mobile-count { color: var(--mobile-accent); }
+    .makeup-mobile:has(#pager_bottom) #pager_top { display: none; }
+    .makeup-mobile .makeup-mobile-sort:not([open]) summary { min-height: 36px; }
+    .makeup-mobile .makeup-mobile-detail {
+      display: none;
+      flex-direction: column;
+    }
+    .makeup-mobile .makeup-mobile-detail[open] { display: flex; }
+    .makeup-mobile .makeup-mobile-detail > * { flex: none; }
+    .makeup-mobile .makeup-mobile-detail .makeup-mobile-film-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .makeup-mobile .makeup-mobile-rating { color: var(--mobile-accent); font-weight: 700; }
+    .makeup-mobile .makeup-mobile-film-links :is(button, a) {
+      min-height: 44px;
+      border-radius: 999px;
+      border: 1px solid color-mix(in srgb, var(--mobile-line) 55%, transparent);
+      background: transparent;
+      padding-inline: 10px;
+      font: inherit;
+      color: var(--mobile-text);
+    }
+    .makeup-mobile .makeup-mobile-overview {
+      background: var(--mobile-panel);
+      padding: 10px;
+      border-radius: 8px;
+      margin: 0 0 12px;
+      line-height: 1.5;
+    }
+    .makeup-mobile .makeup-mobile-overview[hidden] { display: none; }
+    .makeup-mobile .makeup-mobile-overview dl { margin: 0; }
+    .makeup-mobile .makeup-mobile-overview dt { color: var(--mobile-accent); }
+    .makeup-mobile .makeup-mobile-overview dd { margin: 0 0 6px; }
+    .makeup-mobile .makeup-mobile-detail-nav {
+      position: sticky;
+      bottom: 0;
+      margin-top: auto;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      background: var(--mobile-bg);
+      border-top: 1px solid color-mix(in srgb, var(--mobile-line) 40%, transparent);
+    }
+    .makeup-mobile .makeup-mobile-detail-nav a { display: grid; place-items: center; min-height: 48px; }
+    .makeup-mobile .makeup-mobile-release-title { display: block; font-size: 13px; font-weight: 600; }
+    .makeup-mobile .makeup-mobile-release .makeup-mobile-release-name {
+      font-weight: normal;
+      font-size: 11px;
+      color: var(--mobile-muted);
+    }
     .makeup-mobile .makeup-mobile-card strong {
       display: -webkit-box;
       -webkit-box-orient: vertical;
@@ -3996,7 +4056,7 @@
     updateLayout();
   }
 
-  function addMobileCard(group, title, catalogId, metadataText, content, entries) {
+  function addMobileCard(group, title, catalogId, metadataText, rating, sourceId, content, entries) {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'makeup-mobile-card';
@@ -4013,6 +4073,7 @@
     const name = document.createElement('strong');
     name.textContent = title;
     const count = document.createElement('small');
+    count.className = 'makeup-mobile-count';
     const text = document.createElement('span');
     text.append(name);
     if (metadataText) {
@@ -4065,14 +4126,40 @@
         info.textContent = metadataText;
         metadata.append(info);
       }
+      if (rating) {
+        const score = document.createElement('p');
+        score.className = 'makeup-mobile-rating';
+        score.textContent = '★ ' + rating + ' IMDb';
+        metadata.append(score);
+      }
+      const filmLinks = document.createElement('div');
+      filmLinks.className = 'makeup-mobile-film-links';
+      const overview = document.createElement('section');
+      overview.className = 'makeup-mobile-overview';
+      overview.id = 'makeup-mobile-overview';
+      overview.hidden = true;
+      if (sourceId) {
+        const disclosure = document.createElement('button');
+        disclosure.type = 'button';
+        disclosure.textContent = 'Ismertető';
+        disclosure.setAttribute('aria-controls', overview.id);
+        disclosure.setAttribute('aria-expanded', 'false');
+        disclosure.addEventListener('click', () => {
+          overview.hidden = !overview.hidden;
+          disclosure.setAttribute('aria-expanded', String(!overview.hidden));
+          if (!overview.hidden && !overview.childElementCount) showMobileOverview(overview, sourceId);
+        });
+        filmLinks.append(disclosure);
+      }
       if (/^tt\d{7,}$/.test(catalogId)) {
         const imdb = document.createElement('a');
         imdb.href = 'https://www.imdb.com/title/' + catalogId + '/';
         imdb.target = '_blank';
         imdb.rel = 'noopener noreferrer';
         imdb.textContent = 'IMDb';
-        metadata.append(imdb);
+        filmLinks.append(imdb);
       }
+      metadata.append(filmLinks);
       media.append(metadata);
       header.append(media);
       const releases = document.createElement('section');
@@ -4092,7 +4179,20 @@
       tools.append(toolsLabel, content);
       releaseBar.append(releaseHeading, releaseCount);
       if (content.querySelector('.makeup-group-info, .makeup-release-filters')) releaseBar.append(tools);
-      dialog.append(topbar, header, releaseBar, releases);
+      const navigation = document.createElement('nav');
+      navigation.className = 'makeup-mobile-detail-nav';
+      navigation.setAttribute('aria-label', 'Mobil navigáció');
+      for (const [label, href] of [['Főoldal', '/'], ['Böngésző', '/torrents.php'], ['Könyvjelzők', '/bookmarks.php']]) {
+        const link = document.createElement('a');
+        link.textContent = label;
+        link.href = href;
+        if (label === 'Böngésző') link.addEventListener('click', event => {
+          event.preventDefault();
+          dialog.close();
+        });
+        navigation.append(link);
+      }
+      dialog.append(topbar, header, overview, releaseBar, releases, navigation);
       const previousHistory = history.state;
       const mobileState = { ...previousHistory, makeupMobileDetails: true };
       history.pushState(mobileState, '');
@@ -4116,6 +4216,67 @@
       document.body.append(dialog);
       updateMobileReleases(group);
       dialog.showModal();
+    });
+  }
+
+  const mobileOverviewRequests = new Map();
+
+  function showMobileOverview(panel, id) {
+    panel.textContent = 'Betöltés…';
+    if (!mobileOverviewRequests.has(id)) {
+      const request = fetch('/torrents.php?action=details&id=' + id, { mode: 'same-origin' })
+        .then(response => {
+          if (!response.ok) throw new Error('Overview request failed');
+          return response.text();
+        }).then(html => {
+          const template = document.createElement('template');
+          template.innerHTML = html;
+          const root = template.content;
+          const fields = [...root.querySelectorAll('.inforbar_txt tr')].map(row =>
+            [...row.cells].map(cell => cell.textContent.trim())
+          ).filter(([key, value]) => value && /^(eredeti cím|megjelenés éve|játékidő|hossz|műfaj|rendező|szereplők):?$/i.test(key));
+          const originalTitle = root.querySelector('.inforbar_txt .infobar_title')?.textContent.trim().match(/\(([^()]+)\)\s*$/)?.[1];
+          if (originalTitle && !fields.some(([key]) => /^eredeti cím/i.test(key))) {
+            fields.unshift(['Eredeti cím', originalTitle]);
+          }
+          const heading = [...root.querySelectorAll('.torrent_leiras span')].find(el =>
+            !el.children.length && /^leírás\s*:/i.test(el.textContent.trim()));
+          const description = [];
+          for (let node = heading?.parentElement?.nextSibling; node; node = node.nextSibling) {
+            if (node.nodeType === Node.ELEMENT_NODE && !node.matches('br, span, b, i, em, strong')) break;
+            const text = node.textContent.trim();
+            if (text) description.push(text);
+          }
+          return { fields, description: description.join(' ').slice(0, 1800) };
+        }).catch(() => {
+          mobileOverviewRequests.delete(id);
+          return null;
+        });
+      mobileOverviewRequests.set(id, request);
+    }
+    mobileOverviewRequests.get(id).then(data => {
+      if (!panel.isConnected) return;
+      panel.replaceChildren();
+      if (!data || (!data.fields.length && !data.description)) {
+        panel.textContent = 'Az ismertető jelenleg nem érhető el.';
+        return;
+      }
+      if (data.description) {
+        const summary = document.createElement('p');
+        summary.textContent = data.description;
+        panel.append(summary);
+      }
+      if (data.fields.length) {
+        const list = document.createElement('dl');
+        for (const [name, value] of data.fields) {
+          const term = document.createElement('dt');
+          const definition = document.createElement('dd');
+          term.textContent = name;
+          definition.textContent = value;
+          list.append(term, definition);
+        }
+        panel.append(list);
+      }
     });
   }
 
@@ -4148,9 +4309,16 @@
         const link = document.createElement('a');
         link.className = 'makeup-mobile-release';
         link.href = '/torrents.php?action=details&id=' + entry.id;
-        link.textContent = entry.title;
-        const { resolution, hdr, team, season, episode } = entry.tags;
-        const stats = [...resolution, ...hdr.filter(value => value !== 'SDR'), ...team,
+        const { resolution, hdr, team, season, episode, source } = entry.tags;
+        const codec = entry.title.match(/\b(?:x26[45]|h[. ]?26[45]|hevc|avc|av1)\b/i)?.[0].toUpperCase();
+        const audio = entry.title.match(/\b(?:atmos|truehd|dts[. -]?hd|ddp[. ]?5[. ]?1)\b/i)?.[0].toUpperCase();
+        const headline = [resolution[0], type === 'Egyéb' ? source[0] : type, codec,
+          hdr.find(value => value !== 'SDR'), audio].filter(Boolean).join(' · ');
+        const title = document.createElement('span');
+        title.className = 'makeup-mobile-release-title';
+        title.textContent = headline || entry.title;
+        link.append(title);
+        const stats = [...team,
           season[0] && season[0] + '. évad',
           episode.length && episode.join(', '),
           entry.size, entry.seeders && '↑ ' + entry.seeders, entry.leechers && '↓ ' + entry.leechers,
@@ -4159,6 +4327,12 @@
           const label = document.createElement('small');
           label.textContent = stats;
           link.append(label);
+        }
+        if (headline) {
+          const name = document.createElement('small');
+          name.className = 'makeup-mobile-release-name';
+          name.textContent = entry.title;
+          link.append(name);
         }
         const item = document.createElement('div');
         item.className = 'makeup-mobile-release-item';
@@ -4225,8 +4399,8 @@
       const rating = $rank.find('.infolink').text().match(/imdb:\s*(\d+(?:[.,]\d+)?)/i)?.[1];
       const year = releaseYear(first.title);
       const kind = /ser/i.test(category) ? 'Sorozat' : 'Film';
-      const metadata = [kind, year, rating && 'IMDb ' + rating].filter(Boolean).join(' · ');
-      addMobileCard(group, title, first.imdbId, metadata, $content[0], $entries[0]);
+      const metadata = [kind, year].filter(Boolean).join(' · ');
+      addMobileCard(group, title, first.imdbId, metadata, rating, first.id, $content[0], $entries[0]);
     }
     if (!first.imdbId || wideList) return;
 
