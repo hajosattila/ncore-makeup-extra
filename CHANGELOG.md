@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.63 – Tiltólista a Böngésző sávban
+
+- A Tiltólista gombja a Böngésző fejléc jobb oldalára került. IMDb-azonosító nélkül az elrejtés a teljes release-nevet használja kézi szabályként.
+
 ## 0.7.62 – Elrejtés ikon a Széles listában
 
 - A Tartalom elrejtése művelet a Feltöltő cellában jelenik meg, a torrent sorának magassága változatlan.
