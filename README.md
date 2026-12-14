@@ -1,4 +1,7 @@
-> [!IMPORTANT]
-> A `theme/brutecore` tesztágon jelenleg ezeket a témákat próbálhatod ki: **Brutecore**. Próba előtt kapcsold ki a kiadott scriptet és az esetleg aktív másik tesztverziót.
->
-> [Tesztverzió telepítése](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/brutecore/makeup.user.js)
+# nCore Makeup Extra – BruteCore
+
+A BruteCore téma fejlesztői tesztverziója (`theme/brutecore`). Kísérleti módosításokat tartalmazhat.
+
+[![Tesztverzió telepítése](https://img.shields.io/badge/Tesztverzi%C3%B3%20telep%C3%ADt%C3%A9se-34713c?style=for-the-badge)](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/brutecore/makeup.user.js)
+
+[Stabil verzió és dokumentáció](https://github.com/hajosattila/ncore-makeup-extra/tree/main)
