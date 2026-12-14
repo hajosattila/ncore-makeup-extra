@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (mobil teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.8.7
+// @version      0.8.8
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -3610,6 +3610,95 @@
     .makeup-mobile :is(#pager_top, #pager_bottom) a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 5px; }
     .makeup-mobile .makeup-mobile-no-releases { color: var(--mobile-muted); padding: 12px; }
     .makeup-mobile .makeup-mobile-overview p { white-space: pre-line; overflow-wrap: anywhere; }
+    /* App shell and semantic component surfaces. */
+    .makeup-mobile-bottom, .makeup-mobile-filter-header, .makeup-mobile-trigger-icon, .makeup-mobile-filter-backdrop { display: none; }
+    .makeup-mobile {
+      --mobile-surface: color-mix(in srgb, var(--mobile-panel) 92%, var(--mobile-bg));
+      --mobile-border: color-mix(in srgb, var(--mobile-line) 32%, transparent);
+    }
+    .makeup-mobile :is(#container, #container_in, #main, #main_all, #main_tartalom) { overflow: visible; }
+    .makeup-mobile #main_tartalom { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .makeup-mobile .makeup-mobile-toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 44px 44px;
+      gap: 7px;
+      z-index: 40;
+      border-bottom: 0;
+      padding-bottom: 8px;
+    }
+    .makeup-mobile .makeup-mobile-brand { grid-column: 1; display: flex; align-items: center; gap: 7px; min-width: 0; font-size: 13px; line-height: 1.2; text-decoration: none; }
+    .makeup-mobile .makeup-mobile-brand-mark { display: grid; place-items: center; width: 35px; height: 35px; flex: none; border-radius: 9px; background: var(--mobile-panel); color: var(--mobile-accent); font-weight: 800; }
+    .makeup-mobile .makeup-mobile-toolbar > .makeup-mobile-action { grid-column: 2; grid-row: 1; }
+    .makeup-mobile .makeup-mobile-toolbar > .makeup-options { grid-column: 3; grid-row: 1; width: 44px; margin: 0; }
+    .makeup-mobile :is(.makeup-mobile-action, .makeup-mobile-toolbar > .makeup-options > .makeup-toggle) {
+      box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-width: 44px; min-height: 44px; padding: 8px; margin: 0; font: inherit; color: var(--mobile-text);
+      background: var(--mobile-surface); border: 1px solid var(--mobile-border); border-radius: 10px;
+      cursor: pointer; box-shadow: none; text-shadow: none;
+    }
+    .makeup-mobile :is(.makeup-mobile-action, .makeup-mobile-bottom, .makeup-mobile-detail-nav, .makeup-mobile-bucket summary, .makeup-mobile-release-tools summary) svg,
+    .makeup-mobile .makeup-mobile-trigger-icon { width: 20px; height: 20px; flex: none; }
+    .makeup-mobile .makeup-mobile-trigger-icon { display: block; }
+    .makeup-mobile .makeup-mobile-trigger-label { display: none; }
+    .makeup-mobile .makeup-mobile-search { grid-column: 1 / -1; grid-template-columns: minmax(0,1fr) 44px 44px; order: 0; gap: 6px; }
+    .makeup-mobile .makeup-mobile-search input { font-size: 16px; border: 1px solid var(--mobile-border); border-radius: 10px; padding-inline: 10px; }
+    .makeup-mobile .makeup-mobile-mode { grid-column: 1 / -1; grid-template-columns: repeat(2,minmax(0,1fr)) 44px; gap: 6px; }
+    .makeup-mobile .makeup-mobile-mode > button { display: inline-flex; justify-content: center; align-items: center; gap: 4px; min-width: 0; width: 100%; padding: 5px; font-size: 12px; border-radius: 9px; }
+    .makeup-mobile .makeup-mobile-bottom:not([hidden]) { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); position: fixed; z-index: 45; inset: auto 0 0; background: var(--mobile-bg); border-top: 1px solid var(--mobile-border); padding: 4px 5px max(4px,env(safe-area-inset-bottom)); }
+    .makeup-mobile .makeup-mobile-bottom > :is(a,button), .makeup-mobile .makeup-mobile-detail-nav > a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 0; min-height: 48px; gap: 4px; border: 0; background: transparent; color: var(--mobile-muted); font: inherit; font-size: 11px; text-decoration: none; }
+    .makeup-mobile .makeup-mobile-bottom > [aria-current] { color: var(--mobile-accent); font-weight: 700; }
+    .makeup-mobile .makeup-mobile-sheet { box-sizing: border-box; position: fixed; inset: auto 0 0; margin: 0 auto; width: min(100%,560px); max-width: 100%; max-height: 82dvh; overflow: auto; padding: 14px; background: var(--mobile-bg); color: var(--mobile-text); border: 1px solid var(--mobile-border); border-radius: 18px 18px 0 0; }
+    .makeup-mobile .makeup-mobile-sheet:not([open]) { display: none; }
+    .makeup-mobile .makeup-mobile-sheet::backdrop { background: rgb(0 0 0 / .55); }
+    .makeup-mobile .makeup-mobile-sheet header, .makeup-mobile .makeup-mobile-filter-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .makeup-mobile :is(.makeup-mobile-sheet,.makeup-mobile-filter-header) h2 { margin: 0; font-size: 18px; }
+    .makeup-mobile .makeup-mobile-sheet .makeup-mobile-links { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; padding: 0; }
+    .makeup-mobile .makeup-mobile-sheet .makeup-mobile-links a { display: flex; align-items: center; min-height: 44px; padding: 8px; border: 1px solid var(--mobile-border); border-radius: 9px; background: var(--mobile-surface); color: var(--mobile-text); text-decoration: none; overflow-wrap: anywhere; }
+    .makeup-mobile:has(.makeup-mobile-search):not(.makeup-mobile-filters-open) #torrents1 { display: none !important; }
+    .makeup-mobile.makeup-mobile-filters-open #torrents1 { position: fixed; inset: auto 0 0; width: 100% !important; max-height: 82dvh; box-sizing: border-box; z-index: 61; background: var(--mobile-panel); border-radius: 16px 16px 0 0; overflow-y: auto; padding: 12px; }
+    .makeup-mobile .makeup-mobile-filter-header { display: none; }
+    .makeup-mobile.makeup-mobile-filters-open .makeup-mobile-filter-header { display: flex; }
+    .makeup-mobile.makeup-mobile-filters-open .makeup-mobile-filter-backdrop:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 60; background: rgb(0 0 0 / .6); border: 0; width: 100%; height: 100%; }
+    .makeup-mobile.makeup-mobile-filters-open #torrents1 :is(input:not([type="checkbox"],[type="radio"],[type="image"]),select) { background: var(--mobile-bg); color: var(--mobile-text); border: 1px solid var(--mobile-border); border-radius: 6px; }
+    .makeup-mobile #torrents1 .fobox_fej { display: none; }
+    .makeup-mobile .makeup-browser :is(.lista_fej,.lista_fej_t,.lista_fej_b,.lista_lab) { display: none; }
+    .makeup-mobile .makeup-browser { border: 0; background: none; }
+    .makeup-mobile[data-makeup-mobile-mode="grid"] .makeup-mobile-card { border: 1px solid var(--mobile-border); border-radius: 10px; padding: 4px; gap: 4px; }
+    .makeup-mobile[data-makeup-mobile-mode="grid"] .makeup-mobile-card strong { min-height: 0; font-size: 12px; line-height: 1.3; }
+    .makeup-mobile .makeup-mobile-card small { font-size: 11px; line-height: 1.3; margin: 0; }
+    .makeup-mobile .makeup-mobile-card .makeup-mobile-score, .makeup-mobile .makeup-mobile-detail .makeup-mobile-score { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--mobile-text); font-weight: 600; }
+    .makeup-mobile .makeup-mobile-imdb { display: inline-block; font: 800 10px/1.2 Arial,sans-serif; padding: 2px 4px; border-radius: 3px; background: #f5c518; color: #141414; }
+    .makeup-mobile[data-makeup-mobile-rating="off"] .makeup-mobile-card .makeup-mobile-score { display: none; }
+    .makeup-mobile .makeup-mobile-detail { gap: 10px; padding: 10px 12px max(12px,env(safe-area-inset-bottom)); }
+    .makeup-mobile .makeup-mobile-detail-bar { margin: 0; padding-bottom: 6px; gap: 10px; }
+    .makeup-mobile .makeup-mobile-detail header { margin: 0; }
+    .makeup-mobile .makeup-mobile-media { border: 1px solid var(--mobile-border); border-radius: 12px; gap: 10px; padding: 10px; }
+    .makeup-mobile .makeup-mobile-film-links :is(button,a) { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; padding: 6px 9px; border: 1px solid var(--mobile-border); border-radius: 8px; background: var(--mobile-bg); text-decoration: none; }
+    .makeup-mobile .makeup-mobile-film-links svg { width: 17px; height: 17px; }
+    .makeup-mobile .makeup-mobile-release-bar { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 7px; }
+    .makeup-mobile .makeup-mobile-release-bar > strong { grid-column: 1 / -1; font-size: 12px; }
+    .makeup-mobile .makeup-mobile-release-tools { grid-column: 1 / -1; padding: 8px; background: var(--mobile-surface); border: 1px solid var(--mobile-border); border-radius: 10px; }
+    .makeup-mobile .makeup-mobile-release-tools summary { display: flex; align-items: center; gap: 7px; min-height: 36px; cursor: pointer; }
+    .makeup-mobile .makeup-mobile-release-tools > div { background: none; }
+    .makeup-mobile .makeup-mobile-bucket { border: 1px solid var(--mobile-border); border-radius: 12px; padding: 0 8px; background: var(--mobile-surface); }
+    .makeup-mobile .makeup-mobile-bucket summary { display: flex; align-items: center; gap: 8px; padding: 10px 3px; list-style: none; cursor: pointer; color: var(--mobile-text); }
+    .makeup-mobile .makeup-mobile-bucket summary::-webkit-details-marker { display: none; }
+    .makeup-mobile .makeup-mobile-bucket summary strong { flex: 1; }
+    .makeup-mobile .makeup-mobile-bucket[open] summary svg { transform: rotate(90deg); }
+    .makeup-mobile .makeup-mobile-bucket-count { color: var(--mobile-accent); background: var(--mobile-bg); border-radius: 6px; padding: 3px 8px; }
+    .makeup-mobile .makeup-mobile-release-item { background: var(--mobile-bg); border: 1px solid var(--mobile-border); border-radius: 8px; padding: 5px 8px; margin-bottom: 7px; }
+    .makeup-mobile .makeup-mobile-release { border: 0; padding: 7px 0; text-decoration: none; }
+    .makeup-mobile .makeup-mobile-release-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 5px 0; }
+    .makeup-mobile .makeup-mobile-release-tags > span { border: 1px solid var(--mobile-border); color: var(--mobile-accent); border-radius: 4px; padding: 2px 5px; font-size: 10px; }
+    .makeup-mobile .makeup-mobile-bookmark { min-width: 44px; border: 1px solid var(--mobile-border); border-radius: 8px; }
+    .makeup-mobile .makeup-mobile-detail-nav { flex-shrink: 0; }
+    .makeup-mobile .makeup-mobile-detail .makeup-release-filter-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+    .makeup-mobile .makeup-mobile-detail .makeup-series-filter-fields { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+    .makeup-mobile .makeup-mobile-detail .makeup-series-filter-fields[hidden] { display: none; }
+    .makeup-mobile .makeup-mobile-detail .makeup-release-filter-fields select { width: 100%; min-width: 0; min-height: 40px; }
+    .makeup-mobile .makeup-mobile-detail .makeup-group-actions { justify-content: flex-start; }
+    .makeup-mobile .makeup-mobile-detail .makeup-release-bar > button { grid-column: 2; grid-row: 1; font-size: 11px; }
+    .makeup-mobile .makeup-mobile-detail .makeup-release-bar > h3 { grid-column: 1; grid-row: 1; margin: 0; }
     .makeup-mobile .makeup-mobile-release-tools .makeup-blocklist-panel { max-width: calc(100vw - 48px); }
     @media (prefers-reduced-motion: reduce) {
       .makeup-mobile :is(.makeup-mobile-toolbar, .makeup-mobile-card, .makeup-mobile-detail) { animation: none !important; transition: none !important; }
@@ -4177,18 +4266,78 @@
     $empty.prop('hidden', showGroup);
   }
 
+  function mobileIcon(name) {
+    const paths = {
+      menu: 'M4 6h16M4 12h16M4 18h16',
+      search: 'M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
+      filter: 'M4 7h16M7 12h10M10 17h4M8 5v4M16 10v4M12 15v4',
+      sort: 'M5 5h14M5 10h10M5 15h6M19 11v9m-3-3 3 3 3-3',
+      home: 'm3 10 9-7 9 7v10h-6v-6H9v6H3z',
+      grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+      bookmark: 'M6 4h12v17l-6-4-6 4z',
+      close: 'm6 6 12 12M18 6 6 18',
+      back: 'm12 5-7 7 7 7M5 12h15',
+      settings: 'M4 7h16M4 17h16M8 4v6M16 14v6',
+      info: 'M12 11v6M12 7h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+      chevron: 'm9 5 7 7-7 7',
+    };
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    for (const [key, value] of Object.entries({viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.7','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'})) svg.setAttribute(key, value);
+    const path = document.createElementNS(svg.namespaceURI, 'path');
+    path.setAttribute('d', paths[name] || paths.info);
+    svg.append(path);
+    return svg;
+  }
+  function mobileButton(label, icon, showLabel = false) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'makeup-mobile-action';
+    button.setAttribute('aria-label', label);
+    button.title = label;
+    button.append(mobileIcon(icon));
+    if (showLabel) button.append(document.createTextNode(label));
+    return button;
+  }
+  function mobileSheet(label) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'makeup-mobile-sheet';
+    dialog.setAttribute('aria-label', label);
+    const header = document.createElement('header');
+    const title = document.createElement('h2');
+    title.textContent = label;
+    const close = mobileButton('Bezárás', 'close');
+    close.addEventListener('click', () => dialog.close());
+    header.append(title, close);
+    dialog.append(header);
+    document.body.append(dialog);
+    return dialog;
+  }
+  function mobileRating(rating) {
+    const score = document.createElement('span');
+    score.className = 'makeup-mobile-score';
+    const logo = document.createElement('span');
+    logo.className = 'makeup-mobile-imdb';
+    logo.textContent = 'IMDb';
+    score.append(logo, document.createTextNode(rating));
+    return score;
+  }
+
   function setupMobileBrowser() {
     const toolbar = document.createElement('nav');
     toolbar.className = 'makeup-mobile-toolbar';
     toolbar.setAttribute('aria-label', 'Torrentböngésző');
     const browse = document.createElement('a');
     browse.href = '/torrents.php';
-    browse.textContent = 'nCore Makeup Extra';
+    const logo = document.createElement('span');
+    logo.className = 'makeup-mobile-brand-mark';
+    logo.textContent = 'nM+';
+    const brand = document.createElement('span');
+    brand.textContent = 'nCore Makeup Extra';
+    browse.className = 'makeup-mobile-brand';
+    browse.append(logo, brand);
     toolbar.append(browse);
-    const navigation = document.createElement('details');
-    navigation.className = 'makeup-mobile-nav';
-    const navigationLabel = document.createElement('summary');
-    navigationLabel.textContent = 'Menü';
+    const navigation = mobileSheet('Navigáció');
+    navigation.classList.add('makeup-mobile-nav');
     const navigationLinks = document.createElement('div');
     navigationLinks.className = 'makeup-mobile-links';
     const nativeLinks = new Map();
@@ -4205,8 +4354,24 @@
       link.href = href;
       navigationLinks.append(link);
     }
-    navigation.append(navigationLabel, navigationLinks);
-    toolbar.append(navigation);
+    navigation.append(navigationLinks);
+    const navToggle = mobileButton('Menü', 'menu');
+    navToggle.addEventListener('click', () => { if (!navigation.open) navigation.showModal(); });
+    toolbar.append(navToggle);
+    const bottomNav = document.createElement('nav');
+    bottomNav.className = 'makeup-mobile-bottom';
+    bottomNav.setAttribute('aria-label', 'Gyors navigáció');
+    for (const [label, symbol, href] of [['Főoldal', 'home', '/'], ['Böngészés', 'grid', '/torrents.php'], ['Könyvjelzők', 'bookmark', '/bookmarks.php']]) {
+      const link = document.createElement('a');
+      link.href = href;
+      link.append(mobileIcon(symbol), document.createTextNode(label));
+      if (symbol === 'grid') link.setAttribute('aria-current', 'page');
+      bottomNav.append(link);
+    }
+    const bottomMenu = mobileButton('Menü', 'menu', true);
+    bottomMenu.addEventListener('click', () => navToggle.click());
+    bottomNav.append(bottomMenu);
+    document.body.append(bottomNav);
     const search = document.getElementById('panel_stuff');
     const searchPanel = document.getElementById('kategoriak');
     const nativeQuery = searchPanel?.querySelector('#mire');
@@ -4217,31 +4382,49 @@
       quickSearch.setAttribute('role', 'search');
       const query = document.createElement('input');
       query.type = 'search';
-      query.placeholder = 'Keresés a torrentek között';
+      query.placeholder = 'Film, sorozat keresése…';
       query.setAttribute('aria-label', query.placeholder);
       query.value = nativeQuery.value;
       query.addEventListener('input', () => { nativeQuery.value = query.value; });
       nativeQuery.addEventListener('input', () => { query.value = nativeQuery.value; });
-      const submit = document.createElement('button');
+      const submit = mobileButton('Keresés', 'search');
       submit.type = 'submit';
-      submit.textContent = 'Keresés';
       quickSearch.addEventListener('submit', event => {
         event.preventDefault();
         nativeQuery.value = query.value;
         nativeSubmit.click();
       });
-      const filters = document.createElement('button');
-      filters.type = 'button';
-      filters.textContent = 'Szűrők';
+      const filters = mobileButton('Szűrők', 'filter');
       filters.setAttribute('aria-controls', 'kategoriak');
       filters.setAttribute('aria-expanded', 'false');
-      filters.addEventListener('click', () => {
-        const open = filters.getAttribute('aria-expanded') === 'false';
-        const nativeOpen = searchPanel.style.display !== 'none' && search.classList.contains('panel_open');
-        if (open !== nativeOpen) search.click();
+      const nativeSearchBox = document.getElementById('torrents1');
+      const backdrop = document.createElement('button');
+      backdrop.type = 'button';
+      backdrop.className = 'makeup-mobile-filter-backdrop';
+      backdrop.setAttribute('aria-label', 'Szűrők bezárása');
+      backdrop.hidden = true;
+      document.body.append(backdrop);
+      const filterHeader = document.createElement('div');
+      filterHeader.className = 'makeup-mobile-filter-header';
+      const filterTitle = document.createElement('h2');
+      filterTitle.textContent = 'Keresés és szűrők';
+      const filterClose = mobileButton('Bezárás', 'close');
+      filterHeader.append(filterTitle, filterClose);
+      nativeSearchBox?.prepend(filterHeader);
+      function setFilters(open) {
+        if (open && searchPanel.style.display === 'none') search.click();
         searchPanel.classList.toggle('makeup-mobile-search-expanded', open);
+        document.body.classList.toggle('makeup-mobile-filters-open', open);
         filters.setAttribute('aria-expanded', String(open));
+        backdrop.hidden = !open;
+      }
+      filters.addEventListener('click', () => setFilters(filters.getAttribute('aria-expanded') !== 'true'));
+      filterClose.addEventListener('click', () => setFilters(false));
+      backdrop.addEventListener('click', () => setFilters(false));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && document.body.classList.contains('makeup-mobile-filters-open')) setFilters(false);
       });
+      matchMedia('(max-width: 1023px)').addEventListener('change', event => { if (!event.matches) setFilters(false); });
       quickSearch.append(query, submit, filters);
       toolbar.append(quickSearch);
     }
@@ -4250,10 +4433,8 @@
     const content = document.getElementById('main_tartalom') || document.body;
     content.prepend(toolbar);
     toolbar.hidden = true;
-    const sorting = document.createElement('details');
-    sorting.className = 'makeup-mobile-sort';
-    const sortLabel = document.createElement('summary');
-    sortLabel.textContent = 'Rendezés';
+    const sorting = mobileSheet('Rendezés');
+    sorting.classList.add('makeup-mobile-sort');
     const sortLinks = document.createElement('div');
     sortLinks.className = 'makeup-mobile-links';
     for (const heading of $list.closest('.lista_all')[0]?.querySelectorAll('.box_alcimek_all a[href*="miszerint="]') || []) {
@@ -4264,14 +4445,17 @@
       link.textContent = ({D: 'Letöltések', S: 'Seed', L: 'Leech'})[heading.textContent.trim()] || heading.textContent.trim();
       sortLinks.append(link);
     }
-    sorting.append(sortLabel, sortLinks);
-    if (sortLinks.childElementCount) $list[0].before(sorting);
+    sorting.append(sortLinks);
+    const sortToggle = mobileButton('Rendezés', 'sort');
+    sortToggle.hidden = !sortLinks.childElementCount;
+    sortToggle.addEventListener('click', () => { if (!sorting.open) sorting.showModal(); });
 
     const picker = document.createElement('div');
     picker.className = 'makeup-mobile-mode';
     picker.setAttribute('role', 'group');
     picker.setAttribute('aria-label', 'Mobilnézet');
     toolbar.append(picker);
+    picker.append(sortToggle);
     const modeKey = 'mobileBrowserView';
     for (const [mode, label] of [['grid', 'Poszterrács'], ['compact', 'Kompakt lista']]) {
       const button = document.createElement('button');
@@ -4292,11 +4476,11 @@
         GM_setValue(modeKey, mode);
         selectMode(mode);
       });
-      picker.append(button);
+      picker.insertBefore(button, sortToggle);
     }
     function selectMode(mode) {
       document.body.dataset.makeupMobileMode = mode;
-      for (const button of picker.children) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+      for (const button of picker.querySelectorAll('[data-mode]')) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     }
     selectMode(GM_getValue(modeKey, 'grid') === 'compact' ? 'compact' : 'grid');
     const preferences = document.createElement('section');
@@ -4355,9 +4539,24 @@
         delete document.body.dataset.makeupOptionsTheme;
         document.body.style.removeProperty('--makeup-mobile-native-text');
       }
-      toolbar.hidden = sorting.hidden = !narrow.matches;
-      if (narrow.matches) toolbar.append(headerControl);
-      else menuAnchor.after(headerControl);
+      toolbar.hidden = bottomNav.hidden = !narrow.matches;
+      if (narrow.matches) {
+        toolbar.append(headerControl);
+        const trigger = headerControl.querySelector('.makeup-toggle');
+        if (trigger && !trigger.querySelector('.makeup-mobile-trigger-icon')) {
+          const icon = mobileIcon('settings');
+          icon.classList.add('makeup-mobile-trigger-icon');
+          const label = document.createElement('span');
+          label.className = 'makeup-mobile-trigger-label';
+          label.append(...trigger.childNodes);
+          trigger.append(icon, label);
+          trigger.setAttribute('aria-label', 'Makeup beállítások');
+        }
+      } else {
+        navigation.close();
+        sorting.close();
+        menuAnchor.after(headerControl);
+      }
       if ($originalRows.length) requestAnimationFrame(() => {
         if (blocklistEnabled) updateBlocklistFallback();
       });
@@ -4410,10 +4609,7 @@
       text.append(metadata);
     }
     if (rating) {
-      const score = document.createElement('small');
-      score.className = 'makeup-mobile-score';
-      score.textContent = '★ ' + rating + ' IMDb';
-      text.append(score);
+      text.append(mobileRating(rating));
     }
     const resolutions = document.createElement('small');
     resolutions.className = 'makeup-mobile-resolutions';
@@ -4429,10 +4625,7 @@
       dialog.className = 'makeup-mobile-detail';
       dialog.setAttribute('aria-labelledby', 'makeup-mobile-title');
       const header = document.createElement('header');
-      const close = document.createElement('button');
-      close.type = 'button';
-      close.className = 'makeup-button';
-      close.textContent = 'Vissza';
+      const close = mobileButton('Vissza', 'back');
       close.addEventListener('click', () => dialog.close());
       const heading = document.createElement('h2');
       heading.id = 'makeup-mobile-title';
@@ -4441,8 +4634,7 @@
       topbar.className = 'makeup-mobile-detail-bar';
       const brand = document.createElement('span');
       brand.textContent = 'nCore Makeup Extra';
-      close.textContent = '←';
-      close.setAttribute('aria-label', 'Vissza');
+
       topbar.append(close, brand);
       const media = document.createElement('div');
       media.className = 'makeup-mobile-media';
@@ -4462,10 +4654,7 @@
         metadata.append(info);
       }
       if (rating) {
-        const score = document.createElement('p');
-        score.className = 'makeup-mobile-rating';
-        score.textContent = '★ ' + rating + ' IMDb';
-        metadata.append(score);
+        metadata.append(mobileRating(rating));
       }
       const filmLinks = document.createElement('div');
       filmLinks.className = 'makeup-mobile-film-links';
@@ -4474,9 +4663,7 @@
       overview.id = 'makeup-mobile-overview';
       overview.hidden = true;
       if (sourceId) {
-        const disclosure = document.createElement('button');
-        disclosure.type = 'button';
-        disclosure.textContent = 'Ismertető';
+        const disclosure = mobileButton('Ismertető', 'info', true);
         disclosure.setAttribute('aria-controls', overview.id);
         disclosure.setAttribute('aria-expanded', 'false');
         disclosure.addEventListener('click', () => {
@@ -4491,7 +4678,11 @@
         imdb.href = 'https://www.imdb.com/title/' + catalogId + '/';
         imdb.target = '_blank';
         imdb.rel = 'noopener noreferrer';
-        imdb.textContent = 'IMDb';
+        imdb.className = 'makeup-mobile-imdb-link';
+        const mark = document.createElement('span');
+        mark.className = 'makeup-mobile-imdb';
+        mark.textContent = 'IMDb';
+        imdb.append(mark, mobileIcon('chevron'));
         filmLinks.append(imdb);
       }
       metadata.append(filmLinks);
@@ -4506,18 +4697,16 @@
       const releaseBar = document.createElement('div');
       releaseBar.className = 'makeup-mobile-release-bar';
       const releaseHeading = document.createElement('h3');
-      releaseHeading.textContent = 'Kiadások';
+      releaseHeading.textContent = 'Elérhető kiadások';
       const tools = document.createElement('details');
       tools.className = 'makeup-mobile-release-tools';
       const toolsLabel = document.createElement('summary');
-      toolsLabel.textContent = 'Műveletek';
+      toolsLabel.append(mobileIcon('filter'), document.createTextNode('Szűrők és műveletek'));
       tools.append(toolsLabel, content);
       releaseBar.append(releaseHeading, releaseCount);
       releaseBar.append(tools);
       tools.hidden = !content.querySelector('.makeup-group-info, .makeup-release-filters');
-      const expand = document.createElement('button');
-      expand.type = 'button';
-      expand.textContent = 'Összes lenyitása';
+      const expand = mobileButton('Összes lenyitása', 'list', true);
       expand.addEventListener('click', () => {
         const buckets = [...releases.querySelectorAll('details.makeup-mobile-bucket')];
         const open = buckets.some(bucket => !bucket.open);
@@ -4534,7 +4723,7 @@
       navigation.setAttribute('aria-label', 'Mobil navigáció');
       for (const [label, href] of [['Főoldal', '/'], ['Böngésző', '/torrents.php'], ['Könyvjelzők', '/bookmarks.php']]) {
         const link = document.createElement('a');
-        link.textContent = label;
+        link.append(mobileIcon(label === 'Főoldal' ? 'home' : label === 'Böngésző' ? 'grid' : 'bookmark'), document.createTextNode(label));
         link.href = href;
         if (label === 'Böngésző') link.addEventListener('click', event => {
           event.preventDefault();
@@ -4683,7 +4872,12 @@
       bucket.dataset.type = type;
       bucket.open = open.has(type);
       const summary = document.createElement('summary');
-      summary.textContent = type + ' · ' + entries.length;
+      const typeLabel = document.createElement('strong');
+      typeLabel.textContent = type;
+      const total = document.createElement('span');
+      total.className = 'makeup-mobile-bucket-count';
+      total.textContent = String(entries.length);
+      summary.append(typeLabel, total, mobileIcon('chevron'));
       bucket.append(summary);
       for (const entry of entries) {
         const link = document.createElement('a');
@@ -4698,6 +4892,14 @@
         title.className = 'makeup-mobile-release-title';
         title.textContent = headline || entry.title;
         link.append(title);
+        const tags = document.createElement('span');
+        tags.className = 'makeup-mobile-release-tags';
+        for (const value of [...new Set([...resolution, ...hdr.filter(v => v !== 'SDR'), codec, audio].filter(Boolean))]) {
+          const tag = document.createElement('span');
+          tag.textContent = value;
+          tags.append(tag);
+        }
+        if (tags.childElementCount) link.append(tags);
         const stats = [...team,
           season[0] && season[0] + '. évad',
           episode.length && (episode[0] === 'Teljes évad' ? episode[0] : episode.join(', ') + '. epizód'),
