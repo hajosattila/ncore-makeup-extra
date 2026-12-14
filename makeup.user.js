@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (mobil teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.8.6
+// @version      0.8.7
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -4147,9 +4147,11 @@
         if (!poster) image.removeAttribute('src');
         image.hidden = !poster;
         fallback.hidden = Boolean(poster);
+        // Mobile details must not inherit the desktop collapsed release limit.
         group.mobileEntries = group.entries.filter(entry => allowedEntries.has(entry) &&
-          (!entry.additionalVersion || showOtherVersions) && matchesReleaseFilters(entry, activeFilters));
-        count.textContent = group.mobileEntries.length + ' kiadás';
+          matchesReleaseFilters(entry, activeFilters));
+        count.textContent = (group.canLoadVersions && !group.versionsLoaded ? '≥ ' : '') +
+          group.mobileEntries.length + ' kiadás';
         const availableResolutions = [...new Set(group.mobileEntries.flatMap(entry => entry.tags.resolution))];
         resolutions.textContent = availableResolutions.join(' · ');
         resolutions.hidden = !availableResolutions.length;
@@ -4565,6 +4567,8 @@
       document.body.append(dialog);
       updateMobileReleases(group);
       dialog.showModal();
+      // Fetch other versions once, on explicit entry into the detail view.
+      if (!group.versionsLoaded) group.loadVersions?.();
     });
   }
 
@@ -4657,7 +4661,9 @@
       byType.get(type).push(entry);
       count++;
     }
-    releaseCount.textContent = count + ' kiadás a betöltött találatokból';
+    releaseCount.textContent = group.versionsLoading ? 'Kiadások betöltése…' :
+      group.versionsError ? count + ' betöltött · sikertelen lekérés' :
+      (group.canLoadVersions && !group.versionsLoaded ? 'Legalább ' : '') + count + ' kiadás';
     const signature = JSON.stringify([...byType.values()].map(entries => entries.map(entry => entry.id)));
     if (releases.dataset.signature === signature) return;
     releases.dataset.signature = signature;
@@ -4778,7 +4784,9 @@
       const releaseName = first.title.match(/^(.+?)[ ._-]+(?:S\d{1,2}(?:E\d{1,3})*|\d{3,4}[pi]|UHD|BluRay|WEB)\b/i)?.[1];
       const title = catalogTitle || $rank.find('span[title]').first().attr('title')
         || (first.imdbId && releaseName?.replace(/[._]+/g, ' ')) || first.title;
-      const rating = $rank.find('.infolink').text().match(/imdb:\s*(\d+(?:[.,]\d+)?)/i)?.[1];
+      const rawRating = $rank.find('.infolink').text().match(/imdb:\s*(\d+(?:[.,]\d+)?)/i)?.[1];
+      const numericRating = Number(rawRating?.replace(',', '.'));
+      const rating = numericRating > 0 && numericRating <= 10 ? numericRating.toFixed(1) : '';
       const year = releaseYear(first.title);
       const kind = /ser/i.test(category) ? 'Sorozat' : 'Film';
       const metadata = [kind, year].filter(Boolean).join(' · ');
@@ -4801,13 +4809,14 @@
       const $button = $('<button type="button" class="makeup-button">További kiadások</button>').appendTo($actions);
       group.versionsButton = $button[0];
       const load = () => loadOtherVersions(group, $entries, source.id, $button, $feedback);
+      group.loadVersions = load;
       $button.on('click', () => {
         group.showOtherVersions = $button.attr('aria-expanded') !== 'true';
         keepFilterPosition(group.versionsButton, refreshTorrentList);
         if (group.showOtherVersions && !group.versionsLoaded) load();
       });
       group.filterPanel?.addEventListener('toggle', () => {
-        if (group.filterPanel.open && !group.versionsLoaded) load();
+        if (group.filterPanel.open && !group.versionsLoaded && !group.versionsLoading) load();
       });
     }
 
@@ -5089,7 +5098,10 @@
   }
 
   function loadOtherVersions(group, $entries, id, $button, $feedback) {
-    if ($button.prop('disabled')) return;
+    if ($button.prop('disabled') || group.versionsLoading) return;
+    group.versionsLoading = true;
+    group.versionsError = false;
+    if (group.mobileDetail) updateMobileReleases(group);
     const loadError = 'A verziók lekérése sikertelen. Próbáld újra.';
     $button.prop('disabled', true);
     $feedback.text('Betöltés…');
@@ -5102,6 +5114,8 @@
         const response = template.content;
         const rows = response.querySelectorAll('.box_torrent_mini, .box_torrent_mini2');
         const initialLength = group.entries.length;
+        const existingIds = new Set(group.entries.map(entry => entry.id));
+        const mobileGroup = Boolean(group.mobileCard && document.body.classList.contains('makeup-mobile'));
         let hasRelease = false;
         for (const row of rows) {
           const link = row.querySelector('.box_txt_ownfree a[href*="action=details"], .torrent_txt_mini a[href*="action=details"], .torrent_txt_mini2 a[href*="action=details"]')
@@ -5109,13 +5123,14 @@
           const versionId = torrentId(link);
           if (!versionId) continue;
           hasRelease = true;
-          if (torrentIds.has(versionId)) continue;
-
+          if (existingIds.has(versionId) || (!mobileGroup && torrentIds.has(versionId))) continue;
           addEntry(group, $entries, createVersion(row, link, versionId), true);
-          torrentIds.add(versionId);
+          existingIds.add(versionId);
+          if (!mobileGroup) torrentIds.add(versionId);
         }
 
         if (!hasRelease && (rows.length || (html.trim() && !response.querySelector('.lista_mini_error, .lista_mini_all')))) {
+          group.versionsError = true;
           $feedback.text(loadError);
           return;
         }
@@ -5135,8 +5150,15 @@
         }
         $feedback.text(added ? `Új verziók betöltve: ${added}` : 'Nincs új verzió.');
       })
-      .fail(() => $feedback.text(loadError))
-      .always(() => $button.prop('disabled', false));
+      .fail(() => {
+        group.versionsError = true;
+        $feedback.text(loadError);
+      })
+      .always(() => {
+        group.versionsLoading = false;
+        $button.prop('disabled', false);
+        if (group.mobileCard) refreshTorrentList();
+      });
   }
 
   function createVersion(source, link, id) {
