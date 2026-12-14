@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.60
+// @version      0.7.61
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -68,7 +68,7 @@
   function viewCapabilities(view) {
     return {
       releaseFilters: view === 'covers',
-      blocklist: view === 'covers',
+      blocklist: view !== 'original',
       hideCoverless: view === 'covers',
       hideAds: true,
     };
@@ -2968,6 +2968,13 @@
       display: block;
       margin-inline-start: auto;
     }
+    .makeup-wide-blocklist-actions {
+      padding: 3px 8px;
+    }
+    .makeup-blocklist-fallback > .makeup-blocklist-panel {
+      text-align: left;
+      font-weight: normal;
+    }
     .makeup-blocklist-fallback {
       position: relative;
       text-align: right;
@@ -3291,7 +3298,10 @@
     }
   }
   $list.append($empty);
-  if (blocklistEnabled) $list.append($blocklistFallback);
+  if (blocklistEnabled) {
+    if (wideList) $list.before($blocklistFallback);
+    else $list.append($blocklistFallback);
+  }
   refreshTorrentList();
 
   function normalizeTitle(title) {
@@ -3455,7 +3465,7 @@
   function updateBlocklistFallback() {
     const anchoredHere = activeBlocklistButton?.parentElement === $blocklistFallback[0];
     const hasVisibleTrigger = groups.some(group => group.hasBlocklistTrigger && !group.element.hidden);
-    $blocklistFallback.prop('hidden', !anchoredHere && (hasVisibleTrigger || !blocklist));
+    $blocklistFallback.prop('hidden', !wideList && !anchoredHere && (hasVisibleTrigger || !blocklist));
   }
 
   function usableCover(cover) {
@@ -3559,6 +3569,10 @@
     const $rank = first.imdbId && !wideList ? $(first.row).find('.siterank').first().detach() : $();
     for (const torrent of torrents) addEntry(group, $entries, torrent);
 
+    if (wideList && blocklistEnabled && first.imdbId) {
+      const $actions = $('<div class="makeup-group-actions makeup-wide-blocklist-actions">').appendTo($content);
+      addGroupBlocklistActions(group, first, catalogTitle, $actions);
+    }
     if (!first.imdbId || wideList) return;
 
     $rank.find('span[title]').each(function () { $(this).text(this.title); });
@@ -3582,18 +3596,22 @@
       });
     }
 
-    if (blocklistEnabled) {
+    if (blocklistEnabled) addGroupBlocklistActions(group, first, catalogTitle, $actions);
+  }
+
+  function addGroupBlocklistActions(group, first, catalogTitle, $actions) {
+    const release = first.title.match(/^(.+?)[ ._-]+(?:((?:19|20)\d{2})[ ._-]+)?(?:S\d{1,2}(?:E\d{1,3})?|\d{3,4}[pi]|UHD|BluRay|WEB(?:[ ._-]?(?:DL|Rip))?|BDRip|DVDRip)\b/i);
+    group.blocklistTitle = (catalogTitle || release?.[1].replace(/[._]+/g, ' ') || first.title).trim();
+    const $split = $('<div class="makeup-hide-split">').appendTo($actions);
+    $('<button type="button" class="makeup-button">Tartalom elrejtése</button>').appendTo($split).on('click', () => {
+      const { blocklistTitle: title, blocklistYear: year } = group;
+      const label = [title, year && !title.endsWith('(' + year + ')') ? year : ''].filter(Boolean).join(', ');
+      saveBlocklist([blocklist, label ? group.imdbId + ' (' + label + ')' : group.imdbId].filter(Boolean).join('\n'));
+      const nextTrigger = $browser.find('[aria-controls="makeup-blocklist-panel"]:visible')[0];
+      nextTrigger?.focus();
+    });
+    if (!wideList) {
       group.hasBlocklistTrigger = true;
-      const release = first.title.match(/^(.+?)[ ._-]+(?:((?:19|20)\d{2})[ ._-]+)?(?:S\d{1,2}(?:E\d{1,3})?|\d{3,4}[pi]|UHD|BluRay|WEB(?:[ ._-]?(?:DL|Rip))?|BDRip|DVDRip)\b/i);
-      group.blocklistTitle = (catalogTitle || release?.[1].replace(/[._]+/g, ' ') || first.title).trim();
-      const $split = $('<div class="makeup-hide-split">').appendTo($actions);
-      $('<button type="button" class="makeup-button">Tartalom elrejtése</button>').appendTo($split).on('click', () => {
-        const { blocklistTitle: title, blocklistYear: year } = group;
-        const label = [title, year && !title.endsWith('(' + year + ')') ? year : ''].filter(Boolean).join(', ');
-        saveBlocklist([blocklist, label ? first.imdbId + ' (' + label + ')' : first.imdbId].filter(Boolean).join('\n'));
-        const nextTrigger = $list.find('[aria-controls="makeup-blocklist-panel"]:visible')[0];
-        nextTrigger?.focus();
-      });
       addBlocklistTrigger($split, '▾');
     }
   }
