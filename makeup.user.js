@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Spookye teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.62
+// @version      0.7.63
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -3048,6 +3048,10 @@
     .makeup-blocklist-fallback > .makeup-blocklist-panel[data-placement="above"] {
       inset: auto 0 calc(100% + 4px) auto;
     }
+    .makeup-browser-header > .makeup-blocklist-fallback {
+      margin-inline-start: auto;
+      padding: 0;
+    }
     .makeup-blocklist-fallback > .makeup-blocklist-panel {
       text-align: left;
       font-weight: normal;
@@ -3376,7 +3380,7 @@
   }
   $list.append($empty);
   if (blocklistEnabled) {
-    if (wideList) $list.before($blocklistFallback);
+    if (wideList && $header.length) $header.append($blocklistFallback);
     else $list.append($blocklistFallback);
   }
   refreshTorrentList();
@@ -3654,7 +3658,7 @@
     const $rank = first.imdbId && !wideList ? $(first.row).find('.siterank').first().detach() : $();
     for (const torrent of torrents) addEntry(group, $entries, torrent);
 
-    if (wideList && blocklistEnabled && first.imdbId) {
+    if (wideList && blocklistEnabled && (first.imdbId || normalizeTitle(first.title))) {
       const $uploader = $(first.row).find('.box_feltolto2').first();
       if ($uploader.length) addGroupBlocklistActions(group, first, catalogTitle, $uploader);
     }
@@ -3702,7 +3706,10 @@
     $button.on('click', () => {
       const { blocklistTitle: title, blocklistYear: year } = group;
       const label = [title, year && !title.endsWith('(' + year + ')') ? year : ''].filter(Boolean).join(', ');
-      saveBlocklist([blocklist, label ? group.imdbId + ' (' + label + ')' : group.imdbId].filter(Boolean).join('\n'));
+      const rule = group.imdbId
+        ? (label ? group.imdbId + ' (' + label + ')' : group.imdbId)
+        : normalizeTitle(first.title);
+      saveBlocklist([blocklist, rule].filter(Boolean).join('\n'));
       const nextTrigger = $browser.find('[aria-controls="makeup-blocklist-panel"]:visible')[0];
       nextTrigger?.focus();
     });
