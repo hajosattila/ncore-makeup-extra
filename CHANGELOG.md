@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.67 – Egységes Makeup arculat
+
+- A MAKEUP gomb és a menü lábléce frissült. A teljes projektnév mellett a témaszínű nM+ embléma, alatta a verzió és a szerző neve jelenik meg.
+
 ## 0.7.66 – Egységes ikonkiemelés
 
 - A változásnapló és a GitHub ikonja azonos méretű, középre igazított hoverhátteret kapott.
