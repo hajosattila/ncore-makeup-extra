@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.64
+// @version      0.7.65
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -313,11 +313,12 @@
       grid-template-columns: minmax(0, 1fr);
       align-items: start;
       gap: 8px;
-      width: min(378px, calc(100vw - 24px));
+      width: min(328px, calc(100vw - 24px));
       text-align: left;
       color: #eee;
       translate: var(--makeup-panel-offset, 0px) 0;
     }
+    .makeup-options-panel:focus { outline: none; }
     .makeup-options-panel[hidden] {
       display: none;
     }
@@ -441,7 +442,7 @@
     }
     .makeup-options-panel .makeup-view-choice svg {
       width: 100%;
-      height: clamp(40px, 13vw, 76px);
+      height: clamp(36px, 12vw, 52px);
       opacity: .63;
     }
     .makeup-options-panel .makeup-view-choice:is(:hover, :focus-visible) {
@@ -628,6 +629,7 @@
     const panel = document.createElement('div');
     panel.className = 'makeup-options-panel';
     panel.id = 'makeup-options-panel';
+    panel.tabIndex = -1;
     function fitPanel() {
       panel.style.removeProperty('--makeup-panel-offset');
       const bounds = panel.getBoundingClientRect();
@@ -715,7 +717,7 @@
         GM_setValue(viewKey, key);
         reloadWithMenu('view:' + key);
       });
-      restoreMenu('view:' + key, choice);
+      restoreMenu('view:' + key, panel);
       choices.append(choice);
     }
     choices.addEventListener('pointerleave', resetViewPreview);
