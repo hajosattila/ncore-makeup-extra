@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (mobil teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.8.5
+// @version      0.8.6
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -3564,6 +3564,52 @@
       border-radius: 6px;
     }
     .makeup-mobile .makeup-mobile-detail .makeup-mobile-release-tools[hidden] { display: none; }
+    .makeup-mobile-preferences { display: none; }
+    .makeup-mobile .makeup-mobile-preferences { display: grid; gap: 6px; margin-block: 4px; }
+    .makeup-mobile .makeup-mobile-preferences h2 { margin: 4px 0; }
+    .makeup-mobile .makeup-mobile-preferences label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      color: var(--mobile-text);
+    }
+    .makeup-mobile .makeup-mobile-preferences select {
+      min-width: 90px;
+      min-height: 36px;
+      margin-inline-start: auto;
+      color: var(--mobile-text);
+      background: var(--mobile-panel);
+      border: 1px solid var(--mobile-line);
+      border-radius: 4px;
+      font: inherit;
+    }
+    .makeup-mobile[data-makeup-mobile-sticky="off"] .makeup-mobile-toolbar { position: static; }
+    .makeup-mobile[data-makeup-mobile-rating="off"] .makeup-mobile-card .makeup-mobile-score,
+    .makeup-mobile[data-makeup-mobile-count="off"] .makeup-mobile-card .makeup-mobile-count,
+    .makeup-mobile[data-makeup-mobile-resolutions="off"] .makeup-mobile-card .makeup-mobile-resolutions { display: none; }
+    @media (min-width: 400px) {
+      .makeup-mobile[data-makeup-mobile-mode="grid"][data-makeup-mobile-poster="small"] .makeup-browser > .box_torrent_all {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 768px) {
+      .makeup-mobile[data-makeup-mobile-mode="grid"][data-makeup-mobile-poster="small"] .makeup-browser > .box_torrent_all {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .makeup-mobile[data-makeup-mobile-mode="grid"][data-makeup-mobile-poster="large"] .makeup-browser > .box_torrent_all {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+    @media (min-width: 480px) and (max-width: 767px) {
+      .makeup-mobile[data-makeup-mobile-mode="grid"][data-makeup-mobile-poster="large"] .makeup-browser > .box_torrent_all {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .makeup-mobile :is(#pager_top, #pager_bottom) { white-space: normal; line-height: 2; overflow-wrap: anywhere; max-width: 100%; }
+    .makeup-mobile :is(#pager_top, #pager_bottom) a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 5px; }
+    .makeup-mobile .makeup-mobile-no-releases { color: var(--mobile-muted); padding: 12px; }
+    .makeup-mobile .makeup-mobile-overview p { white-space: pre-line; overflow-wrap: anywhere; }
     .makeup-mobile .makeup-mobile-release-tools .makeup-blocklist-panel { max-width: calc(100vw - 48px); }
     @media (prefers-reduced-motion: reduce) {
       .makeup-mobile :is(.makeup-mobile-toolbar, .makeup-mobile-card, .makeup-mobile-detail) { animation: none !important; transition: none !important; }
@@ -3870,6 +3916,14 @@
     else $list.append($blocklistFallback);
   }
   refreshTorrentList();
+  // Restore an open catalog detail after reloading the same history entry.
+  if (mobileBrowser && document.body.classList.contains('makeup-mobile')) {
+    const id = history.state?.makeupMobileDetails;
+    if (typeof id === 'string') {
+      requestAnimationFrame(() => groups.find(group =>
+        group.mobileCard?.sourceId === id && !group.element.hidden)?.mobileCard?.button.click());
+    }
+  }
 
   function normalizeTitle(title) {
     return title.normalize('NFD').toLowerCase().replace(/\p{M}+/gu, '')
@@ -4243,6 +4297,50 @@
       for (const button of picker.children) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
     }
     selectMode(GM_getValue(modeKey, 'grid') === 'compact' ? 'compact' : 'grid');
+    const preferences = document.createElement('section');
+    preferences.className = 'makeup-mobile-preferences';
+    const preferencesTitle = document.createElement('h2');
+    preferencesTitle.textContent = 'Mobilos beállítások';
+    preferences.append(preferencesTitle);
+    const posterKey = 'mobilePosterSize';
+    const posterLabel = document.createElement('label');
+    posterLabel.textContent = 'Borítóméret';
+    const posterSize = document.createElement('select');
+    for (const [value, label] of [['small', 'Kicsi'], ['medium', 'Közepes'], ['large', 'Nagy']]) {
+      posterSize.append(new Option(label, value));
+    }
+    const savedPosterSize = GM_getValue(posterKey, 'medium');
+    posterSize.value = ['small', 'medium', 'large'].includes(savedPosterSize) ? savedPosterSize : 'medium';
+    document.body.dataset.makeupMobilePoster = posterSize.value;
+    posterSize.addEventListener('change', () => {
+      GM_setValue(posterKey, posterSize.value);
+      document.body.dataset.makeupMobilePoster = posterSize.value;
+    });
+    posterLabel.append(posterSize);
+    preferences.append(posterLabel);
+    for (const [key, dataset, label] of [
+      ['mobileShowRating', 'makeupMobileRating', 'IMDb-értékelés megjelenítése'],
+      ['mobileShowReleaseCount', 'makeupMobileCount', 'Kiadások számának megjelenítése'],
+      ['mobileShowResolutions', 'makeupMobileResolutions', 'Felbontások megjelenítése a listában'],
+      ['mobileStickyHeader', 'makeupMobileSticky', 'Rögzített mobil fejléc'],
+    ]) {
+      const field = document.createElement('label');
+      const control = document.createElement('input');
+      control.type = 'checkbox';
+      control.checked = GM_getValue(key, true) !== false;
+      const apply = () => { document.body.dataset[dataset] = control.checked ? 'on' : 'off'; };
+      apply();
+      control.addEventListener('change', () => {
+        GM_setValue(key, control.checked);
+        apply();
+      });
+      field.append(control, label);
+      preferences.append(field);
+    }
+    const mobileControls = headerControl.querySelector('.makeup-view-controls');
+    const footer = mobileControls?.querySelector('.makeup-other-section');
+    if (footer) footer.before(preferences);
+    else mobileControls?.append(preferences);
     const narrow = matchMedia('(max-width: 1023px)');
     function updateLayout() {
       if (!narrow.matches) document.querySelector('.makeup-mobile-detail[open]')?.close();
@@ -4486,10 +4584,19 @@
           const fields = [...root.querySelectorAll('.inforbar_txt tr')].map(row =>
             [...row.cells].map(cell => cell.textContent.trim())
           ).filter(([key, value]) => value && /^(eredeti cím|megjelenés éve|játékidő|hossz|műfaj|rendező|szereplők):?$/i.test(key));
-          const originalTitle = root.querySelector('.inforbar_txt .infobar_title')?.textContent.trim().match(/\(([^()]+)\)\s*$/)?.[1];
-          if (originalTitle && !fields.some(([key]) => /^eredeti cím/i.test(key))) {
-            fields.unshift(['Eredeti cím', originalTitle]);
-          }
+          // Do not infer the original title from an arbitrary parenthesized label.
+          const trailerLink = [...root.querySelectorAll('a[href]')].find(link => {
+            const label = link.textContent.trim() + ' ' + (link.title || '');
+            if (!/előzetes|trailer/i.test(label)) return false;
+            try {
+              const url = new URL(link.getAttribute('href'), location.origin);
+              return url.protocol === 'https:' && !url.username && !url.password &&
+                ['www.youtube.com', 'youtube.com', 'youtu.be', 'www.imdb.com', 'imdb.com', 'vimeo.com'].includes(url.hostname);
+            } catch {
+              return false;
+            }
+          });
+          const trailer = trailerLink ? new URL(trailerLink.getAttribute('href'), location.origin).href : '';
           const heading = [...root.querySelectorAll('.torrent_leiras span')].find(el =>
             !el.children.length && /^leírás\s*:/i.test(el.textContent.trim()));
           const description = [];
@@ -4498,7 +4605,7 @@
             const text = node.textContent.trim();
             if (text) description.push(text);
           }
-          return { fields, description: description.join(' ').slice(0, 1800) };
+          return { fields, trailer, description: description.join(' ').slice(0, 1800) };
         }).catch(() => {
           mobileOverviewRequests.delete(id);
           return null;
@@ -4508,7 +4615,7 @@
     mobileOverviewRequests.get(id).then(data => {
       if (!panel.isConnected) return;
       panel.replaceChildren();
-      if (!data || (!data.fields.length && !data.description)) {
+      if (!data || (!data.fields.length && !data.description && !data.trailer)) {
         panel.textContent = 'Az ismertető jelenleg nem érhető el.';
         return;
       }
@@ -4527,6 +4634,14 @@
           list.append(term, definition);
         }
         panel.append(list);
+      }
+      if (data.trailer) {
+        const trailer = document.createElement('a');
+        trailer.href = data.trailer;
+        trailer.target = '_blank';
+        trailer.rel = 'noopener noreferrer';
+        trailer.textContent = 'Előzetes megtekintése';
+        panel.append(trailer);
       }
     });
   }
@@ -4548,6 +4663,13 @@
     releases.dataset.signature = signature;
     const open = new Set([...releases.querySelectorAll('details[open]')].map(bucket => bucket.dataset.type));
     releases.replaceChildren();
+    if (!count) {
+      const empty = document.createElement('p');
+      empty.className = 'makeup-mobile-no-releases';
+      empty.textContent = 'A jelenlegi szűrőknek nincs megfelelő kiadás.';
+      releases.append(empty);
+      return;
+    }
     for (const [type, entries] of byType) {
       if (!entries.length) continue;
       const bucket = document.createElement('details');
