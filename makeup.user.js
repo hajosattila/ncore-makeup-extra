@@ -20,8 +20,8 @@
 // @match        https://ncore.pro/inbox.php*
 // @match        https://ncore.pro/bookmarks.php*
 // @match        https://ncore.pro/log.php*
-// @downloadURL  https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/feature/mobile-layout/makeup.user.js
-// @updateURL    https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/feature/mobile-layout/makeup.user.js
+// @downloadURL  https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/mobile/makeup.user.js
+// @updateURL    https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/mobile/makeup.user.js
 // @require      https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js#sha256=OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=
 // @grant        GM_info
 // @grant        GM_getValue

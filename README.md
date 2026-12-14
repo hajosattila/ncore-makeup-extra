@@ -6,7 +6,7 @@ A mobilnézet első tesztverziója. A torrentböngésző **Borítós nézetében
 - A borítóra vagy címre koppintva megnyílik a mobil adatlap. A kiadások típusonként lenyithatók. Egy kiadás kiválasztása az nCore torrentadatlapjára visz.
 - A **További kiadások** a meglévő nCore-listából tölt be további találatokat, ha rendelkezésre áll IMDb-azonosító.
 
-A [mobil tesztverzió telepítése](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/feature/mobile-layout/makeup.user.js) előtt kapcsold ki a többi aktív Makeup-példányt. A stabil kiadást és a telepítési útmutatót a [projekt főoldalán](https://github.com/hajosattila/ncore-makeup-extra) találod.
+A [mobil tesztverzió telepítése](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/mobile/makeup.user.js) előtt kapcsold ki a többi aktív Makeup-példányt. A stabil kiadást és a telepítési útmutatót a [projekt főoldalán](https://github.com/hajosattila/ncore-makeup-extra) találod.
 
 Ha szívesen támogatnád a fejlesztést, [meghívhatsz egy kávéra a Ko-fi-on](https://ko-fi.com/archttila).
 
