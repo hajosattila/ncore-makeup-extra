@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (mobil teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.8.8
+// @version      0.8.9
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -3699,6 +3699,39 @@
     .makeup-mobile .makeup-mobile-detail .makeup-group-actions { justify-content: flex-start; }
     .makeup-mobile .makeup-mobile-detail .makeup-release-bar > button { grid-column: 2; grid-row: 1; font-size: 11px; }
     .makeup-mobile .makeup-mobile-detail .makeup-release-bar > h3 { grid-column: 1; grid-row: 1; margin: 0; }
+    /* Explicit mobile grid placement overrides native navigation and form styles. */
+    .makeup-mobile #main_tartalom > .makeup-mobile-toolbar {
+      display: grid !important; grid-template-columns: minmax(0,1fr) 44px 44px !important;
+      grid-template-areas: "brand nav settings" "search search search" "mode mode mode";
+      width: 100%; box-sizing: border-box;
+    }
+    .makeup-mobile .makeup-mobile-toolbar > .makeup-mobile-brand { grid-area: brand; }
+    .makeup-mobile .makeup-mobile-toolbar > .makeup-mobile-action { grid-area: nav; }
+    .makeup-mobile .makeup-mobile-toolbar > .makeup-mobile-settings-anchor { grid-area: settings; position: static !important; float: none !important; width: 44px !important; margin: 0 !important; }
+    .makeup-mobile .makeup-mobile-toolbar > .makeup-mobile-search { grid-area: search; display: grid !important; margin: 0; }
+    .makeup-mobile .makeup-mobile-toolbar > .makeup-mobile-mode { grid-area: mode; display: grid !important; grid-template-columns: minmax(0,1fr) minmax(0,1fr) 44px !important; }
+    .makeup-mobile .makeup-mobile-mode > button { min-width: 0 !important; width: 100% !important; }
+    .makeup-mobile[data-makeup-mobile-mode="grid"][data-makeup-mobile-poster="small"] .makeup-browser > .box_torrent_all { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .makeup-mobile[data-makeup-mobile-mode="grid"][data-makeup-mobile-poster="medium"] .makeup-browser > .box_torrent_all { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .makeup-mobile[data-makeup-mobile-mode="grid"][data-makeup-mobile-poster="large"] .makeup-browser > .box_torrent_all { grid-template-columns: minmax(0,1fr); }
+    @media (min-width: 600px) {
+      .makeup-mobile[data-makeup-mobile-mode="grid"][data-makeup-mobile-poster="small"] .makeup-browser > .box_torrent_all { grid-template-columns: repeat(4,minmax(0,1fr)); }
+      .makeup-mobile[data-makeup-mobile-mode="grid"][data-makeup-mobile-poster="medium"] .makeup-browser > .box_torrent_all { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .makeup-mobile[data-makeup-mobile-mode="grid"][data-makeup-mobile-poster="large"] .makeup-browser > .box_torrent_all { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    .makeup-mobile-apply-filters { display: none; }
+    .makeup-mobile #kereses_mezo .makeup-mobile-apply-filters { display: flex; width: 100%; margin-top: 12px; background: var(--mobile-accent); color: var(--mobile-bg); }
+    .makeup-mobile #kereses_mezo input[type="image"] { display: none; }
+    .makeup-mobile .makeup-mobile-rating-link { display: inline-flex; text-decoration: none; }
+    .makeup-mobile .makeup-mobile-release-bar { display: grid !important; grid-template-columns: minmax(0,1fr) auto; }
+    .makeup-mobile .makeup-mobile-release-bar > h3 { grid-column: 1; grid-row: 1; }
+    .makeup-mobile .makeup-mobile-release-bar > button:not(.makeup-mobile-retry) { grid-column: 2; grid-row: 1; width: auto !important; }
+    .makeup-mobile .makeup-mobile-release-bar > .makeup-mobile-retry { grid-column: 1 / -1; }
+    .makeup-mobile .makeup-mobile-bottom > button { border: 0; border-radius: 0; background: transparent; }
+    .makeup-mobile .makeup-mobile-nav .makeup-mobile-links a { min-height: 44px; box-sizing: border-box; padding: 6px 10px; }
+    .makeup-mobile .makeup-mobile-toolbar .makeup-options-panel { max-height: 78dvh; border-radius: 12px; }
+    .makeup-mobile .makeup-mobile-preferences label { min-height: 32px; }
+    .makeup-mobile .makeup-mobile-preferences { gap: 3px; }
     .makeup-mobile .makeup-mobile-release-tools .makeup-blocklist-panel { max-width: calc(100vw - 48px); }
     @media (prefers-reduced-motion: reduce) {
       .makeup-mobile :is(.makeup-mobile-toolbar, .makeup-mobile-card, .makeup-mobile-detail) { animation: none !important; transition: none !important; }
@@ -4237,8 +4270,9 @@
         image.hidden = !poster;
         fallback.hidden = Boolean(poster);
         // Mobile details must not inherit the desktop collapsed release limit.
-        group.mobileEntries = group.entries.filter(entry => allowedEntries.has(entry) &&
+        group.mobileEntries = group.entries.filter(entry => entry.id && allowedEntries.has(entry) &&
           matchesReleaseFilters(entry, activeFilters));
+        group.mobileTotal = group.entries.filter(entry => entry.id && allowedEntries.has(entry)).length;
         count.textContent = (group.canLoadVersions && !group.versionsLoaded ? '≥ ' : '') +
           group.mobileEntries.length + ' kiadás';
         const availableResolutions = [...new Set(group.mobileEntries.flatMap(entry => entry.tags.resolution))];
@@ -4279,6 +4313,8 @@
       back: 'm12 5-7 7 7 7M5 12h15',
       settings: 'M4 7h16M4 17h16M8 4v6M16 14v6',
       info: 'M12 11v6M12 7h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+      refresh: 'M20 7v5h-5M20 12a8 8 0 1 0-2 6',
+      list: 'M5 6h14M5 12h14M5 18h14',
       chevron: 'm9 5 7 7-7 7',
     };
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
@@ -4392,7 +4428,9 @@
       quickSearch.addEventListener('submit', event => {
         event.preventDefault();
         nativeQuery.value = query.value;
-        nativeSubmit.click();
+        // Submit the native POST form and preserve its validation and search scope.
+        if (typeof nativeQuery.form.requestSubmit === 'function') nativeQuery.form.requestSubmit(nativeSubmit);
+        else nativeSubmit.click();
       });
       const filters = mobileButton('Szűrők', 'filter');
       filters.setAttribute('aria-controls', 'kategoriak');
@@ -4411,8 +4449,26 @@
       const filterClose = mobileButton('Bezárás', 'close');
       filterHeader.append(filterTitle, filterClose);
       nativeSearchBox?.prepend(filterHeader);
+      const nativeForm = nativeQuery.form;
+      const applyFilters = mobileButton('Találatok megjelenítése', 'search', true);
+      applyFilters.classList.add('makeup-mobile-apply-filters');
+      applyFilters.addEventListener('click', () => {
+        if (typeof nativeForm.requestSubmit === 'function') nativeForm.requestSubmit(nativeSubmit);
+        else nativeSubmit.click();
+      });
+      nativeForm.append(applyFilters);
+      const categoryScope = nativeForm.querySelector('#listazasi_tipus');
+      nativeForm.addEventListener('change', event => {
+        if (event.target.name === 'kivalasztott_tipus[]' && categoryScope) {
+          categoryScope.value = 'kivalasztottak_kozott';
+        }
+      });
       function setFilters(open) {
-        if (open && searchPanel.style.display === 'none') search.click();
+        if (open) {
+          searchPanel.style.display = 'block';
+          search.className = 'panel_open';
+          nativeQuery.value = query.value;
+        }
         searchPanel.classList.toggle('makeup-mobile-search-expanded', open);
         document.body.classList.toggle('makeup-mobile-filters-open', open);
         filters.setAttribute('aria-expanded', String(open));
@@ -4542,6 +4598,7 @@
       toolbar.hidden = bottomNav.hidden = !narrow.matches;
       if (narrow.matches) {
         toolbar.append(headerControl);
+        headerControl.classList.add('makeup-mobile-settings-anchor');
         const trigger = headerControl.querySelector('.makeup-toggle');
         if (trigger && !trigger.querySelector('.makeup-mobile-trigger-icon')) {
           const icon = mobileIcon('settings');
@@ -4555,6 +4612,7 @@
       } else {
         navigation.close();
         sorting.close();
+        headerControl.classList.remove('makeup-mobile-settings-anchor');
         menuAnchor.after(headerControl);
       }
       if ($originalRows.length) requestAnimationFrame(() => {
@@ -4653,8 +4711,18 @@
         info.textContent = metadataText;
         metadata.append(info);
       }
-      if (rating) {
-        metadata.append(mobileRating(rating));
+      if (rating || /^tt\d{7,}$/.test(catalogId)) {
+        const score = mobileRating(rating || '');
+        if (/^tt\d{7,}$/.test(catalogId)) {
+          const imdbLink = document.createElement('a');
+          imdbLink.className = 'makeup-mobile-rating-link';
+          imdbLink.href = 'https://www.imdb.com/title/' + catalogId + '/';
+          imdbLink.target = '_blank';
+          imdbLink.rel = 'noopener noreferrer';
+          imdbLink.setAttribute('aria-label', 'IMDb adatlap');
+          imdbLink.append(score);
+          metadata.append(imdbLink);
+        } else metadata.append(score);
       }
       const filmLinks = document.createElement('div');
       filmLinks.className = 'makeup-mobile-film-links';
@@ -4673,18 +4741,6 @@
         });
         filmLinks.append(disclosure);
       }
-      if (/^tt\d{7,}$/.test(catalogId)) {
-        const imdb = document.createElement('a');
-        imdb.href = 'https://www.imdb.com/title/' + catalogId + '/';
-        imdb.target = '_blank';
-        imdb.rel = 'noopener noreferrer';
-        imdb.className = 'makeup-mobile-imdb-link';
-        const mark = document.createElement('span');
-        mark.className = 'makeup-mobile-imdb';
-        mark.textContent = 'IMDb';
-        imdb.append(mark, mobileIcon('chevron'));
-        filmLinks.append(imdb);
-      }
       metadata.append(filmLinks);
       media.append(metadata);
       header.append(media);
@@ -4693,7 +4749,11 @@
       entries.classList.add('makeup-mobile-native-entries');
       const releaseCount = document.createElement('strong');
       releaseCount.setAttribute('aria-live', 'polite');
-      group.mobileDetail = { releases, releaseCount };
+      const retry = mobileButton('Kiadások újrapróbálása', 'refresh', true);
+      retry.classList.add('makeup-mobile-retry');
+      retry.hidden = true;
+      retry.addEventListener('click', () => group.loadVersions?.());
+      group.mobileDetail = { releases, releaseCount, retry };
       const releaseBar = document.createElement('div');
       releaseBar.className = 'makeup-mobile-release-bar';
       const releaseHeading = document.createElement('h3');
@@ -4704,7 +4764,10 @@
       toolsLabel.append(mobileIcon('filter'), document.createTextNode('Szűrők és műveletek'));
       tools.append(toolsLabel, content);
       releaseBar.append(releaseHeading, releaseCount);
-      releaseBar.append(tools);
+      releaseBar.append(tools, retry);
+      tools.addEventListener('toggle', () => {
+        if (tools.open && group.filterPanel) group.filterPanel.open = true;
+      });
       tools.hidden = !content.querySelector('.makeup-group-info, .makeup-release-filters');
       const expand = mobileButton('Összes lenyitása', 'list', true);
       expand.addEventListener('click', () => {
@@ -4850,9 +4913,15 @@
       byType.get(type).push(entry);
       count++;
     }
-    releaseCount.textContent = group.versionsLoading ? 'Kiadások betöltése…' :
-      group.versionsError ? count + ' betöltött · sikertelen lekérés' :
-      (group.canLoadVersions && !group.versionsLoaded ? 'Legalább ' : '') + count + ' kiadás';
+    const total = group.mobileTotal ?? count;
+    const label = count === total ? count + ' kiadás' : count + ' / ' + total + ' kiadás';
+    releaseCount.textContent = group.versionsLoading ? 'Kiadások betöltése… (' + count + ')' :
+      group.versionsError ? label + ' · a teljes lista nem elérhető' :
+      (group.canLoadVersions && !group.versionsLoaded ? 'Legalább ' : '') + label;
+    if (group.mobileDetail.retry) {
+      group.mobileDetail.retry.hidden = !group.versionsError;
+      group.mobileDetail.retry.disabled = Boolean(group.versionsLoading);
+    }
     const signature = JSON.stringify([...byType.values()].map(entries => entries.map(entry => entry.id)));
     if (releases.dataset.signature === signature) return;
     releases.dataset.signature = signature;
@@ -5289,8 +5358,8 @@
       size: $row.find('.box_meret2').text().trim(),
       seeders: $row.find('.box_s2').text().trim(),
       leechers: $row.find('.box_l2').text().trim(),
-      uploadedText: $row.find('.box_feltoltve2').text().trim(),
-      downloads: $row.find('.box_d2').text().trim(),
+      uploadedText: Array.from($row.find('.box_feltoltve2')[0]?.childNodes || []).map(node => node.nodeName === 'BR' ? ' ' : node.textContent).join('').trim(),
+      downloads: $row.find('.box_d2').text().trim().match(/^\d[\d ,.]*$/)?.[0] || '',
       rowClasses: $row.children('.box_nagy, .box_nagy2')[0]?.classList,
       detailClasses: torrent.detail?.classList,
       cover: torrent.cover,
@@ -5314,7 +5383,7 @@
         const template = document.createElement('template');
         template.innerHTML = html;
         const response = template.content;
-        const rows = response.querySelectorAll('.box_torrent_mini, .box_torrent_mini2');
+        const rows = response.querySelectorAll('.box_torrent_mini, .box_torrent_mini2, .box_torrent');
         const initialLength = group.entries.length;
         const existingIds = new Set(group.entries.map(entry => entry.id));
         const mobileGroup = Boolean(group.mobileCard && document.body.classList.contains('makeup-mobile'));
@@ -5331,7 +5400,7 @@
           if (!mobileGroup) torrentIds.add(versionId);
         }
 
-        if (!hasRelease && (rows.length || (html.trim() && !response.querySelector('.lista_mini_error, .lista_mini_all')))) {
+        if (!hasRelease && (mobileGroup || rows.length || (html.trim() && !response.querySelector('.lista_mini_error, .lista_mini_all')))) {
           group.versionsError = true;
           $feedback.text(loadError);
           return;
@@ -5401,6 +5470,6 @@
       $row.find(column).text(source.querySelector(column)?.textContent.trim() || '');
     }
     const detail = $('<div class="torrent_lenyilo" style="display:none">').attr('id', id)[0];
-    return { row: $row[0], detail, title };
+    return { row: $row[0], detail, title, id };
   }
 })();
