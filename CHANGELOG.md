@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.61 – Tiltólista a Széles listában
+
+- A Széles listában a találatok felett elérhető a tiltólista kezelője. Az IMDb-azonosítóval rendelkező tételeknél a Tartalom elrejtése gomb közvetlenül hozzáadja a címet.
+
 ## 0.7.60 – Kereső alkategóriái
 
 - A Kereső & Lapozó lenyitott alkategóriái középre igazodnak a Borítós nézetben és a Széles listában.
