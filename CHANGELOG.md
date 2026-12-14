@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.64 – Kártyás elrendezésválasztó
+
+- A Makeup menüben a Borítós nézet és a Széles lista vizuális kártyaként választható. A korábban mentett Eredeti nézet Borítós nézetre vált.
+
 ## 0.7.63 – Tiltólista a Böngésző sávban
 
 - A Tiltólista gombja a Böngésző fejléc jobb oldalára került. IMDb-azonosító nélkül az elrejtés a teljes release-nevet használja kézi szabályként.
