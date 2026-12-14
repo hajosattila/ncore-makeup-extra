@@ -2,6 +2,14 @@
 
 <a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/fokep.png"><img src="images/fokep.png" alt="Az nCore Makeup Extra torrentlistája nyitott Makeup menüvel" width="840"></a>
 
+<p align="center">
+  <a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/csoportositott_keresesi_talalatok.png" title="Csoportosítás"><img src="images/thumbs/csoportositott_keresesi_talalatok.png" alt="Csoportosítás" width="195"></a>
+  <a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/dinamikus_szurok.png" title="Szűrők"><img src="images/thumbs/dinamikus_szurok.png" alt="Szűrők" width="195"></a>
+  <a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/tovabbi_kiadasok.png" title="Kiadások"><img src="images/thumbs/tovabbi_kiadasok.png" alt="Kiadások" width="195"></a>
+  <a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/tiltolista.png" title="Tiltólista"><img src="images/thumbs/tiltolista.png" alt="Tiltólista" width="195"></a>
+</p>
+<p align="center"><sub>Csoportosítás · Szűrők · Kiadások · Tiltólista — kattints a képekre a teljes méretű megtekintéshez.</sub></p>
+
 Az **nCore Makeup Extra** egy userscript az nCore torrentböngészőjéhez. Az azonos IMDb-azonosítóhoz tartozó release-eket közös borító alá rendezi. A szélesebb elrendezésben a teljes release-nevek is olvashatók.
 
 [![Telepítés](https://img.shields.io/badge/Telep%C3%ADt%C3%A9s-userscript-34713c?style=for-the-badge)](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/makeup.user.js) [![Támogatás a Ko-fi-on](https://img.shields.io/badge/Ko--fi-T%C3%A1mogat%C3%A1s-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/archttila)
@@ -11,34 +19,25 @@ Az **nCore Makeup Extra** egy userscript az nCore torrentböngészőjéhez. Az a
 >
 > A fejlesztés folyamatos, ezért a képernyőképek korábbi verziókat is mutathatnak. Az aktuális megjelenés eltérhet a képeken látottaktól.
 
-## Mi változik az oldalon?
+## Főbb funkciók
 
-1. **Egy cím, egy borító.** Az azonos IMDb-azonosítóhoz tartozó film- és sorozatkiadások közös borító alatt jelennek meg.
-2. **További kiadások, kombinálható szűrők.** Egy kattintással betöltheted a többi verziót, majd szűrhetsz évad, epizód, felbontás, forrás, kiadástípus, dinamika és release szerint.
-3. **Széles lista és nézetváltás.** A **Makeup** menüben válthatsz a borítós csoportok, a széles, soronkénti lista és az eredeti nézet között.
-4. **Kapcsolható szűrők.** A **Makeup** menüben külön kapcsolhatod a kiadásszűrőket és a borító nélküli találatok elrejtését.
-
-## Képernyőképek
-
-Kattints egy előnézetre a teljes méretű kép megnyitásához.
-
-<table>
-  <tr>
-    <td width="50%" align="center" valign="top"><strong>Csoportosított keresési találatok</strong><br><a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/csoportositott_keresesi_talalatok.png"><img src="images/csoportositott_keresesi_talalatok.png" alt="A Cliffhanger kiadásai közös borító alatt" width="350"></a></td>
-    <td width="50%" align="center" valign="top"><strong>Dinamikus szűrők</strong><br><a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/dinamikus_szurok.png"><img src="images/dinamikus_szurok.png" alt="Lenyitott kiadásszűrők a borítós torrentlistában" width="350"></a></td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top"><strong>További kiadások</strong><br><a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/tovabbi_kiadasok.png"><img src="images/tovabbi_kiadasok.png" alt="Egy IMDb-csoport további betöltött kiadásai" width="350"></a></td>
-    <td width="50%" align="center" valign="top"><strong>Tiltólista</strong><br><a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/tiltolista.png"><img src="images/tiltolista.png" alt="A tiltólista megnyitott kezelője a borítós nézetben" width="350"></a></td>
-  </tr>
-</table>
+- **Intelligens csoportosítás** – Az azonos IMDb-azonosítóhoz tartozó film- és sorozatkiadások egyetlen borító alatt jelennek meg.
+- **Testreszabható elrendezés** – Borítós nézet és széles torrentlista, teljes release-nevekkel.
+- **További kiadások** – Az adott filmhez vagy sorozathoz tartozó további verziók betöltése közvetlenül a listából.
+- **Dinamikus kiadásszűrők** – Szűrés évad, epizód, felbontás, forrás, kiadástípus, dinamika és release szerint.
+- **Személyre szabható tiltólista** – Nem kívánt tartalmak elrejtése, egyéni szabályok és visszaállítás.
+- **Letisztultabb felület** – Reklámok, felhívások és borító nélküli találatok opcionális elrejtése.
+- **Natív témaintegráció** – Az aktuális támogatott nCore témához igazodó megjelenés.
 
 ## Telepítés
 
-1. Telepítsük a [**Violentmonkey**](https://violentmonkey.github.io/) vagy a [**Tampermonkey**](https://www.tampermonkey.net/) böngészőbővítményt.
-2. A [telepítési linkre](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/makeup.user.js) kattintva adjuk hozzá a userscriptet.
-3. Az nCore profilbeállításaiban válasszuk az **nDefault**, az **nCold**, az **nSpring**, a **Brutecore**, a **Spookye** vagy az **xMaS** témát. A script automatikusan felismeri a beállított témát.
-4. Nyissuk meg vagy töltsük újra az oldalt.
+1. Telepítsd a [**Violentmonkey**](https://violentmonkey.github.io/) vagy a [**Tampermonkey**](https://www.tampermonkey.net/) böngészőbővítményt.
+2. Chromium-alapú böngészőben ellenőrizd az alábbi engedélyt.
+3. A [telepítési linkre](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/makeup.user.js) kattintva add hozzá a userscriptet.
+4. Válassz egy támogatott nCore témát, majd nyisd meg vagy töltsd újra az oldalt.
+
+> [!IMPORTANT]
+> Chromium-alapú böngészőkben szükség lehet a felhasználói szkriptek futtatásának külön engedélyezésére. A `chrome://extensions` oldalon nyisd meg a Violentmonkey vagy Tampermonkey **Details** (Részletek) paneljét, és ha elérhető, kapcsold be az **Allow User Scripts** (Felhasználói szkriptek engedélyezése) opciót. Régebbi Chromium-verziókban a **Developer mode** (Fejlesztői mód) lehet szükséges.
 
 ## Eredeti projekt
 
@@ -46,6 +45,3 @@ Az nCore Makeup Extra Victoare ncore-makeup userscriptjének önálló továbbfe
 
 [Eredeti projekt](https://github.com/Victoare/ncore-makeup) · [MIT licenc](LICENSE)
 
-## Böngészőbővítmény fejlesztése
-
-A userscript, a Chromium-bővítmény és a Firefox-bővítmény közös forrásból készül a `src/` könyvtárból. A build és a helyi telepítés leírása a [bővítmény dokumentációjában](extension/README.md) található.
