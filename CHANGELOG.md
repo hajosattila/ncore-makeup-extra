@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.62 – Elrejtés ikon a Széles listában
+
+- A Tartalom elrejtése művelet a Feltöltő cellában jelenik meg, a torrent sorának magassága változatlan.
+
 ## 0.7.61 – Tiltólista a Széles listában
 
 - A Széles listában a találatok felett elérhető a tiltólista kezelője. Az IMDb-azonosítóval rendelkező tételeknél a Tartalom elrejtése gomb közvetlenül hozzáadja a címet.

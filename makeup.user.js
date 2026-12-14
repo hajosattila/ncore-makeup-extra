@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Spookye teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.61
+// @version      0.7.62
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -3007,8 +3007,46 @@
       display: block;
       margin-inline-start: auto;
     }
-    .makeup-wide-blocklist-actions {
-      padding: 3px 8px;
+    .makeup-wide-list .box_feltolto2 {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .makeup-wide-list .box_feltolto2:has(.makeup-wide-hide) {
+      display: flex;
+      overflow: visible;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+    .makeup-wide-list .makeup-uploader-name {
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .makeup-wide-hide {
+      display: inline-flex;
+      flex: 0 0 16px;
+      width: 16px;
+      font: inherit;
+      height: 1lh;
+      align-items: center;
+      padding: 0;
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
+      color: inherit;
+      opacity: .7;
+    }
+    .makeup-wide-hide:is(:hover, :focus-visible) {
+      color: var(--makeup-options-accent, var(--makeup-wide-hide-accent, currentColor));
+      opacity: 1;
+    }
+    .makeup-wide-hide:focus-visible { outline: 1px solid currentColor; }
+    .makeup-wide-hide svg { width: 16px; height: 16px; }
+    .makeup-blocklist-fallback > .makeup-blocklist-panel[data-placement="above"] {
+      inset: auto 0 calc(100% + 4px) auto;
     }
     .makeup-blocklist-fallback > .makeup-blocklist-panel {
       text-align: left;
@@ -3498,6 +3536,14 @@
           $blocklistPanel.children('details').prop('open', true);
         }
         $blocklistPanel.appendTo($parent).prop('hidden', false);
+      if (wideList) {
+        const bounds = $parent[0].getBoundingClientRect();
+        const above = Math.max(0, bounds.top - 8);
+        const below = Math.max(0, document.documentElement.clientHeight - bounds.bottom - 8);
+        const flip = $blocklistPanel.css('max-height', '').outerHeight() > below && above > below;
+        $blocklistPanel.attr('data-placement', flip ? 'above' : 'below')
+          .css('max-height', 'min(55vh, ' + (flip ? above : below) + 'px)');
+      }
       });
   }
 
@@ -3609,8 +3655,8 @@
     for (const torrent of torrents) addEntry(group, $entries, torrent);
 
     if (wideList && blocklistEnabled && first.imdbId) {
-      const $actions = $('<div class="makeup-group-actions makeup-wide-blocklist-actions">').appendTo($content);
-      addGroupBlocklistActions(group, first, catalogTitle, $actions);
+      const $uploader = $(first.row).find('.box_feltolto2').first();
+      if ($uploader.length) addGroupBlocklistActions(group, first, catalogTitle, $uploader);
     }
     if (!first.imdbId || wideList) return;
 
@@ -3641,8 +3687,19 @@
   function addGroupBlocklistActions(group, first, catalogTitle, $actions) {
     const release = first.title.match(/^(.+?)[ ._-]+(?:((?:19|20)\d{2})[ ._-]+)?(?:S\d{1,2}(?:E\d{1,3})?|\d{3,4}[pi]|UHD|BluRay|WEB(?:[ ._-]?(?:DL|Rip))?|BDRip|DVDRip)\b/i);
     group.blocklistTitle = (catalogTitle || release?.[1].replace(/[._]+/g, ' ') || first.title).trim();
-    const $split = $('<div class="makeup-hide-split">').appendTo($actions);
-    $('<button type="button" class="makeup-button">Tartalom elrejtése</button>').appendTo($split).on('click', () => {
+    const label = 'Tartalom elrejtése';
+    const $button = $('<button type="button">');
+    if (wideList) {
+      const uploaderLink = $actions.find('a')[0];
+      if (uploaderLink) $button[0].style.setProperty('--makeup-wide-hide-accent', getComputedStyle(uploaderLink).color);
+      $actions.contents().wrapAll('<span class="makeup-uploader-name">');
+      $button.addClass('makeup-wide-hide').attr({
+        title: label, 'aria-label': label, 'data-makeup-options-theme': theme,
+      }).html('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9 5.5a11 11 0 0 1 3-.5c6 0 10 7 10 7a18 18 0 0 1-3 3.8M6.3 6.3C3.6 8.4 2 12 2 12s4 7 10 7a10 10 0 0 0 4.1-.9"/></svg>').appendTo($actions);
+    } else {
+      $button.addClass('makeup-button').text(label).appendTo($('<div class="makeup-hide-split">').appendTo($actions));
+    }
+    $button.on('click', () => {
       const { blocklistTitle: title, blocklistYear: year } = group;
       const label = [title, year && !title.endsWith('(' + year + ')') ? year : ''].filter(Boolean).join(', ');
       saveBlocklist([blocklist, label ? group.imdbId + ' (' + label + ')' : group.imdbId].filter(Boolean).join('\n'));
@@ -3651,7 +3708,7 @@
     });
     if (!wideList) {
       group.hasBlocklistTrigger = true;
-      addBlocklistTrigger($split, '▾');
+      addBlocklistTrigger($button.parent(), '▾');
     }
   }
 
