@@ -1,4 +1,7 @@
-> [!IMPORTANT]
-> A `theme/default` tesztágon jelenleg ezeket a témákat próbálhatod ki: **nDefault**, **nCold** és **nSpring**. Próba előtt kapcsold ki a kiadott scriptet és az esetleg aktív másik tesztverziót.
->
-> [Tesztverzió telepítése](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/makeup.user.js) · [Fejlesztés támogatása · Ko-fi](https://ko-fi.com/archttila)
+# nCore Makeup Extra – nDefault / nCold / nSpring
+
+Az nDefault, nCold és nSpring témák fejlesztői tesztverziója (`theme/default`). Kísérleti módosításokat tartalmazhat.
+
+[![Tesztverzió telepítése](https://img.shields.io/badge/Tesztverzi%C3%B3%20telep%C3%ADt%C3%A9se-34713c?style=for-the-badge)](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/makeup.user.js)
+
+[Stabil verzió és dokumentáció](https://github.com/hajosattila/ncore-makeup-extra/tree/main)
