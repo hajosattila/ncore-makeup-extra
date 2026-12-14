@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.66
+// @version      0.7.67
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -478,11 +478,31 @@
       justify-content: space-between;
       gap: 4px;
     }
+    .makeup-other-brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .makeup-other-mark {
+      display: grid;
+      place-items: center;
+      flex: 0 0 28px;
+      box-sizing: border-box;
+      height: 28px;
+      border: 1px solid color-mix(in srgb, var(--makeup-footer-accent) 45%, transparent);
+      border-radius: 7px;
+      background: color-mix(in srgb, var(--makeup-footer-accent) 14%, transparent);
+      color: var(--makeup-footer-accent);
+      font-size: 11px;
+      font-weight: 750;
+    }
     .makeup-other-name {
       font-size: 12px;
       font-weight: 550;
     }
     .makeup-other-version {
+      display: block;
       font-size: 11px;
       font-weight: 400;
       opacity: .7;
@@ -614,7 +634,7 @@
     trigger.type = 'button';
     trigger.className = 'makeup-toggle';
     trigger.classList.toggle('makeup-toggle-active', !originalView);
-    trigger.textContent = 'Makeup';
+    trigger.textContent = 'MAKEUP';
     if (theme === 'xmas') {
       const gift = document.createElement('span');
       gift.className = 'makeup-xmas-gift';
@@ -856,17 +876,22 @@
 
     const project = document.createElement('span');
     project.className = 'makeup-other-name';
-    project.textContent = 'Makeup Extra';
+    project.textContent = 'nCore Makeup Extra';
     const version = typeof GM_info !== 'undefined' && GM_info.script?.version;
-    if (version) {
-      const versionLabel = document.createElement('span');
-      versionLabel.className = 'makeup-other-version';
-      versionLabel.textContent = 'v' + version;
-      project.append(' ', versionLabel);
-    }
+    const versionLabel = document.createElement('span');
+    versionLabel.className = 'makeup-other-version';
+    versionLabel.textContent = version ? 'v' + version + ' · Archttila' : 'Archttila';
+    const mark = document.createElement('span');
+    mark.className = 'makeup-other-mark';
+    mark.setAttribute('aria-hidden', 'true');
+    mark.textContent = 'nM+';
+    const brand = document.createElement('div');
+    brand.className = 'makeup-other-brand';
+    project.append(versionLabel);
+    brand.append(mark, project);
     const meta = document.createElement('div');
     meta.className = 'makeup-other-meta';
-    meta.append(project, otherLinks);
+    meta.append(brand, otherLinks);
     otherSection.append(meta, support);
     controls.append(otherSection);
     panel.append(controls);
