@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (mobil teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.8.4
+// @version      0.8.5
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -3402,7 +3402,7 @@
     .makeup-mobile .makeup-mobile-release-bar { flex-wrap: wrap; }
     .makeup-mobile .makeup-mobile-release-bar h3 { margin: 0 auto 0 0; font-size: 15px; }
     .makeup-mobile .makeup-mobile-release-bar strong { color: var(--mobile-muted); font-weight: normal; }
-    .makeup-mobile .makeup-mobile-release-tools { display: contents; }
+    .makeup-mobile .makeup-mobile-release-tools { display: block; flex-basis: 100%; }
     .makeup-mobile .makeup-mobile-release-tools > summary { min-height: 44px; align-content: center; color: var(--mobile-accent); }
     .makeup-mobile .makeup-mobile-release-tools > div { flex-basis: 100%; background: var(--mobile-panel); border-radius: 8px; padding: 4px; }
     .makeup-mobile .makeup-mobile-release-tools .siterank { display: none; }
@@ -3555,6 +3555,15 @@
     .makeup-mobile .makeup-mobile-release-name { overflow-wrap: anywhere; }
     .makeup-mobile .makeup-mobile-release-facts { color: var(--mobile-muted); margin-top: 4px; }
     .makeup-mobile .makeup-mobile-detail-nav { padding-bottom: env(safe-area-inset-bottom); }
+    .makeup-mobile .makeup-mobile-nav[open] { flex-basis: 100%; }
+    .makeup-mobile .makeup-mobile-nav .makeup-mobile-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 6px;
+      background: var(--mobile-panel);
+      border-radius: 6px;
+    }
+    .makeup-mobile .makeup-mobile-detail .makeup-mobile-release-tools[hidden] { display: none; }
     .makeup-mobile .makeup-mobile-release-tools .makeup-blocklist-panel { max-width: calc(100vw - 48px); }
     @media (prefers-reduced-motion: reduce) {
       .makeup-mobile :is(.makeup-mobile-toolbar, .makeup-mobile-card, .makeup-mobile-detail) { animation: none !important; transition: none !important; }
@@ -4126,7 +4135,15 @@
     navigationLabel.textContent = 'Menü';
     const navigationLinks = document.createElement('div');
     navigationLinks.className = 'makeup-mobile-links';
-    for (const [label, href] of [['Főoldal', '/'], ['Könyvjelzők', '/bookmarks.php']]) {
+    const nativeLinks = new Map();
+    for (const original of document.querySelectorAll('#menu_all a[href], #infosav a[href]')) {
+      const url = new URL(original.href, location.href);
+      if (url.origin !== location.origin || url.pathname === '/exit.php') continue;
+      const label = original.textContent.trim() || original.title || original.querySelector('img')?.title;
+      if (!label || /^\d+$/.test(label)) continue;
+      nativeLinks.set(url.href, label);
+    }
+    for (const [href, label] of nativeLinks.size ? nativeLinks : new Map([['/', 'Főoldal'], ['/bookmarks.php', 'Könyvjelzők']])) {
       const link = document.createElement('a');
       link.textContent = label;
       link.href = href;
@@ -4245,6 +4262,14 @@
         if (blocklistEnabled) updateBlocklistFallback();
       });
     }
+    // Restore a detail entry when the browser navigates forward within the current page.
+    window.addEventListener('popstate', () => {
+      if (!narrow.matches || !$originalRows.length || document.querySelector('.makeup-mobile-detail[open]')) return;
+      const id = history.state?.makeupMobileDetails;
+      if (typeof id !== 'string') return;
+      const group = groups.find(item => item.mobileCard?.sourceId === id && !item.element.hidden);
+      group?.mobileCard?.button.click();
+    });
     narrow.addEventListener('change', updateLayout);
     updateLayout();
   }
@@ -4298,6 +4323,8 @@
     group.element.append(card);
     group.mobileCard = { image, fallback, count, resolutions, sourceId, button: card };
     card.addEventListener('click', () => {
+      if (document.querySelector('.makeup-mobile-detail[open]')) return;
+      const scrollPosition = window.scrollY;
       const dialog = document.createElement('dialog');
       dialog.className = 'makeup-mobile-detail';
       dialog.setAttribute('aria-labelledby', 'makeup-mobile-title');
@@ -4313,7 +4340,7 @@
       const topbar = document.createElement('div');
       topbar.className = 'makeup-mobile-detail-bar';
       const brand = document.createElement('span');
-      brand.textContent = 'nCore Makeup';
+      brand.textContent = 'nCore Makeup Extra';
       close.textContent = '←';
       close.setAttribute('aria-label', 'Vissza');
       topbar.append(close, brand);
@@ -4321,11 +4348,7 @@
       media.className = 'makeup-mobile-media';
       const posterUrl = image.getAttribute('src');
       if (posterUrl) {
-        const hero = document.createElement('div');
-        hero.className = 'makeup-mobile-hero';
-        hero.setAttribute('aria-hidden', 'true');
-        hero.append(createImage(posterUrl, ''));
-        header.append(hero);
+        // Use the original portrait image; a poster is not a backdrop.
         const cover = document.createElement('div');
         cover.className = 'makeup-mobile-cover';
         cover.append(createImage(posterUrl, ''));
@@ -4390,7 +4413,22 @@
       toolsLabel.textContent = 'Műveletek';
       tools.append(toolsLabel, content);
       releaseBar.append(releaseHeading, releaseCount);
-      if (content.querySelector('.makeup-group-info, .makeup-release-filters')) releaseBar.append(tools);
+      releaseBar.append(tools);
+      tools.hidden = !content.querySelector('.makeup-group-info, .makeup-release-filters');
+      const expand = document.createElement('button');
+      expand.type = 'button';
+      expand.textContent = 'Összes lenyitása';
+      expand.addEventListener('click', () => {
+        const buckets = [...releases.querySelectorAll('details.makeup-mobile-bucket')];
+        const open = buckets.some(bucket => !bucket.open);
+        for (const bucket of buckets) bucket.open = open;
+        expand.textContent = open ? 'Összes összecsukása' : 'Összes lenyitása';
+      });
+      releaseBar.append(expand);
+      releases.addEventListener('toggle', () => {
+        const buckets = [...releases.querySelectorAll('details.makeup-mobile-bucket')];
+        expand.textContent = buckets.length && buckets.every(bucket => bucket.open) ? 'Összes összecsukása' : 'Összes lenyitása';
+      }, true);
       const navigation = document.createElement('nav');
       navigation.className = 'makeup-mobile-detail-nav';
       navigation.setAttribute('aria-label', 'Mobil navigáció');
@@ -4405,25 +4443,26 @@
         navigation.append(link);
       }
       dialog.append(topbar, header, overview, releaseBar, releases, navigation);
-      const previousHistory = history.state;
-      const mobileState = { ...previousHistory, makeupMobileDetails: true };
-      history.pushState(mobileState, '');
+      const detailKey = sourceId || null;
+      if (detailKey && history.state?.makeupMobileDetails !== detailKey) {
+        history.pushState({ ...history.state, makeupMobileDetails: detailKey }, '');
+      }
       const onBack = () => {
-        if (!history.state?.makeupMobileDetails && dialog.open) dialog.close();
+        if (history.state?.makeupMobileDetails !== detailKey && dialog.open) dialog.close();
       };
       window.addEventListener('popstate', onBack);
       dialog.addEventListener('close', () => {
         window.removeEventListener('popstate', onBack);
-        if (history.state?.makeupMobileDetails) {
-          history.replaceState(previousHistory, '');
-          history.back();
-        }
+        if (detailKey && history.state?.makeupMobileDetails === detailKey) history.back();
         closeBlocklist();
         group.element.insertBefore(content, card);
         entries.classList.remove('makeup-mobile-native-entries');
         group.mobileDetail = undefined;
         dialog.remove();
-        if (card.getClientRects().length) card.focus({ preventScroll: true });
+        if (card.getClientRects().length) {
+          card.focus({ preventScroll: true });
+          window.scrollTo(0, scrollPosition);
+        }
       }, { once: true });
       document.body.append(dialog);
       updateMobileReleases(group);
@@ -4498,11 +4537,12 @@
     let count = 0;
     for (const entry of group.mobileEntries) {
       if (!entry.id) continue;
-      const type = (!entry.tags.inferredDisc && entry.tags.edition[0]) || entry.tags.source.find(source => byType.has(source)) || 'Egyéb';
+      const edition = !entry.tags.inferredDisc && entry.tags.edition[0];
+      const type = byType.has(edition) ? edition : entry.tags.source.find(source => byType.has(source)) || 'Egyéb';
       byType.get(type).push(entry);
       count++;
     }
-    releaseCount.textContent = count + ' megjelenített kiadás';
+    releaseCount.textContent = count + ' kiadás a betöltött találatokból';
     const signature = JSON.stringify([...byType.values()].map(entries => entries.map(entry => entry.id)));
     if (releases.dataset.signature === signature) return;
     releases.dataset.signature = signature;
@@ -4532,13 +4572,21 @@
         link.append(title);
         const stats = [...team,
           season[0] && season[0] + '. évad',
-          episode.length && episode.join(', '),
+          episode.length && (episode[0] === 'Teljes évad' ? episode[0] : episode.join(', ') + '. epizód'),
           entry.size, entry.seeders && '↑ ' + entry.seeders, entry.leechers && '↓ ' + entry.leechers,
         ].filter(Boolean).join(' · ');
         if (stats) {
           const label = document.createElement('small');
           label.textContent = stats;
           link.append(label);
+        }
+        const languages = [...new Set((entry.title.replace(/_/g, '.').match(/\b(?:HUN|ENG|GER|FRE|FRA|ITA|SPA|JPN|KOR)\b/gi) || []).map(value => value.toUpperCase()))];
+        const facts = [languages.join('/'), entry.uploadedText, entry.downloads && 'Letöltve: ' + entry.downloads].filter(Boolean).join(' · ');
+        if (facts) {
+          const info = document.createElement('small');
+          info.className = 'makeup-mobile-release-facts';
+          info.textContent = facts;
+          link.append(info);
         }
         if (headline) {
           const name = document.createElement('small');
@@ -4908,6 +4956,8 @@
       size: $row.find('.box_meret2').text().trim(),
       seeders: $row.find('.box_s2').text().trim(),
       leechers: $row.find('.box_l2').text().trim(),
+      uploadedText: $row.find('.box_feltoltve2').text().trim(),
+      downloads: $row.find('.box_d2').text().trim(),
       rowClasses: $row.children('.box_nagy, .box_nagy2')[0]?.classList,
       detailClasses: torrent.detail?.classList,
       cover: torrent.cover,
