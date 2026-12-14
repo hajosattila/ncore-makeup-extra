@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.66 – Egységes ikonkiemelés
+
+- A változásnapló és a GitHub ikonja azonos méretű, középre igazított hoverhátteret kapott.
+
 ## 0.7.65 – Kompakt Makeup menü és tiltólista a Széles listában
 
 - A Borítós nézet és a Széles lista témához igazodó kártyaként választható a kompaktabb Makeup menüben.
