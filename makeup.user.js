@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         nCore Makeup Extra (Default teszt)
+// @name         nCore Makeup Extra (Mousy teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
 // @version      0.7.68
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -20,8 +20,8 @@
 // @match        https://ncore.pro/inbox.php*
 // @match        https://ncore.pro/bookmarks.php*
 // @match        https://ncore.pro/log.php*
-// @downloadURL  https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/makeup.user.js
-// @updateURL    https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/makeup.user.js
+// @downloadURL  https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/mousy/makeup.user.js
+// @updateURL    https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/mousy/makeup.user.js
 // @require      https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js#sha256=OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=
 // @grant        GM_info
 // @grant        GM_getValue
@@ -40,7 +40,7 @@
   if (!document.getElementById('main_all')) return;
 
   const theme = [...document.querySelectorAll('link[rel~="stylesheet"][href]')]
-    .map(({ href }) => new URL(href).pathname.match(/^\/styles\/(default|brutecore|ncold|nspring|spooky|xmas)\//i)?.[1]?.toLowerCase())
+    .map(({ href }) => new URL(href).pathname.match(/^\/styles\/(default|brutecore|ncold|nspring|spooky|xmas|mousy)\//i)?.[1]?.toLowerCase())
     .find(Boolean);
   if (!theme) return;
 
