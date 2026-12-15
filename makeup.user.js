@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Spookye teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.67
+// @version      0.7.68
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -42,6 +42,7 @@
   const theme = [...document.querySelectorAll('link[rel~="stylesheet"][href]')]
     .map(({ href }) => new URL(href).pathname.match(/^\/styles\/(default|brutecore|ncold|nspring|spooky|xmas)\//i)?.[1]?.toLowerCase())
     .find(Boolean);
+  if (!theme) return;
 
   const isSpooky = theme === 'spooky';
   const params = new URLSearchParams(location.search);
@@ -82,16 +83,6 @@
   const hideCoverless = savedHideCoverless && capabilities.hideCoverless;
   const blocklistEnabled = savedBlocklist && capabilities.blocklist;
   const releaseFiltersEnabled = savedReleaseFilters && capabilities.releaseFilters;
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'makeup-toggle';
-  toggle.textContent = originalView ? 'Makeup nézet' : 'Eredeti nézet';
-  toggle.classList.toggle('makeup-toggle-active', !originalView);
-  toggle.addEventListener('click', () => {
-    GM_setValue(viewKey, originalView ? 'covers' : 'original');
-    location.reload();
-  });
-
   const toggleStyle = document.createElement('style');
   document.body.classList.toggle('makeup-hide-ads', hideAds && Boolean(theme));
   if (hideAds && theme) {
@@ -627,7 +618,7 @@
     : banner;
   const spookyHeading = isSpooky && document.querySelector(isDetails ? '#details1 > .fobox_fej' : '#torrents1 > .fobox_fej');
   const infoBar = document.getElementById('infosav_extra');
-  let headerControl = toggle;
+  let headerControl;
   if (theme) {
     const options = document.createElement('div');
     options.className = 'makeup-options';
@@ -933,7 +924,6 @@
 
   if (originalView) return;
   if (isDetails) collapseThankYouList();
-  if (!theme) return;
 
   const $list = isTorrents ? $('.box_torrent_all').first() : $();
   const $originalRows = $list.children('.box_torrent');
