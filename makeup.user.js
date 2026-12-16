@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.68
+// @version      0.7.69
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -450,6 +450,43 @@
       color: var(--makeup-card-accent);
     }
     .makeup-options-panel .makeup-view-choice[aria-pressed="true"] svg { opacity: 1; }
+    .makeup-watch-choices {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .makeup-options-panel .makeup-watch-choice {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      min-width: 0;
+      min-height: 46px;
+      padding: 3px 1px;
+      border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+      border-radius: 5px;
+      background: color-mix(in srgb, var(--makeup-options-accent, #b8d998) 4%, transparent);
+      color: var(--makeup-options-accent, #b8d998);
+      font: 600 clamp(9px, 3.2vw, 11px)/1.15 system-ui, sans-serif;
+      text-align: center;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      transition: background-color .15s, border-color .15s;
+    }
+    .makeup-options-panel .makeup-watch-choice:is(:hover, :focus-visible, [aria-current="page"]) {
+      border-color: var(--makeup-options-accent, #b8d998);
+      background: color-mix(in srgb, var(--makeup-options-accent, #b8d998) 13%, transparent);
+      color: var(--makeup-options-accent, #b8d998);
+      text-decoration: none;
+    }
+    .makeup-options-panel .makeup-watch-choice:focus-visible {
+      outline: 2px solid var(--makeup-options-accent, #b8d998);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .makeup-options-panel .makeup-watch-choice { transition: none; }
+    }
     .makeup-options-panel svg {
       width: 14px;
       height: 14px;
@@ -735,6 +772,48 @@
       if (!choices.contains(event.relatedTarget)) resetViewPreview();
     });
     controls.append(choices);
+
+    const watchHeading = document.createElement('h2');
+    watchHeading.id = 'makeup-watch-heading';
+    watchHeading.textContent = 'Mit nézzek ma?';
+    controls.append(watchHeading);
+    const watchChoices = document.createElement('div');
+    watchChoices.className = 'makeup-watch-choices';
+    watchChoices.setAttribute('role', 'group');
+    watchChoices.setAttribute('aria-labelledby', watchHeading.id);
+    const watchProviders = [
+      { label: ['Netflix'], query: 'NF.WEB-DL' },
+      { label: ['HBO', 'Max'], query: 'HMAX.WEB-DL' },
+      { label: ['Disney+'], query: 'DSNP.WEB-DL' },
+      { label: ['Prime', 'Video'], query: 'AMZN.WEB-DL' },
+      { label: ['Apple', 'TV'], query: 'ATVP.WEB-DL' },
+    ];
+    for (const { label, query } of watchProviders) {
+      const url = new URL('/torrents.php', location.origin);
+      url.search = new URLSearchParams({
+        mire: query,
+        miben: 'name',
+        tipus: 'all_own',
+        miszerint: 'seeders',
+        hogyan: 'DESC',
+      }).toString();
+      const choice = document.createElement('a');
+      choice.className = 'makeup-watch-choice';
+      choice.href = url.href;
+      choice.setAttribute('aria-label', label.join(' '));
+      if (isTorrents && !params.has('action') &&
+          params.get('mire')?.toUpperCase() === query &&
+          params.get('miben') === 'name') {
+        choice.setAttribute('aria-current', 'page');
+      }
+      for (const line of label) {
+        const span = document.createElement('span');
+        span.textContent = line;
+        choice.append(span);
+      }
+      watchChoices.append(choice);
+    }
+    controls.append(watchChoices);
     const settingsHeading = document.createElement('h2');
     settingsHeading.textContent = 'Beállítások';
     controls.append(settingsHeading);
