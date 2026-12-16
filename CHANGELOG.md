@@ -2,6 +2,33 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.73 – Frissítési értesítő
+
+### Új funkció
+
+- Témakövető, automatikusan elhalványuló értesítő a Makeup menü alatt.
+- A teljes változásnapló helyben, offline is megnyitható.
+
+### Finomítás
+
+- A streamingválogatás 7, 14 vagy 30 napos időablakot részesít előnyben a betöltött találatok alapján.
+
+## 0.7.72 – Streaming rangsorolás
+
+- Frissességgel súlyozott népszerűségi rangsor a streamingtalálatokhoz.
+
+## 0.7.71 – Streaming beállítás
+
+- A „Mit nézzek ma?” szekció alapértelmezetten aktív, külön kapcsolóval kikapcsolható.
+
+## 0.7.70 – Streaming rendezés
+
+- Aktuális letöltési aktivitás szerinti rendezés.
+
+## 0.7.69 – Streaming gyorsgombok
+
+- Öt streamingplatform gyorselérése a Makeup menüben.
+
 ## 0.7.68 – Nem támogatott témák
 
 - Nem támogatott témán a Makeup kezelőfelülete és az Eredeti nézet gomb sem jelenik meg.

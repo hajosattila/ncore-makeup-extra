@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.72
+// @version      0.7.73
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -55,6 +55,7 @@
 
   const viewKey = 'torrentBrowserView';
   const migrationKey = 'torrentBrowserViewMigrated';
+  const existingInstallation = GM_getValue(migrationKey, false);
   const savedView = GM_getValue(viewKey, 'covers');
   const currentView = savedView === 'list' ? 'list' : 'covers';
   if (savedView === 'original') GM_setValue(viewKey, currentView);
@@ -66,6 +67,7 @@
       releaseFilters: view === 'covers',
       blocklist: view !== 'original',
       watchDiscovery: true,
+      updateNotices: true,
       hideCoverless: view === 'covers',
       hideAds: true,
     };
@@ -75,11 +77,17 @@
   const hideCoverlessKey = 'hideCoverless';
   const blocklistEnabledKey = 'blocklistEnabled';
   const watchDiscoveryKey = 'watchDiscoveryEnabled';
+  const updateNoticesKey = 'updateNoticesEnabled';
+  const seenVersionKey = 'makeupLastSeenVersion';
   const releaseFiltersKey = 'releaseFiltersEnabled';
   const savedHideAds = GM_getValue(hideAdsKey, false);
   const savedHideCoverless = GM_getValue(hideCoverlessKey, false);
   const savedBlocklist = GM_getValue(blocklistEnabledKey, true);
   const savedWatchDiscovery = GM_getValue(watchDiscoveryKey, true);
+  const savedUpdateNotices = GM_getValue(updateNoticesKey, true);
+  // BEGIN GENERATED CHANGELOG
+  const embeddedChangelog = "# nCore Makeup Extra – Változásnapló\n\n[Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)\n\n## 0.7.73 – Frissítési értesítő\n\n### Új funkció\n\n- Témakövető, automatikusan elhalványuló értesítő a Makeup menü alatt.\n- A teljes változásnapló helyben, offline is megnyitható.\n\n### Finomítás\n\n- A streamingválogatás 7, 14 vagy 30 napos időablakot részesít előnyben a betöltött találatok alapján.\n\n## 0.7.72 – Streaming rangsorolás\n\n- Frissességgel súlyozott népszerűségi rangsor a streamingtalálatokhoz.\n\n## 0.7.71 – Streaming beállítás\n\n- A „Mit nézzek ma?” szekció alapértelmezetten aktív, külön kapcsolóval kikapcsolható.\n\n## 0.7.70 – Streaming rendezés\n\n- Aktuális letöltési aktivitás szerinti rendezés.\n\n## 0.7.69 – Streaming gyorsgombok\n\n- Öt streamingplatform gyorselérése a Makeup menüben.\n\n## 0.7.68 – Nem támogatott témák\n\n- Nem támogatott témán a Makeup kezelőfelülete és az Eredeti nézet gomb sem jelenik meg.\n\n## 0.7.67 – Egységes Makeup arculat\n\n- A MAKEUP gomb és a menü lábléce frissült. A teljes projektnév mellett a témaszínű nM+ embléma, alatta a verzió és a szerző neve jelenik meg.\n\n## 0.7.66 – Egységes ikonkiemelés\n\n- A változásnapló és a GitHub ikonja azonos méretű, középre igazított hoverhátteret kapott.\n\n## 0.7.65 – Kompaktabb Makeup menü\n\n- Keskenyebb menü, alacsonyabb nézetkártyák és egyetlen kijelölőkeret nézetváltás után.\n\n## 0.7.64 – Kártyás elrendezésválasztó\n\n- A Makeup menüben a Borítós nézet és a Széles lista vizuális kártyaként választható. A korábban mentett Eredeti nézet Borítós nézetre vált.\n\n## 0.7.63 – Tiltólista a Böngésző sávban\n\n- A Tiltólista gombja a Böngésző fejléc jobb oldalára került. IMDb-azonosító nélkül az elrejtés a teljes release-nevet használja kézi szabályként.\n\n## 0.7.62 – Elrejtés ikon a Széles listában\n\n- A Tartalom elrejtése művelet a Feltöltő cellában jelenik meg, a torrent sorának magassága változatlan.\n\n## 0.7.61 – Tiltólista a Széles listában\n\n- A Széles listában a találatok felett elérhető a tiltólista kezelője. Az IMDb-azonosítóval rendelkező tételeknél a Tartalom elrejtése gomb közvetlenül hozzáadja a címet.\n\n## 0.7.60 – Kereső alkategóriái\n\n- A Kereső & Lapozó lenyitott alkategóriái középre igazodnak a Borítós nézetben és a Széles listában.\n\n## 0.7.59 – Tiltólista elérhetősége\n\n- A tiltólista csak Borítós nézetben aktív. Széles listában az opció szünetel, a mentett szabályok és beállítás megmaradnak.\n\n## 0.7.58 – Tiltólista a Böngésző fejlécében\n\n- Széles listában a Tiltólista a találatok fölötti fejlécből nyitható meg.\n\n## 0.7.57 – Széles lista és keresési találatok\n\n- A tiltólista Széles listában üres állapotban is megnyitható.\n- A Default témacsaládban javult a hosszú torrentnevek sortörése és a rövid találati oldalak magassága.\n\n## 0.7.56 – Biztonsági és adatvédelmi szigorítás\n\n- Támogatott jQuery-verzió, ellenőrzött függőséghash és elkülönített jQuery-példány.\n- Engedélyezett képforrások, referrer nélküli képbetöltés és a további kiadások HTML-válaszának elkülönített feldolgozása.\n- Szűkebb futtatási jogosultságok és felhasználói aktiváláshoz kötött Ko-fi beágyazás.\n\n## 0.7.55 – Elrendezésválasztás a Makeup menüben\n\n- Az Elrendezés menü előnézetei jelzik, hogyan jelenik meg a torrentlista és az aloldalak a kiválasztott elrendezésben.\n\n## 0.7.54 – Natív aloldalak Eredeti nézetben\n\n- Eredeti nézetben az aloldalak is az nCore natív elrendezését használják. A Makeup menü, a reklámelrejtés és a mentett beállítások elérhetők maradnak.\n\n## 0.7.53 – Borító nélküli találatok\n\n- A borító nélküli találatok elrejtése Borítós nézetben működik. Másik nézetre váltva a korábbi beállítás megmarad.\n\n## 0.7.52 – Stabilabb Makeup menü\n\n- Az elérhetőséget a beállítások melletti infóikonok jelzik, így az előnézet váltásakor a menü magassága állandó marad.\n\n## 0.7.51 – Élő nézetelőnézet\n\n- A nézetgombok fölé mutatva vagy rájuk fókuszálva a menü azonnal jelzi, mely beállítások lesznek elérhetők.\n\n## 0.7.50 – Nézetfüggetlen Makeup-beállítások\n\n- Az Eredeti nézetben a natív torrentlista és a teljes Makeup menü is elérhető. A reklámelrejtés és az aloldalak javításai tovább működnek.\n- A nézetváltás megőrzi a funkciók mentett állapotát. Az adott nézetben szünetelő beállítások mellett információs ikon jelenik meg.\n\n## 0.7.33 – Témához igazított tiltólista\n\n- A „Tartalom elrejtése” lenyíló panelje a kiadásszűrő opcióival közös, témához igazított színpalettát használ.\n\n## 0.7.32 – Megköszönték lista\n\n- Köszönés után a meglévő „Megköszönték” lista frissül. A nevek ismét egyetlen lenyílóból érhetők el.\n\n## 0.7.31 – Tiltólista és támogatási kártya\n\n- Default témában a lenyitott tiltólista a kiadásszűrő legördülőjéhez igazított szürke hátteret és keretet kapott.\n- A Ko-fi kártya alcíme „Mobilnézet támogatása”. A Changelog és GitHub ikon közelebb került egymáshoz.\n\n## 0.7.26 – Kompaktabb Makeup menü\n\n- Egérrel kompaktabb lett a három nézetgomb, érintőkijelzőn megmaradtak a nagyobb célfelületek.\n- Nézetváltás után a Makeup menü nyitva jelenik meg, a fókusz a kiválasztott nézetre kerül.\n- Az előnézetek egységes, sötétebb hátteret kaptak. A listás minták méretjelölése közelebb került a táblázathoz.\n\n## 0.7.21 – Projektlábléc és listás előnézetek\n\n- A Makeup menü láblécében a projektnév mellett látszik a telepített verzió. A változásnapló és a GitHub külön ikonról érhető el.\n- A témához illeszkedő „Meghívsz egy kávéra?” kártya az oldalon belüli Ko-fi ablakot nyitja meg.\n- A Széles lista és az Eredeti nézet előnézete ugyanazokat a mintaneveket mutatja. Az Eredeti nézet középre igazított, keskenyebb táblázatában a nevek rövidülnek. A Széles listában két név egy sorban kifér, a leghosszabb a következő sorban folytatódik.\n- A névoszlop alatti jelölés mutatja a szélességkülönbséget. A háttér és a kiemelések az aktív témához igazodnak.\n\n## 0.7.12–0.7.15 – Menü és előnézetek\n\n- A menü újratöltés után is nyitva jelenik meg, ha egy beállítást módosítasz. A fókusz visszakerül az átállított kapcsolóra.\n- Egyértelműbbek lettek a kiadásszűrők és a tiltólista kapcsolói. A reklámelrejtés a beállítások végére került.\n- A listás előnézetek a Név, Feltöltve, Méret sorrendet követik. A mintanevek megmutatják az Eredeti nézet rövidítését és a Széles lista sortörését is.\n- A Ko-fi űrlap az oldalon belüli ablakban nyílik meg, a Ko-fi oldal pedig külön lapon is elérhető innen.\n\n## 0.7.0–0.7.1 – Új Makeup menü\n\n- A Borítós, a Széles lista és az Eredeti nézet saját előnézetet kapott. Az előnézet egérrel és billentyűzettel is megjeleníthető.\n- Egy csoport alapból legfeljebb öt kiadást mutat. A kiadásszűrők az összecsukott kiadások között is keresnek.\n- A feltételezett teljes lemezről szóló jelzés aktív kiadásszűréskor látható.\n- Brutecore témában a hosszú nevek jobban kihasználják a névoszlopot, és a hover-jelölés helyben marad. Az „Új” ikon a kérdőjel vagy a pipa előtt jelenik meg.\n- Ko-fi támogatás a Makeup menüből és a GitHub projektoldalról.\n\n## 0.6.171-ig – Főbb korábbi változások\n\n- IMDb-alapú borítós csoportosítás, önálló Széles lista és visszaváltható Eredeti nézet.\n- Kombinálható kiadásszűrők, többek között évad, epizód, felbontás, forrás, kiadástípus, dinamika és release szerint.\n- Kereshető tiltólista mentett IMDb-azonosítókkal és kulcsszavakkal. A borító nélküli találatok és az ismert reklámok külön kapcsolóval rejthetők el.\n- Spookye és xMaS tématámogatás, témafüggő fejléc- és láblécjavítások, valamint egységesebb feltöltési űrlap.\n";
+  // END GENERATED CHANGELOG
   const watchProviders = [
     { label: ['Netflix'], query: 'NF.WEB-DL' },
     { label: ['HBO', 'Max'], query: 'HMAX.WEB-DL' },
@@ -562,6 +570,101 @@
       opacity: .7;
       white-space: nowrap;
     }
+    .makeup-update-notice {
+      box-sizing: border-box;
+      display: grid;
+      gap: 9px;
+      min-width: 0;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--makeup-options-border, #838383);
+      border-radius: 6px;
+      background: var(--makeup-options-panel, #282828);
+      color: #eee;
+      text-align: left;
+      font: 400 12px/1.45 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+      --notice-accent: var(--makeup-options-accent, #b8d998);
+    }
+    .makeup-options > .makeup-update-notice {
+      position: absolute;
+      inset: calc(100% + 5px) 0 auto auto;
+      width: min(328px, calc(100vw - 24px));
+      translate: var(--makeup-notice-offset, 0px) 0;
+    }
+    .makeup-update-notice[hidden],
+    .makeup-update-notice [hidden] { display: none !important; }
+    .makeup-update-head, .makeup-update-footer, .makeup-update-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .makeup-update-head {
+      color: var(--notice-accent);
+      padding-bottom: 7px;
+      border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+    }
+    .makeup-update-head strong { flex: 1; font-weight: 650; }
+    .makeup-update-version { font-size: 11px; color: #ccc; }
+    .makeup-update-notice svg { width: 15px; height: 15px; flex: none; }
+    .makeup-update-notice button, .makeup-update-notice a {
+      border: 0;
+      background: transparent;
+      color: var(--notice-accent);
+      font: inherit;
+      padding: 2px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .makeup-update-notice :is(button, a):hover { text-decoration: underline; }
+    .makeup-update-notice :is(button, a):focus-visible {
+      outline: 1px solid var(--notice-accent);
+      outline-offset: 2px;
+    }
+    .makeup-update-close { display: grid; place-items: center; }
+    .makeup-update-body {
+      display: grid;
+      align-content: start;
+      gap: 9px;
+      min-height: 0;
+      max-height: min(280px, 42vh);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+    .makeup-update-item { align-items: flex-start; }
+    .makeup-update-item > svg { color: var(--notice-accent); margin-top: 2px; }
+    .makeup-update-item > div { min-width: 0; }
+    .makeup-update-category {
+      display: block;
+      color: var(--notice-accent);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .makeup-update-release {
+      font-weight: 650;
+      padding-top: 8px;
+      border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    }
+    .makeup-update-release:first-child { padding-top: 0; border-top: 0; }
+    .makeup-update-footer {
+      justify-content: space-between;
+      border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      padding-top: 6px;
+      font-size: 11px;
+    }
+    .makeup-update-progress {
+      height: 2px;
+      overflow: hidden;
+      background: color-mix(in srgb, currentColor 18%, transparent);
+    }
+    .makeup-update-progress > span {
+      display: block;
+      height: 100%;
+      background: var(--notice-accent);
+      transform-origin: left center;
+    }
+    .makeup-other-version:is(a):hover { text-decoration: underline; }
     .makeup-other-section a {
       color: inherit;
       text-decoration: none;
@@ -700,6 +803,7 @@
     panel.className = 'makeup-options-panel';
     panel.id = 'makeup-options-panel';
     panel.tabIndex = -1;
+    let updateNotice;
     function fitPanel() {
       panel.style.removeProperty('--makeup-panel-offset');
       const bounds = panel.getBoundingClientRect();
@@ -711,13 +815,17 @@
       panel.hidden = !open;
       resetViewPreview();
       if (open) fitPanel();
+      updateNotice?.place();
     }
     window.addEventListener('resize', () => {
       if (!panel.hidden) fitPanel();
+      updateNotice?.place();
     });
     trigger.addEventListener('click', () => setOpen(panel.hidden));
     options.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || panel.hidden) return;
+      if (event.key !== 'Escape') return;
+      if (updateNotice?.closeIfOpen()) { trigger.focus(); return; }
+      if (panel.hidden) return;
       setOpen(false);
       trigger.focus();
     });
@@ -844,6 +952,7 @@
       ['Mit nézzek ma? engedélyezése', savedWatchDiscovery, watchDiscoveryKey, 'watchDiscovery'],
       ['Borító nélküli találatok elrejtése', savedHideCoverless, hideCoverlessKey, 'hideCoverless'],
       ['Reklámok és felhívások elrejtése', savedHideAds, hideAdsKey, 'hideAds'],
+      ['Frissítési értesítések megjelenítése', savedUpdateNotices, updateNoticesKey, 'updateNotices'],
     ];
     for (const [label, checked, key, capability] of settings) {
       const row = document.createElement('div');
@@ -967,7 +1076,11 @@
     project.className = 'makeup-other-name';
     project.textContent = 'nCore Makeup Extra';
     const version = typeof GM_info !== 'undefined' && GM_info.script?.version;
-    const versionLabel = document.createElement('span');
+    const versionLabel = document.createElement('a');
+    versionLabel.href = changelog.href;
+    versionLabel.target = changelog.target;
+    versionLabel.rel = changelog.rel;
+    versionLabel.title = 'Változásnapló';
     versionLabel.className = 'makeup-other-version';
     versionLabel.textContent = version ? 'v' + version + ' · Archttila' : 'Archttila';
     const mark = document.createElement('span');
@@ -985,6 +1098,183 @@
     controls.append(otherSection);
     panel.append(controls);
     options.append(trigger, panel);
+
+    function createUpdateNotice() {
+      const categories = {
+        'Új funkció': '<circle cx="12" cy="12" r="9"/><path d="M12 8v8m-4-4h8"/>',
+        'Finomítás': '<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>',
+        'Hibajavítás': '<path d="M14 6a5 5 0 0 0-6 6L3 17l4 4 5-5a5 5 0 0 0 6-6l-4 3-3-3z"/>',
+        'Változás': '<path d="M4 12h16M12 4v16"/>',
+      };
+      const releases = [];
+      let release, category = 'Változás';
+      for (const line of embeddedChangelog.split(/\r?\n/)) {
+        if (line.startsWith('## ')) {
+          release = { title: line.slice(3), items: [] };
+          releases.push(release);
+          category = 'Változás';
+        } else if (line.startsWith('### ')) {
+          category = line.slice(4);
+        } else if (release && line.startsWith('- ')) {
+          release.items.push({ category, text: line.slice(2) });
+        }
+      }
+      const notice = document.createElement('section');
+      notice.className = 'makeup-update-notice';
+      notice.id = 'makeup-update-notice';
+      notice.hidden = true;
+      notice.setAttribute('aria-label', 'Makeup változásnapló');
+      notice.innerHTML = '<div class="makeup-update-head">' +
+        icon('<path d="M3 12a9 9 0 1 1 2.65 6.36M3 6v6h6m3-5v5l3 2"/>') +
+        '<strong>Újdonságok</strong><span class="makeup-update-version"></span>' +
+        '<button type="button" class="makeup-update-close" aria-label="Bezárás">' +
+        icon('<path d="m6 6 12 12M18 6 6 18"/>') + '</button></div>' +
+        '<div class="makeup-update-body" tabindex="0" role="region" aria-label="Változások"></div>' +
+        '<div class="makeup-update-footer"><button type="button" aria-expanded="false">Teljes változásnapló</button>' +
+        '<a target="_blank" rel="noopener noreferrer" hidden>GitHub ↗</a></div>' +
+        '<div class="makeup-update-progress" aria-hidden="true"><span></span></div>';
+      const heading = notice.querySelector('strong');
+      const body = notice.querySelector('.makeup-update-body');
+      const close = notice.querySelector('.makeup-update-close');
+      const expand = notice.querySelector('.makeup-update-footer button');
+      const external = notice.querySelector('.makeup-update-footer a');
+      const progress = notice.querySelector('.makeup-update-progress');
+      const bar = progress.firstElementChild;
+      notice.querySelector('.makeup-update-version').textContent = version ? 'v' + version : '';
+      external.href = changelog.href;
+      options.append(notice);
+      let countdown, fade, expanded = false, automatic = false;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      function stopAnimations() {
+        if (countdown) { countdown.onfinish = null; countdown.cancel(); countdown = null; }
+        if (fade) { fade.onfinish = null; fade.cancel(); fade = null; }
+      }
+      function place() {
+        if (notice.hidden) return;
+        const parent = panel.hidden ? options : panel;
+        if (notice.parentElement !== parent) parent.append(notice);
+        if (panel.hidden) {
+          notice.style.removeProperty('--makeup-notice-offset');
+          const bounds = notice.getBoundingClientRect();
+          const offset = Math.max(8 - bounds.left, 0) - Math.max(bounds.right + 8 - document.documentElement.clientWidth, 0);
+          notice.style.setProperty('--makeup-notice-offset', offset + 'px');
+        }
+        const top = notice.getBoundingClientRect().top;
+        const available = window.innerHeight - top - 108;
+        body.style.maxHeight = Math.max(70, Math.min(280, available)) + 'px';
+      }
+      function render() {
+        body.replaceChildren();
+        heading.textContent = expanded ? 'Változásnapló' : 'Újdonságok';
+        expand.textContent = expanded ? 'Vissza az újdonságokhoz' : 'Teljes változásnapló';
+        expand.setAttribute('aria-expanded', String(expanded));
+        external.hidden = !expanded;
+        const shown = expanded ? releases : releases.slice(0, 1);
+        for (const entry of shown) {
+          if (expanded) {
+            const title = document.createElement('div');
+            title.className = 'makeup-update-release';
+            title.textContent = entry.title;
+            body.append(title);
+          }
+          for (const item of entry.items) {
+            const row = document.createElement('div');
+            row.className = 'makeup-update-item';
+            row.innerHTML = icon(categories[item.category] || categories['Változás']);
+            const content = document.createElement('div');
+            if (!expanded || item.category !== 'Változás') {
+              const label = document.createElement('span');
+              label.className = 'makeup-update-category';
+              label.textContent = item.category;
+              content.append(label);
+            }
+            const description = document.createElement('span');
+            description.textContent = item.text;
+            content.append(description);
+            row.append(content);
+            body.append(row);
+          }
+        }
+        body.scrollTop = 0;
+        place();
+      }
+      function hide() {
+        stopAnimations();
+        notice.hidden = true;
+        automatic = false;
+        changelog.setAttribute('aria-expanded', 'false');
+        versionLabel.setAttribute('aria-expanded', 'false');
+      }
+      function expire() {
+        if (reducedMotion.matches) { hide(); return; }
+        fade = notice.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 800, fill: 'forwards' });
+        fade.onfinish = hide;
+      }
+      function syncPause() {
+        const paused = document.hidden || notice.matches(':hover') || notice.contains(document.activeElement);
+        for (const animation of [countdown, fade]) {
+          if (!animation || animation.playState === 'finished') continue;
+          if (paused) animation.pause();
+          else animation.play();
+        }
+      }
+      function show(auto = false) {
+        stopAnimations();
+        expanded = false;
+        automatic = auto;
+        notice.hidden = false;
+        progress.hidden = !auto;
+        changelog.setAttribute('aria-expanded', 'true');
+        versionLabel.setAttribute('aria-expanded', 'true');
+        render();
+        if (auto) {
+          countdown = bar.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: 12000, fill: 'forwards' });
+          countdown.onfinish = expire;
+          syncPause();
+        }
+      }
+      expand.addEventListener('click', () => {
+        stopAnimations();
+        automatic = false;
+        progress.hidden = true;
+        expanded = !expanded;
+        render();
+      });
+      close.addEventListener('click', () => { hide(); trigger.focus(); });
+      for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
+        notice.addEventListener(event, () => queueMicrotask(syncPause));
+      }
+      document.addEventListener('visibilitychange', syncPause);
+      for (const link of [changelog, versionLabel]) {
+        link.setAttribute('aria-controls', notice.id);
+        link.setAttribute('aria-expanded', 'false');
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          if (!notice.hidden && !automatic) hide();
+          else show(false);
+        });
+      }
+      function start() {
+        if (!version) return;
+        const previous = GM_getValue(seenVersionKey, '');
+        if (previous === version) return;
+        const isNewer = (a, b) => {
+          const left = a.split('.').map(Number), right = b.split('.').map(Number);
+          for (let i = 0; i < Math.max(left.length, right.length); i++) {
+            const diff = (left[i] || 0) - (right[i] || 0);
+            if (diff) return diff > 0;
+          }
+          return false;
+        };
+        if (previous && !isNewer(version, previous)) return;
+        GM_setValue(seenVersionKey, version);
+        if (savedUpdateNotices && (previous || existingInstallation)) show(true);
+      }
+      return { place, start, closeIfOpen() { if (notice.hidden) return false; hide(); return true; } };
+    }
+    updateNotice = createUpdateNotice();
+    requestAnimationFrame(() => { if (options.isConnected) updateNotice.start(); });
     headerControl = options;
   }
   if (theme) headerControl.dataset.makeupOptionsTheme = theme;
@@ -3259,7 +3549,13 @@
   const sortBy = params.get('miszerint');
   if (watchTrending) {
     const score = torrent => watchTrendingScore(torrent.uploaded, torrent.leechers);
-    const compare = (a, b) => score(b) - score(a) || (b.uploaded || 0) - (a.uploaded || 0);
+    const ageDays = torrent => Number.isFinite(torrent.uploaded)
+      ? Math.max(0, (trendingNow - torrent.uploaded) / 86400000) : Infinity;
+    const uniqueRecent = days => new Set(torrentRows.filter(torrent => ageDays(torrent) <= days)
+      .map(torrent => torrent.imdbId || torrent.id || torrent.title)).size;
+    const preferredDays = [7, 14, 30].find(days => uniqueRecent(days) >= 10) || 30;
+    const compare = (a, b) => Number(ageDays(b) <= preferredDays) - Number(ageDays(a) <= preferredDays) ||
+      score(b) - score(a) || (b.uploaded || 0) - (a.uploaded || 0);
     for (let i = orderedGroups.length - 1; i >= 0; i--) {
       const group = orderedGroups[i];
       if (!group[0].imdbId && group.length > 1) {
