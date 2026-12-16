@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.71
+// @version      0.7.72
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -80,6 +80,29 @@
   const savedHideCoverless = GM_getValue(hideCoverlessKey, false);
   const savedBlocklist = GM_getValue(blocklistEnabledKey, true);
   const savedWatchDiscovery = GM_getValue(watchDiscoveryKey, true);
+  const watchProviders = [
+    { label: ['Netflix'], query: 'NF.WEB-DL' },
+    { label: ['HBO', 'Max'], query: 'HMAX.WEB-DL' },
+    { label: ['Disney+'], query: 'DSNP.WEB-DL' },
+    { label: ['Prime', 'Video'], query: 'AMZN.WEB-DL' },
+    { label: ['Apple', 'TV'], query: 'ATVP.WEB-DL' },
+  ];
+  const watchTrendingHash = '#makeup-trending';
+  function isWatchSearch(url) {
+    return url.origin === location.origin && url.pathname === '/torrents.php' &&
+      !url.searchParams.has('action') &&
+      url.searchParams.get('miben') === 'name' &&
+      watchProviders.some(({ query }) => url.searchParams.get('mire')?.toUpperCase() === query) &&
+      (!url.searchParams.has('miszerint') || url.searchParams.get('miszerint') === 'fid') &&
+      url.searchParams.get('hogyan') !== 'ASC';
+  }
+  const watchTrending = savedWatchDiscovery && isWatchSearch(new URL(location.href)) &&
+    location.hash === watchTrendingHash;
+  if (savedWatchDiscovery && isWatchSearch(new URL(location.href))) {
+    window.addEventListener('hashchange', () => {
+      if ((location.hash === watchTrendingHash) !== watchTrending) location.reload();
+    });
+  }
   const savedReleaseFilters = GM_getValue(releaseFiltersKey, true);
   const hideAds = savedHideAds && capabilities.hideAds;
   const hideCoverless = savedHideCoverless && capabilities.hideCoverless;
@@ -783,29 +806,22 @@
     watchChoices.className = 'makeup-watch-choices';
     watchChoices.setAttribute('role', 'group');
     watchChoices.setAttribute('aria-labelledby', watchHeading.id);
-    const watchProviders = [
-      { label: ['Netflix'], query: 'NF.WEB-DL' },
-      { label: ['HBO', 'Max'], query: 'HMAX.WEB-DL' },
-      { label: ['Disney+'], query: 'DSNP.WEB-DL' },
-      { label: ['Prime', 'Video'], query: 'AMZN.WEB-DL' },
-      { label: ['Apple', 'TV'], query: 'ATVP.WEB-DL' },
-    ];
+
     for (const { label, query } of watchProviders) {
       const url = new URL('/torrents.php', location.origin);
       url.search = new URLSearchParams({
         mire: query,
         miben: 'name',
         tipus: 'all_own',
-        miszerint: 'leechers',
+        miszerint: 'fid',
         hogyan: 'DESC',
       }).toString();
+      url.hash = watchTrendingHash;
       const choice = document.createElement('a');
       choice.className = 'makeup-watch-choice';
       choice.href = url.href;
       choice.setAttribute('aria-label', label.join(' '));
-      if (isTorrents && !params.has('action') &&
-          params.get('mire')?.toUpperCase() === query &&
-          params.get('miben') === 'name') {
+      if (watchTrending && params.get('mire')?.toUpperCase() === query) {
         choice.setAttribute('aria-current', 'page');
       }
       for (const line of label) {
@@ -3126,6 +3142,25 @@
   }
 
   const releaseLink = 'a[onclick^="torrent("]';
+  const trendingNow = Date.now();
+  function watchTrendingScore(uploaded, leechers) {
+    if (!Number.isFinite(uploaded)) return -1;
+    const ageDays = Math.max(0, (trendingNow - uploaded) / 86400000);
+    return Math.log2(2 + leechers) * Math.pow(0.5, ageDays / 10);
+  }
+  function watchPeerCount(row, selector) {
+    const value = row.querySelector(selector)?.textContent.trim().replace(/[\s.,]/g, '') || '';
+    return /^\d+$/.test(value) ? Number(value) : 0;
+  }
+  if (watchTrending) {
+    for (const link of document.querySelectorAll('#pager_top a[href], #pager_bottom a[href]')) {
+      const url = new URL(link.href, location.href);
+      if (isWatchSearch(url) && url.searchParams.get('mire') === params.get('mire')) {
+        url.hash = watchTrendingHash;
+        link.href = url.href;
+      }
+    }
+  }
   const torrentRows = $originalRows.get().map((row) => {
     const $row = $(row);
     const link = row.querySelector(releaseLink);
@@ -3137,6 +3172,7 @@
       cover: mediaUrl($row.find('img.infobar_ico').attr('onmouseover')?.match(/'([^']*)'/)?.[1], 'cover'),
       title: link ? link.title || link.textContent.trim() : '',
       uploaded: Date.parse(($row.find('.box_feltoltve2').html() || '').replace(/<br\s*\/?>/i, 'T')),
+      leechers: watchTrending ? watchPeerCount(row, '.box_l2') : 0,
     };
   });
 
@@ -3221,7 +3257,19 @@
 
   const orderedGroups = wideList ? torrentRows.map(torrent => [torrent]) : [...byImdb.values()];
   const sortBy = params.get('miszerint');
-  if (hasCovers && (!sortBy || sortBy === 'fid') && params.get('hogyan') !== 'ASC') {
+  if (watchTrending) {
+    const score = torrent => watchTrendingScore(torrent.uploaded, torrent.leechers);
+    const compare = (a, b) => score(b) - score(a) || (b.uploaded || 0) - (a.uploaded || 0);
+    for (let i = orderedGroups.length - 1; i >= 0; i--) {
+      const group = orderedGroups[i];
+      if (!group[0].imdbId && group.length > 1) {
+        orderedGroups.splice(i, 1, ...group.map(torrent => [torrent]));
+      } else {
+        group.sort(compare);
+      }
+    }
+    orderedGroups.sort((a, b) => compare(a[0], b[0]));
+  } else if (hasCovers && (!sortBy || sortBy === 'fid') && params.get('hogyan') !== 'ASC') {
     orderedGroups.sort((a, b) => Math.min(...b.map((t) => t.uploaded)) - Math.min(...a.map((t) => t.uploaded)));
   }
 
