@@ -2,6 +2,14 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.75 – Visszaállítható frissítési értesítő
+
+### Finomítás
+
+- Az egérrel vagy billentyűzettel elért értesítő elhalványulás közben is visszanyeri teljes láthatóságát.
+- A visszaszámlálás az értesítő elhagyása után újraindul; a kézzel visszakapcsolt értesítés is automatikusan eltűnik.
+- A teljes változásnapló továbbra is időkorlát nélkül olvasható.
+
 ## 0.7.74 – Frissítési értesítő újranyitása
 
 ### Finomítás
