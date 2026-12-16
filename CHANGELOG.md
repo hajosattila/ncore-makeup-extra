@@ -2,6 +2,13 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.76 – Fokozatosan halványuló értesítő
+
+### Hibajavítás
+
+- Az értesítő teljes ablaka az időjelzővel párhuzamosan halványul el, nem csak a visszaszámlálás végén.
+- Rámutatáskor az ablak visszanyeri teljes láthatóságát, távozáskor újraindul a visszaszámlálás.
+
 ## 0.7.75 – Visszaállítható frissítési értesítő
 
 ### Finomítás
