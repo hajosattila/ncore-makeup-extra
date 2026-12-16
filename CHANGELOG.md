@@ -2,6 +2,12 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.82 – Kompakt streaminggombok
+
+### Finomítás
+
+- A streaminggombok egysoros, nagybetűs feliratokat és alacsonyabb, kompakt elrendezést kaptak. A keresés és a rangsorolás változatlan.
+
 ## 0.7.81 – Belső sportszűrő
 
 ### Finomítás
