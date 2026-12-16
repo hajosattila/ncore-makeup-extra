@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.67
+// @version      0.7.78
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -42,6 +42,7 @@
   const theme = [...document.querySelectorAll('link[rel~="stylesheet"][href]')]
     .map(({ href }) => new URL(href).pathname.match(/^\/styles\/(default|brutecore|ncold|nspring|spooky|xmas)\//i)?.[1]?.toLowerCase())
     .find(Boolean);
+  if (!theme) return;
 
   const isSpooky = theme === 'spooky';
   const params = new URLSearchParams(location.search);
@@ -55,6 +56,7 @@
 
   const viewKey = 'torrentBrowserView';
   const migrationKey = 'torrentBrowserViewMigrated';
+  const existingInstallation = GM_getValue(migrationKey, false);
   const savedView = GM_getValue(viewKey, 'covers');
   const currentView = savedView === 'list' ? 'list' : 'covers';
   if (savedView === 'original') GM_setValue(viewKey, currentView);
@@ -65,6 +67,8 @@
     return {
       releaseFilters: view === 'covers',
       blocklist: view !== 'original',
+      watchDiscovery: true,
+      updateNotices: true,
       hideCoverless: view === 'covers',
       hideAds: true,
     };
@@ -73,25 +77,46 @@
   const hideAdsKey = 'hideAdBanners';
   const hideCoverlessKey = 'hideCoverless';
   const blocklistEnabledKey = 'blocklistEnabled';
+  const watchDiscoveryKey = 'watchDiscoveryEnabled';
+  const updateNoticesKey = 'updateNoticesEnabled';
+  const seenVersionKey = 'makeupLastSeenVersion';
   const releaseFiltersKey = 'releaseFiltersEnabled';
   const savedHideAds = GM_getValue(hideAdsKey, false);
   const savedHideCoverless = GM_getValue(hideCoverlessKey, false);
   const savedBlocklist = GM_getValue(blocklistEnabledKey, true);
+  const savedWatchDiscovery = GM_getValue(watchDiscoveryKey, true);
+  const savedUpdateNotices = GM_getValue(updateNoticesKey, true);
+  // BEGIN GENERATED CHANGELOG
+  const embeddedChangelog = "# nCore Makeup Extra – Változásnapló\n\n[Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)\n\n## 0.7.78 – Streamingválogatás és megújult arculat\n\n### Új funkció\n\n- „Mit nézzek ma?” – öt streamingplatform, egykattintásos, frissességgel súlyozott találati rangsor.\n- Verziófrissítési értesítő és helyben, offline megnyitható teljes változásnapló.\n\n### Finomítás\n\n- Új témakövető nmE logó és kompakt Ko-fi támogatási kártya, változatlan támogatási ablakkal.\n\n### Hibajavítás\n\n- Az értesítő teljes felülete fokozatosan elhalványul, az alsó időjelző megszűnt.\n- Rámutatáskor visszaáll a teljes láthatóság, távozáskor újraindul az időzítés.\n\n## 0.7.77 – Új nmE arculat\n\n### Finomítás\n\n- Az új, témakövető nmE vektoros logó váltja a korábbi emblémát a Makeup menü láblécében.\n- A Ko-fi támogatási kártya új csészeikont és kompakt, szívecskés Támogatás jelölést kapott. A támogatási ablak működése változatlan.\n\n## 0.7.76 – Fokozatosan halványuló értesítő\n\n### Hibajavítás\n\n- Az értesítő teljes ablaka az időjelzővel párhuzamosan halványul el, nem csak a visszaszámlálás végén.\n- Rámutatáskor az ablak visszanyeri teljes láthatóságát, távozáskor újraindul a visszaszámlálás.\n\n## 0.7.75 – Visszaállítható frissítési értesítő\n\n### Finomítás\n\n- Az egérrel vagy billentyűzettel elért értesítő elhalványulás közben is visszanyeri teljes láthatóságát.\n- A visszaszámlálás az értesítő elhagyása után újraindul; a kézzel visszakapcsolt értesítés is automatikusan eltűnik.\n- A teljes változásnapló továbbra is időkorlát nélkül olvasható.\n\n## 0.7.74 – Frissítési értesítő újranyitása\n\n### Finomítás\n\n- A frissítési értesítések visszakapcsolásakor az aktuális újdonságok azonnal megjelennek, automatikus eltűnés nélkül.\n- Kikapcsoláskor a megnyitott értesítő bezárul. A kapcsoló nem igényel oldalfrissítést.\n\n## 0.7.73 – Frissítési értesítő\n\n### Új funkció\n\n- Témakövető, automatikusan elhalványuló értesítő a Makeup menü alatt.\n- A teljes változásnapló helyben, offline is megnyitható.\n\n### Finomítás\n\n- A streamingválogatás 7, 14 vagy 30 napos időablakot részesít előnyben a betöltött találatok alapján.\n\n## 0.7.72 – Streaming rangsorolás\n\n- Frissességgel súlyozott népszerűségi rangsor a streamingtalálatokhoz.\n\n## 0.7.71 – Streaming beállítás\n\n- A „Mit nézzek ma?” szekció alapértelmezetten aktív, külön kapcsolóval kikapcsolható.\n\n## 0.7.70 – Streaming rendezés\n\n- Aktuális letöltési aktivitás szerinti rendezés.\n\n## 0.7.69 – Streaming gyorsgombok\n\n- Öt streamingplatform gyorselérése a Makeup menüben.\n\n## 0.7.68 – Nem támogatott témák\n\n- Nem támogatott témán a Makeup kezelőfelülete és az Eredeti nézet gomb sem jelenik meg.\n\n## 0.7.67 – Egységes Makeup arculat\n\n- A MAKEUP gomb és a menü lábléce frissült. A teljes projektnév mellett a témaszínű nM+ embléma, alatta a verzió és a szerző neve jelenik meg.\n\n## 0.7.66 – Egységes ikonkiemelés\n\n- A változásnapló és a GitHub ikonja azonos méretű, középre igazított hoverhátteret kapott.\n\n## 0.7.65 – Kompakt Makeup menü és tiltólista a Széles listában\n\n- A Borítós nézet és a Széles lista témához igazodó kártyaként választható a kompaktabb Makeup menüben.\n- Nézetváltás után az aktív kártyán egyetlen kijelölőkeret látszik. A korábban mentett Eredeti nézet Borítós nézetre vált, a többi beállítás megmarad.\n- A változásnapló ikonja 5 px-szel közelebb került a GitHub ikonhoz.\n- Széles listában a Tiltólista a Böngésző fejlécéből nyitható meg. A Feltöltő cellában lévő szem ikon külön sor nélkül rejti el a tartalmat.\n- IMDb-azonosító nélkül az elrejtés a teljes release-nevet használja kézi szabályként.\n\n## 0.7.60 – Kereső és torrentlista\n\n- A Kereső & Lapozó lenyitott alkategóriái középre igazodnak Borítós nézetben és Széles listában.\n- A Default témacsaládban javult a hosszú torrentnevek sortörése és a rövid találati oldalak magassága.\n- A tiltólista Borítós nézetben aktív. Széles listára váltva a mentett szabályok és a beállítás megmaradnak.\n\n## 0.7.56 – Biztonsági és adatvédelmi szigorítás\n\n- Támogatott jQuery-verzió, ellenőrzött függőséghash és elkülönített jQuery-példány.\n- Engedélyezett képforrások, referrer nélküli képbetöltés és a további kiadások HTML-válaszának elkülönített feldolgozása.\n- Szűkebb futtatási jogosultságok és felhasználói aktiváláshoz kötött Ko-fi beágyazás.\n\n## 0.7.55 – Elrendezésválasztás a Makeup menüben\n\n- Az Elrendezés menü előnézetei jelzik, hogy a választás a torrentlistára és az aloldalakra is vonatkozik. Eredeti nézetben az nCore natív elrendezése jelenik meg, a Makeup menü és a reklámelrejtés továbbra is elérhető.\n- Rámutatáskor és billentyűzetes fókusznál a menü előre jelzi a választott elrendezésben elérhető funkciókat. Az inaktív beállítások megőrzik a korábbi állapotukat.\n- A kiadásszűrők és a borító nélküli találatok elrejtése Borítós nézetben, a tiltólista Borítós nézetben és Széles listában érhető el.\n\n## 0.7.49 – Szélesebb aloldalak Brutecore témán\n\n- A Könyvjelzők, a Napló, az Üzenetek, a Wiki, a Barátok és a Hit and Run Brutecore témán is a széles elrendezéshez igazodik.\n- A Barátok kártyáin az adatok az avatar mellett maradnak, a művelet gombja a kártya jobb széléhez igazodik.\n- A feltöltött torrentek típusikonjai a saját sorukban maradnak a profilon.\n\n## 0.7.47 – Szélesebb aloldalak Spookye témán\n\n- A Könyvjelzők, a Napló, az Üzenetek, a Wiki, a Barátok és a Hit and Run Spookye témán is a széles elrendezéshez igazodik.\n- A Hit and Run megőrzi a téma fejlécét és sorstílusát. A fejléc és az adatsorok szélei igazodnak, a teljes torrentnevek külön adatlaplekérés nélkül jelennek meg.\n- A feltöltött torrentek listájában a letöltések, a seedelők és a letöltők számai a megfelelő oszlopba kerülnek.\n\n## 0.7.44 – Hit and Run fejlécszélek\n\n- A fejléc két széle az adatsorok keretéhez igazodik.\n\n## 0.7.43 – A Hit and Run fejléc igazítása\n\n- A natív fejléc és az adatsorok azonos oszlopszélességet használnak, a plusz helyet a névoszlop kapja.\n\n## 0.7.42 – Natív Hit and Run sorok\n\n- A széles H&R lista az nCore eredeti sorstílusát használja. A teljes torrentnév a natív hivatkozásból jelenik meg, további adatlapkérés nélkül.\n\n## 0.7.41 – Hit and Run megjelenés\n\n- A Hit and Run széles táblázata ismét a téma váltakozó sorháttérszíneit használja, a fejléc háttere kitölti az oszlopokat.\n\n## 0.7.40 – Teljes nevek a Hit and Run listában\n\n- A Hit and Run táblázat fejlécének háttere egybefüggő, a sorokból eltűntek a függőleges elválasztók.\n- Ha a lista csak rövidített nevet ad meg, a Makeup az adott torrent adatlapjáról tölti be a teljes nevet, és a munkamenetben megjegyzi.\n\n## 0.7.39 – Hit and Run fejléc és torrentnevek\n\n- A Hit and Run fejléc háttere kitölti az oszlopokat, a torrentnevek balra igazodnak. A teljes név megjelenik, ha elérhető az oldal metaadataiban.\n\n## 0.7.38 – Stabil Hit and Run sorok\n\n- A Hit and Run sorai egérmozgás közben is megtartják a szélességüket. Az oszlopfejlécek az értékek fölé igazodnak, a hosszú torrentnevek törhetők.\n\n## 0.7.37 – Hit and Run\n\n- A Default témacsaládban a Hit and Run táblázata igazodik a széles kerethez. A fejléc és az adatsorok közös oszlopkiosztást használnak.\n\n## 0.7.36 – Szélesebb aloldalak\n\n- A Makeup a Könyvjelzők, az Üzenetek és a Napló oldalán is betöltődik.\n- Default témán az aloldalak szélesebb kerethez igazodnak. A Könyvjelzők és a Hit and Run listájában több hely jut a torrentneveknek, a profilon pedig igazodnak az aktív és a feltöltött torrentek oszlopai.\n\n## 0.7.33 – Témához igazított tiltólista\n\n- A „Tartalom elrejtése” lenyíló panelje a kiadásszűrő opcióival közös, témához igazított színpalettát használ.\n\n## 0.7.32 – Megköszönték lista\n\n- Köszönés után a meglévő „Megköszönték” lista frissül. A nevek ismét egyetlen lenyílóból érhetők el.\n\n## 0.7.31 – Tiltólista és támogatási kártya\n\n- Default témában a lenyitott tiltólista a kiadásszűrő legördülőjéhez igazított szürke hátteret és keretet kapott.\n- A Ko-fi kártya alcíme „Mobilnézet támogatása”. A Changelog és GitHub ikon közelebb került egymáshoz.\n\n## 0.7.26 – Kompaktabb Makeup menü\n\n- Egérrel kompaktabb lett a három nézetgomb, érintőkijelzőn megmaradtak a nagyobb célfelületek.\n- Nézetváltás után a Makeup menü nyitva jelenik meg, a fókusz a kiválasztott nézetre kerül.\n- Az előnézetek egységes, sötétebb hátteret kaptak. A listás minták méretjelölése közelebb került a táblázathoz.\n\n## 0.7.21 – Projektlábléc és listás előnézetek\n\n- A Makeup menü láblécében a projektnév mellett látszik a telepített verzió. A változásnapló és a GitHub külön ikonról érhető el.\n- A témához illeszkedő „Meghívsz egy kávéra?” kártya az oldalon belüli Ko-fi ablakot nyitja meg.\n- A Széles lista és az Eredeti nézet előnézete ugyanazokat a mintaneveket mutatja. Az Eredeti nézet középre igazított, keskenyebb táblázatában a nevek rövidülnek. A Széles listában két név egy sorban kifér, a leghosszabb a következő sorban folytatódik.\n- A névoszlop alatti jelölés mutatja a szélességkülönbséget. A háttér és a kiemelések az aktív témához igazodnak.\n\n## 0.7.12–0.7.15 – Menü és előnézetek\n\n- A menü újratöltés után is nyitva jelenik meg, ha egy beállítást módosítasz. A fókusz visszakerül az átállított kapcsolóra.\n- Egyértelműbbek lettek a kiadásszűrők és a tiltólista kapcsolói. A reklámelrejtés a beállítások végére került.\n- A listás előnézetek a Név, Feltöltve, Méret sorrendet követik. A mintanevek megmutatják az Eredeti nézet rövidítését és a Széles lista sortörését is.\n- A Ko-fi űrlap az oldalon belüli ablakban nyílik meg, a Ko-fi oldal pedig külön lapon is elérhető innen.\n\n## 0.7.0–0.7.1 – Új Makeup menü\n\n- A Borítós, a Széles lista és az Eredeti nézet saját előnézetet kapott. Az előnézet egérrel és billentyűzettel is megjeleníthető.\n- Egy csoport alapból legfeljebb öt kiadást mutat. A kiadásszűrők az összecsukott kiadások között is keresnek.\n- A feltételezett teljes lemezről szóló jelzés aktív kiadásszűréskor látható.\n- Brutecore témában a hosszú nevek jobban kihasználják a névoszlopot, és a hover-jelölés helyben marad. Az „Új” ikon a kérdőjel vagy a pipa előtt jelenik meg.\n- Ko-fi támogatás a Makeup menüből és a GitHub projektoldalról.\n\n## 0.6.171-ig – Főbb korábbi változások\n\n- IMDb-alapú borítós csoportosítás, önálló Széles lista és visszaváltható Eredeti nézet.\n- Kombinálható kiadásszűrők, többek között évad, epizód, felbontás, forrás, kiadástípus, dinamika és release szerint.\n- Kereshető tiltólista mentett IMDb-azonosítókkal és kulcsszavakkal. A borító nélküli találatok és az ismert reklámok külön kapcsolóval rejthetők el.\n- Spookye és xMaS tématámogatás, témafüggő fejléc- és láblécjavítások, valamint egységesebb feltöltési űrlap.\n";
+  // END GENERATED CHANGELOG
+  const watchProviders = [
+    { label: ['Netflix'], query: 'NF.WEB-DL' },
+    { label: ['HBO', 'Max'], query: 'HMAX.WEB-DL' },
+    { label: ['Disney+'], query: 'DSNP.WEB-DL' },
+    { label: ['Prime', 'Video'], query: 'AMZN.WEB-DL' },
+    { label: ['Apple', 'TV'], query: 'ATVP.WEB-DL' },
+  ];
+  const watchTrendingHash = '#makeup-trending';
+  function isWatchSearch(url) {
+    return url.origin === location.origin && url.pathname === '/torrents.php' &&
+      !url.searchParams.has('action') &&
+      url.searchParams.get('miben') === 'name' &&
+      watchProviders.some(({ query }) => url.searchParams.get('mire')?.toUpperCase() === query) &&
+      (!url.searchParams.has('miszerint') || url.searchParams.get('miszerint') === 'fid') &&
+      url.searchParams.get('hogyan') !== 'ASC';
+  }
+  const watchTrending = savedWatchDiscovery && isWatchSearch(new URL(location.href)) &&
+    location.hash === watchTrendingHash;
+  if (savedWatchDiscovery && isWatchSearch(new URL(location.href))) {
+    window.addEventListener('hashchange', () => {
+      if ((location.hash === watchTrendingHash) !== watchTrending) location.reload();
+    });
+  }
   const savedReleaseFilters = GM_getValue(releaseFiltersKey, true);
   const hideAds = savedHideAds && capabilities.hideAds;
   const hideCoverless = savedHideCoverless && capabilities.hideCoverless;
   const blocklistEnabled = savedBlocklist && capabilities.blocklist;
   const releaseFiltersEnabled = savedReleaseFilters && capabilities.releaseFilters;
-  const toggle = document.createElement('button');
-  toggle.type = 'button';
-  toggle.className = 'makeup-toggle';
-  toggle.textContent = originalView ? 'Makeup nézet' : 'Eredeti nézet';
-  toggle.classList.toggle('makeup-toggle-active', !originalView);
-  toggle.addEventListener('click', () => {
-    GM_setValue(viewKey, originalView ? 'covers' : 'original');
-    location.reload();
-  });
-
   const toggleStyle = document.createElement('style');
   document.body.classList.toggle('makeup-hide-ads', hideAds && Boolean(theme));
   if (hideAds && theme) {
@@ -460,6 +485,43 @@
       color: var(--makeup-card-accent);
     }
     .makeup-options-panel .makeup-view-choice[aria-pressed="true"] svg { opacity: 1; }
+    .makeup-watch-choices {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .makeup-options-panel .makeup-watch-choice {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      min-width: 0;
+      min-height: 46px;
+      padding: 3px 1px;
+      border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+      border-radius: 5px;
+      background: color-mix(in srgb, var(--makeup-options-accent, #b8d998) 4%, transparent);
+      color: var(--makeup-options-accent, #b8d998);
+      font: 600 clamp(9px, 3.2vw, 11px)/1.15 system-ui, sans-serif;
+      text-align: center;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      transition: background-color .15s, border-color .15s;
+    }
+    .makeup-options-panel .makeup-watch-choice:is(:hover, :focus-visible, [aria-current="page"]) {
+      border-color: var(--makeup-options-accent, #b8d998);
+      background: color-mix(in srgb, var(--makeup-options-accent, #b8d998) 13%, transparent);
+      color: var(--makeup-options-accent, #b8d998);
+      text-decoration: none;
+    }
+    .makeup-options-panel .makeup-watch-choice:focus-visible {
+      outline: 2px solid var(--makeup-options-accent, #b8d998);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .makeup-options-panel .makeup-watch-choice { transition: none; }
+    }
     .makeup-options-panel svg {
       width: 14px;
       height: 14px;
@@ -488,16 +550,20 @@
     .makeup-other-mark {
       display: grid;
       place-items: center;
-      flex: 0 0 28px;
-      box-sizing: border-box;
-      height: 28px;
-      border: 1px solid color-mix(in srgb, var(--makeup-footer-accent) 45%, transparent);
-      border-radius: 7px;
-      background: color-mix(in srgb, var(--makeup-footer-accent) 14%, transparent);
-      color: var(--makeup-footer-accent);
-      font-size: 11px;
-      font-weight: 750;
+      flex: 0 0 48px;
+      height: 30px;
+      color: #eee;
     }
+    .makeup-options-panel .makeup-other-mark svg {
+      display: block;
+      width: 48px;
+      height: auto;
+      overflow: visible;
+    }
+    .makeup-other-mark .makeup-logo-accent {
+      fill: var(--makeup-footer-accent);
+    }
+    .makeup-other-links { flex-shrink: 0; }
     .makeup-other-name {
       font-size: 12px;
       font-weight: 550;
@@ -509,6 +575,90 @@
       opacity: .7;
       white-space: nowrap;
     }
+    .makeup-update-notice {
+      box-sizing: border-box;
+      display: grid;
+      gap: 9px;
+      min-width: 0;
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--makeup-options-border, #838383);
+      border-radius: 6px;
+      background: var(--makeup-options-panel, #282828);
+      color: #eee;
+      text-align: left;
+      font: 400 12px/1.45 system-ui, sans-serif;
+      overflow-wrap: anywhere;
+      --notice-accent: var(--makeup-options-accent, #b8d998);
+    }
+    .makeup-options > .makeup-update-notice {
+      position: absolute;
+      inset: calc(100% + 5px) 0 auto auto;
+      width: min(328px, calc(100vw - 24px));
+      translate: var(--makeup-notice-offset, 0px) 0;
+    }
+    .makeup-update-notice[hidden],
+    .makeup-update-notice [hidden] { display: none !important; }
+    .makeup-update-head, .makeup-update-footer, .makeup-update-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .makeup-update-head {
+      color: var(--notice-accent);
+      padding-bottom: 7px;
+      border-bottom: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+    }
+    .makeup-update-head strong { flex: 1; font-weight: 650; }
+    .makeup-update-version { font-size: 11px; color: #ccc; }
+    .makeup-update-notice svg { width: 15px; height: 15px; flex: none; }
+    .makeup-update-notice button, .makeup-update-notice a {
+      border: 0;
+      background: transparent;
+      color: var(--notice-accent);
+      font: inherit;
+      padding: 2px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .makeup-update-notice :is(button, a):hover { text-decoration: underline; }
+    .makeup-update-notice :is(button, a):focus-visible {
+      outline: 1px solid var(--notice-accent);
+      outline-offset: 2px;
+    }
+    .makeup-update-close { display: grid; place-items: center; }
+    .makeup-update-body {
+      display: grid;
+      align-content: start;
+      gap: 9px;
+      min-height: 0;
+      max-height: min(280px, 42vh);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+    .makeup-update-item { align-items: flex-start; }
+    .makeup-update-item > svg { color: var(--notice-accent); margin-top: 2px; }
+    .makeup-update-item > div { min-width: 0; }
+    .makeup-update-category {
+      display: block;
+      color: var(--notice-accent);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .makeup-update-release {
+      font-weight: 650;
+      padding-top: 8px;
+      border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    }
+    .makeup-update-release:first-child { padding-top: 0; border-top: 0; }
+    .makeup-update-footer {
+      justify-content: space-between;
+      border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+      padding-top: 6px;
+      font-size: 11px;
+    }
+    .makeup-other-version:is(a):hover { text-decoration: underline; }
     .makeup-other-section a {
       color: inherit;
       text-decoration: none;
@@ -530,39 +680,72 @@
     .makeup-options-panel .makeup-other-link {
       box-sizing: border-box;
       display: grid;
-      grid-template-columns: 20px minmax(0, 1fr) 12px;
+      grid-template-columns: 34px minmax(0, 1fr) max-content;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       width: 100%;
       padding: 8px;
-      border: 1px solid color-mix(in srgb, var(--makeup-footer-accent) 24%, transparent);
-      border-radius: 4px;
-      background: color-mix(in srgb, var(--makeup-footer-accent) 6%, var(--makeup-options-panel, #282828));
+      border: 1px solid color-mix(in srgb, var(--makeup-footer-accent) 32%, transparent);
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--makeup-footer-accent) 5%, var(--makeup-options-panel, #282828));
       text-align: left;
     }
-    .makeup-other-link:is(:hover, :focus-visible, :active) {
-      background: color-mix(in srgb, var(--makeup-footer-accent) 13%, var(--makeup-options-panel, #282828));
+    .makeup-options-panel .makeup-other-link:is(:hover, :focus-visible, :active) {
+      border-color: var(--makeup-footer-accent);
+      background: color-mix(in srgb, var(--makeup-footer-accent) 10%, var(--makeup-options-panel, #282828));
     }
-    .makeup-other-cup,
-    .makeup-other-open {
+    .makeup-other-cup {
+      box-sizing: border-box;
       display: grid;
       place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid color-mix(in srgb, var(--makeup-footer-accent) 45%, transparent);
+      border-radius: 7px;
+      background: color-mix(in srgb, var(--makeup-footer-accent) 10%, transparent);
     }
     .makeup-other-link .makeup-other-cup svg {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       color: var(--makeup-footer-accent);
     }
+    .makeup-other-open {
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 28px;
+      padding: 4px 6px;
+      border: 1px solid color-mix(in srgb, var(--makeup-footer-accent) 70%, transparent);
+      border-radius: 5px;
+      color: var(--makeup-footer-accent);
+      font: 500 10px/1.2 system-ui, sans-serif;
+      white-space: nowrap;
+    }
     .makeup-other-link .makeup-other-open svg {
-      width: 12px;
-      height: 12px;
-      opacity: .65;
+      width: 11px;
+      height: 11px;
+    }
+    .makeup-other-link:is(:hover, :focus-visible) .makeup-other-open {
+      background: color-mix(in srgb, var(--makeup-footer-accent) 15%, transparent);
     }
     .makeup-other-support-text {
       display: grid;
+      min-width: 0;
       gap: 1px;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 550;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 340px) {
+      .makeup-options-panel .makeup-other-link {
+        grid-template-columns: 30px minmax(0, 1fr) max-content;
+        gap: 5px;
+        padding: 6px;
+      }
+      .makeup-other-cup { width: 30px; height: 30px; }
+      .makeup-other-open { padding-inline: 4px; }
     }
     .makeup-other-support-text small {
       font-size: 11px;
@@ -627,7 +810,7 @@
     : banner;
   const spookyHeading = isSpooky && document.querySelector(isDetails ? '#details1 > .fobox_fej' : '#torrents1 > .fobox_fej');
   const infoBar = document.getElementById('infosav_extra');
-  let headerControl = toggle;
+  let headerControl;
   if (theme) {
     const options = document.createElement('div');
     options.className = 'makeup-options';
@@ -647,6 +830,7 @@
     panel.className = 'makeup-options-panel';
     panel.id = 'makeup-options-panel';
     panel.tabIndex = -1;
+    let updateNotice;
     function fitPanel() {
       panel.style.removeProperty('--makeup-panel-offset');
       const bounds = panel.getBoundingClientRect();
@@ -658,13 +842,17 @@
       panel.hidden = !open;
       resetViewPreview();
       if (open) fitPanel();
+      updateNotice?.place();
     }
     window.addEventListener('resize', () => {
       if (!panel.hidden) fitPanel();
+      updateNotice?.place();
     });
     trigger.addEventListener('click', () => setOpen(panel.hidden));
     options.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || panel.hidden) return;
+      if (event.key !== 'Escape') return;
+      if (updateNotice?.closeIfOpen()) { trigger.focus(); return; }
+      if (panel.hidden) return;
       setOpen(false);
       trigger.focus();
     });
@@ -745,6 +933,40 @@
       if (!choices.contains(event.relatedTarget)) resetViewPreview();
     });
     controls.append(choices);
+
+    const watchHeading = document.createElement('h2');
+    watchHeading.id = 'makeup-watch-heading';
+    watchHeading.textContent = 'Mit nézzek ma?';
+    const watchChoices = document.createElement('div');
+    watchChoices.className = 'makeup-watch-choices';
+    watchChoices.setAttribute('role', 'group');
+    watchChoices.setAttribute('aria-labelledby', watchHeading.id);
+
+    for (const { label, query } of watchProviders) {
+      const url = new URL('/torrents.php', location.origin);
+      url.search = new URLSearchParams({
+        mire: query,
+        miben: 'name',
+        tipus: 'all_own',
+        miszerint: 'fid',
+        hogyan: 'DESC',
+      }).toString();
+      url.hash = watchTrendingHash;
+      const choice = document.createElement('a');
+      choice.className = 'makeup-watch-choice';
+      choice.href = url.href;
+      choice.setAttribute('aria-label', label.join(' '));
+      if (watchTrending && params.get('mire')?.toUpperCase() === query) {
+        choice.setAttribute('aria-current', 'page');
+      }
+      for (const line of label) {
+        const span = document.createElement('span');
+        span.textContent = line;
+        choice.append(span);
+      }
+      watchChoices.append(choice);
+    }
+    if (savedWatchDiscovery) controls.append(watchHeading, watchChoices);
     const settingsHeading = document.createElement('h2');
     settingsHeading.textContent = 'Beállítások';
     controls.append(settingsHeading);
@@ -754,8 +976,10 @@
     const settings = [
       ['Kiadásszűrők engedélyezése', savedReleaseFilters, releaseFiltersKey, 'releaseFilters'],
       ['Tiltólista engedélyezése', savedBlocklist, blocklistEnabledKey, 'blocklist'],
+      ['Mit nézzek ma? engedélyezése', savedWatchDiscovery, watchDiscoveryKey, 'watchDiscovery'],
       ['Borító nélküli találatok elrejtése', savedHideCoverless, hideCoverlessKey, 'hideCoverless'],
       ['Reklámok és felhívások elrejtése', savedHideAds, hideAdsKey, 'hideAds'],
+      ['Frissítési értesítések megjelenítése', savedUpdateNotices, updateNoticesKey, 'updateNotices'],
     ];
     for (const [label, checked, key, capability] of settings) {
       const row = document.createElement('div');
@@ -767,6 +991,11 @@
       input.addEventListener('change', () => {
         if (input.disabled || !capabilities[capability]) return;
         GM_setValue(key, input.checked);
+        if (key === updateNoticesKey) {
+          if (input.checked) updateNotice?.show(true);
+          else updateNotice?.closeIfOpen();
+          return;
+        }
         reloadWithMenu('setting:' + key);
       });
       restoreMenu('setting:' + key, input);
@@ -808,7 +1037,7 @@
     support.innerHTML = '<span class="makeup-other-cup">' +
       icon('<path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 9h2a2 2 0 0 1 0 4h-2M3 21h15M8 3v3m4-3v3"/>') +
       '</span><span class="makeup-other-support-text"><span>Meghívsz egy kávéra?</span><small>Mobilnézet támogatása</small></span>' +
-      '<span class="makeup-other-open">' + icon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-12 5h6"/>') + '</span>';
+      '<span class="makeup-other-open">' + icon('<path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z"/>') + '<span>Támogatás</span></span>';
     support.setAttribute('aria-haspopup', 'dialog');
     support.addEventListener('click', event => {
       if (!event.isTrusted) {
@@ -879,13 +1108,22 @@
     project.className = 'makeup-other-name';
     project.textContent = 'nCore Makeup Extra';
     const version = typeof GM_info !== 'undefined' && GM_info.script?.version;
-    const versionLabel = document.createElement('span');
+    const versionLabel = document.createElement('a');
+    versionLabel.href = changelog.href;
+    versionLabel.target = changelog.target;
+    versionLabel.rel = changelog.rel;
+    versionLabel.title = 'Változásnapló';
     versionLabel.className = 'makeup-other-version';
     versionLabel.textContent = version ? 'v' + version + ' · Archttila' : 'Archttila';
     const mark = document.createElement('span');
     mark.className = 'makeup-other-mark';
     mark.setAttribute('aria-hidden', 'true');
-    mark.textContent = 'nM+';
+    mark.innerHTML = '<svg viewBox="0 0 108 56" fill="currentColor" aria-hidden="true" focusable="false">' +
+      '<g transform="translate(11 0) skewX(-12)">' +
+      '<path d="M1 22h7v3q4-4 9-4c7 0 10 5 10 11v12h-8V33c0-4-1-6-4-6-4 0-6 3-6 7v10H1Z"/>' +
+      '<path d="M31 17h8v4q4-5 9-5 6 0 9 5 4-5 11-5c7 0 11 5 11 13v15h-9V30c0-4-2-6-5-6-4 0-6 3-6 7v13h-9V30c0-4-2-6-5-6-4 0-6 3-6 7v13h-8Z"/>' +
+      '<path class="makeup-logo-accent" d="M83 3h26v8H92v8h14v8H92v9h17v8H83Z"/>' +
+      '</g><path class="makeup-logo-accent" d="M1 54Q40 43 107 49Q50 47 1 54Z"/></svg>';
     const brand = document.createElement('div');
     brand.className = 'makeup-other-brand';
     project.append(versionLabel);
@@ -897,6 +1135,203 @@
     controls.append(otherSection);
     panel.append(controls);
     options.append(trigger, panel);
+
+    function createUpdateNotice() {
+      const categories = {
+        'Új funkció': '<circle cx="12" cy="12" r="9"/><path d="M12 8v8m-4-4h8"/>',
+        'Finomítás': '<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>',
+        'Hibajavítás': '<path d="M14 6a5 5 0 0 0-6 6L3 17l4 4 5-5a5 5 0 0 0 6-6l-4 3-3-3z"/>',
+        'Változás': '<path d="M4 12h16M12 4v16"/>',
+      };
+      const releases = [];
+      let release, category = 'Változás';
+      for (const line of embeddedChangelog.split(/\r?\n/)) {
+        if (line.startsWith('## ')) {
+          release = { title: line.slice(3), items: [] };
+          releases.push(release);
+          category = 'Változás';
+        } else if (line.startsWith('### ')) {
+          category = line.slice(4);
+        } else if (release && line.startsWith('- ')) {
+          release.items.push({ category, text: line.slice(2) });
+        }
+      }
+      const notice = document.createElement('section');
+      notice.className = 'makeup-update-notice';
+      notice.id = 'makeup-update-notice';
+      notice.hidden = true;
+      notice.setAttribute('aria-label', 'Makeup változásnapló');
+      notice.innerHTML = '<div class="makeup-update-head">' +
+        icon('<path d="M3 12a9 9 0 1 1 2.65 6.36M3 6v6h6m3-5v5l3 2"/>') +
+        '<strong>Újdonságok</strong><span class="makeup-update-version"></span>' +
+        '<button type="button" class="makeup-update-close" aria-label="Bezárás">' +
+        icon('<path d="m6 6 12 12M18 6 6 18"/>') + '</button></div>' +
+        '<div class="makeup-update-body" tabindex="0" role="region" aria-label="Változások"></div>' +
+        '<div class="makeup-update-footer"><button type="button" aria-expanded="false">Teljes változásnapló</button>' +
+        '<a target="_blank" rel="noopener noreferrer" hidden>GitHub ↗</a></div>';
+      const heading = notice.querySelector('strong');
+      const body = notice.querySelector('.makeup-update-body');
+      const close = notice.querySelector('.makeup-update-close');
+      const expand = notice.querySelector('.makeup-update-footer button');
+      const external = notice.querySelector('.makeup-update-footer a');
+      notice.querySelector('.makeup-update-version').textContent = version ? 'v' + version : '';
+      external.href = changelog.href;
+      options.append(notice);
+      let frame = null, lastFrame = null, elapsed = 0;
+      let expanded = false, automatic = false;
+      const noticeDuration = 12000;
+      const fadeDelay = 3000;
+      function setNoticeOpacity(value) {
+        notice.style.setProperty('opacity', String(value), 'important');
+      }
+      function stopAnimations() {
+        if (frame !== null) cancelAnimationFrame(frame);
+        frame = null;
+        lastFrame = null;
+        elapsed = 0;
+        setNoticeOpacity(1);
+      }
+      function place() {
+        if (notice.hidden) return;
+        const parent = panel.hidden ? options : panel;
+        if (notice.parentElement !== parent) parent.append(notice);
+        if (panel.hidden) {
+          notice.style.removeProperty('--makeup-notice-offset');
+          const bounds = notice.getBoundingClientRect();
+          const offset = Math.max(8 - bounds.left, 0) - Math.max(bounds.right + 8 - document.documentElement.clientWidth, 0);
+          notice.style.setProperty('--makeup-notice-offset', offset + 'px');
+        }
+        const top = notice.getBoundingClientRect().top;
+        const available = window.innerHeight - top - 108;
+        body.style.maxHeight = Math.max(70, Math.min(280, available)) + 'px';
+      }
+      function render() {
+        body.replaceChildren();
+        heading.textContent = expanded ? 'Változásnapló' : 'Újdonságok';
+        expand.textContent = expanded ? 'Vissza az újdonságokhoz' : 'Teljes változásnapló';
+        expand.setAttribute('aria-expanded', String(expanded));
+        external.hidden = !expanded;
+        const shown = expanded ? releases : releases.slice(0, 1);
+        for (const entry of shown) {
+          if (expanded) {
+            const title = document.createElement('div');
+            title.className = 'makeup-update-release';
+            title.textContent = entry.title;
+            body.append(title);
+          }
+          for (const item of entry.items) {
+            const row = document.createElement('div');
+            row.className = 'makeup-update-item';
+            row.innerHTML = icon(categories[item.category] || categories['Változás']);
+            const content = document.createElement('div');
+            if (!expanded || item.category !== 'Változás') {
+              const label = document.createElement('span');
+              label.className = 'makeup-update-category';
+              label.textContent = item.category;
+              content.append(label);
+            }
+            const description = document.createElement('span');
+            description.textContent = item.text;
+            content.append(description);
+            row.append(content);
+            body.append(row);
+          }
+        }
+        body.scrollTop = 0;
+        place();
+      }
+      function hide() {
+        stopAnimations();
+        notice.hidden = true;
+        automatic = false;
+        changelog.setAttribute('aria-expanded', 'false');
+        versionLabel.setAttribute('aria-expanded', 'false');
+      }
+      function isNoticeActive() {
+        return notice.matches(':hover') || notice.contains(document.activeElement);
+      }
+      function tick(now) {
+        frame = null;
+        if (notice.hidden || !automatic) return;
+        if (document.hidden || isNoticeActive()) {
+          syncPause();
+          return;
+        }
+        if (lastFrame !== null) elapsed += Math.max(0, now - lastFrame);
+        lastFrame = now;
+        const opacity = 1 - Math.max(0, Math.min(1, (elapsed - fadeDelay) / (noticeDuration - fadeDelay)));
+        setNoticeOpacity(opacity);
+        if (elapsed >= noticeDuration) hide();
+        else frame = requestAnimationFrame(tick);
+      }
+      function syncPause() {
+        if (notice.hidden || !automatic) return;
+        if (isNoticeActive()) {
+          stopAnimations();
+          return;
+        }
+        if (document.hidden) {
+          if (frame !== null) cancelAnimationFrame(frame);
+          frame = null;
+          lastFrame = null;
+          return;
+        }
+        if (frame === null) {
+          lastFrame = null;
+          frame = requestAnimationFrame(tick);
+        }
+      }
+      function show(auto = false) {
+        stopAnimations();
+        expanded = false;
+        automatic = auto;
+        notice.hidden = false;
+        changelog.setAttribute('aria-expanded', 'true');
+        versionLabel.setAttribute('aria-expanded', 'true');
+        render();
+        if (auto) syncPause();
+      }
+      expand.addEventListener('click', () => {
+        stopAnimations();
+        automatic = false;
+        expanded = !expanded;
+        render();
+      });
+      close.addEventListener('click', () => { hide(); trigger.focus(); });
+      for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
+        notice.addEventListener(event, () => queueMicrotask(syncPause));
+      }
+      document.addEventListener('visibilitychange', syncPause);
+      for (const link of [changelog, versionLabel]) {
+        link.setAttribute('aria-controls', notice.id);
+        link.setAttribute('aria-expanded', 'false');
+        link.addEventListener('click', event => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          if (!notice.hidden && !automatic) hide();
+          else show(false);
+        });
+      }
+      function start() {
+        if (!version) return;
+        const previous = GM_getValue(seenVersionKey, '');
+        if (previous === version) return;
+        const isNewer = (a, b) => {
+          const left = a.split('.').map(Number), right = b.split('.').map(Number);
+          for (let i = 0; i < Math.max(left.length, right.length); i++) {
+            const diff = (left[i] || 0) - (right[i] || 0);
+            if (diff) return diff > 0;
+          }
+          return false;
+        };
+        if (previous && !isNewer(version, previous)) return;
+        GM_setValue(seenVersionKey, version);
+        if (savedUpdateNotices && (previous || existingInstallation)) show(true);
+      }
+      return { place, start, show, closeIfOpen() { if (notice.hidden) return false; hide(); return true; } };
+    }
+    updateNotice = createUpdateNotice();
+    requestAnimationFrame(() => { if (options.isConnected) updateNotice.start(); });
     headerControl = options;
   }
   if (theme) headerControl.dataset.makeupOptionsTheme = theme;
@@ -933,7 +1368,6 @@
 
   if (originalView) return;
   if (isDetails) collapseThankYouList();
-  if (!theme) return;
 
   const $list = isTorrents ? $('.box_torrent_all').first() : $();
   const $originalRows = $list.children('.box_torrent');
@@ -1241,18 +1675,18 @@
       /* The original red surround extends 1397 px from each edge of the green frame. */
       --makeup-xmas-surround-offset: calc(var(--makeup-site-width) / 2 + var(--makeup-site-gutter) + 698.5px);
       background:
-        url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/images/xmas-surround-left.png")
+        url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/xmas-surround-left.png")
           calc(50% - var(--makeup-xmas-surround-offset)) top repeat-y,
-        url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/images/xmas-surround-right.png")
+        url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/xmas-surround-right.png")
           calc(50% + var(--makeup-xmas-surround-offset)) top repeat-y,
-        url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/images/xmas-page-tile.png")
+        url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/xmas-page-tile.png")
           center top repeat;
     }
     .makeup-xmas #container {
       background:
-        url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/images/xmas-frame-left.png")
+        url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/xmas-frame-left.png")
           left top / var(--makeup-site-gutter) 54px repeat-y,
-        url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/theme/default/images/xmas-frame-right.png")
+        url("https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/xmas-frame-right.png")
           right top / var(--makeup-site-gutter) 54px repeat-y,
         #173f17;
     }
@@ -3112,6 +3546,25 @@
   }
 
   const releaseLink = 'a[onclick^="torrent("]';
+  const trendingNow = Date.now();
+  function watchTrendingScore(uploaded, leechers) {
+    if (!Number.isFinite(uploaded)) return -1;
+    const ageDays = Math.max(0, (trendingNow - uploaded) / 86400000);
+    return Math.log2(2 + leechers) * Math.pow(0.5, ageDays / 10);
+  }
+  function watchPeerCount(row, selector) {
+    const value = row.querySelector(selector)?.textContent.trim().replace(/[\s.,]/g, '') || '';
+    return /^\d+$/.test(value) ? Number(value) : 0;
+  }
+  if (watchTrending) {
+    for (const link of document.querySelectorAll('#pager_top a[href], #pager_bottom a[href]')) {
+      const url = new URL(link.href, location.href);
+      if (isWatchSearch(url) && url.searchParams.get('mire') === params.get('mire')) {
+        url.hash = watchTrendingHash;
+        link.href = url.href;
+      }
+    }
+  }
   const torrentRows = $originalRows.get().map((row) => {
     const $row = $(row);
     const link = row.querySelector(releaseLink);
@@ -3123,6 +3576,7 @@
       cover: mediaUrl($row.find('img.infobar_ico').attr('onmouseover')?.match(/'([^']*)'/)?.[1], 'cover'),
       title: link ? link.title || link.textContent.trim() : '',
       uploaded: Date.parse(($row.find('.box_feltoltve2').html() || '').replace(/<br\s*\/?>/i, 'T')),
+      leechers: watchTrending ? watchPeerCount(row, '.box_l2') : 0,
     };
   });
 
@@ -3207,7 +3661,25 @@
 
   const orderedGroups = wideList ? torrentRows.map(torrent => [torrent]) : [...byImdb.values()];
   const sortBy = params.get('miszerint');
-  if (hasCovers && (!sortBy || sortBy === 'fid') && params.get('hogyan') !== 'ASC') {
+  if (watchTrending) {
+    const score = torrent => watchTrendingScore(torrent.uploaded, torrent.leechers);
+    const ageDays = torrent => Number.isFinite(torrent.uploaded)
+      ? Math.max(0, (trendingNow - torrent.uploaded) / 86400000) : Infinity;
+    const uniqueRecent = days => new Set(torrentRows.filter(torrent => ageDays(torrent) <= days)
+      .map(torrent => torrent.imdbId || torrent.id || torrent.title)).size;
+    const preferredDays = [7, 14, 30].find(days => uniqueRecent(days) >= 10) || 30;
+    const compare = (a, b) => Number(ageDays(b) <= preferredDays) - Number(ageDays(a) <= preferredDays) ||
+      score(b) - score(a) || (b.uploaded || 0) - (a.uploaded || 0);
+    for (let i = orderedGroups.length - 1; i >= 0; i--) {
+      const group = orderedGroups[i];
+      if (!group[0].imdbId && group.length > 1) {
+        orderedGroups.splice(i, 1, ...group.map(torrent => [torrent]));
+      } else {
+        group.sort(compare);
+      }
+    }
+    orderedGroups.sort((a, b) => compare(a[0], b[0]));
+  } else if (hasCovers && (!sortBy || sortBy === 'fid') && params.get('hogyan') !== 'ASC') {
     orderedGroups.sort((a, b) => Math.min(...b.map((t) => t.uploaded)) - Math.min(...a.map((t) => t.uploaded)));
   }
 
