@@ -2,6 +2,13 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.74 – Frissítési értesítő újranyitása
+
+### Finomítás
+
+- A frissítési értesítések visszakapcsolásakor az aktuális újdonságok azonnal megjelennek, automatikus eltűnés nélkül.
+- Kikapcsoláskor a megnyitott értesítő bezárul. A kapcsoló nem igényel oldalfrissítést.
+
 ## 0.7.73 – Frissítési értesítő
 
 ### Új funkció
