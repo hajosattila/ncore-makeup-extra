@@ -2,6 +2,13 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.77 – Új nmE arculat
+
+### Finomítás
+
+- Az új, témakövető nmE vektoros logó váltja a korábbi emblémát a Makeup menü láblécében.
+- A Ko-fi támogatási kártya új csészeikont és kompakt, szívecskés Támogatás jelölést kapott. A támogatási ablak működése változatlan.
+
 ## 0.7.76 – Fokozatosan halványuló értesítő
 
 ### Hibajavítás

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.76
+// @version      0.7.77
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -86,7 +86,7 @@
   const savedWatchDiscovery = GM_getValue(watchDiscoveryKey, true);
   const savedUpdateNotices = GM_getValue(updateNoticesKey, true);
   // BEGIN GENERATED CHANGELOG
-  const embeddedChangelog = "# nCore Makeup Extra – Változásnapló\n\n[Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)\n\n## 0.7.76 – Fokozatosan halványuló értesítő\n\n### Hibajavítás\n\n- Az értesítő teljes ablaka az időjelzővel párhuzamosan halványul el, nem csak a visszaszámlálás végén.\n- Rámutatáskor az ablak visszanyeri teljes láthatóságát, távozáskor újraindul a visszaszámlálás.\n\n## 0.7.75 – Visszaállítható frissítési értesítő\n\n### Finomítás\n\n- Az egérrel vagy billentyűzettel elért értesítő elhalványulás közben is visszanyeri teljes láthatóságát.\n- A visszaszámlálás az értesítő elhagyása után újraindul; a kézzel visszakapcsolt értesítés is automatikusan eltűnik.\n- A teljes változásnapló továbbra is időkorlát nélkül olvasható.\n\n## 0.7.74 – Frissítési értesítő újranyitása\n\n### Finomítás\n\n- A frissítési értesítések visszakapcsolásakor az aktuális újdonságok azonnal megjelennek, automatikus eltűnés nélkül.\n- Kikapcsoláskor a megnyitott értesítő bezárul. A kapcsoló nem igényel oldalfrissítést.\n\n## 0.7.73 – Frissítési értesítő\n\n### Új funkció\n\n- Témakövető, automatikusan elhalványuló értesítő a Makeup menü alatt.\n- A teljes változásnapló helyben, offline is megnyitható.\n\n### Finomítás\n\n- A streamingválogatás 7, 14 vagy 30 napos időablakot részesít előnyben a betöltött találatok alapján.\n\n## 0.7.72 – Streaming rangsorolás\n\n- Frissességgel súlyozott népszerűségi rangsor a streamingtalálatokhoz.\n\n## 0.7.71 – Streaming beállítás\n\n- A „Mit nézzek ma?” szekció alapértelmezetten aktív, külön kapcsolóval kikapcsolható.\n\n## 0.7.70 – Streaming rendezés\n\n- Aktuális letöltési aktivitás szerinti rendezés.\n\n## 0.7.69 – Streaming gyorsgombok\n\n- Öt streamingplatform gyorselérése a Makeup menüben.\n\n## 0.7.68 – Nem támogatott témák\n\n- Nem támogatott témán a Makeup kezelőfelülete és az Eredeti nézet gomb sem jelenik meg.\n\n## 0.7.67 – Egységes Makeup arculat\n\n- A MAKEUP gomb és a menü lábléce frissült. A teljes projektnév mellett a témaszínű nM+ embléma, alatta a verzió és a szerző neve jelenik meg.\n\n## 0.7.66 – Egységes ikonkiemelés\n\n- A változásnapló és a GitHub ikonja azonos méretű, középre igazított hoverhátteret kapott.\n\n## 0.7.65 – Kompaktabb Makeup menü\n\n- Keskenyebb menü, alacsonyabb nézetkártyák és egyetlen kijelölőkeret nézetváltás után.\n\n## 0.7.64 – Kártyás elrendezésválasztó\n\n- A Makeup menüben a Borítós nézet és a Széles lista vizuális kártyaként választható. A korábban mentett Eredeti nézet Borítós nézetre vált.\n\n## 0.7.63 – Tiltólista a Böngésző sávban\n\n- A Tiltólista gombja a Böngésző fejléc jobb oldalára került. IMDb-azonosító nélkül az elrejtés a teljes release-nevet használja kézi szabályként.\n\n## 0.7.62 – Elrejtés ikon a Széles listában\n\n- A Tartalom elrejtése művelet a Feltöltő cellában jelenik meg, a torrent sorának magassága változatlan.\n\n## 0.7.61 – Tiltólista a Széles listában\n\n- A Széles listában a találatok felett elérhető a tiltólista kezelője. Az IMDb-azonosítóval rendelkező tételeknél a Tartalom elrejtése gomb közvetlenül hozzáadja a címet.\n\n## 0.7.60 – Kereső alkategóriái\n\n- A Kereső & Lapozó lenyitott alkategóriái középre igazodnak a Borítós nézetben és a Széles listában.\n\n## 0.7.59 – Tiltólista elérhetősége\n\n- A tiltólista csak Borítós nézetben aktív. Széles listában az opció szünetel, a mentett szabályok és beállítás megmaradnak.\n\n## 0.7.58 – Tiltólista a Böngésző fejlécében\n\n- Széles listában a Tiltólista a találatok fölötti fejlécből nyitható meg.\n\n## 0.7.57 – Széles lista és keresési találatok\n\n- A tiltólista Széles listában üres állapotban is megnyitható.\n- A Default témacsaládban javult a hosszú torrentnevek sortörése és a rövid találati oldalak magassága.\n\n## 0.7.56 – Biztonsági és adatvédelmi szigorítás\n\n- Támogatott jQuery-verzió, ellenőrzött függőséghash és elkülönített jQuery-példány.\n- Engedélyezett képforrások, referrer nélküli képbetöltés és a további kiadások HTML-válaszának elkülönített feldolgozása.\n- Szűkebb futtatási jogosultságok és felhasználói aktiváláshoz kötött Ko-fi beágyazás.\n\n## 0.7.55 – Elrendezésválasztás a Makeup menüben\n\n- Az Elrendezés menü előnézetei jelzik, hogyan jelenik meg a torrentlista és az aloldalak a kiválasztott elrendezésben.\n\n## 0.7.54 – Natív aloldalak Eredeti nézetben\n\n- Eredeti nézetben az aloldalak is az nCore natív elrendezését használják. A Makeup menü, a reklámelrejtés és a mentett beállítások elérhetők maradnak.\n\n## 0.7.53 – Borító nélküli találatok\n\n- A borító nélküli találatok elrejtése Borítós nézetben működik. Másik nézetre váltva a korábbi beállítás megmarad.\n\n## 0.7.52 – Stabilabb Makeup menü\n\n- Az elérhetőséget a beállítások melletti infóikonok jelzik, így az előnézet váltásakor a menü magassága állandó marad.\n\n## 0.7.51 – Élő nézetelőnézet\n\n- A nézetgombok fölé mutatva vagy rájuk fókuszálva a menü azonnal jelzi, mely beállítások lesznek elérhetők.\n\n## 0.7.50 – Nézetfüggetlen Makeup-beállítások\n\n- Az Eredeti nézetben a natív torrentlista és a teljes Makeup menü is elérhető. A reklámelrejtés és az aloldalak javításai tovább működnek.\n- A nézetváltás megőrzi a funkciók mentett állapotát. Az adott nézetben szünetelő beállítások mellett információs ikon jelenik meg.\n\n## 0.7.33 – Témához igazított tiltólista\n\n- A „Tartalom elrejtése” lenyíló panelje a kiadásszűrő opcióival közös, témához igazított színpalettát használ.\n\n## 0.7.32 – Megköszönték lista\n\n- Köszönés után a meglévő „Megköszönték” lista frissül. A nevek ismét egyetlen lenyílóból érhetők el.\n\n## 0.7.31 – Tiltólista és támogatási kártya\n\n- Default témában a lenyitott tiltólista a kiadásszűrő legördülőjéhez igazított szürke hátteret és keretet kapott.\n- A Ko-fi kártya alcíme „Mobilnézet támogatása”. A Changelog és GitHub ikon közelebb került egymáshoz.\n\n## 0.7.26 – Kompaktabb Makeup menü\n\n- Egérrel kompaktabb lett a három nézetgomb, érintőkijelzőn megmaradtak a nagyobb célfelületek.\n- Nézetváltás után a Makeup menü nyitva jelenik meg, a fókusz a kiválasztott nézetre kerül.\n- Az előnézetek egységes, sötétebb hátteret kaptak. A listás minták méretjelölése közelebb került a táblázathoz.\n\n## 0.7.21 – Projektlábléc és listás előnézetek\n\n- A Makeup menü láblécében a projektnév mellett látszik a telepített verzió. A változásnapló és a GitHub külön ikonról érhető el.\n- A témához illeszkedő „Meghívsz egy kávéra?” kártya az oldalon belüli Ko-fi ablakot nyitja meg.\n- A Széles lista és az Eredeti nézet előnézete ugyanazokat a mintaneveket mutatja. Az Eredeti nézet középre igazított, keskenyebb táblázatában a nevek rövidülnek. A Széles listában két név egy sorban kifér, a leghosszabb a következő sorban folytatódik.\n- A névoszlop alatti jelölés mutatja a szélességkülönbséget. A háttér és a kiemelések az aktív témához igazodnak.\n\n## 0.7.12–0.7.15 – Menü és előnézetek\n\n- A menü újratöltés után is nyitva jelenik meg, ha egy beállítást módosítasz. A fókusz visszakerül az átállított kapcsolóra.\n- Egyértelműbbek lettek a kiadásszűrők és a tiltólista kapcsolói. A reklámelrejtés a beállítások végére került.\n- A listás előnézetek a Név, Feltöltve, Méret sorrendet követik. A mintanevek megmutatják az Eredeti nézet rövidítését és a Széles lista sortörését is.\n- A Ko-fi űrlap az oldalon belüli ablakban nyílik meg, a Ko-fi oldal pedig külön lapon is elérhető innen.\n\n## 0.7.0–0.7.1 – Új Makeup menü\n\n- A Borítós, a Széles lista és az Eredeti nézet saját előnézetet kapott. Az előnézet egérrel és billentyűzettel is megjeleníthető.\n- Egy csoport alapból legfeljebb öt kiadást mutat. A kiadásszűrők az összecsukott kiadások között is keresnek.\n- A feltételezett teljes lemezről szóló jelzés aktív kiadásszűréskor látható.\n- Brutecore témában a hosszú nevek jobban kihasználják a névoszlopot, és a hover-jelölés helyben marad. Az „Új” ikon a kérdőjel vagy a pipa előtt jelenik meg.\n- Ko-fi támogatás a Makeup menüből és a GitHub projektoldalról.\n\n## 0.6.171-ig – Főbb korábbi változások\n\n- IMDb-alapú borítós csoportosítás, önálló Széles lista és visszaváltható Eredeti nézet.\n- Kombinálható kiadásszűrők, többek között évad, epizód, felbontás, forrás, kiadástípus, dinamika és release szerint.\n- Kereshető tiltólista mentett IMDb-azonosítókkal és kulcsszavakkal. A borító nélküli találatok és az ismert reklámok külön kapcsolóval rejthetők el.\n- Spookye és xMaS tématámogatás, témafüggő fejléc- és láblécjavítások, valamint egységesebb feltöltési űrlap.\n";
+  const embeddedChangelog = "# nCore Makeup Extra – Változásnapló\n\n[Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)\n\n## 0.7.77 – Új nmE arculat\n\n### Finomítás\n\n- Az új, témakövető nmE vektoros logó váltja a korábbi emblémát a Makeup menü láblécében.\n- A Ko-fi támogatási kártya új csészeikont és kompakt, szívecskés Támogatás jelölést kapott. A támogatási ablak működése változatlan.\n\n## 0.7.76 – Fokozatosan halványuló értesítő\n\n### Hibajavítás\n\n- Az értesítő teljes ablaka az időjelzővel párhuzamosan halványul el, nem csak a visszaszámlálás végén.\n- Rámutatáskor az ablak visszanyeri teljes láthatóságát, távozáskor újraindul a visszaszámlálás.\n\n## 0.7.75 – Visszaállítható frissítési értesítő\n\n### Finomítás\n\n- Az egérrel vagy billentyűzettel elért értesítő elhalványulás közben is visszanyeri teljes láthatóságát.\n- A visszaszámlálás az értesítő elhagyása után újraindul; a kézzel visszakapcsolt értesítés is automatikusan eltűnik.\n- A teljes változásnapló továbbra is időkorlát nélkül olvasható.\n\n## 0.7.74 – Frissítési értesítő újranyitása\n\n### Finomítás\n\n- A frissítési értesítések visszakapcsolásakor az aktuális újdonságok azonnal megjelennek, automatikus eltűnés nélkül.\n- Kikapcsoláskor a megnyitott értesítő bezárul. A kapcsoló nem igényel oldalfrissítést.\n\n## 0.7.73 – Frissítési értesítő\n\n### Új funkció\n\n- Témakövető, automatikusan elhalványuló értesítő a Makeup menü alatt.\n- A teljes változásnapló helyben, offline is megnyitható.\n\n### Finomítás\n\n- A streamingválogatás 7, 14 vagy 30 napos időablakot részesít előnyben a betöltött találatok alapján.\n\n## 0.7.72 – Streaming rangsorolás\n\n- Frissességgel súlyozott népszerűségi rangsor a streamingtalálatokhoz.\n\n## 0.7.71 – Streaming beállítás\n\n- A „Mit nézzek ma?” szekció alapértelmezetten aktív, külön kapcsolóval kikapcsolható.\n\n## 0.7.70 – Streaming rendezés\n\n- Aktuális letöltési aktivitás szerinti rendezés.\n\n## 0.7.69 – Streaming gyorsgombok\n\n- Öt streamingplatform gyorselérése a Makeup menüben.\n\n## 0.7.68 – Nem támogatott témák\n\n- Nem támogatott témán a Makeup kezelőfelülete és az Eredeti nézet gomb sem jelenik meg.\n\n## 0.7.67 – Egységes Makeup arculat\n\n- A MAKEUP gomb és a menü lábléce frissült. A teljes projektnév mellett a témaszínű nM+ embléma, alatta a verzió és a szerző neve jelenik meg.\n\n## 0.7.66 – Egységes ikonkiemelés\n\n- A változásnapló és a GitHub ikonja azonos méretű, középre igazított hoverhátteret kapott.\n\n## 0.7.65 – Kompaktabb Makeup menü\n\n- Keskenyebb menü, alacsonyabb nézetkártyák és egyetlen kijelölőkeret nézetváltás után.\n\n## 0.7.64 – Kártyás elrendezésválasztó\n\n- A Makeup menüben a Borítós nézet és a Széles lista vizuális kártyaként választható. A korábban mentett Eredeti nézet Borítós nézetre vált.\n\n## 0.7.63 – Tiltólista a Böngésző sávban\n\n- A Tiltólista gombja a Böngésző fejléc jobb oldalára került. IMDb-azonosító nélkül az elrejtés a teljes release-nevet használja kézi szabályként.\n\n## 0.7.62 – Elrejtés ikon a Széles listában\n\n- A Tartalom elrejtése művelet a Feltöltő cellában jelenik meg, a torrent sorának magassága változatlan.\n\n## 0.7.61 – Tiltólista a Széles listában\n\n- A Széles listában a találatok felett elérhető a tiltólista kezelője. Az IMDb-azonosítóval rendelkező tételeknél a Tartalom elrejtése gomb közvetlenül hozzáadja a címet.\n\n## 0.7.60 – Kereső alkategóriái\n\n- A Kereső & Lapozó lenyitott alkategóriái középre igazodnak a Borítós nézetben és a Széles listában.\n\n## 0.7.59 – Tiltólista elérhetősége\n\n- A tiltólista csak Borítós nézetben aktív. Széles listában az opció szünetel, a mentett szabályok és beállítás megmaradnak.\n\n## 0.7.58 – Tiltólista a Böngésző fejlécében\n\n- Széles listában a Tiltólista a találatok fölötti fejlécből nyitható meg.\n\n## 0.7.57 – Széles lista és keresési találatok\n\n- A tiltólista Széles listában üres állapotban is megnyitható.\n- A Default témacsaládban javult a hosszú torrentnevek sortörése és a rövid találati oldalak magassága.\n\n## 0.7.56 – Biztonsági és adatvédelmi szigorítás\n\n- Támogatott jQuery-verzió, ellenőrzött függőséghash és elkülönített jQuery-példány.\n- Engedélyezett képforrások, referrer nélküli képbetöltés és a további kiadások HTML-válaszának elkülönített feldolgozása.\n- Szűkebb futtatási jogosultságok és felhasználói aktiváláshoz kötött Ko-fi beágyazás.\n\n## 0.7.55 – Elrendezésválasztás a Makeup menüben\n\n- Az Elrendezés menü előnézetei jelzik, hogyan jelenik meg a torrentlista és az aloldalak a kiválasztott elrendezésben.\n\n## 0.7.54 – Natív aloldalak Eredeti nézetben\n\n- Eredeti nézetben az aloldalak is az nCore natív elrendezését használják. A Makeup menü, a reklámelrejtés és a mentett beállítások elérhetők maradnak.\n\n## 0.7.53 – Borító nélküli találatok\n\n- A borító nélküli találatok elrejtése Borítós nézetben működik. Másik nézetre váltva a korábbi beállítás megmarad.\n\n## 0.7.52 – Stabilabb Makeup menü\n\n- Az elérhetőséget a beállítások melletti infóikonok jelzik, így az előnézet váltásakor a menü magassága állandó marad.\n\n## 0.7.51 – Élő nézetelőnézet\n\n- A nézetgombok fölé mutatva vagy rájuk fókuszálva a menü azonnal jelzi, mely beállítások lesznek elérhetők.\n\n## 0.7.50 – Nézetfüggetlen Makeup-beállítások\n\n- Az Eredeti nézetben a natív torrentlista és a teljes Makeup menü is elérhető. A reklámelrejtés és az aloldalak javításai tovább működnek.\n- A nézetváltás megőrzi a funkciók mentett állapotát. Az adott nézetben szünetelő beállítások mellett információs ikon jelenik meg.\n\n## 0.7.33 – Témához igazított tiltólista\n\n- A „Tartalom elrejtése” lenyíló panelje a kiadásszűrő opcióival közös, témához igazított színpalettát használ.\n\n## 0.7.32 – Megköszönték lista\n\n- Köszönés után a meglévő „Megköszönték” lista frissül. A nevek ismét egyetlen lenyílóból érhetők el.\n\n## 0.7.31 – Tiltólista és támogatási kártya\n\n- Default témában a lenyitott tiltólista a kiadásszűrő legördülőjéhez igazított szürke hátteret és keretet kapott.\n- A Ko-fi kártya alcíme „Mobilnézet támogatása”. A Changelog és GitHub ikon közelebb került egymáshoz.\n\n## 0.7.26 – Kompaktabb Makeup menü\n\n- Egérrel kompaktabb lett a három nézetgomb, érintőkijelzőn megmaradtak a nagyobb célfelületek.\n- Nézetváltás után a Makeup menü nyitva jelenik meg, a fókusz a kiválasztott nézetre kerül.\n- Az előnézetek egységes, sötétebb hátteret kaptak. A listás minták méretjelölése közelebb került a táblázathoz.\n\n## 0.7.21 – Projektlábléc és listás előnézetek\n\n- A Makeup menü láblécében a projektnév mellett látszik a telepített verzió. A változásnapló és a GitHub külön ikonról érhető el.\n- A témához illeszkedő „Meghívsz egy kávéra?” kártya az oldalon belüli Ko-fi ablakot nyitja meg.\n- A Széles lista és az Eredeti nézet előnézete ugyanazokat a mintaneveket mutatja. Az Eredeti nézet középre igazított, keskenyebb táblázatában a nevek rövidülnek. A Széles listában két név egy sorban kifér, a leghosszabb a következő sorban folytatódik.\n- A névoszlop alatti jelölés mutatja a szélességkülönbséget. A háttér és a kiemelések az aktív témához igazodnak.\n\n## 0.7.12–0.7.15 – Menü és előnézetek\n\n- A menü újratöltés után is nyitva jelenik meg, ha egy beállítást módosítasz. A fókusz visszakerül az átállított kapcsolóra.\n- Egyértelműbbek lettek a kiadásszűrők és a tiltólista kapcsolói. A reklámelrejtés a beállítások végére került.\n- A listás előnézetek a Név, Feltöltve, Méret sorrendet követik. A mintanevek megmutatják az Eredeti nézet rövidítését és a Széles lista sortörését is.\n- A Ko-fi űrlap az oldalon belüli ablakban nyílik meg, a Ko-fi oldal pedig külön lapon is elérhető innen.\n\n## 0.7.0–0.7.1 – Új Makeup menü\n\n- A Borítós, a Széles lista és az Eredeti nézet saját előnézetet kapott. Az előnézet egérrel és billentyűzettel is megjeleníthető.\n- Egy csoport alapból legfeljebb öt kiadást mutat. A kiadásszűrők az összecsukott kiadások között is keresnek.\n- A feltételezett teljes lemezről szóló jelzés aktív kiadásszűréskor látható.\n- Brutecore témában a hosszú nevek jobban kihasználják a névoszlopot, és a hover-jelölés helyben marad. Az „Új” ikon a kérdőjel vagy a pipa előtt jelenik meg.\n- Ko-fi támogatás a Makeup menüből és a GitHub projektoldalról.\n\n## 0.6.171-ig – Főbb korábbi változások\n\n- IMDb-alapú borítós csoportosítás, önálló Széles lista és visszaváltható Eredeti nézet.\n- Kombinálható kiadásszűrők, többek között évad, epizód, felbontás, forrás, kiadástípus, dinamika és release szerint.\n- Kereshető tiltólista mentett IMDb-azonosítókkal és kulcsszavakkal. A borító nélküli találatok és az ismert reklámok külön kapcsolóval rejthetők el.\n- Spookye és xMaS tématámogatás, témafüggő fejléc- és láblécjavítások, valamint egységesebb feltöltési űrlap.\n";
   // END GENERATED CHANGELOG
   const watchProviders = [
     { label: ['Netflix'], query: 'NF.WEB-DL' },
@@ -549,16 +549,20 @@
     .makeup-other-mark {
       display: grid;
       place-items: center;
-      flex: 0 0 28px;
-      box-sizing: border-box;
-      height: 28px;
-      border: 1px solid color-mix(in srgb, var(--makeup-footer-accent) 45%, transparent);
-      border-radius: 7px;
-      background: color-mix(in srgb, var(--makeup-footer-accent) 14%, transparent);
-      color: var(--makeup-footer-accent);
-      font-size: 11px;
-      font-weight: 750;
+      flex: 0 0 48px;
+      height: 30px;
+      color: #eee;
     }
+    .makeup-options-panel .makeup-other-mark svg {
+      display: block;
+      width: 48px;
+      height: auto;
+      overflow: visible;
+    }
+    .makeup-other-mark .makeup-logo-accent {
+      fill: var(--makeup-footer-accent);
+    }
+    .makeup-other-links { flex-shrink: 0; }
     .makeup-other-name {
       font-size: 12px;
       font-weight: 550;
@@ -686,39 +690,72 @@
     .makeup-options-panel .makeup-other-link {
       box-sizing: border-box;
       display: grid;
-      grid-template-columns: 20px minmax(0, 1fr) 12px;
+      grid-template-columns: 34px minmax(0, 1fr) max-content;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       width: 100%;
       padding: 8px;
-      border: 1px solid color-mix(in srgb, var(--makeup-footer-accent) 24%, transparent);
-      border-radius: 4px;
-      background: color-mix(in srgb, var(--makeup-footer-accent) 6%, var(--makeup-options-panel, #282828));
+      border: 1px solid color-mix(in srgb, var(--makeup-footer-accent) 32%, transparent);
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--makeup-footer-accent) 5%, var(--makeup-options-panel, #282828));
       text-align: left;
     }
-    .makeup-other-link:is(:hover, :focus-visible, :active) {
-      background: color-mix(in srgb, var(--makeup-footer-accent) 13%, var(--makeup-options-panel, #282828));
+    .makeup-options-panel .makeup-other-link:is(:hover, :focus-visible, :active) {
+      border-color: var(--makeup-footer-accent);
+      background: color-mix(in srgb, var(--makeup-footer-accent) 10%, var(--makeup-options-panel, #282828));
     }
-    .makeup-other-cup,
-    .makeup-other-open {
+    .makeup-other-cup {
+      box-sizing: border-box;
       display: grid;
       place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid color-mix(in srgb, var(--makeup-footer-accent) 45%, transparent);
+      border-radius: 7px;
+      background: color-mix(in srgb, var(--makeup-footer-accent) 10%, transparent);
     }
     .makeup-other-link .makeup-other-cup svg {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       color: var(--makeup-footer-accent);
     }
+    .makeup-other-open {
+      box-sizing: border-box;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 28px;
+      padding: 4px 6px;
+      border: 1px solid color-mix(in srgb, var(--makeup-footer-accent) 70%, transparent);
+      border-radius: 5px;
+      color: var(--makeup-footer-accent);
+      font: 500 10px/1.2 system-ui, sans-serif;
+      white-space: nowrap;
+    }
     .makeup-other-link .makeup-other-open svg {
-      width: 12px;
-      height: 12px;
-      opacity: .65;
+      width: 11px;
+      height: 11px;
+    }
+    .makeup-other-link:is(:hover, :focus-visible) .makeup-other-open {
+      background: color-mix(in srgb, var(--makeup-footer-accent) 15%, transparent);
     }
     .makeup-other-support-text {
       display: grid;
+      min-width: 0;
       gap: 1px;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 550;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 340px) {
+      .makeup-options-panel .makeup-other-link {
+        grid-template-columns: 30px minmax(0, 1fr) max-content;
+        gap: 5px;
+        padding: 6px;
+      }
+      .makeup-other-cup { width: 30px; height: 30px; }
+      .makeup-other-open { padding-inline: 4px; }
     }
     .makeup-other-support-text small {
       font-size: 11px;
@@ -1010,7 +1047,7 @@
     support.innerHTML = '<span class="makeup-other-cup">' +
       icon('<path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 9h2a2 2 0 0 1 0 4h-2M3 21h15M8 3v3m4-3v3"/>') +
       '</span><span class="makeup-other-support-text"><span>Meghívsz egy kávéra?</span><small>Mobilnézet támogatása</small></span>' +
-      '<span class="makeup-other-open">' + icon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18m-12 5h6"/>') + '</span>';
+      '<span class="makeup-other-open">' + icon('<path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z"/>') + '<span>Támogatás</span></span>';
     support.setAttribute('aria-haspopup', 'dialog');
     support.addEventListener('click', event => {
       if (!event.isTrusted) {
@@ -1091,7 +1128,12 @@
     const mark = document.createElement('span');
     mark.className = 'makeup-other-mark';
     mark.setAttribute('aria-hidden', 'true');
-    mark.textContent = 'nM+';
+    mark.innerHTML = '<svg viewBox="0 0 108 56" fill="currentColor" aria-hidden="true" focusable="false">' +
+      '<g transform="translate(11 0) skewX(-12)">' +
+      '<path d="M1 22h7v3q4-4 9-4c7 0 10 5 10 11v12h-8V33c0-4-1-6-4-6-4 0-6 3-6 7v10H1Z"/>' +
+      '<path d="M31 17h8v4q4-5 9-5 6 0 9 5 4-5 11-5c7 0 11 5 11 13v15h-9V30c0-4-2-6-5-6-4 0-6 3-6 7v13h-9V30c0-4-2-6-5-6-4 0-6 3-6 7v13h-8Z"/>' +
+      '<path class="makeup-logo-accent" d="M83 3h26v8H92v8h14v8H92v9h17v8H83Z"/>' +
+      '</g><path class="makeup-logo-accent" d="M1 54Q40 43 107 49Q50 47 1 54Z"/></svg>';
     const brand = document.createElement('div');
     brand.className = 'makeup-other-brand';
     project.append(versionLabel);
