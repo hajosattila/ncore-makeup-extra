@@ -2,6 +2,13 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.80 – Füles beállítások és sportszűrő
+
+### Új funkció
+
+- Kompakt Tartalom és Felület fülek, a kiválasztott fül megjegyzésével.
+- Opcionális sportszűrés az nCore natív inverz sportcímkéjével. Az egyéni címkekeresés elsőbbséget élvez.
+
 ## 0.7.79 – Lábléc finomítása
 
 ### Finomítás
