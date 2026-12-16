@@ -2,6 +2,13 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.78 – Elhalványuló értesítő
+
+### Hibajavítás
+
+- Az értesítő teljes felülete fokozatosan elhalványul, az alsó időjelző megszűnt.
+- Rámutatáskor visszaáll a teljes láthatóság, távozáskor újraindul az időzítés.
+
 ## 0.7.77 – Új nmE arculat
 
 ### Finomítás
