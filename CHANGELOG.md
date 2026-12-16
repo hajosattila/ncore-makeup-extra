@@ -2,6 +2,13 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.79 – Lábléc finomítása
+
+### Finomítás
+
+- Nagyobb térköz az nmE logó és a projektnév között, a logó teljes befoglaló méretéhez igazított SVG.
+- Kissé alacsonyabb Ko-fi kártya, változatlan támogatási ablakkal.
+
 ## 0.7.78 – Streamingválogatás és megújult arculat
 
 ### Új funkció
