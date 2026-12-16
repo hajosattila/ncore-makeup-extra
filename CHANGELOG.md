@@ -2,6 +2,14 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.81 – Belső sportszűrő
+
+### Finomítás
+
+- A sportszűrő helyben, tíz teljes kulcsszó alapján szűr, a keresőmezők és a személyes tiltólista módosítása nélkül.
+- A kapcsoló az aktuális találatokon oldalfrissítés nélkül működik, a további kiadásokra is vonatkozik.
+- A korábbi automatikus inverz sportcímke a megjelölt keresési URL-ekről eltávolításra kerül.
+
 ## 0.7.80 – Füles beállítások és sportszűrő
 
 ### Új funkció
