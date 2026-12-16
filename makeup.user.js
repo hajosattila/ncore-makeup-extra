@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Default teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.70
+// @version      0.7.71
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -65,6 +65,7 @@
     return {
       releaseFilters: view === 'covers',
       blocklist: view !== 'original',
+      watchDiscovery: true,
       hideCoverless: view === 'covers',
       hideAds: true,
     };
@@ -73,10 +74,12 @@
   const hideAdsKey = 'hideAdBanners';
   const hideCoverlessKey = 'hideCoverless';
   const blocklistEnabledKey = 'blocklistEnabled';
+  const watchDiscoveryKey = 'watchDiscoveryEnabled';
   const releaseFiltersKey = 'releaseFiltersEnabled';
   const savedHideAds = GM_getValue(hideAdsKey, false);
   const savedHideCoverless = GM_getValue(hideCoverlessKey, false);
   const savedBlocklist = GM_getValue(blocklistEnabledKey, true);
+  const savedWatchDiscovery = GM_getValue(watchDiscoveryKey, true);
   const savedReleaseFilters = GM_getValue(releaseFiltersKey, true);
   const hideAds = savedHideAds && capabilities.hideAds;
   const hideCoverless = savedHideCoverless && capabilities.hideCoverless;
@@ -776,7 +779,6 @@
     const watchHeading = document.createElement('h2');
     watchHeading.id = 'makeup-watch-heading';
     watchHeading.textContent = 'Mit nézzek ma?';
-    controls.append(watchHeading);
     const watchChoices = document.createElement('div');
     watchChoices.className = 'makeup-watch-choices';
     watchChoices.setAttribute('role', 'group');
@@ -813,7 +815,7 @@
       }
       watchChoices.append(choice);
     }
-    controls.append(watchChoices);
+    if (savedWatchDiscovery) controls.append(watchHeading, watchChoices);
     const settingsHeading = document.createElement('h2');
     settingsHeading.textContent = 'Beállítások';
     controls.append(settingsHeading);
@@ -823,6 +825,7 @@
     const settings = [
       ['Kiadásszűrők engedélyezése', savedReleaseFilters, releaseFiltersKey, 'releaseFilters'],
       ['Tiltólista engedélyezése', savedBlocklist, blocklistEnabledKey, 'blocklist'],
+      ['Mit nézzek ma? engedélyezése', savedWatchDiscovery, watchDiscoveryKey, 'watchDiscovery'],
       ['Borító nélküli találatok elrejtése', savedHideCoverless, hideCoverlessKey, 'hideCoverless'],
       ['Reklámok és felhívások elrejtése', savedHideAds, hideAdsKey, 'hideAds'],
     ];
