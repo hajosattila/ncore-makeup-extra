@@ -2,6 +2,78 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.78 – Streamingválogatás és megújult arculat
+
+### Új funkció
+
+- „Mit nézzek ma?” – öt streamingplatform, egykattintásos, frissességgel súlyozott találati rangsor.
+- Verziófrissítési értesítő és helyben, offline megnyitható teljes változásnapló.
+
+### Finomítás
+
+- Új témakövető nmE logó és kompakt Ko-fi támogatási kártya, változatlan támogatási ablakkal.
+
+### Hibajavítás
+
+- Az értesítő teljes felülete fokozatosan elhalványul, az alsó időjelző megszűnt.
+- Rámutatáskor visszaáll a teljes láthatóság, távozáskor újraindul az időzítés.
+
+## 0.7.77 – Új nmE arculat
+
+### Finomítás
+
+- Az új, témakövető nmE vektoros logó váltja a korábbi emblémát a Makeup menü láblécében.
+- A Ko-fi támogatási kártya új csészeikont és kompakt, szívecskés Támogatás jelölést kapott. A támogatási ablak működése változatlan.
+
+## 0.7.76 – Fokozatosan halványuló értesítő
+
+### Hibajavítás
+
+- Az értesítő teljes ablaka az időjelzővel párhuzamosan halványul el, nem csak a visszaszámlálás végén.
+- Rámutatáskor az ablak visszanyeri teljes láthatóságát, távozáskor újraindul a visszaszámlálás.
+
+## 0.7.75 – Visszaállítható frissítési értesítő
+
+### Finomítás
+
+- Az egérrel vagy billentyűzettel elért értesítő elhalványulás közben is visszanyeri teljes láthatóságát.
+- A visszaszámlálás az értesítő elhagyása után újraindul; a kézzel visszakapcsolt értesítés is automatikusan eltűnik.
+- A teljes változásnapló továbbra is időkorlát nélkül olvasható.
+
+## 0.7.74 – Frissítési értesítő újranyitása
+
+### Finomítás
+
+- A frissítési értesítések visszakapcsolásakor az aktuális újdonságok azonnal megjelennek, automatikus eltűnés nélkül.
+- Kikapcsoláskor a megnyitott értesítő bezárul. A kapcsoló nem igényel oldalfrissítést.
+
+## 0.7.73 – Frissítési értesítő
+
+### Új funkció
+
+- Témakövető, automatikusan elhalványuló értesítő a Makeup menü alatt.
+- A teljes változásnapló helyben, offline is megnyitható.
+
+### Finomítás
+
+- A streamingválogatás 7, 14 vagy 30 napos időablakot részesít előnyben a betöltött találatok alapján.
+
+## 0.7.72 – Streaming rangsorolás
+
+- Frissességgel súlyozott népszerűségi rangsor a streamingtalálatokhoz.
+
+## 0.7.71 – Streaming beállítás
+
+- A „Mit nézzek ma?” szekció alapértelmezetten aktív, külön kapcsolóval kikapcsolható.
+
+## 0.7.70 – Streaming rendezés
+
+- Aktuális letöltési aktivitás szerinti rendezés.
+
+## 0.7.69 – Streaming gyorsgombok
+
+- Öt streamingplatform gyorselérése a Makeup menüben.
+
 ## 0.7.68 – Nem támogatott témák
 
 - Nem támogatott témán a Makeup kezelőfelülete és az Eredeti nézet gomb sem jelenik meg.
@@ -14,42 +86,19 @@
 
 - A változásnapló és a GitHub ikonja azonos méretű, középre igazított hoverhátteret kapott.
 
-## 0.7.65 – Kompaktabb Makeup menü
+## 0.7.65 – Kompakt Makeup menü és tiltólista a Széles listában
 
-- Keskenyebb menü, alacsonyabb nézetkártyák és egyetlen kijelölőkeret nézetváltás után.
+- A Borítós nézet és a Széles lista témához igazodó kártyaként választható a kompaktabb Makeup menüben.
+- Nézetváltás után az aktív kártyán egyetlen kijelölőkeret látszik. A korábban mentett Eredeti nézet Borítós nézetre vált, a többi beállítás megmarad.
+- A változásnapló ikonja 5 px-szel közelebb került a GitHub ikonhoz.
+- Széles listában a Tiltólista a Böngésző fejlécéből nyitható meg. A Feltöltő cellában lévő szem ikon külön sor nélkül rejti el a tartalmat.
+- IMDb-azonosító nélkül az elrejtés a teljes release-nevet használja kézi szabályként.
 
-## 0.7.64 – Kártyás elrendezésválasztó
+## 0.7.60 – Kereső és torrentlista
 
-- A Makeup menüben a Borítós nézet és a Széles lista vizuális kártyaként választható. A korábban mentett Eredeti nézet Borítós nézetre vált.
-
-## 0.7.63 – Tiltólista a Böngésző sávban
-
-- A Tiltólista gombja a Böngésző fejléc jobb oldalára került. IMDb-azonosító nélkül az elrejtés a teljes release-nevet használja kézi szabályként.
-
-## 0.7.62 – Elrejtés ikon a Széles listában
-
-- A Tartalom elrejtése művelet a Feltöltő cellában jelenik meg, a torrent sorának magassága változatlan.
-
-## 0.7.61 – Tiltólista a Széles listában
-
-- A Széles listában a találatok felett elérhető a tiltólista kezelője. Az IMDb-azonosítóval rendelkező tételeknél a Tartalom elrejtése gomb közvetlenül hozzáadja a címet.
-
-## 0.7.60 – Kereső alkategóriái
-
-- A Kereső & Lapozó lenyitott alkategóriái középre igazodnak a Borítós nézetben és a Széles listában.
-
-## 0.7.59 – Tiltólista elérhetősége
-
-- A tiltólista csak Borítós nézetben aktív. Széles listában az opció szünetel, a mentett szabályok és beállítás megmaradnak.
-
-## 0.7.58 – Tiltólista a Böngésző fejlécében
-
-- Széles listában a Tiltólista a találatok fölötti fejlécből nyitható meg.
-
-## 0.7.57 – Széles lista és keresési találatok
-
-- A tiltólista Széles listában üres állapotban is megnyitható.
+- A Kereső & Lapozó lenyitott alkategóriái középre igazodnak Borítós nézetben és Széles listában.
 - A Default témacsaládban javult a hosszú torrentnevek sortörése és a rövid találati oldalak magassága.
+- A tiltólista Borítós nézetben aktív. Széles listára váltva a mentett szabályok és a beállítás megmaradnak.
 
 ## 0.7.56 – Biztonsági és adatvédelmi szigorítás
 
@@ -59,28 +108,59 @@
 
 ## 0.7.55 – Elrendezésválasztás a Makeup menüben
 
-- Az Elrendezés menü előnézetei jelzik, hogyan jelenik meg a torrentlista és az aloldalak a kiválasztott elrendezésben.
+- Az Elrendezés menü előnézetei jelzik, hogy a választás a torrentlistára és az aloldalakra is vonatkozik. Eredeti nézetben az nCore natív elrendezése jelenik meg, a Makeup menü és a reklámelrejtés továbbra is elérhető.
+- Rámutatáskor és billentyűzetes fókusznál a menü előre jelzi a választott elrendezésben elérhető funkciókat. Az inaktív beállítások megőrzik a korábbi állapotukat.
+- A kiadásszűrők és a borító nélküli találatok elrejtése Borítós nézetben, a tiltólista Borítós nézetben és Széles listában érhető el.
 
-## 0.7.54 – Natív aloldalak Eredeti nézetben
+## 0.7.49 – Szélesebb aloldalak Brutecore témán
 
-- Eredeti nézetben az aloldalak is az nCore natív elrendezését használják. A Makeup menü, a reklámelrejtés és a mentett beállítások elérhetők maradnak.
+- A Könyvjelzők, a Napló, az Üzenetek, a Wiki, a Barátok és a Hit and Run Brutecore témán is a széles elrendezéshez igazodik.
+- A Barátok kártyáin az adatok az avatar mellett maradnak, a művelet gombja a kártya jobb széléhez igazodik.
+- A feltöltött torrentek típusikonjai a saját sorukban maradnak a profilon.
 
-## 0.7.53 – Borító nélküli találatok
+## 0.7.47 – Szélesebb aloldalak Spookye témán
 
-- A borító nélküli találatok elrejtése Borítós nézetben működik. Másik nézetre váltva a korábbi beállítás megmarad.
+- A Könyvjelzők, a Napló, az Üzenetek, a Wiki, a Barátok és a Hit and Run Spookye témán is a széles elrendezéshez igazodik.
+- A Hit and Run megőrzi a téma fejlécét és sorstílusát. A fejléc és az adatsorok szélei igazodnak, a teljes torrentnevek külön adatlaplekérés nélkül jelennek meg.
+- A feltöltött torrentek listájában a letöltések, a seedelők és a letöltők számai a megfelelő oszlopba kerülnek.
 
-## 0.7.52 – Stabilabb Makeup menü
+## 0.7.44 – Hit and Run fejlécszélek
 
-- Az elérhetőséget a beállítások melletti infóikonok jelzik, így az előnézet váltásakor a menü magassága állandó marad.
+- A fejléc két széle az adatsorok keretéhez igazodik.
 
-## 0.7.51 – Élő nézetelőnézet
+## 0.7.43 – A Hit and Run fejléc igazítása
 
-- A nézetgombok fölé mutatva vagy rájuk fókuszálva a menü azonnal jelzi, mely beállítások lesznek elérhetők.
+- A natív fejléc és az adatsorok azonos oszlopszélességet használnak, a plusz helyet a névoszlop kapja.
 
-## 0.7.50 – Nézetfüggetlen Makeup-beállítások
+## 0.7.42 – Natív Hit and Run sorok
 
-- Az Eredeti nézetben a natív torrentlista és a teljes Makeup menü is elérhető. A reklámelrejtés és az aloldalak javításai tovább működnek.
-- A nézetváltás megőrzi a funkciók mentett állapotát. Az adott nézetben szünetelő beállítások mellett információs ikon jelenik meg.
+- A széles H&R lista az nCore eredeti sorstílusát használja. A teljes torrentnév a natív hivatkozásból jelenik meg, további adatlapkérés nélkül.
+
+## 0.7.41 – Hit and Run megjelenés
+
+- A Hit and Run széles táblázata ismét a téma váltakozó sorháttérszíneit használja, a fejléc háttere kitölti az oszlopokat.
+
+## 0.7.40 – Teljes nevek a Hit and Run listában
+
+- A Hit and Run táblázat fejlécének háttere egybefüggő, a sorokból eltűntek a függőleges elválasztók.
+- Ha a lista csak rövidített nevet ad meg, a Makeup az adott torrent adatlapjáról tölti be a teljes nevet, és a munkamenetben megjegyzi.
+
+## 0.7.39 – Hit and Run fejléc és torrentnevek
+
+- A Hit and Run fejléc háttere kitölti az oszlopokat, a torrentnevek balra igazodnak. A teljes név megjelenik, ha elérhető az oldal metaadataiban.
+
+## 0.7.38 – Stabil Hit and Run sorok
+
+- A Hit and Run sorai egérmozgás közben is megtartják a szélességüket. Az oszlopfejlécek az értékek fölé igazodnak, a hosszú torrentnevek törhetők.
+
+## 0.7.37 – Hit and Run
+
+- A Default témacsaládban a Hit and Run táblázata igazodik a széles kerethez. A fejléc és az adatsorok közös oszlopkiosztást használnak.
+
+## 0.7.36 – Szélesebb aloldalak
+
+- A Makeup a Könyvjelzők, az Üzenetek és a Napló oldalán is betöltődik.
+- Default témán az aloldalak szélesebb kerethez igazodnak. A Könyvjelzők és a Hit and Run listájában több hely jut a torrentneveknek, a profilon pedig igazodnak az aktív és a feltöltött torrentek oszlopai.
 
 ## 0.7.33 – Témához igazított tiltólista
 
