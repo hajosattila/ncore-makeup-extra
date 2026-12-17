@@ -2,18 +2,19 @@
 
 ## Snapshot and continuation
 Repository: hajosattila/ncore-makeup-extra. Current development branch: `testing`.
-This snapshot follows the v0.7.86 release (`bcd0366`). Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
+This snapshot follows the v0.7.87 release (`06b5031`). Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
 
 | Branch | Purpose / baseline |
 | --- | --- |
-| main | Stable desktop v0.7.86, `bcd0366` |
-| testing | Main v0.7.86 baseline + experimental Mousy support |
+| main | Stable desktop v0.7.87, `06b5031` |
+| testing | Main v0.7.87 baseline + experimental Mousy support |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
 | extension | Separate browser extension, last inspected `dc33987` |
 
 Only these four remote branches remained after consolidation. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
 
 ## Released desktop state
+- Main v0.7.87 shows up to four releases in collapsed cover groups.
 - Main v0.7.86 expands the local sports filter with Formula, cycling, cup and NASCAR series titles.
 - Main v0.7.85 groups update notice and changelog items by category within each release, including older entries.
 - Main supports nDefault, nCold, nSpring, BruteCore, Spookye and Xmas; Mousy is experimental on testing only.

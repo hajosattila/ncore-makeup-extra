@@ -2,6 +2,12 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.87 – Rövidebb lista a borító mellett
+
+### Finomítás
+
+- Borítós nézetben az összecsukott csoportban legfeljebb négy kiadás látszik. A többi a További kiadások gombbal nyitható meg.
+
 ## 0.7.86 – Bővített sportszűrő
 
 ### Finomítás
