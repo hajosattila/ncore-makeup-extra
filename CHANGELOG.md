@@ -2,6 +2,12 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.88 – Karácsonyi MAKEUP gomb
+
+### Finomítás
+
+- Az xMaS téma új karácsonyi MAKEUP gombot kapott, finom arany ragyogással és enyhe nagyítással rámutatáskor.
+
 ## 0.7.87 – Rövidebb lista a borító mellett
 
 ### Finomítás
