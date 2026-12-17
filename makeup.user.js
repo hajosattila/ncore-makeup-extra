@@ -732,6 +732,11 @@
     .makeup-update-item { align-items: flex-start; }
     .makeup-update-item > svg { color: var(--notice-accent); margin-top: 2px; }
     .makeup-update-item > div { min-width: 0; }
+    .makeup-update-items {
+      margin: 3px 0 0;
+      padding-inline-start: 16px;
+    }
+    .makeup-update-items > li + li { margin-top: 4px; }
     .makeup-update-category {
       display: block;
       color: var(--notice-accent);
@@ -1366,20 +1371,30 @@
             title.textContent = entry.title;
             body.append(title);
           }
+          const groups = new Map();
           for (const item of entry.items) {
+            if (!groups.has(item.category)) groups.set(item.category, []);
+            groups.get(item.category).push(item.text);
+          }
+          for (const [category, texts] of groups) {
             const row = document.createElement('div');
             row.className = 'makeup-update-item';
-            row.innerHTML = icon(categories[item.category] || categories['Változás']);
+            row.innerHTML = icon(categories[category] || categories['Változás']);
             const content = document.createElement('div');
-            if (!expanded || item.category !== 'Változás') {
+            if (!expanded || category !== 'Változás') {
               const label = document.createElement('span');
               label.className = 'makeup-update-category';
-              label.textContent = item.category;
+              label.textContent = category;
               content.append(label);
             }
-            const description = document.createElement('span');
-            description.textContent = item.text;
-            content.append(description);
+            const list = document.createElement('ul');
+            list.className = 'makeup-update-items';
+            for (const text of texts) {
+              const description = document.createElement('li');
+              description.textContent = text;
+              list.append(description);
+            }
+            content.append(list);
             row.append(content);
             body.append(row);
           }
