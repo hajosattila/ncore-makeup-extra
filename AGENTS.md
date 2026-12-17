@@ -34,3 +34,16 @@
 - For layout changes, test affected themes and views, long names, anonymous uploaders, keyboard focus and enabled/disabled states. Verify hide/restore/manual rules if blacklist UI changes. Distinguish mocked/structural checks from actual browser verification.
 - Report what changed, checks performed and material limitations. Do not claim browser/theme validation without having performed it.
 - Update PROJECT_STATE.md when material status or pending work changes.
+
+## Execution Efficiency
+
+- Inspect only files relevant to the current task.
+- Avoid unnecessary repository-wide analysis.
+- Keep changes minimal and strictly within the requested scope.
+- Avoid redundant tool calls and repeated file reads.
+- Run targeted validation appropriate to the change.
+- Keep progress updates and final summaries concise.
+- Recommend a higher reasoning effort if the task requires
+  complex debugging or architectural changes.
+- Update PROJECT_STATE.md only when significant project
+  decisions or milestones change.
