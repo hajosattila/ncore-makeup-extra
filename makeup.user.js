@@ -96,7 +96,7 @@
     'futball', 'nba', 'nfl', 'ufc', 'nhl', 'wwe', 'uefa', 'darts', 'motogp', 'kezilabda', 'formula1', 'formula2', 'formula3', 'cycling',
   ]);
   const sportsPhrases = [
-    'formula 1', 'formula 2', 'formula 3', 'fa cup',
+    'formula 1', 'formula 2', 'formula 3', 'fa cup', 'fifa world cup',
     'nascar o reilly series', 'nascar oreilly series', 'nascar cup series', 'nascar truck series',
   ];
   function isSportsTitle(normalizedTitle) {
