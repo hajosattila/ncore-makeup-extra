@@ -298,7 +298,7 @@
     }
     .makeup-xmas-trigger-image {
       display: block;
-      width: 110px;
+      width: 100px;
       height: auto;
       transition: transform 160ms ease-out, filter 160ms ease-out;
       transform-origin: right center;
