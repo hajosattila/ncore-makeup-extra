@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Brutecore teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.82
+// @version      0.7.84
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -515,45 +515,68 @@
     .makeup-view-choices {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: 0;
+      border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+      border-radius: 6px;
+      overflow: hidden;
       --makeup-card-accent: var(--makeup-options-accent, #9abb74);
     }
     .makeup-options-panel .makeup-view-choice {
+      position: relative;
       display: grid;
       justify-items: center;
       align-content: center;
-      gap: 6px;
+      gap: 2px;
       min-width: 0;
-      min-height: 0;
-      padding: 8px 6px;
-      border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-      border-radius: 6px;
+      min-height: 80px;
+      margin: 0;
+      padding: 3px 6px 7px;
+      border: 0;
+      border-radius: 0;
       background: transparent;
       color: inherit;
       font: inherit;
       text-align: center;
       white-space: normal;
       overflow-wrap: anywhere;
+      transition: background-color .15s, color .15s;
+    }
+    .makeup-options-panel .makeup-view-choice + .makeup-view-choice {
+      border-inline-start: 1px solid color-mix(in srgb, #eee 22%, transparent);
     }
     .makeup-options-panel .makeup-view-choice svg {
       width: 100%;
       height: clamp(36px, 12vw, 52px);
+      scale: .92;
       opacity: .63;
     }
     .makeup-options-panel .makeup-view-choice:is(:hover, :focus-visible) {
       background: color-mix(in srgb, var(--makeup-card-accent) 9%, transparent);
-      border-color: var(--makeup-card-accent);
     }
     .makeup-options-panel .makeup-view-choice:focus-visible {
       outline: 2px solid var(--makeup-card-accent);
-      outline-offset: 2px;
+      outline-offset: -3px;
     }
     .makeup-options-panel .makeup-view-choice[aria-pressed="true"] {
-      border-color: var(--makeup-card-accent);
       background: color-mix(in srgb, var(--makeup-card-accent) 13%, transparent);
       color: var(--makeup-card-accent);
     }
+    .makeup-options-panel .makeup-view-choice[aria-pressed="true"]::after {
+      content: '';
+      position: absolute;
+      inset-inline-start: 50%;
+      bottom: 3px;
+      translate: -50% 0;
+      width: 28px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--makeup-card-accent);
+      pointer-events: none;
+    }
     .makeup-options-panel .makeup-view-choice[aria-pressed="true"] svg { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) {
+      .makeup-options-panel .makeup-view-choice { transition: none; }
+    }
     .makeup-watch-choices {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1057,7 +1080,7 @@
       if (focus) settingTabs.get(key)?.focus();
     }
     for (const [key, title, symbol] of [
-      ['content', 'Tartalom', '<path d="M3 4h18l-7 8v7l-4 2v-9z"/>'],
+      ['content', 'Szűrés', '<path d="M3 4h18l-7 8v7l-4 2v-9z"/>'],
       ['interface', 'Felület', '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>'],
     ]) {
       const button = document.createElement('button');
@@ -1086,13 +1109,13 @@
     }
     controls.append(tabs, pages);
     const settings = [
-      ['Kiadásszűrők engedélyezése', savedReleaseFilters, releaseFiltersKey, 'releaseFilters', 'content'],
-      ['Tiltólista engedélyezése', savedBlocklist, blocklistEnabledKey, 'blocklist', 'content'],
-      ['Borító nélküli találatok elrejtése', savedHideCoverless, hideCoverlessKey, 'hideCoverless', 'content'],
-      ['Sportesemények elrejtése', savedHideSports, hideSportsKey, 'hideSports', 'content'],
-      ['Mit nézzek ma? engedélyezése', savedWatchDiscovery, watchDiscoveryKey, 'watchDiscovery', 'interface'],
-      ['Reklámok és felhívások elrejtése', savedHideAds, hideAdsKey, 'hideAds', 'interface'],
-      ['Frissítési értesítések megjelenítése', savedUpdateNotices, updateNoticesKey, 'updateNotices', 'interface'],
+      ['Kiadásszűrők használata', savedReleaseFilters, releaseFiltersKey, 'releaseFilters', 'content'],
+      ['Tiltólista alkalmazása', savedBlocklist, blocklistEnabledKey, 'blocklist', 'content'],
+      ['Csak borítós találatok', savedHideCoverless, hideCoverlessKey, 'hideCoverless', 'content'],
+      ['Sporttartalmak elrejtése', savedHideSports, hideSportsKey, 'hideSports', 'content'],
+      ['Streaminggombok megjelenítése', savedWatchDiscovery, watchDiscoveryKey, 'watchDiscovery', 'interface'],
+      ['Hirdetések és felhívások elrejtése', savedHideAds, hideAdsKey, 'hideAds', 'interface'],
+      ['Frissítési értesítések', savedUpdateNotices, updateNoticesKey, 'updateNotices', 'interface'],
     ];
     for (const [label, checked, key, capability, tab] of settings) {
       const row = document.createElement('div');
