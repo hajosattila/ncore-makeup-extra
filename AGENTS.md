@@ -42,6 +42,16 @@
 - Report any conflicting AI-specific instructions before proceeding.
 - Preserve compatibility with AI development environments that require manual initialization.
 
+## Testing and Release Workflow
+
+- Implement, validate, commit, and push development changes to `testing` first. If the active branch is not the designated development branch, report this and request permission before switching. Preserve explicitly designated independent development tracks.
+- After pushing to `testing`, report the commit, validation results, any unverified behavior, and the simplest existing way for the owner to test the change. Stop and wait for release approval.
+- Do not publish to `main`, deploy to production, or create a stable release without explicit approval for the completed change. A development request, approval to test, or session closure alone is not release approval.
+- A clear approval such as "mehet" after the testing handoff is sufficient to release the pending change when its meaning is unambiguous. Manual owner testing is optional unless required by existing project-specific validation rules; never claim it occurred unless confirmed.
+- After approval, follow the existing project-specific release, versioning, changelog, and branch synchronization rules. Preserve unrelated experimental changes on `testing` and independent branches.
+- Do not introduce beta versioning, new branches, CI/CD workflows, or additional testing infrastructure without explicit approval. Use existing project-specific testing methods and report their limitations.
+- Record pending release approval and relevant testing commits and verification limits in PROJECT_STATE.md at session handoff. Documentation-only rule synchronization across existing branches is allowed when explicitly authorized; it does not authorize an application release.
+
 ## Scope and language
 - Communicate with the user in Hungarian. Write source comments, developer documentation and commit messages in English; retain Hungarian product labels.
 - Preserve unrelated working-tree changes.
