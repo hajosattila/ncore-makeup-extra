@@ -1,8 +1,50 @@
 # Development rules
 
+## Session Initialization
+
+- At the start of each new development session, read PROJECT_STATE.md to establish the current project context.
+- Verify the active Git branch and working tree status before making changes.
+- Use the repository as the source of truth.
+- Do not assume access to previous conversation history.
+- Follow the established Git workflow and branch-specific rules.
+- If documentation conflicts with the current implementation, report the discrepancy instead of silently resolving it.
+
+## Execution Efficiency
+
+- Inspect only files relevant to the current task.
+- Avoid unnecessary repository-wide analysis.
+- Keep changes minimal and strictly within the requested scope.
+- Avoid redundant tool calls and repeated file reads.
+- Run targeted validation appropriate to the change.
+- Do not skip necessary validation solely to reduce token usage.
+- Keep progress updates and final summaries concise.
+- Recommend a higher reasoning effort when complex debugging or architectural changes justify it.
+- Reuse existing components and established patterns.
+- Avoid unsolicited refactoring, dependencies, and feature additions.
+
+## Documentation Maintenance
+
+- Update PROJECT_STATE.md when significant project decisions, milestones, or unresolved issues change.
+- Update AGENTS.md only when permanent development rules change.
+- Keep both files concise, accurate, and free of redundant or obsolete information.
+- Do not turn PROJECT_STATE.md into a chronological development log.
+- Do not include credentials, tokens, secrets, or sensitive personal information.
+- Preserve relevant project context when preparing a session handoff.
+
+## Cross-AI Compatibility
+
+- Use AGENTS.md and PROJECT_STATE.md as the canonical project documentation across all AI development tools.
+- Keep project documentation independent of any specific AI model, provider, or development environment.
+- Do not create or maintain separate AI-specific project memory or instruction files within the repository without explicit user approval.
+- If an AI-specific instruction file is required, prefer a minimal reference to the canonical documentation instead of duplicating its contents.
+- Do not automatically delete, overwrite, or modify existing AI-specific configuration or instruction files.
+- Do not introduce provider-specific dependencies into the canonical project documentation.
+- Report any conflicting AI-specific instructions before proceeding.
+- Preserve compatibility with AI development environments that require manual initialization.
+
 ## Scope and language
 - Communicate with the user in Hungarian. Write source comments, developer documentation and commit messages in English; retain Hungarian product labels.
-- Read PROJECT_STATE.md before changes. Verify current refs and working-tree changes; do not overwrite unrelated work.
+- Preserve unrelated working-tree changes.
 - Keep changes targeted. Avoid unrelated refactors, dependencies and speculative features. Use existing theme tokens/currentColor for new UI rather than fixed theme colors.
 - Treat desktop userscript, mobile userscript and browser extension as separate development tracks. Work on mobile or extension only when explicitly requested, including documentation/changelog synchronization. Do not delete extension code.
 
@@ -33,17 +75,4 @@
 - On a release, run `node scripts/sync-changelog.mjs` after editing CHANGELOG.md, then check it.
 - For layout changes, test affected themes and views, long names, anonymous uploaders, keyboard focus and enabled/disabled states. Verify hide/restore/manual rules if blacklist UI changes. Distinguish mocked/structural checks from actual browser verification.
 - Report what changed, checks performed and material limitations. Do not claim browser/theme validation without having performed it.
-- Update PROJECT_STATE.md when material status or pending work changes.
 
-## Execution Efficiency
-
-- Inspect only files relevant to the current task.
-- Avoid unnecessary repository-wide analysis.
-- Keep changes minimal and strictly within the requested scope.
-- Avoid redundant tool calls and repeated file reads.
-- Run targeted validation appropriate to the change.
-- Keep progress updates and final summaries concise.
-- Recommend a higher reasoning effort if the task requires
-  complex debugging or architectural changes.
-- Update PROJECT_STATE.md only when significant project
-  decisions or milestones change.
