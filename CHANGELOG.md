@@ -2,6 +2,12 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.86 – Bővített sportszűrő
+
+### Finomítás
+
+- A sportszűrő felismeri a Formula 1–3, az FA Cup, a FIFA World Cup, a kerékpáros közvetítések és a megadott NASCAR-sorozatok címváltozatait.
+
 ## 0.7.85 – Kategóriák a változásnaplóban
 
 ### Hibajavítás
