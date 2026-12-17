@@ -3851,7 +3851,7 @@
     });
     readBlocklist();
   }
-  const collapsedReleaseLimit = 5;
+  const collapsedReleaseLimit = 4;
   const groups = [];
   const failedCovers = new Set();
   let coverRefreshFrame;
