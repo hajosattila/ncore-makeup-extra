@@ -1,5 +1,5 @@
 // ==UserScript==
-// @name         nCore Makeup Extra
+// @name         nCore Makeup Extra (Desktop teszt)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
 // @version      0.7.84
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -20,8 +20,8 @@
 // @match        https://ncore.pro/inbox.php*
 // @match        https://ncore.pro/bookmarks.php*
 // @match        https://ncore.pro/log.php*
-// @downloadURL  https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/makeup.user.js
-// @updateURL    https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/makeup.user.js
+// @downloadURL  https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/testing/makeup.user.js
+// @updateURL    https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/testing/makeup.user.js
 // @require      https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js#sha256=OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=
 // @grant        GM_info
 // @grant        GM_getValue
@@ -40,11 +40,12 @@
   if (!document.getElementById('main_all')) return;
 
   const theme = [...document.querySelectorAll('link[rel~="stylesheet"][href]')]
-    .map(({ href }) => new URL(href).pathname.match(/^\/styles\/(default|brutecore|ncold|nspring|spooky|xmas)\//i)?.[1]?.toLowerCase())
+    .map(({ href }) => new URL(href).pathname.match(/^\/styles\/(default|brutecore|ncold|nspring|spooky|xmas|mousy)\//i)?.[1]?.toLowerCase())
     .find(Boolean);
   if (!theme) return;
 
   const isSpooky = theme === 'spooky';
+  const isMousy = theme === 'mousy';
   const params = new URLSearchParams(location.search);
   const isTorrents = location.pathname === '/torrents.php';
   const isDetails = isTorrents && params.get('action') === 'details';
@@ -977,6 +978,7 @@
       // The menu still works when the browser blocks session storage.
     }
 
+
     function reloadWithMenu(controlKey) {
       try {
         sessionStorage.setItem(menuRestoreKey, controlKey);
@@ -1495,12 +1497,13 @@
     document.getElementById('main_all').prepend(headerControl);
   }
 
-  if (!infoBar && originalView && theme === 'brutecore' && header) {
+  if (header && (isMousy || (!infoBar && originalView && theme === 'brutecore'))) {
     const content = document.getElementById('main_tartalom') || document.getElementById('main_all');
     const alignOptions = () => {
       const headerRight = header.getBoundingClientRect().right;
       const contentRight = content.getBoundingClientRect().right;
-      headerControl.style.right = Math.max(8, headerRight - contentRight + 8) + 'px';
+      const inset = headerRight - contentRight + 8;
+      headerControl.style.right = (isMousy ? inset : Math.max(8, inset)) + 'px';
     };
     const observer = new ResizeObserver(alignOptions);
     observer.observe(header);
@@ -1530,8 +1533,10 @@
   if (isDefaultTheme) document.body.classList.add('makeup-default');
   if (isSpooky && spookySitePages.includes(location.pathname)) document.body.classList.add('makeup-spooky-site');
   if (isSpooky && isRequests) document.body.classList.add('makeup-spooky-requests');
+  if (isMousy) document.body.classList.add('makeup-mousy');
+  if (isForum && (isDefaultTheme || isSpooky || isMousy)) document.body.classList.add('makeup-forum');
   if (isDefaultTheme || isSpooky) {
-    if (isForum) document.body.classList.add('makeup-forum');
+
     if (isRequests && params.get('action') === 'details') {
       document.body.classList.add('makeup-request-details');
     }
@@ -1542,7 +1547,8 @@
       ['/helpdesk.php', '/users.php', '/upload.php'].includes(location.pathname))) {
     document.body.classList.add('makeup-native-footer-height');
   }
-  if ((isDefaultTheme || isSpooky || theme === 'brutecore') && utilityPages.includes(location.pathname)) {
+  if (((isDefaultTheme || isSpooky || theme === 'brutecore') && utilityPages.includes(location.pathname)) ||
+      (isMousy && location.pathname === '/hitnrun.php')) {
     document.body.dataset.makeupUtilityPage = location.pathname.slice(1, -4);
   }
 
@@ -2395,22 +2401,22 @@
     .makeup-forum .box_forum_tema_txt2 {
       margin-top: 0;
     }
-    :is(.makeup-forum, .makeup-xmas:where(.makeup-details)) .hsz_bal {
+    :is(.makeup-forum, :is(.makeup-xmas, .makeup-mousy):where(.makeup-details)) .hsz_bal {
       width: min(168px, 24%);
       margin: 0 10px 0 0;
     }
-    :is(.makeup-forum, .makeup-xmas:where(.makeup-details)) .hsz_jobb_all,
+    :is(.makeup-forum, :is(.makeup-xmas, .makeup-mousy):where(.makeup-details)) .hsz_jobb_all,
     .makeup-spooky.makeup-details .hsz_jobb_all {
       display: flow-root;
     }
-    :is(.makeup-forum, .makeup-xmas:where(.makeup-details)) .hsz_jobb {
+    :is(.makeup-forum, :is(.makeup-xmas, .makeup-mousy):where(.makeup-details)) .hsz_jobb {
       float: none;
       width: auto;
     }
-    :is(.makeup-forum, .makeup-xmas:where(.makeup-details)) .hsz_jobb_felso_ico {
+    :is(.makeup-forum, :is(.makeup-xmas, .makeup-mousy):where(.makeup-details)) .hsz_jobb_felso_ico {
       margin: 0;
     }
-    :is(.makeup-forum, .makeup-xmas:where(.makeup-details)) .hsz_jobb_felso {
+    :is(.makeup-forum, :is(.makeup-xmas, .makeup-mousy):where(.makeup-details)) .hsz_jobb_felso {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -2422,28 +2428,28 @@
       margin: 0;
       background-size: 100% 100%;
     }
-    :is(.makeup-forum, .makeup-xmas:where(.makeup-details)) .hsz_jobb_felso_txt {
+    :is(.makeup-forum, :is(.makeup-xmas, .makeup-mousy):where(.makeup-details)) .hsz_jobb_felso_txt {
       flex: 1 1 140px;
       min-width: 0;
       width: auto;
       margin: 0;
     }
-    :is(.makeup-forum, .makeup-xmas:where(.makeup-details)) .hsz_jobb_felso_date {
+    :is(.makeup-forum, :is(.makeup-xmas, .makeup-mousy):where(.makeup-details)) .hsz_jobb_felso_date {
       margin: 0 0 0 auto;
     }
-    :is(.makeup-forum, .makeup-xmas:where(.makeup-details)) .hsz_jobb_felso_thumbs {
+    :is(.makeup-forum, :is(.makeup-xmas, .makeup-mousy):where(.makeup-details)) .hsz_jobb_felso_thumbs {
       order: 1;
       margin: 0;
     }
-    :is(.makeup-forum, .makeup-xmas:where(.makeup-details)) .hsz_jobb_comment {
+    :is(.makeup-forum, :is(.makeup-xmas, .makeup-mousy):where(.makeup-details)) .hsz_jobb_comment {
       margin-inline: 0;
     }
-    :is(.makeup-forum, .makeup-xmas:where(.makeup-details)) :is(.hsz_avatar_also, .hr_stuff, .hsz_iconok, .hsz_textarea, .textarea_fancy),
-    :is(.makeup-forum, .makeup-xmas:where(.makeup-details)) :is(.hsz_avatar, .hsz_jobb_comment) :is(img, iframe, video) {
+    :is(.makeup-forum, :is(.makeup-xmas, .makeup-mousy):where(.makeup-details)) :is(.hsz_avatar_also, .hr_stuff, .hsz_iconok, .hsz_textarea, .textarea_fancy),
+    :is(.makeup-forum, :is(.makeup-xmas, .makeup-mousy):where(.makeup-details)) :is(.hsz_avatar, .hsz_jobb_comment) :is(img, iframe, video) {
       box-sizing: border-box;
       max-width: 100%;
     }
-    :is(.makeup-forum, .makeup-xmas:where(.makeup-details)) :is(.hsz_avatar, .hsz_jobb_comment) img {
+    :is(.makeup-forum, :is(.makeup-xmas, .makeup-mousy):where(.makeup-details)) :is(.hsz_avatar, .hsz_jobb_comment) img {
       height: auto;
     }
     :is(.makeup-forum, .makeup-xmas:where(.makeup-details)) .hr_stuff {
@@ -2452,8 +2458,39 @@
     :is(.makeup-forum, .makeup-xmas:where(.makeup-details)) :is(.hr_stuff, .hsz_avatar_also) {
       background-size: 100% 100%;
     }
-    :is(.makeup-forum, .makeup-xmas:where(.makeup-details)) .hsz_iconok {
+    :is(.makeup-forum, :is(.makeup-xmas, .makeup-mousy):where(.makeup-details)) .hsz_iconok {
       overflow-x: auto;
+    }
+    .makeup-mousy:is(.makeup-forum, .makeup-details) .hsz_block:has(> .hsz_bal + :is(.hsz_jobb_all, .hsz_jobb)) {
+      display: grid;
+      grid-template-columns: min(160px, 24%) minmax(0, 1fr);
+      column-gap: 10px;
+      align-items: start;
+      overflow-wrap: anywhere;
+    }
+    .makeup-mousy:is(.makeup-forum, .makeup-details) .hsz_block > .hsz_bal {
+      width: 100%;
+      margin: 0;
+    }
+    .makeup-mousy:is(.makeup-forum, .makeup-details) .hsz_jobb_all {
+      float: none;
+      width: auto;
+    }
+    .makeup-mousy:is(.makeup-forum, .makeup-details) .hsz_jobb_felso {
+      left: auto;
+      width: 100%;
+    }
+    .makeup-mousy.makeup-forum .box_forum > :is(.box_nagy_forum_right, .box_nagy2_forum_right) {
+      box-shadow: none;
+    }
+    .makeup-mousy.makeup-forum .box_alcimek_all:has(.box_forum_tema) {
+      width: 100%;
+    }
+    .makeup-mousy[data-makeup-utility-page="hitnrun"] [data-makeup-hnr-columns] {
+      padding-inline: var(--makeup-hnr-row-inset);
+    }
+    .makeup-mousy[data-makeup-utility-page="hitnrun"] [data-makeup-hnr-columns="heading"] > :last-child {
+      flex-basis: var(--makeup-hnr-column);
     }
     .makeup-site-page .news_block_left {
       box-sizing: border-box;
@@ -2561,7 +2598,7 @@
       width: 100%;
       background-size: 100% 100%;
     }
-    .makeup-details:not(.makeup-default) .hsz_jobb_felso {
+    .makeup-details:not(.makeup-default, .makeup-mousy) .hsz_jobb_felso {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
@@ -2575,23 +2612,23 @@
       padding: 3px 6px;
       text-align: left;
     }
-    .makeup-details:not(.makeup-default) .hsz_jobb_felso .hsz_jobb_felso_txt {
+    .makeup-details:not(.makeup-default, .makeup-mousy) .hsz_jobb_felso .hsz_jobb_felso_txt {
       width: auto;
       min-width: 0;
       margin: 0;
       overflow-wrap: anywhere;
     }
-    .makeup-details:not(.makeup-default) .hsz_jobb_felso .hsz_jobb_felso_date {
+    .makeup-details:not(.makeup-default, .makeup-mousy) .hsz_jobb_felso .hsz_jobb_felso_date {
       margin: 0 0 0 auto;
     }
-    .makeup-details:not(.makeup-default) .hsz_jobb_felso .hsz_jobb_felso_thumbs {
+    .makeup-details:not(.makeup-default, .makeup-mousy) .hsz_jobb_felso .hsz_jobb_felso_thumbs {
       order: 1;
       margin: 0;
     }
-    .makeup-details:not(.makeup-default) .hsz_jobb .hsz_jobb_comment {
+    .makeup-details:not(.makeup-default, .makeup-mousy) .hsz_jobb .hsz_jobb_comment {
       margin-top: 0;
     }
-    .makeup-details:not(.makeup-default) .hsz_jobb {
+    .makeup-details:not(.makeup-default, .makeup-mousy) .hsz_jobb {
       display: flow-root;
       float: none;
       width: auto;
@@ -2822,7 +2859,7 @@
       background-size: 100% 100% !important;
     }
     .makeup-details #otherlist,
-    .makeup-details:not(.makeup-default) .hsz_jobb_felso {
+    .makeup-details:not(.makeup-default, .makeup-mousy) .hsz_jobb_felso {
       position: relative;
       left: var(--makeup-panel-offset, 0px);
       right: auto;
@@ -3615,7 +3652,7 @@
   function alignDetailPanels(otherVersions) {
     const selector = '.fobox_tartalom, .fobox_tartalom_alone, .commentbox_tartalom';
     const panels = new Map();
-    const elements = document.querySelectorAll((isDefaultTheme || isSpooky) ? '#otherlist' : '.hsz_jobb_felso, #otherlist');
+    const elements = document.querySelectorAll((isDefaultTheme || isSpooky || isMousy) ? '#otherlist' : '.hsz_jobb_felso, #otherlist');
 
     for (const element of elements) {
       let panel = element.closest('#main_tartalom');
@@ -3706,6 +3743,7 @@
       const url = new URL(link.href, location.href);
       if (isWatchSearch(url) && url.searchParams.get('mire') === params.get('mire')) {
         setHash(url, watchTrendingHash, true);
+
         link.href = url.href;
       }
     }
