@@ -2,6 +2,10 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.84 – Kisebb elrendezés-előnézetek
+
+- A két elrendezésgomb előnézeti ábrája 8%-kal kisebb.
+
 ## 0.7.83 – Nézetválasztó és beállításfeliratok
 
 ### Finomítás
