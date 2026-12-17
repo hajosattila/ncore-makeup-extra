@@ -2,6 +2,12 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.85 – Kategóriák a változásnaplóban
+
+### Hibajavítás
+
+- A frissítési értesítőben és a teljes változásnaplóban az azonos kategóriájú tételek kiadásonként egy közös cím alatt jelennek meg. A korábbi kiadásokra is érvényes.
+
 ## 0.7.84 – Elrendezésválasztó és beállításfeliratok
 
 ### Finomítás
