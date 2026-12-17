@@ -2,6 +2,13 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.83 – Nézetválasztó és beállításfeliratok
+
+### Finomítás
+
+- A két elrendezés egy közös keretbe került. Az aktív nézetet finom háttérkiemelés és alsó jelölés mutatja, az eredeti előnézeti grafikák mérete változatlan.
+- Rövidebb, egyértelműbb beállításfeliratok; a Tartalom fül új neve Szűrés. A beállítások megjelenése és működése változatlan.
+
 ## 0.7.82 – Kompakt streaminggombok
 
 ### Finomítás
