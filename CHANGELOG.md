@@ -2,6 +2,126 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.82 – Kompakt streaminggombok
+
+### Finomítás
+
+- A streaminggombok egysoros, nagybetűs feliratokat és alacsonyabb, kompakt elrendezést kaptak. A keresés és a rangsorolás változatlan.
+
+## 0.7.81 – Belső sportszűrő
+
+### Finomítás
+
+- A sportszűrő helyben, tíz teljes kulcsszó alapján szűr, a keresőmezők és a személyes tiltólista módosítása nélkül.
+- A kapcsoló az aktuális találatokon oldalfrissítés nélkül működik, a további kiadásokra is vonatkozik.
+- A korábbi automatikus inverz sportcímke a megjelölt keresési URL-ekről eltávolításra kerül.
+
+## 0.7.80 – Füles beállítások és sportszűrő
+
+### Új funkció
+
+- Kompakt Tartalom és Felület fülek, a kiválasztott fül megjegyzésével.
+- Opcionális sportszűrés az nCore natív inverz sportcímkéjével. Az egyéni címkekeresés elsőbbséget élvez.
+
+## 0.7.79 – Lábléc finomítása
+
+### Finomítás
+
+- Nagyobb térköz az nmE logó és a projektnév között, a logó teljes befoglaló méretéhez igazított SVG.
+- Kissé alacsonyabb Ko-fi kártya, változatlan támogatási ablakkal.
+
+## 0.7.78 – Streamingválogatás és megújult arculat
+
+### Új funkció
+
+- „Mit nézzek ma?” – öt streamingplatform, egykattintásos, frissességgel súlyozott találati rangsor.
+- Verziófrissítési értesítő és helyben, offline megnyitható teljes változásnapló.
+
+### Finomítás
+
+- Új témakövető nmE logó és kompakt Ko-fi támogatási kártya, változatlan támogatási ablakkal.
+
+### Hibajavítás
+
+- Az értesítő teljes felülete fokozatosan elhalványul, az alsó időjelző megszűnt.
+- Rámutatáskor visszaáll a teljes láthatóság, távozáskor újraindul az időzítés.
+
+## 0.7.77 – Új nmE arculat
+
+### Finomítás
+
+- Az új, témakövető nmE vektoros logó váltja a korábbi emblémát a Makeup menü láblécében.
+- A Ko-fi támogatási kártya új csészeikont és kompakt, szívecskés Támogatás jelölést kapott. A támogatási ablak működése változatlan.
+
+## 0.7.76 – Fokozatosan halványuló értesítő
+
+### Hibajavítás
+
+- Az értesítő teljes ablaka az időjelzővel párhuzamosan halványul el, nem csak a visszaszámlálás végén.
+- Rámutatáskor az ablak visszanyeri teljes láthatóságát, távozáskor újraindul a visszaszámlálás.
+
+## 0.7.75 – Visszaállítható frissítési értesítő
+
+### Finomítás
+
+- Az egérrel vagy billentyűzettel elért értesítő elhalványulás közben is visszanyeri teljes láthatóságát.
+- A visszaszámlálás az értesítő elhagyása után újraindul; a kézzel visszakapcsolt értesítés is automatikusan eltűnik.
+- A teljes változásnapló továbbra is időkorlát nélkül olvasható.
+
+## 0.7.74 – Frissítési értesítő újranyitása
+
+### Finomítás
+
+- A frissítési értesítések visszakapcsolásakor az aktuális újdonságok azonnal megjelennek, automatikus eltűnés nélkül.
+- Kikapcsoláskor a megnyitott értesítő bezárul. A kapcsoló nem igényel oldalfrissítést.
+
+## 0.7.73 – Frissítési értesítő
+
+### Új funkció
+
+- Témakövető, automatikusan elhalványuló értesítő a Makeup menü alatt.
+- A teljes változásnapló helyben, offline is megnyitható.
+
+### Finomítás
+
+- A streamingválogatás 7, 14 vagy 30 napos időablakot részesít előnyben a betöltött találatok alapján.
+
+## 0.7.72 – Streaming rangsorolás
+
+- Frissességgel súlyozott népszerűségi rangsor a streamingtalálatokhoz.
+
+## 0.7.71 – Streaming beállítás
+
+- A „Mit nézzek ma?” szekció alapértelmezetten aktív, külön kapcsolóval kikapcsolható.
+
+## 0.7.70 – Streaming rendezés
+
+- Aktuális letöltési aktivitás szerinti rendezés.
+
+## 0.7.69 – Streaming gyorsgombok
+
+- Öt streamingplatform gyorselérése a Makeup menüben.
+
+## 0.7.68 – Nem támogatott témák
+
+- Nem támogatott témán a Makeup kezelőfelülete és az Eredeti nézet gomb sem jelenik meg.
+
+## 0.7.67 – Egységes Makeup arculat
+
+- A MAKEUP gomb és a menü lábléce frissült. A teljes projektnév mellett a témaszínű nM+ embléma, alatta a verzió és a szerző neve jelenik meg.
+
+## 0.7.66 – Egységes ikonkiemelés
+
+- A változásnapló és a GitHub ikonja azonos méretű, középre igazított hoverhátteret kapott.
+
+## 0.7.65 – Kompakt Makeup menü és tiltólista a Széles listában
+
+- A Borítós nézet és a Széles lista témához igazodó kártyaként választható a kompaktabb Makeup menüben.
+- Nézetváltás után az aktív kártyán egyetlen kijelölőkeret látszik. A korábban mentett Eredeti nézet Borítós nézetre vált, a többi beállítás megmarad.
+- A változásnapló ikonja 5 px-szel közelebb került a GitHub ikonhoz.
+- Széles listában a Tiltólista a Böngésző fejlécéből nyitható meg. A Feltöltő cellában lévő szem ikon külön sor nélkül rejti el a tartalmat.
+- IMDb-azonosító nélkül az elrejtés a teljes release-nevet használja kézi szabályként.
+
 ## 0.7.60 – Kereső és torrentlista
 
 - A Kereső & Lapozó lenyitott alkategóriái középre igazodnak Borítós nézetben és Széles listában.
