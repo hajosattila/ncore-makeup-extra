@@ -1,4 +1,4 @@
-<!-- AI workflow template: 1.1.0 -->
+<!-- AI workflow template: 1.1.1 -->
 
 # Development rules
 
@@ -61,6 +61,7 @@
 - `theme/mobile`: independent mobile work. `extension`: independent browser-extension work.
 - Do not recreate permanent per-theme test branches. Temporary feature branches are appropriate only for a separately agreed larger task.
 - Implement and validate desktop changes on `testing`; release to `main` after the user's approval. Do not interpret approval to test as approval to release.
+- Before pushing a desktop userscript change for user testing, increment `makeup.user.js` `@version` above the last distributed testing version using the existing testing version convention. Verify the testing update/download URLs and report the new version. This is not a stable release; documentation-only changes leave the version untouched.
 - Publish the official CHANGELOG.md and regenerate the embedded changelog at main release time. Keep unreleased test notes in commits/handoff documentation, not the official release log. Then bring the published baseline back to `testing`, preserving its test identity and unreleased work.
 - Keep branch-specific README, @name, @downloadURL and @updateURL correct. Never blindly merge the testing README/metadata into main. Do not publish experimental Mousy support accidentally with an unrelated fix.
 - Preserve unique work/history before branch deletion. The old desktop theme branches have already been consolidated and removed.
