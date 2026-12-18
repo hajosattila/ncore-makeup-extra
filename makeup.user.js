@@ -148,6 +148,7 @@
   }
   const watchTrending = savedWatchDiscovery && isWatchSearch(new URL(location.href)) &&
     hasHash(new URL(location.href), watchTrendingHash);
+  let cinemaToggle;
   if (savedWatchDiscovery && isWatchSearch(new URL(location.href))) {
     window.addEventListener('hashchange', () => {
       if (hasHash(new URL(location.href), watchTrendingHash) !== watchTrending) location.reload();
@@ -1052,6 +1053,16 @@
     const settingsHeading = document.createElement('h2');
     settingsHeading.textContent = 'Beállítások';
     controls.append(settingsHeading);
+    if (watchTrending) {
+      cinemaToggle = document.createElement('button');
+      cinemaToggle.type = 'button';
+      cinemaToggle.className = 'makeup-button makeup-cinema-toggle';
+      cinemaToggle.textContent = 'Cinema (TEST)';
+      cinemaToggle.hidden = true;
+      cinemaToggle.setAttribute('aria-pressed', 'false');
+      cinemaToggle.setAttribute('aria-controls', 'makeup-cinema');
+      settingsHeading.append(' ', cinemaToggle);
+    }
     const infoIcon = icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v1"/>');
     const unavailableText = 'Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.';
     const settingRows = [];
@@ -3763,6 +3774,7 @@
       title: link ? link.title || link.textContent.trim() : '',
       uploaded: Date.parse(($row.find('.box_feltoltve2').html() || '').replace(/<br\s*\/?>/i, 'T')),
       leechers: watchTrending ? watchPeerCount(row, '.box_l2') : 0,
+      cinemaMetadata: watchTrending ? readCinemaMetadata(row) : undefined,
     };
   });
 
@@ -3882,6 +3894,7 @@
     if (wideList && $header.length) $header.append($blocklistFallback);
     else $list.append($blocklistFallback);
   }
+  const cinema = cinemaToggle ? createCinemaView() : undefined;
   refreshSportsVisibility = refreshTorrentList;
   refreshTorrentList();
 
@@ -4127,6 +4140,177 @@
       if (activeBlocklistButton?.closest('[hidden]')) closeBlocklist();
     }
     $empty.prop('hidden', showGroup);
+    if (cinema && !cinema.hidden) renderCinemaCards(cinema);
+  }
+
+  function readCinemaMetadata(row) {
+    const rank = row.querySelector('.siterank');
+    const title = rank?.querySelector('span[title]')?.title.trim();
+    const ratingText = rank?.textContent || '';
+    const rating = ratingText.match(/IMDb\s*:?\s*((?:10(?:[.,]0)?|[0-9](?:[.,]\d+)?))(?![\d.,])/i)?.[1];
+    const seeders = row.querySelector('.box_s2')?.textContent.trim();
+    return { title, rating, seeders: /^\d+(?:[\s.,]\d{3})*$/.test(seeders || '') ? seeders : undefined };
+  }
+
+  function createCinemaView() {
+    const style = document.createElement('style');
+    style.textContent = `
+      .makeup-cinema-toggle { margin-inline-start: 4px; }
+      .makeup-cinema-toggle[aria-pressed="true"] { border-color: var(--makeup-options-accent, currentColor); }
+      .makeup-cinema-active > .box_alcimek_all,
+      .makeup-cinema-active .box_torrent_all > .makeup-group,
+      #makeup-cinema[hidden] { display: none; }
+      #makeup-cinema { width: 100%; container-type: inline-size; }
+      .makeup-cinema-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
+      }
+      @container (max-width: 700px) {
+        .makeup-cinema-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+      @container (max-width: 420px) {
+        .makeup-cinema-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      .makeup-cinema-card {
+        position: relative;
+        display: block;
+        min-width: 0;
+        border-radius: 8px;
+        background: var(--makeup-filter-surface, Canvas);
+        color: inherit;
+        text-decoration: none;
+        transition: transform 200ms ease, box-shadow 200ms ease;
+        transform-origin: var(--makeup-cinema-origin, center) top;
+      }
+      .makeup-cinema-poster {
+        display: block;
+        width: 100%;
+        aspect-ratio: 2 / 3;
+        border-radius: 8px;
+        overflow: hidden;
+        background: color-mix(in srgb, currentColor 8%, transparent);
+      }
+      .makeup-cinema-poster > img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .makeup-cinema-caption, .makeup-cinema-details { padding: 8px; overflow-wrap: anywhere; }
+      .makeup-cinema-caption > strong { display: block; }
+      .makeup-cinema-details {
+        position: absolute;
+        inset: calc(100% - 1px) 0 auto;
+        background: inherit;
+        border-radius: 0 0 8px 8px;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 200ms ease, visibility 0s linear 200ms;
+      }
+      .makeup-cinema-card:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+      .makeup-cinema-card:focus-visible {
+        z-index: 3;
+        box-shadow: 0 8px 24px #0008;
+      }
+      .makeup-cinema-card:focus-visible > .makeup-cinema-details {
+        opacity: 1;
+        visibility: visible;
+        transition-delay: 0ms;
+      }
+      @media (hover: hover) {
+        .makeup-cinema-card:hover {
+          z-index: 2;
+          transform: scale(1.05);
+          box-shadow: 0 8px 24px #0008;
+          transition-delay: 300ms;
+        }
+        .makeup-cinema-card:hover > .makeup-cinema-details {
+          opacity: 1;
+          visibility: visible;
+          transition-delay: 300ms;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .makeup-cinema-card, .makeup-cinema-details { transition-duration: 0ms; }
+        .makeup-cinema-card:hover { transform: none; }
+      }
+    `;
+    document.head.append(style);
+    const section = document.createElement('section');
+    section.id = 'makeup-cinema';
+    section.hidden = true;
+    section.setAttribute('aria-label', 'Cinema View');
+    $list[0].append(section);
+    cinemaToggle.hidden = false;
+    cinemaToggle.addEventListener('click', () => {
+      const active = section.hidden;
+      section.hidden = !active;
+      cinemaToggle.setAttribute('aria-pressed', String(active));
+      $browser.toggleClass('makeup-cinema-active', active);
+      if (active) renderCinemaCards(section);
+      else section.replaceChildren();
+    });
+    return section;
+  }
+
+  function renderCinemaCards(section) {
+    const grid = document.createElement('div');
+    grid.className = 'makeup-cinema-grid';
+    const films = new Set();
+    for (const group of groups) {
+      const visible = group.entries.filter(entry => !entry.element.hidden);
+      const entry = visible.find(item => item.cinema?.id && usableCover(item.cover)) ||
+        visible.find(item => item.cinema?.id);
+      if (!entry || (group.imdbId && films.has(group.imdbId))) continue;
+      if (group.imdbId) films.add(group.imdbId);
+      const { id, title: catalogTitle, releaseTitle, rating, year, seeders } = entry.cinema;
+      const title = catalogTitle || parseReleaseName(releaseTitle)?.[1].replace(/[._]+/g, ' ');
+      const card = document.createElement('a');
+      card.className = 'makeup-cinema-card';
+      card.href = '/torrents.php?action=details&id=' + id;
+      card.setAttribute('aria-label', title || releaseTitle);
+      const poster = document.createElement('span');
+      poster.className = 'makeup-cinema-poster';
+      if (usableCover(entry.cover)) {
+        const image = createImage(undefined, '');
+        image.loading = 'lazy';
+        image.decoding = 'async';
+        image.addEventListener('error', () => image.remove(), { once: true });
+        image.src = entry.cover;
+        poster.append(image);
+      }
+      card.append(poster);
+      if (title || rating || year) {
+        const caption = document.createElement('div');
+        caption.className = 'makeup-cinema-caption';
+        if (title) {
+          const label = document.createElement('strong');
+          label.textContent = title;
+          caption.append(label);
+        }
+        caption.append([year, rating && 'IMDb ' + rating].filter(Boolean).join(' · '));
+        card.append(caption);
+      }
+      const { resolution, source, edition, hdr, inferredDisc } = entry.tags;
+      const labels = [...resolution, ...source, ...(inferredDisc ? [] : edition),
+        ...hdr.filter(label => label !== 'SDR'), seeders && 'Seederek: ' + seeders].filter(Boolean);
+      if (labels.length) {
+        const details = document.createElement('div');
+        details.className = 'makeup-cinema-details';
+        details.textContent = labels.join(' · ');
+        card.append(details);
+      }
+      card.addEventListener('pointerenter', () => {
+        const bounds = grid.getBoundingClientRect();
+        const rect = card.getBoundingClientRect();
+        const origin = rect.left - bounds.left < rect.width * 0.05 ? 'left' :
+          bounds.right - rect.right < rect.width * 0.05 ? 'right' : 'center';
+        card.style.setProperty('--makeup-cinema-origin', origin);
+      });
+      grid.append(card);
+    }
+    section.replaceChildren(grid);
   }
 
   function addGroup(torrents) {
@@ -4190,7 +4374,7 @@
   }
 
   function addGroupBlocklistActions(group, first, catalogTitle, $actions) {
-    const release = first.title.match(/^(.+?)[ ._-]+(?:((?:19|20)\d{2})[ ._-]+)?(?:S\d{1,2}(?:E\d{1,3})?|\d{3,4}[pi]|UHD|BluRay|WEB(?:[ ._-]?(?:DL|Rip))?|BDRip|DVDRip)\b/i);
+    const release = parseReleaseName(first.title);
     group.blocklistTitle = (catalogTitle || release?.[1].replace(/[._]+/g, ' ') || first.title).trim();
     const label = 'Tartalom elrejtése';
     const $button = $('<button type="button">');
@@ -4393,6 +4577,10 @@
     group.filterPanel.hidden = !group.canLoadVersions && (allEntries.length < 2 || !hasOptions);
   }
 
+  function parseReleaseName(title) {
+    return title.match(/^(.+?)[ ._-]+(?:((?:19|20)\d{2})[ ._-]+)?(?:S\d{1,2}(?:E\d{1,3})?|\d{3,4}[pi]|UHD|BluRay|WEB(?:[ ._-]?(?:DL|Rip))?|BDRip|DVDRip)\b/i);
+  }
+
   function releaseYear(title) {
     const [name, tags] = title.split(/[ ._-]+(?:S\d{1,2}(?:E\d{1,3})?|\d{3,4}[pi]|UHD|BluRay|WEB(?:[ ._-]?(?:DL|Rip))?|BDRip|DVDRip)\b/i, 2);
     if (tags === undefined) return;
@@ -4467,6 +4655,12 @@
       cover: torrent.cover,
       tags,
       normalizedTitle: normalizeTitle(torrent.title),
+      cinema: watchTrending ? {
+        id: torrent.id,
+        releaseTitle: torrent.title,
+        ...(torrent.cinemaMetadata || readCinemaMetadata(torrent.row)),
+        year: releaseYear(torrent.title),
+      } : undefined,
     });
   }
 
@@ -4559,6 +4753,6 @@
       $row.find(column).text(source.querySelector(column)?.textContent.trim() || '');
     }
     const detail = $('<div class="torrent_lenyilo" style="display:none">').attr('id', id)[0];
-    return { row: $row[0], detail, title };
+    return { row: $row[0], detail, title, id };
   }
 })();
