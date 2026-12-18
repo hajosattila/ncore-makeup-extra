@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.88.1
+// @version      0.7.88.2
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -148,6 +148,7 @@
   }
   const watchTrending = savedWatchDiscovery && isWatchSearch(new URL(location.href)) &&
     hasHash(new URL(location.href), watchTrendingHash);
+  const icon = path => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' + path + '</svg>';
   let cinemaToggle;
   if (savedWatchDiscovery && isWatchSearch(new URL(location.href))) {
     window.addEventListener('hashchange', () => {
@@ -962,7 +963,6 @@
       ['covers', 'Borítós nézet', '<path fill="currentColor" stroke="none" opacity=".7" d="M7 8h13v12H7zm0 17h13v12H7zm0 17h13v12H7z"/><path d="M27 9h66m-66 5h47m-47 4h59m-59 8h61m-61 5h44m-44 4h62m-62 8h66m-66 5h43m-43 4h58"/>'],
       ['list', 'Széles lista', '<path d="M7 9h86M7 14h75M7 19h85M7 28h86M7 33h73M7 38h86M7 46h86M7 51h80M7 56h86"/>'],
     ];
-    const icon = path => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' + path + '</svg>';
     const menuRestoreKey = 'ncore-makeup-menu-restore:' + location.pathname + location.search;
     let restoreControl;
     try {
@@ -4147,7 +4147,9 @@
     const rank = row.querySelector('.siterank');
     const title = rank?.querySelector('span[title]')?.title.trim();
     const ratingText = rank?.textContent || '';
-    const rating = ratingText.match(/IMDb\s*:?\s*((?:10(?:[.,]0)?|[0-9](?:[.,]\d+)?))(?![\d.,])/i)?.[1];
+    const ratingValue = ratingText.match(/\bIMDb\s*:?\s*(\d+(?:[.,]\d+)?)(?![\d.,])/i)?.[1];
+    const score = Number(ratingValue?.replace(',', '.'));
+    const rating = score > 0 && score <= 10 ? ratingValue : undefined;
     const seeders = row.querySelector('.box_s2')?.textContent.trim();
     return { title, rating, seeders: /^\d+(?:[\s.,]\d{3})*$/.test(seeders || '') ? seeders : undefined };
   }
@@ -4157,10 +4159,17 @@
     style.textContent = `
       .makeup-cinema-toggle { margin-inline-start: 4px; }
       .makeup-cinema-toggle[aria-pressed="true"] { border-color: var(--makeup-options-accent, currentColor); }
-      .makeup-cinema-active > .box_alcimek_all,
+      .makeup-list .makeup-browser.makeup-cinema-active > .box_alcimek_all,
       .makeup-cinema-active .box_torrent_all > .makeup-group,
       #makeup-cinema[hidden] { display: none; }
-      #makeup-cinema { width: 100%; container-type: inline-size; }
+      #makeup-cinema {
+        width: 100%;
+        container-type: inline-size;
+        --makeup-cinema-surface: color-mix(in srgb, var(--makeup-filter-surface, #373737) 53%, #111214);
+        --makeup-cinema-border: color-mix(in srgb, var(--makeup-options-accent, #c0b49a) 25%, transparent);
+        --makeup-cinema-text: #f2f1ee;
+        --makeup-cinema-muted: #c7c4c0;
+      }
       .makeup-cinema-grid {
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -4174,20 +4183,20 @@
       }
       .makeup-cinema-card {
         position: relative;
-        display: block;
         min-width: 0;
         border-radius: 8px;
-        background: var(--makeup-filter-surface, Canvas);
-        color: inherit;
-        text-decoration: none;
-        transition: transform 200ms ease, box-shadow 200ms ease;
+        background: var(--makeup-cinema-surface);
+        color: var(--makeup-cinema-text);
+        font: 400 12px/1.35 system-ui, sans-serif;
+        text-align: start;
+        transition: transform 200ms ease-out, box-shadow 200ms ease-out;
         transform-origin: var(--makeup-cinema-origin, center) top;
       }
       .makeup-cinema-poster {
         display: block;
         width: 100%;
         aspect-ratio: 2 / 3;
-        border-radius: 8px;
+        border-radius: 8px 8px 0 0;
         overflow: hidden;
         background: color-mix(in srgb, currentColor 8%, transparent);
       }
@@ -4197,38 +4206,127 @@
         height: 100%;
         object-fit: cover;
       }
-      .makeup-cinema-caption, .makeup-cinema-details { padding: 8px; overflow-wrap: anywhere; }
-      .makeup-cinema-caption > strong { display: block; }
+      .makeup-cinema-caption {
+        display: grid;
+        box-sizing: border-box;
+        min-height: calc(2.6em + 45px);
+        align-content: start;
+        gap: 4px;
+        padding: 12px;
+        overflow-wrap: anywhere;
+        font-size: 14px;
+        line-height: 1.3;
+      }
+      .makeup-cinema-title {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+        font-weight: 600;
+      }
+      .makeup-cinema-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0 5px;
+        align-self: start;
+        color: var(--makeup-cinema-muted);
+        font-size: 12px;
+        font-weight: 450;
+      }
+      .makeup-cinema-star { color: #e4ba65; }
       .makeup-cinema-details {
         position: absolute;
-        inset: calc(100% - 1px) 0 auto;
-        background: inherit;
+        inset: calc(100% - 8px) 0 auto;
+        display: grid;
+        gap: 10px;
+        padding: 8px 12px 12px;
+        background: var(--makeup-cinema-surface);
         border-radius: 0 0 8px 8px;
+        box-shadow: 0 15px 25px #0007;
+        clip-path: inset(0 -32px -32px);
         opacity: 0;
         visibility: hidden;
-        transition: opacity 200ms ease, visibility 0s linear 200ms;
+        pointer-events: none;
+        transition: opacity 200ms ease-out, visibility 0s linear 200ms;
       }
-      .makeup-cinema-card:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
-      .makeup-cinema-card:focus-visible {
+      .makeup-cinema-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+      .makeup-cinema-tag {
+        padding: 3px 6px;
+        border: 1px solid var(--makeup-cinema-border);
+        border-radius: 4px;
+        background: color-mix(in srgb, currentColor 7%, transparent);
+        color: var(--makeup-cinema-muted);
+        font-weight: 500;
+        overflow-wrap: anywhere;
+      }
+      .makeup-cinema-seeders {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        color: #a7cf9f;
+        font-weight: 500;
+      }
+      .makeup-cinema-seeders svg, .makeup-cinema-action svg { flex: none; width: 14px; height: 14px; }
+      #makeup-cinema .makeup-cinema-action {
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        min-height: 36px;
+        width: 100%;
+        padding: 5px 7px;
+        border: 1px solid var(--makeup-cinema-border);
+        border-radius: 6px;
+        background: color-mix(in srgb, var(--makeup-options-accent, #c0b49a) 15%, var(--makeup-cinema-surface));
+        color: var(--makeup-cinema-text);
+        font-weight: 600;
+        text-align: center;
+        text-decoration: none;
+      }
+      #makeup-cinema .makeup-cinema-action:hover {
+        background: color-mix(in srgb, var(--makeup-options-accent, #c0b49a) 27%, var(--makeup-cinema-surface));
+        color: var(--makeup-cinema-text);
+      }
+      #makeup-cinema :is(.makeup-cinema-card, .makeup-cinema-action):focus-visible {
+        outline: 2px solid var(--makeup-options-accent, #e4ba65);
+        outline-offset: -2px;
+      }
+      .makeup-cinema-card:is(:focus-visible, :has(.makeup-cinema-action:focus)) {
         z-index: 3;
-        box-shadow: 0 8px 24px #0008;
+        box-shadow: 0 10px 24px #0007;
       }
-      .makeup-cinema-card:focus-visible > .makeup-cinema-details {
+      .makeup-cinema-card:is(:focus-visible, :has(.makeup-cinema-action:focus)) > .makeup-cinema-details {
         opacity: 1;
         visibility: visible;
+        pointer-events: auto;
         transition-delay: 0ms;
       }
       @media (hover: hover) {
         .makeup-cinema-card:hover {
-          z-index: 2;
+          z-index: 4;
           transform: scale(1.05);
-          box-shadow: 0 8px 24px #0008;
+          box-shadow: 0 10px 24px #0007;
           transition-delay: 300ms;
         }
         .makeup-cinema-card:hover > .makeup-cinema-details {
           opacity: 1;
           visibility: visible;
+          pointer-events: auto;
           transition-delay: 300ms;
+        }
+        .makeup-cinema-card:is(:focus-visible, :has(.makeup-cinema-action:focus)) > .makeup-cinema-details {
+          transition-delay: 0ms;
+        }
+      }
+      @media (hover: none) {
+        .makeup-cinema-card:focus-within { z-index: 3; }
+        .makeup-cinema-card:focus-within > .makeup-cinema-details {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+          transition-delay: 0ms;
         }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -4239,6 +4337,7 @@
     document.head.append(style);
     const section = document.createElement('section');
     section.id = 'makeup-cinema';
+    section.dataset.makeupOptionsTheme = theme;
     section.hidden = true;
     section.setAttribute('aria-label', 'Cinema View');
     $list[0].append(section);
@@ -4266,10 +4365,10 @@
       if (group.imdbId) films.add(group.imdbId);
       const { id, title: catalogTitle, releaseTitle, rating, year, seeders } = entry.cinema;
       const title = catalogTitle || parseReleaseName(releaseTitle)?.[1].replace(/[._]+/g, ' ');
-      const card = document.createElement('a');
+      const card = document.createElement('article');
       card.className = 'makeup-cinema-card';
-      card.href = '/torrents.php?action=details&id=' + id;
-      card.setAttribute('aria-label', title || releaseTitle);
+      card.tabIndex = 0;
+      card.setAttribute('aria-label', [title || releaseTitle, year, rating && 'IMDb ' + rating].filter(Boolean).join(', '));
       const poster = document.createElement('span');
       poster.className = 'makeup-cinema-poster';
       if (usableCover(entry.cover)) {
@@ -4280,27 +4379,57 @@
         image.src = entry.cover;
         poster.append(image);
       }
-      card.append(poster);
-      if (title || rating || year) {
-        const caption = document.createElement('div');
-        caption.className = 'makeup-cinema-caption';
-        if (title) {
-          const label = document.createElement('strong');
-          label.textContent = title;
-          caption.append(label);
-        }
-        caption.append([year, rating && 'IMDb ' + rating].filter(Boolean).join(' · '));
-        card.append(caption);
+      const caption = document.createElement('div');
+      caption.className = 'makeup-cinema-caption';
+      const label = document.createElement('strong');
+      label.className = 'makeup-cinema-title';
+      label.textContent = title || '';
+      const meta = document.createElement('span');
+      meta.className = 'makeup-cinema-meta';
+      if (year) meta.append(year);
+      if (rating) {
+        const score = document.createElement('span');
+        score.setAttribute('aria-label', 'IMDb ' + rating);
+        const star = document.createElement('span');
+        star.className = 'makeup-cinema-star';
+        star.setAttribute('aria-hidden', 'true');
+        star.textContent = '★';
+        score.append(star, ' ' + rating);
+        if (year) meta.append('·');
+        meta.append(score);
       }
+      caption.append(label, meta);
+
+      const details = document.createElement('div');
+      details.className = 'makeup-cinema-details';
       const { resolution, source, edition, hdr, inferredDisc } = entry.tags;
       const labels = [...resolution, ...source, ...(inferredDisc ? [] : edition),
-        ...hdr.filter(label => label !== 'SDR'), seeders && 'Seederek: ' + seeders].filter(Boolean);
+        ...hdr.filter(label => label !== 'SDR')].map(label => label === 'Dolby Vision' ? 'DV' : label);
       if (labels.length) {
-        const details = document.createElement('div');
-        details.className = 'makeup-cinema-details';
-        details.textContent = labels.join(' · ');
-        card.append(details);
+        const tags = document.createElement('div');
+        tags.className = 'makeup-cinema-tags';
+        for (const text of labels) {
+          const tag = document.createElement('span');
+          tag.className = 'makeup-cinema-tag';
+          tag.textContent = text;
+          tags.append(tag);
+        }
+        details.append(tags);
       }
+      if (seeders !== undefined) {
+        const peers = document.createElement('span');
+        peers.className = 'makeup-cinema-seeders';
+        peers.innerHTML = icon('<path d="M12 19V5m-6 6 6-6 6 6"/>');
+        peers.append('Seederek: ' + seeders);
+        details.append(peers);
+      }
+      const action = document.createElement('a');
+      action.className = 'makeup-cinema-action';
+      action.href = '/torrents.php?action=details&id=' + id;
+      action.innerHTML = icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v1"/>');
+      action.append('Adatlap megnyitása');
+      details.append(action);
+      card.append(poster, caption, details);
       card.addEventListener('pointerenter', () => {
         const bounds = grid.getBoundingClientRect();
         const rect = card.getBoundingClientRect();
