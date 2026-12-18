@@ -28,6 +28,7 @@ Only these four remote branches remained after consolidation. `theme/brutecore`,
 
 ## Unreleased work on testing
 1. Existing Mousy work retained during consolidation (`b63dbc1`): theme recognition, menu alignment, scoped comment/avatar/header and forum layout corrections, hit-and-run alignment. This is preserved experimental work, not a new claim of complete theme compatibility.
+2. Cinema View experiment (`f463d95`): open a streaming discovery result list via “Mit nézzek ma?”, then toggle “Cinema (TEST)” beside “Beállítások”. Syntax, embedded changelog, whitespace, and mocked rendering checks passed. Manual visual testing and approval are pending. Keep this experiment on testing.
 
 ## UI decisions and regression-sensitive areas
 - Wide-list hide action should be a discreet 14–16px eye-off icon inline beside the uploader where stable, with the original Hungarian action as title/aria-label. No extra row or table column, extra wrapping or increased row height.
