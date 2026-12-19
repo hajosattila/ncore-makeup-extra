@@ -3894,6 +3894,8 @@
     if (wideList && $header.length) $header.append($blocklistFallback);
     else $list.append($blocklistFallback);
   }
+  const cinemaVersions = watchTrending ? createCinemaResource(60_000, 20, readOtherVersions) : undefined;
+  const cinemaDetails = watchTrending ? createCinemaResource(30 * 60_000, 24, readCinemaDetails) : undefined;
   const cinema = cinemaToggle ? createCinemaView() : undefined;
   refreshSportsVisibility = refreshTorrentList;
   refreshTorrentList();
@@ -4074,6 +4076,11 @@
     return cover && !failedCovers.has(cover);
   }
 
+  function allowedReleaseTitle(normalizedTitle) {
+    return !(savedHideSports && isSportsTitle(normalizedTitle)) &&
+      !blockedKeywords.some(keyword => normalizedTitle.includes(keyword));
+  }
+
   function refreshTorrentList() {
     let visibleRows = 0;
     let showGroup = false;
@@ -4081,10 +4088,8 @@
       const groupCover = group.entries.find((entry) => usableCover(entry.cover))?.cover;
       const hideWithoutCover = hideCoverless && !groupCover;
       const blocked = blockedIds.has(group.imdbId?.toLowerCase());
-      const allowedEntries = new Set(hideWithoutCover || blocked ? [] : group.entries.filter(entry =>
-        !(savedHideSports && isSportsTitle(entry.normalizedTitle)) &&
-        !blockedKeywords.some(keyword => entry.normalizedTitle.includes(keyword))
-      ));
+      const allowedEntries = new Set(hideWithoutCover || blocked ? [] :
+        group.entries.filter(entry => allowedReleaseTitle(entry.normalizedTitle)));
       let activeFilters = [];
       if (group.releaseFilters) {
         const previous = group.filterableEntries;
@@ -4457,12 +4462,17 @@
     content.className = 'makeup-cinema-dialog-content';
     element.append(toolbar, content);
     let invoker;
+    let request;
     element.addEventListener('close', () => {
       if (element.open) return;
+      request?.abort();
       (invoker?.isConnected ? invoker : cinemaToggle)?.focus({ preventScroll: true });
       invoker = undefined;
     });
     function open(film, button) {
+      request?.abort();
+      request = new AbortController();
+      const { signal } = request;
       invoker = button;
       const overview = document.createElement('div');
       overview.className = 'makeup-cinema-overview';
@@ -4476,12 +4486,9 @@
       heading.id = 'makeup-cinema-content-title';
       heading.textContent = film.title || 'Tartalom részletei';
       text.append(heading);
-      if (film.year || film.rating) {
-        const meta = document.createElement('p');
-        meta.className = 'makeup-cinema-meta';
-        meta.textContent = [film.year, film.rating && '★ IMDb ' + film.rating].filter(Boolean).join(' · ');
-        text.append(meta);
-      }
+      const metadata = document.createElement('div');
+      renderCinemaMetadata(metadata, film);
+      text.append(metadata);
       overview.append(text);
       const releases = document.createElement('section');
       releases.className = 'makeup-cinema-releases';
@@ -4491,13 +4498,196 @@
       status.setAttribute('role', 'status');
       status.textContent = 'Az aktuális találatokban elérhető kiadások.';
       const list = document.createElement('ul');
-      renderCinemaReleases(list, film.entries.map(entry => entry.cinema.release));
+      const currentReleases = film.entries.map(entry => entry.cinema.release);
+      renderCinemaReleases(list, currentReleases);
       releases.append(releasesHeading, status, list);
       content.replaceChildren(overview, releases);
       element.showModal();
       element.scrollTop = 0;
+      const id = film.entry.cinema.id;
+      const imdbId = /^tt\d{7,}$/.test(film.imdbId) ? film.imdbId : '';
+      const detailsUrl = new URL('/torrents.php?action=details&id=' + id, location.origin);
+      cinemaDetails.get(detailsUrl, imdbId, signal).then(details => {
+        if (signal.aborted || !details) return;
+        heading.textContent = film.title || details.title || heading.textContent;
+        renderCinemaMetadata(metadata, film, details);
+      }).catch(() => { /* Keep metadata from the current results. */ });
+      if (!imdbId) return;
+      status.textContent = 'További kiadások betöltése…';
+      cinemaVersions.get(otherVersionsUrl(imdbId, id), '', signal).then(rows => {
+        if (signal.aborted) return;
+        const byId = new Map(currentReleases.map(release => [release.id, release]));
+        for (const { row, link, id: versionId } of rows) {
+          const title = link.title || link.textContent.trim();
+          if (!allowedReleaseTitle(normalizeTitle(title))) continue;
+          const tags = releaseTags(title);
+          if (!matchesReleaseFilters({ tags }, film.filters)) continue;
+          const release = readCinemaRelease(row, versionId, title, tags);
+          const existing = byId.get(versionId);
+          if (!existing) byId.set(versionId, release);
+          else byId.set(versionId, {
+            ...existing,
+            size: release.size || existing.size,
+            seeders: release.seeders ?? existing.seeders,
+            leechers: release.leechers ?? existing.leechers,
+            download: release.download || existing.download,
+          });
+        }
+        renderCinemaReleases(list, [...byId.values()]);
+        status.textContent = 'A találatok és a kapcsolódó kiadások. A lista nem feltétlenül teljes.';
+      }).catch(() => {
+        if (!signal.aborted) status.textContent = 'A további kiadások nem tölthetők be. Az aktuális találatok láthatók.';
+      });
     }
     return { element, open };
+  }
+
+  function renderCinemaMetadata(container, film, details = {}) {
+    container.replaceChildren();
+    const paragraph = (label, text, className) => {
+      if (!text) return;
+      const node = document.createElement('p');
+      node.textContent = label ? label + ': ' + text : text;
+      if (className) node.className = className;
+      container.append(node);
+    };
+    if (details.originalTitle !== (film.title || details.title)) paragraph('Eredeti cím', details.originalTitle);
+    const rating = film.rating || details.rating;
+    paragraph('', [film.year || details.year, rating && '★ IMDb ' + rating].filter(Boolean).join(' · '), 'makeup-cinema-meta');
+    paragraph('Műfaj', details.genre);
+    paragraph('Játékidő', details.duration);
+    paragraph('', details.description);
+    paragraph('Rendező', details.director);
+    paragraph('Szereplők', details.actors);
+    if (details.trailer) {
+      const trailer = document.createElement('a');
+      trailer.href = details.trailer;
+      trailer.target = '_blank';
+      trailer.rel = 'noopener noreferrer';
+      trailer.textContent = 'Előzetes';
+      container.append(trailer);
+    }
+  }
+
+  function readCinemaDetails(html, imdbId) {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const structured = [];
+    for (const script of template.content.querySelectorAll('script[type="application/ld+json"]')) {
+      try {
+        const data = JSON.parse(script.textContent);
+        const collect = (node, depth = 0) => {
+          if (!node || typeof node !== 'object' || depth > 4) return;
+          if (Array.isArray(node)) {
+            node.forEach(value => collect(value, depth + 1));
+            return;
+          }
+          if ([node['@type']].flat().some(type => ['Movie', 'TVSeries', 'TVSeason', 'TVEpisode'].includes(type))) {
+            structured.push(node);
+          }
+          collect(node['@graph'], depth + 1);
+          collect(node.mainEntity, depth + 1);
+        };
+        collect(data);
+      } catch { /* Ignore invalid structured data. */ }
+    }
+    const ids = node => [node.sameAs, node['@id'], node.url].flat().flatMap(value =>
+      typeof value === 'string' ? [...value.matchAll(/imdb\.com\/title\/(tt\d{7,})\b/gi)].map(match => match[1].toLowerCase()) : []);
+    const match = structured.find(node => imdbId && ids(node).includes(imdbId)) ||
+      (structured.length === 1 && !ids(structured[0]).length ? structured[0] : undefined);
+    if (!match) return;
+    const string = value => {
+      const text = typeof value === 'string' ? value : value?.['@value'];
+      return typeof text === 'string' ? text.trim() : undefined;
+    };
+    const names = value => [value].flat().map(person => string(person?.name ?? person)).filter(Boolean).join(', ');
+    const isHungarian = value => typeof value === 'string' && /^hu(?:[-_]|$)/i.test(value);
+    const pageLanguage = template.content.querySelector('meta[property="og:locale"]')?.content ||
+      html.match(/<html\b[^>]*\blang\s*=\s*["']([^"']+)["']/i)?.[1];
+    const description = [match.description].flat().find(value =>
+      isHungarian(value?.['@language']) || (!value?.['@language'] && isHungarian(pageLanguage)));
+    const duration = typeof match.duration === 'string' && match.duration.match(/^PT(?:(\d+)H)?(?:(\d+)M)?$/);
+    const minutes = duration ? Number(duration[1] || 0) * 60 + Number(duration[2] || 0) : 0;
+    const released = typeof match.datePublished === 'string' ? match.datePublished.match(/^((?:18|19|20)\d{2})(?:-\d{2}-\d{2})?$/)?.[1] : undefined;
+    const aggregate = match.aggregateRating;
+    const ratingSource = [match.sameAs, aggregate?.url, aggregate?.['@id']].flat().some(value =>
+      typeof value === 'string' && /^https:\/\/(?:www\.)?imdb\.com\/title\/tt\d{7,}(?:[/?#]|$)/i.test(value));
+    const imdbRating = ratingSource && (aggregate?.bestRating === undefined || Number(aggregate.bestRating) === 10) &&
+      /\bIMDb\b/i.test([aggregate?.name, aggregate?.publisher?.name, aggregate?.url, aggregate?.['@id']].filter(Boolean).join(' '));
+    let trailer;
+    try {
+      const url = new URL(match.trailer?.url || match.trailer?.embedUrl);
+      if (url.protocol === 'https:' && !url.username && !url.password && !url.port &&
+          ['www.youtube.com', 'youtube.com', 'youtu.be'].includes(url.hostname)) trailer = url.href;
+    } catch { /* Do not create a link without a valid trailer URL. */ }
+    return {
+      title: string(match.name),
+      originalTitle: string(match.originalTitle),
+      year: released,
+      rating: imdbRating ? validCinemaRating(aggregate.ratingValue) : undefined,
+      genre: names(match.genre),
+      duration: minutes ? minutes + ' perc' : undefined,
+      description: string(description),
+      director: names(match.director),
+      actors: names(match.actor),
+      trailer,
+    };
+  }
+
+  function createCinemaResource(ttl, limit, parse) {
+    const cached = new Map();
+    const inflight = new Map();
+    return {
+      async get(url, context, signal) {
+        signal?.throwIfAborted();
+        const key = url.href + '|' + context;
+        const hit = cached.get(key);
+        if (hit && hit.expires > Date.now()) return hit.value;
+        cached.delete(key);
+        let pending = inflight.get(key);
+        if (!pending) {
+          const controller = new AbortController();
+          pending = { controller, users: 0 };
+          pending.promise = fetch(url, {
+            signal: controller.signal,
+            credentials: 'same-origin',
+            redirect: 'error',
+            headers: url.pathname === '/ajax.php' ? { 'X-Requested-With': 'XMLHttpRequest' } : undefined,
+          })
+            .then(response => {
+              if (!response.ok || new URL(response.url).origin !== location.origin) throw new Error('Cinema request failed');
+              return response.text();
+            })
+            .then(html => {
+              controller.signal.throwIfAborted();
+              const value = parse(html, context);
+              if (value !== undefined) {
+                if (cached.size >= limit) cached.delete(cached.keys().next().value);
+                cached.set(key, { value, expires: Date.now() + ttl });
+              }
+              return value;
+            })
+            .finally(() => { if (inflight.get(key) === pending) inflight.delete(key); });
+          inflight.set(key, pending);
+        }
+        pending.users++;
+        let onAbort;
+        try {
+          if (!signal) return await pending.promise;
+          const cancellation = new Promise((resolve, reject) => {
+            onAbort = () => reject(signal.reason);
+            signal.addEventListener('abort', onAbort, { once: true });
+          });
+          return await Promise.race([pending.promise, cancellation]);
+        } finally {
+          if (onAbort) signal.removeEventListener('abort', onAbort);
+          if (--pending.users === 0 && inflight.get(key) === pending) {
+            inflight.delete(key);
+            pending.controller.abort();
+          }
+        }
+      },
+    };
   }
 
   function renderCinemaReleases(list, releases) {
@@ -4546,7 +4736,12 @@
   function cinemaDownloadLink(root, id) {
     if (!id) return;
     for (const link of root.querySelectorAll('a[href*="download"], a[href*="letoltes.php"]')) {
-      const url = new URL(link.getAttribute('href'), location.origin + '/torrents.php');
+      let url;
+      try {
+        url = new URL(link.getAttribute('href'), location.origin + '/torrents.php');
+      } catch {
+        continue;
+      }
       if (url.origin === location.origin && !url.username && !url.password && url.searchParams.get('id') === id &&
           (['/download.php', '/letoltes.php'].includes(url.pathname) ||
            (url.pathname === '/torrents.php' && url.searchParams.get('action') === 'download'))) return url.href;
@@ -4900,60 +5095,69 @@
         releaseTitle: torrent.title,
         ...(torrent.cinemaMetadata || readCinemaMetadata(torrent.row)),
         year: releaseYear(torrent.title),
-        release: readCinemaRelease(torrent.row, torrent.id, torrent.title, tags),
+        release: torrent.cinemaRelease || readCinemaRelease(torrent.row, torrent.id, torrent.title, tags),
       } : undefined,
     });
   }
 
-  function loadOtherVersions(group, $entries, id, $button, $feedback) {
+  function otherVersionsUrl(imdbId, id) {
+    const url = new URL('/ajax.php', location.origin);
+    url.search = new URLSearchParams({ action: 'other_versions', id: imdbId.slice(2), fid: id, details: 1 });
+    return url;
+  }
+
+  function readOtherVersions(html) {
+    // Keep response markup inert and extract only the existing release rows.
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    const response = template.content;
+    const rows = response.querySelectorAll('.box_torrent_mini, .box_torrent_mini2');
+    const versions = [];
+    for (const row of rows) {
+      const link = row.querySelector('.box_txt_ownfree a[href*="action=details"], .torrent_txt_mini a[href*="action=details"], .torrent_txt_mini2 a[href*="action=details"]')
+        || row.querySelector('a[href*="torrents.php?action=details"]:not([href*="peers="])');
+      const id = torrentId(link);
+      if (id) versions.push({ row, link, id });
+    }
+    if (!versions.length && (rows.length || (html.trim() && !response.querySelector('.lista_mini_error, .lista_mini_all')))) {
+      throw new Error('Unrecognized release response');
+    }
+    return versions;
+  }
+
+  async function loadOtherVersions(group, $entries, id, $button, $feedback) {
     if ($button.prop('disabled')) return;
-    const loadError = 'A verziók lekérése sikertelen. Próbáld újra.';
     $button.prop('disabled', true);
     $feedback.text('Betöltés…');
-
-    $.get(location.origin + '/ajax.php', { action: 'other_versions', id: group.imdbId.slice(2), fid: id, details: 1 }, null, 'html')
-      .done((html) => {
-        // A template keeps response resources and scripts inert while extracting text and IDs.
-        const template = document.createElement('template');
-        template.innerHTML = html;
-        const response = template.content;
-        const rows = response.querySelectorAll('.box_torrent_mini, .box_torrent_mini2');
-        const initialLength = group.entries.length;
-        let hasRelease = false;
-        for (const row of rows) {
-          const link = row.querySelector('.box_txt_ownfree a[href*="action=details"], .torrent_txt_mini a[href*="action=details"], .torrent_txt_mini2 a[href*="action=details"]')
-            || row.querySelector('a[href*="torrents.php?action=details"]:not([href*="peers="])');
-          const versionId = torrentId(link);
-          if (!versionId) continue;
-          hasRelease = true;
-          if (torrentIds.has(versionId)) continue;
-
-          addEntry(group, $entries, createVersion(row, link, versionId), true);
-          torrentIds.add(versionId);
+    try {
+      const url = otherVersionsUrl(group.imdbId, id);
+      const versions = cinemaVersions ? await cinemaVersions.get(url, '') : readOtherVersions(await $.get(url.href, null, null, 'html'));
+      const initialLength = group.entries.length;
+      for (const { row, link, id: versionId } of versions) {
+        if (torrentIds.has(versionId)) continue;
+        addEntry(group, $entries, createVersion(row, link, versionId), true);
+        torrentIds.add(versionId);
+      }
+      group.versionsLoaded = true;
+      const added = group.entries.length - initialLength;
+      if (added) {
+        const focused = document.activeElement;
+        const panel = group.filterPanel;
+        const anchor = focused === group.versionsButton ? focused
+          : panel?.open && (panel.contains(focused) ? focused : panel.firstElementChild);
+        const bounds = anchor && anchor.getBoundingClientRect();
+        if (bounds && bounds.bottom > 0 && bounds.top < window.innerHeight) {
+          keepFilterPosition(anchor, refreshTorrentList);
+        } else {
+          refreshTorrentList();
         }
-
-        if (!hasRelease && (rows.length || (html.trim() && !response.querySelector('.lista_mini_error, .lista_mini_all')))) {
-          $feedback.text(loadError);
-          return;
-        }
-        group.versionsLoaded = true;
-        const added = group.entries.length - initialLength;
-        if (added) {
-          const focused = document.activeElement;
-          const panel = group.filterPanel;
-          const anchor = focused === group.versionsButton ? focused
-            : panel?.open && (panel.contains(focused) ? focused : panel.firstElementChild);
-          const bounds = anchor && anchor.getBoundingClientRect();
-          if (bounds && bounds.bottom > 0 && bounds.top < window.innerHeight) {
-            keepFilterPosition(anchor, refreshTorrentList);
-          } else {
-            refreshTorrentList();
-          }
-        }
-        $feedback.text(added ? `Új verziók betöltve: ${added}` : 'Nincs új verzió.');
-      })
-      .fail(() => $feedback.text(loadError))
-      .always(() => $button.prop('disabled', false));
+      }
+      $feedback.text(added ? `Új verziók betöltve: ${added}` : 'Nincs új verzió.');
+    } catch {
+      $feedback.text('A verziók lekérése sikertelen. Próbáld újra.');
+    } finally {
+      $button.prop('disabled', false);
+    }
   }
 
   function createVersion(source, link, id) {
@@ -4994,6 +5198,7 @@
       $row.find(column).text(source.querySelector(column)?.textContent.trim() || '');
     }
     const detail = $('<div class="torrent_lenyilo" style="display:none">').attr('id', id)[0];
-    return { row: $row[0], detail, title, id };
+    const cinemaRelease = watchTrending ? readCinemaRelease(source, id, title, releaseTags(title)) : undefined;
+    return { row: $row[0], detail, title, id, cinemaRelease };
   }
 })();
