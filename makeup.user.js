@@ -114,6 +114,7 @@
     { label: 'APPLE', name: 'Apple TV', query: 'ATVP.WEB-DL' },
   ];
   const watchTrendingHash = 'makeup-trending';
+  const cinemaHash = 'makeup-cinema';
   const sportsHash = 'makeup-hide-sport';
   const hashParts = url => url.hash.slice(1).split('&').filter(Boolean);
   function hasHash(url, token) { return hashParts(url).includes(token); }
@@ -3716,31 +3717,63 @@
     const value = row.querySelector(selector)?.textContent.trim().replace(/[\s.,]/g, '') || '';
     return /^\d+$/.test(value) ? Number(value) : 0;
   }
-  if (watchTrending) {
-    for (const link of document.querySelectorAll('#pager_top a[href], #pager_bottom a[href]')) {
-      const url = new URL(link.href, location.href);
-      if (isWatchSearch(url) && url.searchParams.get('mire') === params.get('mire')) {
-        setHash(url, watchTrendingHash, true);
+  const watchPage = new URL(location.href);
+  const pagerSelector = '#pager_top a[href], #pager_bottom a[href]';
+  const pagingParams = ['oldal', 'page', 'start', 'offset'];
+  if (watchTrending) updateWatchPager(hasHash(watchPage, cinemaHash));
 
-        link.href = url.href;
-      }
+  function watchPagerUrl(link, base) {
+    let candidate;
+    try {
+      candidate = new URL(link.getAttribute('href'), base);
+    } catch { return; }
+    if (candidate.origin !== base.origin || candidate.pathname !== base.pathname ||
+        candidate.username || candidate.password) return;
+    if (!pagingParams.some(key => candidate.searchParams.has(key))) return;
+    const baseFilters = new URLSearchParams(base.search);
+    for (const key of pagingParams) baseFilters.delete(key);
+    for (const key of new Set(candidate.searchParams.keys())) {
+      if (pagingParams.includes(key)) continue;
+      if (JSON.stringify(candidate.searchParams.getAll(key)) !== JSON.stringify(baseFilters.getAll(key))) return;
+    }
+    const url = new URL(base);
+    for (const key of pagingParams) {
+      url.searchParams.delete(key);
+      const values = candidate.searchParams.getAll(key);
+      if (values.length > 1 || (values.length && !/^\d+$/.test(values[0]))) return;
+      if (values.length) url.searchParams.set(key, values[0]);
+    }
+    return url;
+  }
+
+  function updateWatchPager(active) {
+    for (const link of document.querySelectorAll(pagerSelector)) {
+      const url = watchPagerUrl(link, watchPage);
+      if (!url) continue;
+      setHash(url, watchTrendingHash, true);
+      setHash(url, cinemaHash, active);
+      link.href = url.href;
     }
   }
-  const torrentRows = $originalRows.get().map((row) => {
-    const $row = $(row);
+
+  function readTorrentRow(row) {
     const link = row.querySelector(releaseLink);
     return {
       row,
       id: torrentId(link),
-      detail: $row.nextUntil('.box_torrent', '.torrent_lenyilo, .torrent_lenyilo2').first()[0],
-      imdbId: (($row.find('.infolink').attr('href') || '').match(/\/(ev\d{7}\/\d{4}(?:-\d)?|(?:ch|co|ev|nm|tt)\d{7,})/i) || [])[1]?.toLowerCase() || '',
-      cover: mediaUrl($row.find('img.infobar_ico').attr('onmouseover')?.match(/'([^']*)'/)?.[1], 'cover'),
+      imdbId: (row.querySelector('.infolink')?.getAttribute('href') || '')
+        .match(/\/(ev\d{7}\/\d{4}(?:-\d)?|(?:ch|co|ev|nm|tt)\d{7,})/i)?.[1]?.toLowerCase() || '',
+      cover: mediaUrl(row.querySelector('img.infobar_ico')?.getAttribute('onmouseover')?.match(/'([^']*)'/)?.[1], 'cover'),
       title: link ? link.title || link.textContent.trim() : '',
-      uploaded: Date.parse(($row.find('.box_feltoltve2').html() || '').replace(/<br\s*\/?>/i, 'T')),
+      uploaded: Date.parse((row.querySelector('.box_feltoltve2')?.innerHTML || '').replace(/<br\s*\/?>/i, 'T')),
       leechers: watchTrending ? watchPeerCount(row, '.box_l2') : 0,
       cinemaMetadata: watchTrending ? readCinemaMetadata(row) : undefined,
     };
-  });
+  }
+  const torrentRows = $originalRows.get().map(row => ({
+    ...readTorrentRow(row),
+    detail: $(row).nextUntil('.box_torrent', '.torrent_lenyilo, .torrent_lenyilo2').first()[0],
+  }));
 
   const torrentIds = new Set(torrentRows.map((torrent) => torrent.id));
   const hasCovers = !wideList && torrentRows.some(torrent => torrent.imdbId || torrent.cover);
@@ -3863,6 +3896,7 @@
   const cinema = cinemaToggle ? createCinemaView() : undefined;
   refreshSportsVisibility = refreshTorrentList;
   refreshTorrentList();
+  if (cinema && hasHash(watchPage, cinemaHash)) cinema.setActive(true);
 
   function normalizeTitle(title) {
     return title.normalize('NFD').toLowerCase().replace(/\p{M}+/gu, '')
@@ -4329,17 +4363,22 @@
     $list[0].append(section);
     const view = { section, dialog };
     cinemaToggle.hidden = false;
-    cinemaToggle.addEventListener('click', () => {
-      const active = section.hidden;
+    function setActive(active) {
       section.hidden = !active;
       cinemaToggle.setAttribute('aria-pressed', String(active));
       $browser.toggleClass('makeup-cinema-active', active);
+      const url = new URL(location.href);
+      setHash(url, cinemaHash, active);
+      if (url.href !== location.href) history.replaceState(history.state, '', url.href);
+      updateWatchPager(active);
       if (active) renderCinemaCards(view);
       else {
         dialog.element.close();
         section.querySelector('.makeup-cinema-grid')?.remove();
       }
-    });
+    }
+    view.setActive = setActive;
+    cinemaToggle.addEventListener('click', () => setActive(section.hidden));
     return view;
   }
 
@@ -4362,7 +4401,7 @@
         parseReleaseName(releaseTitle)?.[1].replace(/[._]+/g, ' ');
       film.year = entries.find(entry => entry.cinema.year)?.cinema.year;
       film.rating = entries.find(entry => entry.cinema.rating)?.cinema.rating;
-      const { title, rating, year } = film;
+      const { title, year } = film;
       const card = document.createElement('article');
       card.className = 'makeup-cinema-card';
       const poster = document.createElement('button');
@@ -4384,22 +4423,13 @@
       const label = document.createElement('strong');
       label.className = 'makeup-cinema-title';
       label.textContent = title || '';
-      const meta = document.createElement('span');
-      meta.className = 'makeup-cinema-meta';
-      if (year) meta.append(year);
-      if (rating) {
-        const score = document.createElement('span');
-        score.setAttribute('aria-label', 'IMDb ' + rating);
-        const star = document.createElement('span');
-        star.className = 'makeup-cinema-star';
-        star.setAttribute('aria-hidden', 'true');
-        star.textContent = '★';
-        score.append(star, ' ' + rating);
-        if (year) meta.append('·');
-        meta.append(score);
-      }
       if (title) caption.append(label);
-      if (year || rating) caption.append(meta);
+      if (year) {
+        const meta = document.createElement('span');
+        meta.className = 'makeup-cinema-meta';
+        meta.textContent = year;
+        caption.append(meta);
+      }
 
       card.append(poster);
       if (caption.childNodes.length) card.append(caption);
