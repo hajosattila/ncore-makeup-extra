@@ -7,7 +7,7 @@ This snapshot follows the v0.7.88 release (`8c958d5`). Verify remote refs before
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.88, `8c958d5` |
-| testing | Main v0.7.88 baseline + experimental Mousy and Cinema View v0.2 |
+| testing | Main v0.7.88 code baseline, distributed as testing 0.7.88.3 |
 | feature/cinema-view | Isolated Cinema View development and update channel |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
 | extension | Separate browser extension, last inspected `dc33987` |
@@ -19,7 +19,7 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Main v0.7.87 shows up to four releases in collapsed cover groups.
 - Main v0.7.86 expands the local sports filter with Formula, cycling, cup and NASCAR series titles.
 - Main v0.7.85 groups update notice and changelog items by category within each release, including older entries.
-- Main supports nDefault, nCold, nSpring, BruteCore, Spookye and Xmas; Mousy is experimental on testing only.
+- Main supports nDefault, nCold, nSpring, BruteCore, Spookye and Xmas.
 - Grouped cover view and native wide list; dynamic release filters, blacklist/manual rules, coverless filtering, local keyword-based sports filtering and optional streaming discovery buttons.
 - Main v0.7.84: shared frame for the two view choices, selected background/bottom indicator, previews scaled to 92%, `Tartalom` renamed `Szűrés`, shorter setting labels. Settings icons and positions were retained.
 - Menu identity: compact uppercase MAKEUP trigger; compact project footer with logo, full nCore Makeup Extra name, version and Archttila author. Changelog/GitHub controls have matching compact hover areas. Support section remains.
@@ -27,12 +27,11 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Streaming buttons use compact single-line uppercase labels. Sports hiding uses local title keywords, not native inverse-tag search.
 - Unsupported themes show no Makeup UI.
 
-## Unreleased work on testing
-1. Existing Mousy work retained during consolidation (`b63dbc1`): theme recognition, menu alignment, scoped comment/avatar/header and forum layout corrections, hit-and-run alignment. This is preserved experimental work, not a new claim of complete theme compatibility.
-2. Cinema View v0.2 remains on testing at its original 0.7.88.2 version. Testing synchronization needs approval because the branch also contains experimental Mousy support and distinct installation metadata.
+## Deferred desktop work
+- Experimental Mousy support was removed from active desktop scripts. Earlier work remains in Git history if needed for a future implementation.
 
 ## Cinema View feature branch
-- Independent userscript identity and update URL; feature build 0.7.88.3. Install once via the feature README and disable other desktop Makeup scripts during the trial.
+- Independent userscript identity and update URL; feature build 0.7.88.4. Install once via the feature README and disable other desktop Makeup scripts during the trial.
 - Discovery redesign (`0496849`), content modal (`ca4d620`), and on-demand metadata and release integration (`0c1fdeb`). Current results render immediately. Additional releases reuse nCore’s existing other-versions endpoint and may be incomplete.
 - Metadata comes from result rows and explicit Movie/TV structured data on the same-origin torrent detail page. Missing or unverified fields are omitted. No new external metadata provider.
 - Chromium fixture checks covered desktop theme variants, touch, modal focus and scroll, on-demand requests and cache behavior. Live authenticated nCore and Violentmonkey installation still need manual verification. Integration into testing requires explicit approval.
@@ -60,4 +59,4 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - images/: screenshots and hero; fonts/creepster/: Spookye font assets.
 
 ## Next steps
-Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.
+Any future Mousy implementation is a separate task. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.
