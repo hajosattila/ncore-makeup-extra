@@ -4344,7 +4344,9 @@
       #makeup-cinema .makeup-cinema-dialog a:hover { color: var(--makeup-cinema-text); }
       @media (max-width: 600px) {
         .makeup-cinema-dialog {
-          width: 100%;
+          inset: 0;
+          margin: 0;
+          width: 100vw;
           height: 100dvh;
           max-height: none;
           border: 0;
@@ -4661,10 +4663,9 @@
             .then(html => {
               controller.signal.throwIfAborted();
               const value = parse(html, context);
-              if (value !== undefined) {
-                if (cached.size >= limit) cached.delete(cached.keys().next().value);
-                cached.set(key, { value, expires: Date.now() + ttl });
-              }
+              if (cached.size >= limit) cached.delete(cached.keys().next().value);
+              const lifetime = value === undefined ? Math.min(ttl, 60_000) : ttl;
+              cached.set(key, { value, expires: Date.now() + lifetime });
               return value;
             })
             .finally(() => { if (inflight.get(key) === pending) inflight.delete(key); });
