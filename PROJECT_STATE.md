@@ -7,11 +7,12 @@ This snapshot follows the v0.7.88 release (`8c958d5`). Verify remote refs before
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.88, `8c958d5` |
-| testing | Main v0.7.88 baseline + experimental Mousy support |
+| testing | Main v0.7.88 code baseline, distributed as testing 0.7.88.3 |
+| feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
 | extension | Separate browser extension, last inspected `dc33987` |
 
-Only these four remote branches remained after consolidation. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
+The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
 
 ## Released desktop state
 - Main v0.7.88 ships the embedded xMaS menu button artwork.
@@ -26,9 +27,9 @@ Only these four remote branches remained after consolidation. `theme/brutecore`,
 - Streaming buttons use compact single-line uppercase labels. Sports hiding uses local title keywords, not native inverse-tag search.
 - Unsupported themes show no Makeup UI.
 
-## Unreleased work on testing
-1. Existing Mousy work retained during consolidation (`b63dbc1`): theme recognition, menu alignment, scoped comment/avatar/header and forum layout corrections, hit-and-run alignment. This is preserved experimental work, not a new claim of complete theme compatibility.
-2. Cinema View v0.2 (testing userscript 0.7.88.2, `c92858d`): open streaming results via “Mit nézzek ma?”, then toggle “Cinema (TEST)” beside “Beállítások”. Chromium checks passed against fixture pages for all supported desktop theme IDs. Live visual testing and approval are pending. Poster clicks do not open the native torrent panel yet: that integration depends on the page-owned inline panel and needs a separate review. Keep this experiment on testing.
+## Experimental desktop work
+- The testing script tracks the stable application baseline. The previous testing tip (`ed938c3`) and experimental Mousy work remain in its history and on `feature/cinema-view`.
+- Cinema View development and visual review continue on `feature/cinema-view`. Integration into testing requires explicit approval.
 
 ## UI decisions and regression-sensitive areas
 - Wide-list hide action should be a discreet 14–16px eye-off icon inline beside the uploader where stable, with the original Hungarian action as title/aria-label. No extra row or table column, extra wrapping or increased row height.
