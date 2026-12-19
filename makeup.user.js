@@ -4405,6 +4405,23 @@
         padding: 0;
         margin: 10px 0 0;
       }
+      .makeup-cinema-release-group {
+        margin-top: 12px;
+        padding: 8px 10px;
+        border: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+        border-radius: 8px;
+      }
+      .makeup-cinema-release-group > summary {
+        cursor: pointer;
+        color: var(--makeup-cinema-text);
+        font-weight: 600;
+      }
+      .makeup-cinema-release-group-count {
+        margin-inline-start: 8px;
+        color: var(--makeup-cinema-muted);
+        font-size: 12px;
+        font-weight: 400;
+      }
       .makeup-cinema-release {
         display: grid;
         gap: 8px;
@@ -5039,7 +5056,9 @@
       if (match) audio.push([label, match[1]?.replace(' ', '.')].filter(Boolean).join(' '));
     }
     const source = tags.source[0];
-    const team = tags.team[0];
+    const sourceSuffix = /(?:WEB-(?:DL|RIP)|BLU-RAY|E-AC-3|DTS-HD)(?:[._ ][^-]*)?$/i.test(title);
+    const team = !sourceSuffix && !/^(?:HDR(?:10P?)?|DV|DOVI|SDR|REMUX|ATMOS|TRUEHD|AAC|FLAC|DL|RIP)$/i.test(tags.team[0] || '')
+      ? tags.team[0] : undefined;
     const titleLine = [resolution, stream, source].filter(Boolean).join(' ');
     return {
       resolution, dynamic, audio, team,
@@ -5066,6 +5085,7 @@
     filters.setAttribute('role', 'group');
     filters.setAttribute('aria-label', 'Kiadások szűrése');
     const results = document.createElement('div');
+    const groupStates = new Map();
     section.append(heading, status, filters, results);
     let entries = [];
     let resolution;
@@ -5080,7 +5100,10 @@
         (!dynamic || entry.fields.dynamic.some(label => dynamic[1].includes(label))));
       count.textContent = shown.length === entries.length ? entries.length + ' kiadás' :
         shown.length + ' / ' + entries.length + ' kiadás';
-      if (shown.length) results.replaceChildren(cinemaReleaseRows(shown));
+      for (const group of results.querySelectorAll('.makeup-cinema-release-group')) {
+        groupStates.set(group.dataset.key, group.open);
+      }
+      if (shown.length) results.replaceChildren(groupCinemaReleases(shown, groupStates));
       else {
         const empty = document.createElement('p');
         empty.className = 'makeup-cinema-release-status';
@@ -5124,6 +5147,59 @@
       }
     }
     return { section, status, setReleases };
+  }
+
+  function cinemaSeriesGroup({ title, tags }) {
+    if (/\b(?:complete[ ._-]+series|series[ ._-]+complete|teljes[ ._-]+sorozat)\b/i.test(title)) {
+      return { key: 'series', label: 'Teljes sorozatcsomagok', season: -1, episode: -1 };
+    }
+    const range = title.match(/(?:^|[ ._-])S(\d{1,2})[ ._]*[-–][ ._]*S(\d{1,2})(?=$|[ ._-])/i);
+    if (range && Number(range[1]) < Number(range[2])) {
+      const first = Number(range[1]), last = Number(range[2]);
+      return { key: 'range:' + first + ':' + last, label: first + '–' + last + '. évad · Évadcsomagok', season: first, episode: -1 };
+    }
+    const number = tags.season[0];
+    if (number === undefined) return;
+    const season = Number(number);
+    const episodes = [...new Set(tags.episode.map(Number).filter(Number.isInteger))].sort((a, b) => a - b);
+    if (!episodes.length) {
+      return { key: 'season:' + season, label: season + '. évad · Évadcsomagok', season, episode: -1 };
+    }
+    const label = episodes.length > 1 && episodes.every((value, i) => value === episodes[0] + i)
+      ? episodes[0] + '–' + episodes.at(-1) : episodes.join(', ');
+    return {
+      key: 'episode:' + season + ':' + episodes.join(','),
+      label: season + '. évad · ' + label + '. epizód',
+      season, episode: episodes[0],
+    };
+  }
+
+  function groupCinemaReleases(entries, states) {
+    const groups = new Map();
+    for (const entry of entries) {
+      const group = cinemaSeriesGroup(entry.release) ||
+        { key: 'other', label: 'Egyéb kiadások', season: Infinity, episode: Infinity };
+      if (!groups.has(group.key)) groups.set(group.key, { ...group, entries: [] });
+      groups.get(group.key).entries.push(entry);
+    }
+    if (groups.size === 1 && groups.has('other')) return cinemaReleaseRows(entries);
+    const fragment = document.createDocumentFragment();
+    const sorted = [...groups.values()].sort((a, b) => (a.season - b.season) || (a.episode - b.episode));
+    for (const [index, group] of sorted.entries()) {
+      const details = document.createElement('details');
+      details.className = 'makeup-cinema-release-group';
+      details.dataset.key = group.key;
+      details.open = states.get(group.key) ?? (index === 0 || sorted.length === 1);
+      const summary = document.createElement('summary');
+      summary.append(group.label);
+      const count = document.createElement('span');
+      count.className = 'makeup-cinema-release-group-count';
+      count.textContent = group.entries.length + ' kiadás';
+      summary.append(count);
+      details.append(summary, cinemaReleaseRows(group.entries));
+      fragment.append(details);
+    }
+    return fragment;
   }
 
   function cinemaReleaseRows(entries) {
