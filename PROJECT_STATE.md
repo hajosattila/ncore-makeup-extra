@@ -1,17 +1,18 @@
 # Project state
 
 ## Snapshot and continuation
-Repository: hajosattila/ncore-makeup-extra. Current development branch: `testing`.
+Repository: hajosattila/ncore-makeup-extra. Cinema View development branch: `feature/cinema-view`, based on testing `ed938c3`.
 This snapshot follows the v0.7.88 release (`8c958d5`). Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
 
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.88, `8c958d5` |
-| testing | Main v0.7.88 baseline + experimental Mousy support |
+| testing | Main v0.7.88 baseline + experimental Mousy and Cinema View v0.2 |
+| feature/cinema-view | Isolated Cinema View development and update channel |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
 | extension | Separate browser extension, last inspected `dc33987` |
 
-Only these four remote branches remained after consolidation. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
+The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
 
 ## Released desktop state
 - Main v0.7.88 ships the embedded xMaS menu button artwork.
@@ -28,7 +29,13 @@ Only these four remote branches remained after consolidation. `theme/brutecore`,
 
 ## Unreleased work on testing
 1. Existing Mousy work retained during consolidation (`b63dbc1`): theme recognition, menu alignment, scoped comment/avatar/header and forum layout corrections, hit-and-run alignment. This is preserved experimental work, not a new claim of complete theme compatibility.
-2. Cinema View v0.2 (testing userscript 0.7.88.2, `c92858d`): open streaming results via “Mit nézzek ma?”, then toggle “Cinema (TEST)” beside “Beállítások”. Chromium checks passed against fixture pages for all supported desktop theme IDs. Live visual testing and approval are pending. Poster clicks do not open the native torrent panel yet: that integration depends on the page-owned inline panel and needs a separate review. Keep this experiment on testing.
+2. Cinema View v0.2 remains on testing at its original 0.7.88.2 version. Testing synchronization needs approval because the branch also contains experimental Mousy support and distinct installation metadata.
+
+## Cinema View feature branch
+- Independent userscript identity and update URL; feature build 0.7.88.3. Install once via the feature README and disable other desktop Makeup scripts during the trial.
+- Discovery redesign (`0496849`), content modal (`ca4d620`), and on-demand metadata and release integration (`0c1fdeb`). Current results render immediately. Additional releases reuse nCore’s existing other-versions endpoint and may be incomplete.
+- Metadata comes from result rows and explicit Movie/TV structured data on the same-origin torrent detail page. Missing or unverified fields are omitted. No new external metadata provider.
+- Chromium fixture checks covered desktop theme variants, touch, modal focus and scroll, on-demand requests and cache behavior. Live authenticated nCore and Violentmonkey installation still need manual verification. Integration into testing requires explicit approval.
 
 ## UI decisions and regression-sensitive areas
 - Wide-list hide action should be a discreet 14–16px eye-off icon inline beside the uploader where stable, with the original Hungarian action as title/aria-label. No extra row or table column, extra wrapping or increased row height.
