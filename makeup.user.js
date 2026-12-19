@@ -3713,6 +3713,16 @@
     const ageDays = Math.max(0, (trendingNow - uploaded) / 86400000);
     return Math.log2(2 + leechers) * Math.pow(0.5, ageDays / 10);
   }
+  function createWatchComparator(torrents) {
+    const score = torrent => watchTrendingScore(torrent.uploaded, torrent.leechers);
+    const ageDays = torrent => Number.isFinite(torrent.uploaded)
+      ? Math.max(0, (trendingNow - torrent.uploaded) / 86400000) : Infinity;
+    const uniqueRecent = days => new Set(torrents.filter(torrent => ageDays(torrent) <= days)
+      .map(torrent => torrent.imdbId || torrent.id || torrent.title)).size;
+    const preferredDays = [7, 14, 30].find(days => uniqueRecent(days) >= 10) || 30;
+    return (a, b) => Number(ageDays(b) <= preferredDays) - Number(ageDays(a) <= preferredDays) ||
+      score(b) - score(a) || (b.uploaded || 0) - (a.uploaded || 0);
+  }
   function watchPeerCount(row, selector) {
     const value = row.querySelector(selector)?.textContent.trim().replace(/[\s.,]/g, '') || '';
     return /^\d+$/.test(value) ? Number(value) : 0;
@@ -3729,7 +3739,11 @@
     } catch { return; }
     if (candidate.origin !== base.origin || candidate.pathname !== base.pathname ||
         candidate.username || candidate.password) return;
-    if (!pagingParams.some(key => candidate.searchParams.has(key))) return;
+    const requestedPage = pagingParams.filter(key => candidate.searchParams.has(key));
+    if (requestedPage.length > 1) return;
+    if (!requestedPage.length && (!pagingParams.some(key => base.searchParams.has(key)) ||
+        !(/^(?:1(?:\s*[-–]\s*\d+)?|első|first)$/i.test(link.textContent.trim()) ||
+          /\b(?:prev|first)\b/i.test(link.rel)))) return;
     const baseFilters = new URLSearchParams(base.search);
     for (const key of pagingParams) baseFilters.delete(key);
     for (const key of new Set(candidate.searchParams.keys())) {
@@ -3857,14 +3871,7 @@
   const orderedGroups = wideList ? torrentRows.map(torrent => [torrent]) : [...byImdb.values()];
   const sortBy = params.get('miszerint');
   if (watchTrending) {
-    const score = torrent => watchTrendingScore(torrent.uploaded, torrent.leechers);
-    const ageDays = torrent => Number.isFinite(torrent.uploaded)
-      ? Math.max(0, (trendingNow - torrent.uploaded) / 86400000) : Infinity;
-    const uniqueRecent = days => new Set(torrentRows.filter(torrent => ageDays(torrent) <= days)
-      .map(torrent => torrent.imdbId || torrent.id || torrent.title)).size;
-    const preferredDays = [7, 14, 30].find(days => uniqueRecent(days) >= 10) || 30;
-    const compare = (a, b) => Number(ageDays(b) <= preferredDays) - Number(ageDays(a) <= preferredDays) ||
-      score(b) - score(a) || (b.uploaded || 0) - (a.uploaded || 0);
+    const compare = createWatchComparator(torrentRows);
     for (let i = orderedGroups.length - 1; i >= 0; i--) {
       const group = orderedGroups[i];
       if (!group[0].imdbId && group.length > 1) {
@@ -4174,7 +4181,7 @@
       .makeup-cinema-toggle { margin-inline-start: 4px; }
       .makeup-cinema-toggle[aria-pressed="true"] { border-color: var(--makeup-options-accent, currentColor); }
       .makeup-list .makeup-browser.makeup-cinema-active > .box_alcimek_all,
-      .makeup-cinema-active .box_torrent_all > .makeup-group,
+      .makeup-cinema-active .box_torrent_all > :is(.makeup-group, .makeup-empty),
       #makeup-cinema[hidden] { display: none; }
       #makeup-cinema {
         box-sizing: border-box;
@@ -4196,7 +4203,12 @@
         color: var(--makeup-cinema-muted);
         font: 400 12px/1.35 system-ui, sans-serif;
       }
-      .makeup-cinema-pagination[hidden] { display: none; }
+      .makeup-cinema-pagination[hidden], .makeup-cinema-empty[hidden] { display: none; }
+      .makeup-cinema-empty {
+        padding: 14px 0;
+        color: var(--makeup-cinema-muted);
+        text-align: center;
+      }
       .makeup-cinema-grid {
         display: grid;
         grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -4488,9 +4500,13 @@
     section.hidden = true;
     section.setAttribute('aria-label', 'Cinema View');
     const dialog = createCinemaDialog();
-    section.append(dialog.element);
+    const empty = document.createElement('p');
+    empty.className = 'makeup-cinema-empty';
+    empty.textContent = 'Egyelőre nincs megjeleníthető találat.';
+    empty.hidden = true;
+    section.append(dialog.element, empty);
     $list[0].append(section);
-    const view = { section, dialog, cards: new Map(), extra: new Map() };
+    const view = { section, dialog, empty, cards: new Map(), extra: new Map() };
     const paging = createCinemaPaging(view);
     cinemaToggle.hidden = false;
     function setActive(active) {
@@ -4529,6 +4545,7 @@
       const url = watchPagerUrl(link, from);
       if (!url || seen.has(cinemaPageKey(url))) return [];
       const key = pagingParams.find(param => url.searchParams.has(param));
+      if (!key) return [];
       const position = Number(url.searchParams.get(key));
       const next = link.rel.split(/\s+/i).some(rel => rel.toLowerCase() === 'next');
       return [{ url, key, position, next }];
@@ -4606,8 +4623,9 @@
         template.innerHTML = html;
         const list = template.content.querySelector('.box_torrent_all');
         if (!list) throw new Error('Missing torrent results');
-        for (const row of list.querySelectorAll(':scope > .box_torrent')) {
-          const torrent = readTorrentRow(row);
+        const torrents = [...list.querySelectorAll(':scope > .box_torrent')].map(readTorrentRow);
+        torrents.sort(createWatchComparator(torrents));
+        for (const torrent of torrents) {
           if (!torrent.id || torrentIds.has(torrent.id) || view.extra.has(torrent.id)) continue;
           const tags = releaseTags(torrent.title);
           view.extra.set(torrent.id, {
@@ -4668,7 +4686,7 @@
     };
   }
 
-  function renderCinemaCards({ section, dialog, cards, extra }) {
+  function renderCinemaCards({ section, dialog, empty, cards, extra }) {
     let grid = section.querySelector('.makeup-cinema-grid');
     if (!grid) {
       grid = document.createElement('div');
@@ -4704,8 +4722,8 @@
       if (hideCoverless && !coverEntry) continue;
       film.entry = coverEntry || film.entries[0];
       const { releaseTitle } = film.entry.cinema;
-      film.title = film.entries.find(entry => entry.cinema.title)?.cinema.title ||
-        parseReleaseName(releaseTitle)?.[1].replace(/[._]+/g, ' ');
+      film.title = film.entries.find(entry => entry.cinema.title)?.cinema.title;
+      film.fallbackTitle = parseReleaseName(releaseTitle)?.[1].replace(/[._]+/g, ' ');
       film.year = film.entries.find(entry => entry.cinema.year)?.cinema.year;
       film.rating = film.entries.find(entry => entry.cinema.rating)?.cinema.rating;
       const card = cards.get(key) || createCinemaCard(dialog);
@@ -4717,6 +4735,7 @@
       else newCards.append(card.element);
     }
     grid.append(newCards);
+    empty.hidden = retained.size > 0;
     for (const [key, card] of cards) {
       if (!retained.has(key)) {
         card.element.remove();
@@ -4817,7 +4836,7 @@
       const text = document.createElement('div');
       const heading = document.createElement('h2');
       heading.id = 'makeup-cinema-content-title';
-      heading.textContent = film.title || 'Tartalom részletei';
+      heading.textContent = film.title || film.fallbackTitle || 'Tartalom részletei';
       text.append(heading);
       const metadata = document.createElement('div');
       renderCinemaMetadata(metadata, film);
@@ -5041,7 +5060,7 @@
     if (!dynamic.includes('SDR') && /\bsdr\b/.test(words)) dynamic.push('SDR');
     const name = parseReleaseName(title)?.[1];
     const technical = name ? title.slice(name.length) : '';
-    const stream = technical.match(/\b(NF|HMAX|DSNP|AMZN|ATVP)[ ._-]+WEB(?=[ ._-]?(?:DL|Rip)\b)/i)?.[1]?.toUpperCase();
+    const stream = title.match(/\b(NF|HMAX|DSNP|AMZN|ATVP)[ ._-]+WEB(?=[ ._-]?(?:DL|Rip)\b)/i)?.[1]?.toUpperCase();
     const audio = [
       [/\bAtmos\b/i, 'Atmos'], [/\bTrue[ ._-]?HD\b/i, 'TrueHD'],
       [/\bDTS[ ._-]?HD[ ._-]?MA\b/i, 'DTS-HD MA'], [/\bDTS[: ._-]?X\b/i, 'DTS:X'],
