@@ -1,9 +1,9 @@
-# nCore Makeup Extra – Desktop tesztverzió
+# nCore Makeup Extra – Cinema View feature
 
-Az asztali témák közös fejlesztői tesztverziója (`testing`): nDefault, nCold, nSpring, BruteCore, Spookye, Xmas és Mousy. Kísérleti módosításokat tartalmaz. A Mousy támogatása továbbra is tesztelés alatt áll.
+Ez az ág a Cinema View kísérleti asztali változata.
 
-[![Tesztverzió telepítése](https://img.shields.io/badge/Tesztverzi%C3%B3%20telep%C3%ADt%C3%A9se-green?style=for-the-badge)](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/testing/makeup.user.js)
+[Cinema View telepítése Violentmonkeyba](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/feature/cinema-view/makeup.user.js)
+
+A külön script neve **nCore Makeup Extra (Cinema View feature)**. A próba idejére kapcsold ki a többi nCore Makeup Extra asztali scriptet, hogy ne fussanak egyszerre. A **Mit nézzek ma?** alatt válassz szolgáltatót, majd a találati oldalon kapcsold be a **Cinema (TEST)** nézetet.
 
 [Stabil verzió és dokumentáció](https://github.com/hajosattila/ncore-makeup-extra/tree/main)
-
-A desktop fejlesztéseket ezen az ágon teszteljük. Jóváhagyás után a stabil kiadás és a változásnapló a `main` ágra kerül. A mobilos felület és a böngészőbővítmény külön fejlesztés.
