@@ -4267,12 +4267,11 @@
         gap: 0 5px;
         color: var(--makeup-cinema-muted);
       }
-      .makeup-cinema-star { color: #e4ba65; }
       #makeup-cinema button.makeup-cinema-poster { cursor: pointer; }
       html:has(.makeup-cinema-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
       .makeup-cinema-dialog {
         box-sizing: border-box;
-        width: min(84vw, 1280px);
+        width: min(86vw, 960px);
         max-width: none;
         max-height: calc(100dvh - 48px);
         margin: auto;
@@ -4290,40 +4289,46 @@
       .makeup-cinema-dialog .makeup-cinema-toolbar {
         position: sticky;
         z-index: 1;
-        top: 0;
+        top: 10px;
+        height: 0;
         display: flex;
         justify-content: flex-end;
-        padding: 8px 16px;
-        background: var(--makeup-cinema-surface);
+        padding-inline: 12px;
+        pointer-events: none;
       }
       .makeup-cinema-dialog button, .makeup-cinema-dialog a {
         color: var(--makeup-cinema-text);
         font: inherit;
       }
-      .makeup-cinema-dialog button:focus-visible, .makeup-cinema-dialog a:focus-visible {
+      .makeup-cinema-dialog button:focus-visible, .makeup-cinema-dialog a:focus-visible,
+      .makeup-cinema-dialog summary:focus-visible {
         outline: 2px solid var(--makeup-cinema-accent);
         outline-offset: 3px;
       }
       .makeup-cinema-close {
         display: grid;
         place-items: center;
-        width: 36px;
-        height: 36px;
-        border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
-        border-radius: 50%;
-        background: transparent;
+        width: 30px;
+        height: 30px;
+        padding: 0;
+        border: 0;
+        border-radius: 6px;
+        background: var(--makeup-cinema-surface);
+        opacity: .8;
         cursor: pointer;
+        pointer-events: auto;
       }
-      .makeup-cinema-close:hover { background: #ffffff19; }
-      .makeup-cinema-close svg { width: 20px; height: 20px; }
-      .makeup-cinema-dialog-content { padding: 0 clamp(16px, 3vw, 36px) 28px; }
+      .makeup-cinema-close:is(:hover, :focus-visible) { opacity: 1; }
+      .makeup-cinema-close svg { width: 18px; height: 18px; }
+      .makeup-cinema-dialog-content { padding: clamp(16px, 2.5vw, 24px); }
       .makeup-cinema-overview {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: clamp(16px, 3vw, 32px);
+        gap: clamp(12px, 2vw, 20px);
         align-items: start;
+        padding-inline-end: 30px;
       }
-      .makeup-cinema-overview:has(> img) { grid-template-columns: minmax(96px, 22%) minmax(0, 1fr); }
+      .makeup-cinema-overview:has(> img) { grid-template-columns: minmax(0, 168px) minmax(0, 1fr); }
       .makeup-cinema-overview > img {
         width: 100%;
         aspect-ratio: 2 / 3;
@@ -4331,12 +4336,30 @@
         border-radius: 8px;
       }
       #makeup-cinema .makeup-cinema-dialog h2 {
-        margin: 0 0 8px;
+        margin: 0 0 6px;
         color: var(--makeup-cinema-text);
-        font: 650 clamp(20px, 3vw, 34px)/1.15 system-ui, sans-serif;
+        font: 650 clamp(20px, 2.4vw, 28px)/1.2 system-ui, sans-serif;
       }
-      #makeup-cinema .makeup-cinema-dialog h3 { margin: 0 0 8px; color: var(--makeup-cinema-text); font-size: 17px; }
-      .makeup-cinema-overview p { margin: 8px 0; white-space: pre-line; }
+      #makeup-cinema .makeup-cinema-dialog h3 { margin: 0; color: var(--makeup-cinema-text); font-size: 16px; }
+      .makeup-cinema-overview p { margin: 6px 0; white-space: pre-line; }
+      .makeup-cinema-original { color: var(--makeup-cinema-muted); font-size: 13px; }
+      .makeup-cinema-dialog .makeup-cinema-meta { gap: 8px; font-size: 13px; }
+      .makeup-cinema-score {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #e4ba65;
+        font-weight: 650;
+      }
+      .makeup-cinema-score > b {
+        border-radius: 4px;
+        padding: 0 4px;
+        background: #e4ba65;
+        color: #21201b;
+        font-size: 10px;
+        line-height: 1.4;
+      }
+      .makeup-cinema-credit { color: var(--makeup-cinema-muted); font-size: 13px; }
       .makeup-cinema-overview, .makeup-cinema-releases { overflow-wrap: anywhere; }
       .makeup-cinema-releases { margin-top: 24px; }
       .makeup-cinema-releases ul { list-style: none; padding: 0; margin: 10px 0 0; }
@@ -4353,6 +4376,7 @@
       #makeup-cinema .makeup-cinema-dialog a { color: var(--makeup-cinema-accent); text-decoration: underline; }
       #makeup-cinema .makeup-cinema-dialog a:hover { color: var(--makeup-cinema-text); }
       @media (max-width: 600px) {
+        .makeup-cinema-overview:has(> img) { grid-template-columns: minmax(0, 30%) minmax(0, 1fr); }
         .makeup-cinema-dialog {
           inset: 0;
           margin: 0;
@@ -4503,13 +4527,12 @@
         }
         seen.add(key);
         next = nextCinemaPage(template.content, url, seen);
-        const previousCount = view.cards.size;
         renderCinemaCards(view);
         pending = undefined;
         update(next ? '' : 'Nincs több találat.');
         observer?.unobserve(footer);
-        // Recheck the new sentinel position only when new cards extended the grid.
-        if (next && view.cards.size > previousCount) observer?.observe(footer);
+        nearby = false;
+        if (next) observer?.observe(footer);
       } catch {
         if (request.signal.aborted) return;
         pending = undefined;
@@ -4768,14 +4791,27 @@
       if (className) node.className = className;
       container.append(node);
     };
-    if (details.originalTitle !== (film.title || details.title)) paragraph('Eredeti cím', details.originalTitle);
+    if (details.originalTitle !== (film.title || details.title)) paragraph('', details.originalTitle, 'makeup-cinema-original');
     const rating = film.rating || details.rating;
-    paragraph('', [film.year || details.year, rating && '★ IMDb ' + rating].filter(Boolean).join(' · '), 'makeup-cinema-meta');
-    paragraph('Műfaj', details.genre);
-    paragraph('Játékidő', details.duration);
+    const year = film.year || details.year;
+    if (year || rating) {
+      const line = document.createElement('p');
+      line.className = 'makeup-cinema-meta';
+      if (year) line.append(year);
+      if (rating) {
+        const score = document.createElement('span');
+        score.className = 'makeup-cinema-score';
+        const badge = document.createElement('b');
+        badge.textContent = 'IMDb';
+        score.append(badge, rating);
+        line.append(score);
+      }
+      container.append(line);
+    }
     paragraph('', details.description);
-    paragraph('Rendező', details.director);
-    paragraph('Szereplők', details.actors);
+    paragraph('', [details.genre, details.duration].filter(Boolean).join(' · '), 'makeup-cinema-credit');
+    paragraph('Rendező', details.director, 'makeup-cinema-credit');
+    paragraph('Szereplők', details.actors, 'makeup-cinema-credit');
     if (details.trailer) {
       const trailer = document.createElement('a');
       trailer.href = details.trailer;
@@ -4789,6 +4825,9 @@
   function readCinemaDetails(html, imdbId) {
     const template = document.createElement('template');
     template.innerHTML = html;
+    const catalogRow = imdbId && [...template.content.querySelectorAll('.siterank a.infolink')].find(link =>
+      link.getAttribute('href')?.match(/imdb\.com\/title\/(tt\d{7,})\b/i)?.[1].toLowerCase() === imdbId)?.closest('.siterank');
+    const catalog = catalogRow && readCinemaMetadata(catalogRow.parentElement);
     const structured = [];
     for (const script of template.content.querySelectorAll('script[type="application/ld+json"]')) {
       try {
@@ -4812,7 +4851,7 @@
       typeof value === 'string' ? [...value.matchAll(/imdb\.com\/title\/(tt\d{7,})\b/gi)].map(match => match[1].toLowerCase()) : []);
     const match = structured.find(node => imdbId && ids(node).includes(imdbId)) ||
       (structured.length === 1 && !ids(structured[0]).length ? structured[0] : undefined);
-    if (!match) return;
+    if (!match) return catalog || undefined;
     const string = value => {
       const text = typeof value === 'string' ? value : value?.['@value'];
       return typeof text === 'string' ? text.trim() : undefined;
@@ -4838,10 +4877,10 @@
           ['www.youtube.com', 'youtube.com', 'youtu.be'].includes(url.hostname)) trailer = url.href;
     } catch { /* Do not create a link without a valid trailer URL. */ }
     return {
-      title: string(match.name),
+      title: catalog?.title || string(match.name),
       originalTitle: string(match.originalTitle),
       year: released,
-      rating: imdbRating ? validCinemaRating(aggregate.ratingValue) : undefined,
+      rating: catalog?.rating || (imdbRating ? validCinemaRating(aggregate.ratingValue) : undefined),
       genre: names(match.genre),
       duration: minutes ? minutes + ' perc' : undefined,
       description: string(description),
