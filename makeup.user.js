@@ -3900,6 +3900,8 @@
   }
   const cinemaVersions = watchTrending ? createCinemaResource(60_000, 20, readOtherVersions) : undefined;
   const cinemaDetails = watchTrending ? createCinemaResource(30 * 60_000, 24, readCinemaDetails) : undefined;
+  const cinemaMetadataPriority = new WeakMap();
+  const cinemaSources = { fallback: 0, release: 1, catalog: 2, structured: 3, native: 4 };
   const cinema = cinemaToggle ? createCinemaView() : undefined;
   refreshSportsVisibility = refreshTorrentList;
   refreshTorrentList();
@@ -4185,15 +4187,20 @@
     return { rawTitle, releaseName: cinemaTitle(releaseName.replace(/[._]+/g, ' ')), releaseYear: year };
   }
 
-  function mergeCinemaMetadata(target, source) {
+  function mergeCinemaMetadata(target, source, priority = cinemaSources.release) {
+    if (!cinemaMetadataPriority.has(target)) cinemaMetadataPriority.set(target, {});
+    const priorities = cinemaMetadataPriority.get(target);
     for (const [field, value] of Object.entries(source)) {
-      if (value && !target[field]) target[field] = value;
+      if (value && (!target[field] || priority > (priorities[field] ?? 0))) {
+        target[field] = value;
+        priorities[field] = priority;
+      }
     }
     return target;
   }
 
   function cinemaDisplayTitle(data) {
-    return data.hungarianTitle || data.title || data.originalTitle || data.name || data.releaseName || data.rawTitle;
+    return data.detailTitle || data.hungarianTitle || data.title || data.originalTitle || data.name || data.releaseName || data.rawTitle;
   }
 
   function readCinemaMetadata(row) {
@@ -4686,7 +4693,7 @@
             // Duplicate pages can contain richer catalog fields for the same torrent.
             const data = view.metadata.get(cinemaKey(torrent.cinemaMetadata.imdbId || torrent.imdbId, torrent.id));
             if (data) {
-              mergeCinemaMetadata(data, torrent.cinemaMetadata);
+              mergeCinemaMetadata(data, torrent.cinemaMetadata, cinemaSources.catalog);
               mergeCinemaMetadata(data, cinemaReleaseMetadata(torrent.title));
             }
             continue;
@@ -4769,7 +4776,7 @@
       const data = entry.cinema.metadata;
       const key = cinemaKey(data.imdbId || imdbId, id);
       if (!metadata.has(key)) metadata.set(key, {});
-      const shared = mergeCinemaMetadata(metadata.get(key), data);
+      const shared = mergeCinemaMetadata(metadata.get(key), data, cinemaSources.catalog);
       if (!films.has(key)) films.set(key, { imdbId: key, metadata: shared, entries: new Map(), filters });
       films.get(key).entries.set(id, entry);
     }
@@ -4822,9 +4829,30 @@
     element.append(poster, caption);
     let current;
     let imageSource;
+    let failedPoster;
     let previousTitle = null;
     let previousYear;
     function refreshCaption() {
+      const source = [current.metadata.poster, current.entry.cover].find(url => url !== failedPoster && usableCover(url));
+      if (source !== imageSource) {
+        imageSource = source;
+        poster.replaceChildren();
+        if (source) {
+          const image = createImage(undefined, '');
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          image.addEventListener('error', () => {
+            image.remove();
+            if (source === imageSource && source !== current.entry.cover && usableCover(current.entry.cover)) {
+              failedPoster = source;
+              imageSource = undefined;
+              refreshCaption();
+            }
+          }, { once: true });
+          image.src = source;
+          poster.append(image);
+        }
+      }
       const title = cinemaDisplayTitle(current.metadata);
       const year = current.metadata.year || current.metadata.releaseYear;
       if (previousTitle === title && previousYear === year) return;
@@ -4850,20 +4878,6 @@
     return {
       element,
       update(film) {
-        const { entry } = film;
-        const source = usableCover(entry.cover) ? entry.cover : undefined;
-        if (source !== imageSource) {
-          imageSource = source;
-          poster.replaceChildren();
-          if (source) {
-            const image = createImage(undefined, '');
-            image.loading = 'lazy';
-            image.decoding = 'async';
-            image.addEventListener('error', () => image.remove(), { once: true });
-            image.src = source;
-            poster.append(image);
-          }
-        }
         current = film;
         refreshCaption();
         if (dialog.element.open) dialog.refresh?.(poster);
@@ -4904,21 +4918,37 @@
       invoker = button;
       const overview = document.createElement('div');
       overview.className = 'makeup-cinema-overview';
-      if (usableCover(film.entry.cover)) {
-        const image = createImage(film.entry.cover, '');
-        image.addEventListener('error', () => image.remove(), { once: true });
-        overview.append(image);
-      }
+      let image;
+      let posterSource;
+      let failedPoster;
       const text = document.createElement('div');
       const heading = document.createElement('h2');
       heading.id = 'makeup-cinema-content-title';
       text.append(heading);
       const metadata = document.createElement('div');
       const data = film.metadata;
+      let releaseDetails = {};
       dialog.refresh = poster => {
         if (poster !== invoker) return;
         heading.textContent = cinemaDisplayTitle(data) || 'Tartalom részletei';
-        renderCinemaMetadata(metadata, data);
+        renderCinemaMetadata(metadata, { ...data, ...releaseDetails });
+        const source = [data.poster, film.entry.cover].find(url => url !== failedPoster && usableCover(url));
+        if (source !== posterSource) {
+          posterSource = source;
+          image?.remove();
+          if (source) {
+            image = createImage(source, '');
+            image.addEventListener('error', event => {
+              event.currentTarget.remove();
+              if (source === posterSource) {
+                failedPoster = source;
+                posterSource = undefined;
+                dialog.refresh?.(poster);
+              }
+            }, { once: true });
+            overview.prepend(image);
+          }
+        }
         refreshCaption();
       };
       dialog.refresh(button);
@@ -4936,7 +4966,9 @@
       const detailsUrl = new URL('/torrents.php?action=details&id=' + id, location.origin);
       const detailsRequest = cinemaDetails.get(detailsUrl, imdbId, signal).then(details => {
         if (signal.aborted || !details) return;
-        mergeCinemaMetadata(data, details);
+        const { release, native, ...metadata } = details;
+        releaseDetails = release || {};
+        mergeCinemaMetadata(data, metadata, native ? cinemaSources.native : cinemaSources.structured);
         dialog.refresh(button);
       }).catch(() => { /* Keep metadata from the current results. */ });
       if (!imdbId) return;
@@ -4951,7 +4983,7 @@
           if (!matchesReleaseFilters({ tags }, film.filters)) continue;
           const catalog = readCinemaMetadata(row);
           if (catalog.imdbId && catalog.imdbId !== imdbId) continue;
-          mergeCinemaMetadata(data, catalog);
+          if (catalog.imdbId === imdbId) mergeCinemaMetadata(data, catalog, cinemaSources.catalog);
           mergeCinemaMetadata(data, cinemaReleaseMetadata(title));
           const release = readCinemaRelease(row, versionId, title, tags);
           const existing = byId.get(versionId);
@@ -4975,7 +5007,7 @@
         if (signal.aborted || data.year || data.releaseYear) return;
         const year = cinemaYear(await lookupBlocklistYear(imdbId));
         if (signal.aborted || !year || data.year) return;
-        data.year = year;
+        mergeCinemaMetadata(data, { year }, cinemaSources.fallback);
         dialog.refresh(button);
       }).catch(() => { /* Keep the year optional. */ });
     }
@@ -5012,7 +5044,7 @@
       container.append(line);
     }
     paragraph('', details.description, 'makeup-cinema-description');
-    paragraph('', [details.genre, details.duration].filter(Boolean).join(' · '), 'makeup-cinema-credit');
+    paragraph('', [details.genre, details.duration, details.country].filter(Boolean).join(' · '), 'makeup-cinema-credit');
     paragraph('Rendező', details.director, 'makeup-cinema-credit');
     paragraph('Szereplők', details.actors, 'makeup-cinema-credit');
     if (details.trailer) {
@@ -5066,14 +5098,112 @@
   function readCinemaDetails(html, imdbId) {
     const template = document.createElement('template');
     template.innerHTML = html;
-    const ranks = [...template.content.querySelectorAll('.siterank')].map(readCinemaMetadata);
+    const root = template.content;
+    const panels = [...root.querySelectorAll('.torrent_leiras .inforbar_txt:not(.proba42 *)')];
+    if (!panels.length) {
+      const fields = readCinemaStructuredDetails(root, html, imdbId);
+      if (!fields) return;
+      const { description, duration, ...metadata } = fields;
+      return { ...metadata, release: { ...(description && { description }), ...(duration && { duration }) } };
+    }
+
+    const readIds = panel => new Set([...panel.querySelectorAll('a[href*="imdb.com/title/"]')].map(link =>
+      link.getAttribute('href').match(/imdb\.com\/title\/(tt\d{7,})\b/i)?.[1].toLowerCase()).filter(Boolean));
+    const candidates = panels.map(panel => ({ panel, ids: readIds(panel) })).filter(({ ids }) =>
+      imdbId ? ids.size === 1 && ids.has(imdbId) : ids.size <= 1);
+    if (candidates.length !== 1 || (!imdbId && panels.length !== 1)) return;
+    const { panel, ids } = candidates[0];
+
+    const fields = { native: true, imdbId: [...ids][0] };
+    const titleLines = cinemaDetailLines(panel.querySelector('.infobar_title')).filter(Boolean);
+    fields.detailTitle = cinemaTitle(titleLines[0]);
+    if (titleLines.length === 2) {
+      fields.originalTitle = cinemaTitle(titleLines[1].match(/^\((.+)\)$/)?.[1]);
+    }
+    const wrapper = panel.closest('.torrent_leiras');
+    fields.poster = mediaUrl(wrapper.querySelector('.inforbar_img img[src]')?.getAttribute('src'), 'cover');
+    const pageTitle = root.querySelector('.torrent_reszletek_cim')?.textContent.trim();
+    const isMovie = root.querySelector('a[href*="csoport_listazas=osszes_film"]') &&
+      !root.querySelector('a[href*="csoport_listazas=osszes_sorozat"]') && !seriesTags(pageTitle || '').season.length;
+    const release = {};
+    for (const row of panel.querySelectorAll('tr')) {
+      const [label, cell] = row.cells;
+      const value = cell?.textContent.replace(/\s+/g, ' ').trim();
+      if (!value) continue;
+      switch (normalizeTitle(label.textContent)) {
+        case 'megjelenes eve': fields.year ||= cinemaYear(value); break;
+        case 'rendezo': fields.director ||= value; break;
+        case 'szereplok': fields.actors ||= value; break;
+        case 'orszag': fields.country ||= value; break;
+        case 'cimkek': fields.genre ||= [...cell.querySelectorAll('a')].map(link => link.textContent.trim()).filter(Boolean).join(', ') || value; break;
+        case 'imdb ertekeles': fields.rating ||= validCinemaRating(value); break;
+        case 'hossz':
+          if (!/^\d+\s*perc$/i.test(value)) break;
+          if (isMovie) fields.duration ||= value;
+          else release.duration ||= value;
+          break;
+      }
+    }
+    // Uploader text belongs to this torrent, even when its story sounds series-wide.
+    const synopsis = wrapper.nextElementSibling;
+    if (synopsis?.matches('.torrent_leiras.proba42')) {
+      const description = readCinemaSynopsis(synopsis, pageTitle);
+      if (description) release.description = description;
+    }
+    return { ...fields, release };
+  }
+
+  function cinemaDetailLines(element) {
+    const clone = element?.cloneNode(true);
+    if (!clone) return [];
+    for (const node of clone.querySelectorAll('script, style, pre, code, img, video, iframe, blockquote, #nfocontent, [hidden]')) node.remove();
+    const text = document.createTreeWalker(clone, NodeFilter.SHOW_TEXT);
+    while (text.nextNode()) text.currentNode.data = text.currentNode.data.replace(/\s+/g, ' ');
+    for (const node of clone.querySelectorAll('br, p, div, li')) {
+      if (node.matches('br')) node.replaceWith('\n');
+      else {
+        node.prepend('\n');
+        node.append('\n');
+      }
+    }
+    return clone.textContent.split('\n').map(line => line.replace(/\s+/g, ' ').trim());
+  }
+
+  function readCinemaSynopsis(panel, releaseTitle) {
+    const marker = /^(?:tartalom(?:leírás)?|rövid tartalom|szinopszis|synopsis|plot)\s*:\s*/i;
+    const boilerplate = /^(?:eredeti release[!.]?|original release[!.]?)$/i;
+    const technical = /^(?:hangsáv(?:ok)?|felirat(?:ok)?|audio|subtitles?|video|videó|mediainfo|nfo|format|codec|forrás|source|megjegyzés|notes?|tesztelve|feltöltő|uploader|fájlnév|release(?: name)?|köszönet)(?:\s*:|$)|^(?:Dolby Vision|HDR10|SMPTE ST)\b/i;
+    const isReleaseName = line => Boolean(releaseTitle && normalizeTitle(line) === normalizeTitle(releaseTitle)) ||
+      (/^[^\s]+$/.test(line) && Boolean(parseReleaseName(line)));
+    const lines = cinemaDetailLines(panel);
+    const start = lines.findIndex(line => marker.test(line));
+    const story = [];
+    if (start >= 0) {
+      for (const line of [lines[start].replace(marker, ''), ...lines.slice(start + 1)]) {
+        if (technical.test(line) || boilerplate.test(line) || isReleaseName(line) || marker.test(line)) break;
+        if (line) story.push(line);
+      }
+    } else {
+      const prose = lines.filter(line => line && !technical.test(line) && !boilerplate.test(line) && !isReleaseName(line));
+      if (prose.length === 1 && !/^(?:én[ ,]|szerintem[ ,]|feltöltöttem[ ,]|jó szórakozást|i |we |enjoy|please |thanks )/i.test(prose[0])) {
+        story.push(prose[0]);
+      }
+    }
+    const result = story.join('\n');
+    return result.length >= 65 && result.length <= 3000 && /[.!?…][”"']?$/.test(result) &&
+      (result.match(/\p{L}{2,}/gu)?.length || 0) >= 10 ? result : undefined;
+  }
+
+  function readCinemaStructuredDetails(root, html, imdbId) {
+    const ranks = [...root.querySelectorAll('.siterank')].map(readCinemaMetadata);
     const catalog = ranks.filter(rank => imdbId && rank.imdbId === imdbId).reduce(mergeCinemaMetadata, {});
     const conflict = imdbId && !catalog.imdbId && ranks.some(rank => rank.imdbId);
-    const panel = template.content.querySelector('.torrent_leiras');
+    const panels = [...root.querySelectorAll('.torrent_leiras:not(.proba42):not(:has(.lista_mini_all))')];
+    const panel = panels.length === 1 ? panels[0] : undefined;
     const panelIds = [...(panel?.querySelectorAll('a[href*="imdb.com/title/"]') || [])]
       .map(link => link.getAttribute('href').match(/imdb\.com\/title\/(tt\d{7,})\b/i)?.[1]?.toLowerCase()).filter(Boolean);
     const structured = [];
-    for (const script of template.content.querySelectorAll('script[type="application/ld+json"]')) {
+    for (const script of root.querySelectorAll('script[type="application/ld+json"]')) {
       try {
         const data = JSON.parse(script.textContent);
         const collect = (node, depth = 0) => {
@@ -5106,7 +5236,7 @@
     };
     const names = value => [value].flat().map(person => string(person?.name ?? person)).filter(Boolean).join(', ');
     const isHungarian = value => typeof value === 'string' && /^hu(?:[-_]|$)/i.test(value);
-    const pageLanguage = template.content.querySelector('meta[property="og:locale"]')?.content ||
+    const pageLanguage = root.querySelector('meta[property="og:locale"]')?.content ||
       html.match(/<html\b[^>]*\blang\s*=\s*["']([^"']+)["']/i)?.[1];
     const localized = value => [value].flat().find(item => isHungarian(item?.['@language']));
     const description = localized(match.description) || (isHungarian(pageLanguage) &&
