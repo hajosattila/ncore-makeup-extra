@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Cinema View feature)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.88.9
+// @version      0.7.88.10
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -4855,15 +4855,15 @@
     const visible = new Set();
     const cached = new Map();
     const yearCacheKey = 'cinemaVerifiedYears';
-    const cacheLimit = 96;
-    const yearLifetime = 30 * 60_000;
+    const savedYearLimit = 2000;
+    const yearLifetime = 30 * 24 * 60 * 60_000;
+    const concurrency = 4;
+    const active = new Map();
     const savedYears = readSavedYears();
 
-    let active;
-    let timer;
+    let scheduled = false;
     let paused = false;
     let suspended = false;
-    let lastStart = -Infinity;
 
     const observer = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
       for (const { target, isIntersecting, intersectionRatio } of entries) {
@@ -4888,7 +4888,7 @@
             !Number.isSafeInteger(expires) || expires <= now || expires > now + yearLifetime) continue;
         if (!years.has(id) || years.get(id)[1] < expires) years.set(id, [year, expires]);
       }
-      return new Map([...years].sort((a, b) => b[1][1] - a[1][1]).slice(0, cacheLimit));
+      return new Map([...years].sort((a, b) => b[1][1] - a[1][1]).slice(0, savedYearLimit));
     }
 
     function restoreYear(film) {
@@ -4902,8 +4902,8 @@
     function remember(id, metadata) {
       const now = Date.now();
       cached.delete(id);
-      if (cached.size >= cacheLimit) cached.delete(cached.keys().next().value);
-      cached.set(id, { metadata, expires: now + (metadata?.year ? yearLifetime : 5 * 60_000) });
+      if (cached.size >= 96) cached.delete(cached.keys().next().value);
+      cached.set(id, { metadata, expires: now + (metadata?.year ? 30 * 60_000 : 5 * 60_000) });
       const year = metadata?.year;
       if (metadata?.imdbId !== id || !/^tt\d{7,}$/.test(id) ||
           typeof year !== 'string' || cinemaYear(year) !== year) return;
@@ -4912,7 +4912,7 @@
       const latest = readSavedYears(now);
       latest.delete(id);
       const entries = [[id, year, now + yearLifetime], ...[...latest].map(([key, value]) => [key, ...value])];
-      entries.length = Math.min(entries.length, cacheLimit);
+      entries.length = Math.min(entries.length, savedYearLimit);
       savedYears.clear();
       for (const [key, value, expires] of entries) savedYears.set(key, [value, expires]);
       try { GM_setValue(yearCacheKey, entries); } catch { /* Keep the in-memory cache usable. */ }
@@ -4935,7 +4935,9 @@
       if (hit && hit.expires > Date.now()) {
         apply(card, hit.metadata);
         forget(card);
-      } else if (needsDetails(card) && observer && !watched.has(card.element)) {
+      } else if (!needsDetails(card)) {
+        forget(card);
+      } else if (observer && !watched.has(card.element)) {
         watched.set(card.element, card);
         observer.observe(card.element);
       }
@@ -4944,77 +4946,90 @@
     function forget(card) {
       if (watched.delete(card.element)) observer?.unobserve(card.element);
       visible.delete(card);
+      if (active.has(card.film.imdbId)) schedule();
     }
 
     function canRun() {
-      return !active && !paused && !suspended && !section.hidden && !document.hidden;
+      return !paused && !suspended && !section.hidden && !document.hidden;
+    }
+
+    function isVisible(card) {
+      if (!visible.has(card) || !card.element.isConnected) return false;
+      const rect = card.element.getBoundingClientRect();
+      return rect.bottom > 0 && rect.top < innerHeight && rect.right > 0 && rect.left < innerWidth;
     }
 
     function schedule() {
-      if (!canRun() || timer !== undefined || !visible.size) return;
-      timer = setTimeout(() => {
-        timer = undefined;
-        if (canRun()) run();
-      }, Math.max(0, lastStart + 1000 - performance.now()));
+      if (!canRun() || scheduled) return;
+      scheduled = true;
+      queueMicrotask(() => {
+        scheduled = false;
+        if (!canRun()) return;
+        for (const { card, controller } of active.values()) {
+          if (!isVisible(card) || !needsDetails(card)) controller.abort();
+        }
+        for (const card of visible) {
+          if (active.size >= concurrency) break;
+          const { imdbId } = card.film;
+          if (!needsDetails(card)) {
+            forget(card);
+            continue;
+          }
+          if (active.has(imdbId) || !isVisible(card)) continue;
+          const hit = cached.get(imdbId);
+          if (hit && hit.expires > Date.now()) {
+            apply(card, hit.metadata);
+            forget(card);
+            continue;
+          }
+          fetchDetails(card);
+        }
+      });
     }
 
-    async function run() {
-      for (const card of visible) {
-        if (!needsDetails(card)) {
-          forget(card);
-          continue;
-        }
-        // An observer entry can become stale while waiting for the rate limit.
-        const rect = card.element.getBoundingClientRect();
-        if (!card.element.isConnected || rect.bottom <= 0 || rect.top >= innerHeight ||
-            rect.right <= 0 || rect.left >= innerWidth) continue;
-        const { film } = card;
-        const hit = cached.get(film.imdbId);
-        if (hit && hit.expires > Date.now()) {
-          apply(card, hit.metadata);
-          forget(card);
-          continue;
-        }
-        const controller = new AbortController();
-        const signal = controller.signal;
-        active = { controller, entry: film.entry };
-        lastStart = performance.now();
-        const timeout = setTimeout(() => {
-          suspended = true;
-          controller.abort();
-        }, 12_000);
-        try {
-          const details = await loadCinemaDetails(film, signal);
-          if (signal.aborted) return;
-          let metadata;
-          if (details?.native && details.imdbId === film.imdbId) {
-            const { release, native, ...fields } = details;
-            metadata = fields;
-          }
-          remember(film.imdbId, metadata);
-          if (watched.get(card.element) === card) apply(card, metadata);
-          forget(card);
-        } catch {
-          if (!signal.aborted) suspended = true;
-        } finally {
-          clearTimeout(timeout);
-          active = undefined;
-          schedule();
-        }
-        return;
+    function cancelRequests(keepFilm) {
+      for (const [id, request] of active) {
+        if (id !== keepFilm?.imdbId || request.torrentId !== keepFilm.entry.cinema.id) request.controller.abort();
       }
     }
 
-    function cancelTimer() {
-      clearTimeout(timer);
-      timer = undefined;
+    function suspend() {
+      suspended = true;
+      cancelRequests();
+    }
+
+    async function fetchDetails(card) {
+      const { film } = card;
+      const { imdbId } = film;
+      const controller = new AbortController();
+      const { signal } = controller;
+      active.set(imdbId, { card, controller, torrentId: film.entry.cinema.id });
+      const timeout = setTimeout(suspend, 12_000);
+      try {
+        const details = await loadCinemaDetails(film, signal);
+        if (signal.aborted) return;
+        let metadata;
+        if (details?.native && details.imdbId === imdbId) {
+          const { release, native, ...fields } = details;
+          metadata = fields;
+        }
+        remember(imdbId, metadata);
+        if (watched.get(card.element) === card) apply(card, metadata);
+        forget(card);
+      } catch {
+        if (!signal.aborted) suspend();
+      } finally {
+        clearTimeout(timeout);
+        // Keep the IMDb slot until the request settles, even when it is aborted.
+        active.delete(imdbId);
+        schedule();
+      }
     }
 
     function pause(film) {
       paused = true;
-      cancelTimer();
-      // The modal can join an in-flight request for the same entry.
-      if (active && active.entry !== film?.entry) active.controller.abort();
+      // The modal can join an in-flight request for the same torrent and IMDb ID.
+      cancelRequests(film);
     }
 
     function resume() {
@@ -5023,17 +5038,14 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        cancelTimer();
-        active?.controller.abort();
-      } else schedule();
+      if (document.hidden) cancelRequests();
+      else schedule();
     });
 
     return {
       watch, forget, remember, restoreYear, pause, resume,
       stop() {
-        cancelTimer();
-        active?.controller.abort();
+        cancelRequests();
         observer?.disconnect();
         watched.clear();
         visible.clear();
