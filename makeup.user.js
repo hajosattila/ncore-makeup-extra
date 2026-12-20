@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Cinema View feature)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.88.14
+// @version      0.7.88.15
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -5310,15 +5310,26 @@
       dialog.refresh(button);
       text.append(metadata);
       overview.append(text);
-      const { section: releases, status, setReleases } = createCinemaReleaseList();
-      status.textContent = 'Az aktuális találatokban elérhető kiadások.';
+      const id = film.entry.cinema.id;
+      const imdbId = /^tt\d{7,}$/.test(film.imdbId) ? film.imdbId : '';
       const byId = new Map(film.entries.map(({ cinema }) => [cinema.id, cinema.release]));
+      async function resolveDownload(releaseId) {
+        const current = byId.get(releaseId);
+        if (!current || signal.aborted) return;
+        if (current.download) return current.download;
+        const url = new URL('/torrents.php?action=details&id=' + releaseId, location.origin);
+        const details = await cinemaDetails.get(url, imdbId, signal);
+        const download = details?.release?.download;
+        if (signal.aborted || !download) return;
+        byId.get(releaseId).download = download;
+        return download;
+      }
+      const { section: releases, status, setReleases } = createCinemaReleaseList(resolveDownload);
+      status.textContent = 'Az aktuális találatokban elérhető kiadások.';
       setReleases([...byId.values()]);
       content.replaceChildren(overview, releases);
       element.showModal();
       element.scrollTop = 0;
-      const id = film.entry.cinema.id;
-      const imdbId = /^tt\d{7,}$/.test(film.imdbId) ? film.imdbId : '';
       const detailsRequest = loadCinemaDetails(film, signal).then(details => {
         if (signal.aborted || !details) return;
         const { release, native, ...metadata } = details;
@@ -5740,7 +5751,7 @@
     };
   }
 
-  function createCinemaReleaseList() {
+  function createCinemaReleaseList(resolveDownload) {
     const section = document.createElement('section');
     section.className = 'makeup-cinema-releases';
     const heading = document.createElement('div');
@@ -5796,7 +5807,7 @@
         for (const group of results.querySelectorAll('.makeup-cinema-release-group')) {
           groupStates.set(group.dataset.key, group.open);
         }
-        results.replaceChildren(shown.length ? groupCinemaReleases(shown, groupStates, selectedEpisodes) : emptyResult());
+        results.replaceChildren(shown.length ? groupCinemaReleases(shown, groupStates, selectedEpisodes, resolveDownload) : emptyResult());
       } else {
         const byCategory = new Map([
           ['2160p', []], ['1080p', []], ['720p', []], ['Egyéb felbontás', []],
@@ -5824,7 +5835,7 @@
               results.append(extra);
             }
           }
-          results.append(shown.length ? cinemaReleaseRows(shown) : emptyResult());
+          results.append(shown.length ? cinemaReleaseRows(shown, resolveDownload) : emptyResult());
         } else if (!matching.length) results.append(emptyResult());
       }
 
@@ -5934,7 +5945,7 @@
     return { key: 'season:' + season, label: season + '. évad', season, episode: 0, episodes };
   }
 
-  function groupCinemaReleases(entries, states, selectedEpisodes) {
+  function groupCinemaReleases(entries, states, selectedEpisodes, resolveDownload) {
     const groups = new Map();
     for (const entry of entries) {
       const group = cinemaSeriesGroup(entry.release) ||
@@ -5948,7 +5959,7 @@
         collection.byEpisode.get(episode).push(entry);
       }
     }
-    if (groups.size === 1 && groups.has('other')) return cinemaResolutionGroups(entries);
+    if (groups.size === 1 && groups.has('other')) return cinemaResolutionGroups(entries, resolveDownload);
     const fragment = document.createDocumentFragment();
     const sorted = [...groups.values()].sort((a, b) => (a.season - b.season) || (a.episode - b.episode));
     for (const [index, group] of sorted.entries()) {
@@ -5970,7 +5981,7 @@
           label.textContent = 'Évadcsomagok';
           details.append(label);
         }
-        details.append(cinemaResolutionGroups(group.packs));
+        details.append(cinemaResolutionGroups(group.packs, resolveDownload));
       }
       if (group.byEpisode.size) {
         const episodes = [...group.byEpisode.keys()].sort((a, b) => a - b);
@@ -5982,7 +5993,7 @@
         const buttons = new Map();
         function show(episode) {
           for (const [number, button] of buttons) button.setAttribute('aria-pressed', String(episode === number));
-          releases.replaceChildren(cinemaResolutionGroups(group.byEpisode.get(episode)));
+          releases.replaceChildren(cinemaResolutionGroups(group.byEpisode.get(episode), resolveDownload));
         }
         for (const episode of episodes) {
           const button = document.createElement('button');
@@ -6011,7 +6022,7 @@
     return ['2160p', '1080p', '720p'].includes(resolution) ? resolution : 'Egyéb felbontás';
   }
 
-  function cinemaResolutionGroups(entries) {
+  function cinemaResolutionGroups(entries, resolveDownload) {
     const groups = new Map([
       ['2160p', []], ['1080p', []], ['720p', []], ['Egyéb felbontás', []],
     ]);
@@ -6024,12 +6035,12 @@
       const heading = document.createElement('p');
       heading.className = 'makeup-cinema-episode-heading';
       heading.textContent = label;
-      fragment.append(heading, cinemaReleaseRows(releases));
+      fragment.append(heading, cinemaReleaseRows(releases, resolveDownload));
     }
     return fragment;
   }
 
-  function cinemaReleaseRows(entries) {
+  function cinemaReleaseRows(entries, resolveDownload) {
     const list = document.createElement('ul');
     for (const { release, fields } of entries) {
       const { id, title, size, seeders, leechers, download } = release;
@@ -6107,7 +6118,6 @@
         return link;
       }
       actions.append(actionLink(detailUrl, 'Adatlap megnyitása', detailIcon));
-      if (download) actions.append(actionLink(download, 'Letöltés', downloadIcon));
 
       const detailActions = document.createElement('div');
       detailActions.className = 'makeup-cinema-release-detail-actions';
@@ -6126,10 +6136,26 @@
       magnet.append('Magnet');
       magnetTooltip.append(magnet);
       downloads.append(magnetTooltip);
-      if (download) {
-        const link = actionLink(download, 'Letöltés', downloadIcon, true);
+      function addDownload(url) {
+        actions.append(actionLink(url, 'Letöltés', downloadIcon));
+        const link = actionLink(url, 'Letöltés', downloadIcon, true);
         link.className = 'makeup-cinema-download';
         downloads.append(link);
+      }
+      if (download) addDownload(download);
+      else {
+        let pending = false;
+        let resolved = false;
+        name.addEventListener('toggle', async () => {
+          if (!name.open || pending || resolved || !name.isConnected) return;
+          pending = true;
+          try {
+            const url = await resolveDownload(id);
+            if (url && name.isConnected) addDownload(url);
+            resolved = true;
+          } catch { /* Reopening the row can retry a failed lookup. */ }
+          finally { pending = false; }
+        });
       }
       detailActions.append(downloads);
       details.append(detailActions);
