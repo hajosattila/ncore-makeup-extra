@@ -5659,10 +5659,21 @@
     const team = !sourceSuffix && !/^(?:HDR(?:10P?)?|DV|DOVI|SDR|REMUX|ATMOS|TRUEHD|AAC|FLAC|DL|RIP)$/i.test(tags.team[0] || '')
       ? tags.team[0] : undefined;
     const edition = tags.edition[0];
-    const titleLine = [stream, source, edition === 'REMUX' ? edition : undefined].filter(Boolean).join(' ');
+    const remux = edition === 'REMUX' ? edition : undefined;
+    const headingSource = remux && source === 'Blu-ray' ? 'BluRay' : source;
+    let heading = [stream, headingSource, remux].filter(Boolean).join(' ');
+    if (!heading) {
+      // Only promote range tags from the technical part of the name into the heading.
+      const suffixTags = releaseTags(technical).hdr;
+      const headingTags = dynamic.filter(label => label === 'SDR'
+        ? /\bsdr\b/.test(normalizeTitle(technical))
+        : suffixTags.includes(label === 'DV' ? 'Dolby Vision' : label))
+        .sort((a, b) => Number(b === 'DV') - Number(a === 'DV'));
+      heading = [...headingTags, ...audio].join(' ');
+    }
     return {
       resolution, dynamic, audio, team,
-      heading: titleLine || 'Kiadás', edition,
+      heading: heading || 'Kiadás', edition,
       rank: resolution === '4K' ? 2160 : parseInt(resolution, 10) || 0,
     };
   }
