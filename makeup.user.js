@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Cinema View feature)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.88.16
+// @version      0.7.88.17
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -4648,12 +4648,30 @@
       .makeup-cinema-peers svg, .makeup-cinema-release-actions svg { width: 14px; height: 14px; }
       .makeup-cinema-peers { display: inline-flex; align-items: center; gap: 2px; }
       .makeup-cinema-peers { color: var(--makeup-cinema-text); }
-      .makeup-cinema-release-actions a {
+      .makeup-cinema-release-icons { display: inline-flex; gap: 4px; align-items: center; }
+      #makeup-cinema .makeup-cinema-release-icons :is(a, button) {
+        box-sizing: border-box;
         display: inline-grid;
         place-items: center;
-        min-width: 24px;
-        min-height: 24px;
+        width: 24px;
+        height: 24px;
+        padding: 0;
       }
+      #makeup-cinema .makeup-cinema-release-icons .makeup-cinema-download-icon {
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--makeup-cinema-accent);
+        cursor: pointer;
+      }
+      #makeup-cinema .makeup-cinema-release-icons .makeup-cinema-download-icon:hover {
+        background: var(--makeup-cinema-hover);
+      }
+      #makeup-cinema .makeup-cinema-release-icons .makeup-cinema-download-icon[aria-busy="true"] {
+        opacity: .6;
+        cursor: progress;
+      }
+      .makeup-cinema-download-status:empty { display: none; }
       #makeup-cinema .makeup-cinema-dialog a { color: var(--makeup-cinema-accent); text-decoration: underline; }
       #makeup-cinema .makeup-cinema-dialog a:hover { color: var(--makeup-cinema-text); }
       @media (max-width: 600px) {
@@ -5745,7 +5763,7 @@
     }
     return {
       resolution, dynamic, audio, team,
-      heading: heading || 'Kiadás', edition,
+      heading: heading || 'Egyéb kiadás', edition,
       rank: resolution === '4K' ? 2160 : parseInt(resolution, 10) || 0,
     };
   }
@@ -6116,52 +6134,98 @@
         if (withText) link.append(label);
         return link;
       }
-      actions.append(actionLink(detailUrl, 'Adatlap megnyitása', detailIcon));
+      function createMagnet(withText) {
+        const tooltip = document.createElement('span');
+        tooltip.className = 'makeup-cinema-magnet-tooltip';
+        tooltip.title = 'Hamarosan';
+        const magnet = document.createElement('button');
+        magnet.type = 'button';
+        magnet.className = 'makeup-cinema-magnet';
+        magnet.disabled = true;
+        magnet.title = 'Hamarosan';
+        magnet.setAttribute('aria-label', 'Magnet');
+        magnet.innerHTML = icon('<path d="M4 13V6h5v7a3 3 0 0 0 6 0V6h5v7a8 8 0 0 1-16 0ZM4 9h5m6 0h5"/>');
+        if (withText) magnet.append('Magnet');
+        tooltip.append(magnet);
+        return tooltip;
+      }
+      function createDownloadStatus() {
+        const node = document.createElement('span');
+        node.className = 'makeup-cinema-release-status makeup-cinema-download-status';
+        node.setAttribute('role', 'status');
+        return node;
+      }
+
+      const icons = document.createElement('span');
+      icons.className = 'makeup-cinema-release-icons';
+      icons.append(actionLink(detailUrl, 'Torrent adatlapja', detailIcon), createMagnet(false));
+      const closedStatus = createDownloadStatus();
+      actions.append(icons, closedStatus);
 
       const detailActions = document.createElement('div');
       detailActions.className = 'makeup-cinema-release-detail-actions';
       detailActions.append(actionLink(detailUrl, 'Torrent adatlapja', detailIcon, true));
       const downloads = document.createElement('div');
       downloads.className = 'makeup-cinema-release-downloads';
-      const magnetTooltip = document.createElement('span');
-      magnetTooltip.className = 'makeup-cinema-magnet-tooltip';
-      magnetTooltip.title = 'Hamarosan';
-      const magnet = document.createElement('button');
-      magnet.type = 'button';
-      magnet.className = 'makeup-cinema-magnet';
-      magnet.disabled = true;
-      magnet.title = 'Hamarosan';
-      magnet.innerHTML = icon('<path d="M4 13V6h5v7a3 3 0 0 0 6 0V6h5v7a8 8 0 0 1-16 0ZM4 9h5m6 0h5"/>');
-      magnet.append('Magnet');
-      magnetTooltip.append(magnet);
-      downloads.append(magnetTooltip);
+      const openStatus = createDownloadStatus();
+      downloads.append(createMagnet(true), openStatus);
+
+      let downloadButton;
       function addDownload(url) {
-        actions.append(actionLink(url, 'Letöltés', downloadIcon));
+        const direct = actionLink(url, 'Letöltés', downloadIcon);
+        if (downloadButton) {
+          const focused = document.activeElement === downloadButton;
+          downloadButton.replaceWith(direct);
+          if (focused && !name.open) direct.focus({ preventScroll: true });
+        } else icons.append(direct);
         const link = actionLink(url, 'Letöltés', downloadIcon, true);
         link.className = 'makeup-cinema-download';
         downloads.append(link);
       }
       if (download) addDownload(download);
       else {
+        downloadButton = document.createElement('button');
+        downloadButton.type = 'button';
+        downloadButton.className = 'makeup-cinema-download-icon';
+        downloadButton.title = 'Letöltés';
+        downloadButton.setAttribute('aria-label', 'Letöltés');
+        downloadButton.innerHTML = icon('<path d="' + downloadIcon + '"/>');
+        icons.append(downloadButton);
+
         let pending = false;
         let resolved = false;
-        label.addEventListener('click', async event => {
-          if (!event.isTrusted || name.open || pending || resolved || !name.isConnected) return;
+        function report(message) {
+          closedStatus.textContent = openStatus.textContent = message;
+        }
+        async function lookup(startDownload) {
+          if (pending || resolved || !name.isConnected) return;
           pending = true;
-          const loading = document.createElement('span');
-          loading.className = 'makeup-cinema-release-status';
-          loading.setAttribute('role', 'status');
-          loading.textContent = 'Letöltési link betöltése…';
-          downloads.append(loading);
+          downloadButton.setAttribute('aria-busy', 'true');
+          downloadButton.setAttribute('aria-disabled', 'true');
+          report('Letöltési link betöltése…');
           try {
             const url = await resolveDownload(id);
-            if (url && name.isConnected) addDownload(url);
+            if (!url) {
+              report('Ehhez a kiadáshoz nincs elérhető letöltési link.');
+              return;
+            }
             resolved = true;
-          } catch { /* Reopening the row can retry a failed lookup. */ }
-          finally {
-            loading.remove();
+            report('');
+            if (name.isConnected) addDownload(url);
+            if (startDownload) location.assign(url);
+          } catch {
+            report('A letöltési link betöltése sikertelen. Próbáld újra.');
+          } finally {
+            downloadButton.removeAttribute('aria-busy');
+            downloadButton.removeAttribute('aria-disabled');
             pending = false;
           }
+        }
+        downloadButton.addEventListener('click', event => {
+          if (event.isTrusted) lookup(true);
+        });
+        label.addEventListener('click', event => {
+          if (event.isTrusted && !name.open) lookup(false);
         });
       }
       detailActions.append(downloads);
