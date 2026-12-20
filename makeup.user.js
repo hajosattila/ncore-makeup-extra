@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Cinema View feature)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.88.15
+// @version      0.7.88.16
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -4950,8 +4950,8 @@
     }
   }
 
-  function loadCinemaDetails(film, signal) {
-    const url = new URL('/torrents.php?action=details&id=' + film.entry.cinema.id, location.origin);
+  function loadCinemaDetails(film, signal, id = film.entry.cinema.id) {
+    const url = new URL('/torrents.php?action=details&id=' + id, location.origin);
     const imdbId = /^tt\d{7,}$/.test(film.imdbId) ? film.imdbId : '';
     return cinemaDetails.get(url, imdbId, signal);
   }
@@ -5317,8 +5317,7 @@
         const current = byId.get(releaseId);
         if (!current || signal.aborted) return;
         if (current.download) return current.download;
-        const url = new URL('/torrents.php?action=details&id=' + releaseId, location.origin);
-        const details = await cinemaDetails.get(url, imdbId, signal);
+        const details = await loadCinemaDetails(film, signal, releaseId);
         const download = details?.release?.download;
         if (signal.aborted || !download) return;
         byId.get(releaseId).download = download;
@@ -6146,15 +6145,23 @@
       else {
         let pending = false;
         let resolved = false;
-        name.addEventListener('toggle', async () => {
-          if (!name.open || pending || resolved || !name.isConnected) return;
+        label.addEventListener('click', async event => {
+          if (!event.isTrusted || name.open || pending || resolved || !name.isConnected) return;
           pending = true;
+          const loading = document.createElement('span');
+          loading.className = 'makeup-cinema-release-status';
+          loading.setAttribute('role', 'status');
+          loading.textContent = 'Letöltési link betöltése…';
+          downloads.append(loading);
           try {
             const url = await resolveDownload(id);
             if (url && name.isConnected) addDownload(url);
             resolved = true;
           } catch { /* Reopening the row can retry a failed lookup. */ }
-          finally { pending = false; }
+          finally {
+            loading.remove();
+            pending = false;
+          }
         });
       }
       detailActions.append(downloads);
