@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Cinema View feature)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.88.10
+// @version      0.7.88.11
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -5719,7 +5719,7 @@
         collection.byEpisode.get(episode).push(entry);
       }
     }
-    if (groups.size === 1 && groups.has('other')) return cinemaReleaseRows(entries);
+    if (groups.size === 1 && groups.has('other')) return cinemaResolutionGroups(entries);
     const fragment = document.createDocumentFragment();
     const sorted = [...groups.values()].sort((a, b) => (a.season - b.season) || (a.episode - b.episode));
     for (const [index, group] of sorted.entries()) {
@@ -5741,7 +5741,7 @@
           label.textContent = 'Évadcsomagok';
           details.append(label);
         }
-        details.append(cinemaReleaseRows(group.packs));
+        details.append(cinemaResolutionGroups(group.packs));
       }
       if (group.byEpisode.size) {
         const episodes = [...group.byEpisode.keys()].sort((a, b) => a - b);
@@ -5753,7 +5753,7 @@
         const buttons = new Map();
         function show(episode) {
           for (const [number, button] of buttons) button.setAttribute('aria-pressed', String(episode === number));
-          releases.replaceChildren(cinemaReleaseRows(group.byEpisode.get(episode)));
+          releases.replaceChildren(cinemaResolutionGroups(group.byEpisode.get(episode)));
         }
         for (const episode of episodes) {
           const button = document.createElement('button');
@@ -5773,6 +5773,25 @@
         details.append(controls, releases);
       }
       fragment.append(details);
+    }
+    return fragment;
+  }
+
+  function cinemaResolutionGroups(entries) {
+    const groups = new Map([
+      ['2160p', []], ['1080p', []], ['720p', []], ['Egyéb felbontás', []],
+    ]);
+    for (const entry of entries) {
+      const resolution = entry.fields.resolution === '4K' ? '2160p' : entry.fields.resolution;
+      (groups.get(resolution) || groups.get('Egyéb felbontás')).push(entry);
+    }
+    const fragment = document.createDocumentFragment();
+    for (const [label, releases] of groups) {
+      if (!releases.length) continue;
+      const heading = document.createElement('p');
+      heading.className = 'makeup-cinema-episode-heading';
+      heading.textContent = label;
+      fragment.append(heading, cinemaReleaseRows(releases));
     }
     return fragment;
   }
