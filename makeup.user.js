@@ -5312,8 +5312,8 @@
       overview.append(text);
       const { section: releases, status, setReleases } = createCinemaReleaseList();
       status.textContent = 'Az aktuális találatokban elérhető kiadások.';
-      const currentReleases = film.entries.map(entry => entry.cinema.release);
-      setReleases(currentReleases);
+      const byId = new Map(film.entries.map(({ cinema }) => [cinema.id, cinema.release]));
+      setReleases([...byId.values()]);
       content.replaceChildren(overview, releases);
       element.showModal();
       element.scrollTop = 0;
@@ -5323,6 +5323,11 @@
         if (signal.aborted || !details) return;
         const { release, native, ...metadata } = details;
         releaseDetails = release || {};
+        const current = byId.get(id);
+        if (current && release?.download && current.download !== release.download) {
+          byId.set(id, { ...current, download: release.download });
+          setReleases([...byId.values()]);
+        }
         mergeCinemaMetadata(data, metadata, native ? cinemaSources.native : cinemaSources.structured);
         if (native && imdbId && metadata.imdbId === imdbId) captions.remember(imdbId, metadata);
         dialog.refresh(button);
@@ -5331,7 +5336,6 @@
       status.textContent = 'További kiadások betöltése…';
       const versionsRequest = cinemaVersions.get(otherVersionsUrl(imdbId, id), '', signal).then(rows => {
         if (signal.aborted) return;
-        const byId = new Map(currentReleases.map(release => [release.id, release]));
         for (const { row, link, id: versionId } of rows) {
           const title = link.title || link.textContent.trim();
           if (!allowedReleaseTitle(normalizeTitle(title))) continue;
@@ -5349,7 +5353,7 @@
             size: release.size || existing.size,
             seeders: release.seeders ?? existing.seeders,
             leechers: release.leechers ?? existing.leechers,
-            download: release.download || existing.download,
+            download: existing.download || release.download,
           });
         }
         dialog.refresh(button);
@@ -5455,23 +5459,31 @@
     return fields;
   }
 
-  function readCinemaDetails(html, imdbId) {
+  function readCinemaDetails(html, imdbId, url) {
     const template = document.createElement('template');
     template.innerHTML = html;
     const root = template.content;
+    const release = {};
+    // Native list rows may omit the signed link. Reuse the already fetched detail page.
+    const download = cinemaDownloadLink(root, url?.searchParams.get('id'),
+      '#details1 > .fobox_tartalom > .download a[href]');
+    if (download) release.download = download;
+
     const panels = [...root.querySelectorAll('.torrent_leiras .inforbar_txt:not(.proba42 *)')];
     if (!panels.length) {
       const fields = readCinemaStructuredDetails(root, html, imdbId);
-      if (!fields) return;
+      if (!fields) return download ? { release } : undefined;
       const { description, duration, ...metadata } = fields;
-      return { ...metadata, release: { ...(description && { description }), ...(duration && { duration }) } };
+      return { ...metadata, release: { ...release, ...(description && { description }), ...(duration && { duration }) } };
     }
 
     const readIds = panel => new Set([...panel.querySelectorAll('a[href*="imdb.com/title/"]')].map(link =>
       link.getAttribute('href').match(/imdb\.com\/title\/(tt\d{7,})\b/i)?.[1].toLowerCase()).filter(Boolean));
     const candidates = panels.map(panel => ({ panel, ids: readIds(panel) })).filter(({ ids }) =>
       imdbId ? ids.size === 1 && ids.has(imdbId) : ids.size <= 1);
-    if (candidates.length !== 1 || (!imdbId && panels.length !== 1)) return;
+    if (candidates.length !== 1 || (!imdbId && panels.length !== 1)) {
+      return download ? { release } : undefined;
+    }
     const { panel, ids } = candidates[0];
 
     const fields = { native: true, imdbId: [...ids][0] };
@@ -5485,7 +5497,6 @@
     const pageTitle = root.querySelector('.torrent_reszletek_cim')?.textContent.trim();
     const isMovie = root.querySelector('a[href*="csoport_listazas=osszes_film"]') &&
       !root.querySelector('a[href*="csoport_listazas=osszes_sorozat"]') && !seriesTags(pageTitle || '').season.length;
-    const release = {};
     for (const row of panel.querySelectorAll('tr')) {
       const [label, cell] = row.cells;
       const value = cell?.textContent.replace(/\s+/g, ' ').trim();
@@ -5650,7 +5661,7 @@
             })
             .then(html => {
               controller.signal.throwIfAborted();
-              const value = parse(html, context);
+              const value = parse(html, context, url);
               if (cached.size >= limit) cached.delete(cached.keys().next().value);
               const lifetime = value === undefined ? Math.min(ttl, 60_000) : ttl;
               cached.set(key, { value, expires: Date.now() + lifetime });
@@ -6128,7 +6139,7 @@
     return list;
   }
 
-  function readCinemaRelease(row, id, title, tags) {
+  function readCinemaRelease(row, id, title, tags, detail) {
     const peerCount = selector => {
       const value = row.querySelector(selector)?.textContent.trim();
       return /^\d+(?:[\s.,]\d{3})*$/.test(value || '') ? value : undefined;
@@ -6138,22 +6149,25 @@
       size: row.querySelector('.box_meret2')?.textContent.trim(),
       seeders: peerCount('.box_s2'),
       leechers: peerCount('.box_l2'),
-      download: cinemaDownloadLink(row, id),
+      download: cinemaDownloadLink(row, id) || (detail && cinemaDownloadLink(detail, id,
+        '.torrent_lenyilo_lehetoseg :is(.letoltve, .letoltve_txt) a[href]')),
     };
   }
 
-  function cinemaDownloadLink(root, id) {
-    if (!id) return;
-    for (const link of root.querySelectorAll('a[href*="download"], a[href*="letoltes.php"]')) {
+  function cinemaDownloadLink(root, id, selector = 'a[href*="download"], a[href*="letoltes.php"]') {
+    if (!/^\d+$/.test(id || '')) return;
+    for (const link of root.querySelectorAll(selector)) {
       let url;
       try {
         url = new URL(link.getAttribute('href'), location.origin + '/torrents.php');
       } catch {
         continue;
       }
-      if (url.origin === location.origin && !url.username && !url.password && url.searchParams.get('id') === id &&
+      const ids = url.searchParams.getAll('id');
+      const actions = url.searchParams.getAll('action');
+      if (url.origin === location.origin && !url.username && !url.password && ids.length === 1 && ids[0] === id &&
           (['/download.php', '/letoltes.php'].includes(url.pathname) ||
-           (url.pathname === '/torrents.php' && url.searchParams.get('action') === 'download'))) return url.href;
+           (url.pathname === '/torrents.php' && actions.length === 1 && actions[0] === 'download'))) return url.href;
     }
   }
 
@@ -6507,7 +6521,7 @@
     return {
       id: torrent.id,
       metadata: { ...cinemaReleaseMetadata(torrent.title), ...(torrent.cinemaMetadata || readCinemaMetadata(torrent.row)) },
-      release: torrent.cinemaRelease || readCinemaRelease(torrent.row, torrent.id, torrent.title, tags),
+      release: torrent.cinemaRelease || readCinemaRelease(torrent.row, torrent.id, torrent.title, tags, torrent.detail),
     };
   }
 
