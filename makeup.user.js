@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Cinema View feature)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.88.7
+// @version      0.7.88.8
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -4320,8 +4320,10 @@
         .makeup-cinema-poster:hover { transform: none; }
       }
       .makeup-cinema-caption {
-        display: grid;
-        grid-template-rows: 36px 16px;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        min-height: 64px;
         gap: 4px;
         padding: 8px 0 0;
         overflow-wrap: anywhere;
@@ -4335,7 +4337,7 @@
         line-height: 18px;
         font-weight: 600;
       }
-      .makeup-cinema-caption > .makeup-cinema-meta { grid-row: 2; }
+      .makeup-cinema-caption > .makeup-cinema-meta { line-height: 16px; }
       .makeup-cinema-meta {
         display: flex;
         align-items: center;
