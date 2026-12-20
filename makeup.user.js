@@ -4409,8 +4409,8 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: clamp(12px, 3vw, 28px);
-        align-items: center;
-        padding: clamp(26px, 4vw, 48px) var(--makeup-cinema-gutter) clamp(20px, 3vw, 36px);
+        align-items: start;
+        padding: clamp(20px, 2.5vw, 24px) var(--makeup-cinema-gutter) clamp(20px, 3vw, 36px);
         padding-inline-end: max(52px, var(--makeup-cinema-gutter));
         background:
           linear-gradient(to top, var(--makeup-cinema-surface),
@@ -4568,6 +4568,7 @@
       .makeup-cinema-release-top { justify-content: flex-start; }
       .makeup-cinema-release:has(.makeup-cinema-release-name[open]) > .makeup-cinema-release-top { flex-basis: 100%; }
       .makeup-cinema-release-name { min-width: 0; }
+      .makeup-cinema-release-name[open] { flex: 1 1 100%; }
       .makeup-cinema-release-name summary { cursor: pointer; font-size: 14px; font-weight: 600; }
       .makeup-cinema-release-name summary:hover { color: var(--makeup-cinema-accent); }
       .makeup-cinema-release-full-name, .makeup-cinema-release-technical {
@@ -4575,6 +4576,56 @@
         color: var(--makeup-cinema-muted);
         font-size: 12px;
       }
+      .makeup-cinema-release:has(.makeup-cinema-release-name[open]) > .makeup-cinema-release-bottom { display: none; }
+      .makeup-cinema-release-details {
+        margin-top: 6px;
+        padding: 8px 10px;
+        border-radius: 6px;
+        background: color-mix(in srgb, var(--makeup-cinema-text) 5%, var(--makeup-cinema-surface));
+      }
+      .makeup-cinema-release-details > .makeup-cinema-release-full-name { margin-top: 0; }
+      .makeup-cinema-release-details > .makeup-cinema-release-bottom { margin-top: 6px; }
+      .makeup-cinema-release-detail-actions, .makeup-cinema-release-downloads {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px 10px;
+      }
+      .makeup-cinema-release-detail-actions {
+        justify-content: space-between;
+        margin-top: 8px;
+        padding-top: 7px;
+        border-top: 1px solid var(--makeup-cinema-border);
+      }
+      .makeup-cinema-release-downloads { margin-inline-start: auto; }
+      #makeup-cinema .makeup-cinema-release-detail-actions :is(a, button) {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 28px;
+        font-size: 12px;
+      }
+      .makeup-cinema-release-detail-actions svg { width: 14px; height: 14px; }
+      #makeup-cinema .makeup-cinema-release-detail-actions .makeup-cinema-download {
+        padding: 2px 8px;
+        border-radius: 5px;
+        background: var(--makeup-cinema-accent);
+        color: var(--makeup-cinema-surface);
+        font-weight: 650;
+        text-decoration: none;
+      }
+      #makeup-cinema .makeup-cinema-release-detail-actions .makeup-cinema-download:hover {
+        background: color-mix(in srgb, var(--makeup-cinema-accent) 84%, var(--makeup-cinema-text));
+      }
+      .makeup-cinema-magnet {
+        padding: 2px 8px;
+        border: 1px solid var(--makeup-cinema-border);
+        border-radius: 5px;
+        background: transparent;
+        opacity: .62;
+        pointer-events: none;
+      }
+      .makeup-cinema-magnet-tooltip { cursor: not-allowed; }
       .makeup-cinema-release-team { color: var(--makeup-cinema-muted); font-size: 11px; }
       .makeup-cinema-release-tags, .makeup-cinema-release-actions {
         display: flex;
@@ -4615,7 +4666,7 @@
           grid-template-columns: min(104px, 31%) minmax(0, 1fr);
         }
         .makeup-cinema-overview-copy { display: contents; }
-        .makeup-cinema-overview-copy > h2 { align-self: center; padding-inline-end: 30px; }
+        .makeup-cinema-overview-copy > h2 { padding-inline-end: 30px; }
         .makeup-cinema-overview-copy > div { grid-column: 1 / -1; }
         .makeup-cinema-overview-copy > div:empty { display: none; }
         .makeup-cinema-resolutions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -5989,13 +6040,16 @@
       const full = document.createElement('div');
       full.className = 'makeup-cinema-release-full-name';
       full.textContent = title;
-      name.append(label, full);
+      const details = document.createElement('div');
+      details.className = 'makeup-cinema-release-details';
+      details.append(full);
+      name.append(label, details);
       const technical = [fields.resolution, fields.edition].filter(Boolean);
       if (technical.length) {
         const info = document.createElement('div');
         info.className = 'makeup-cinema-release-technical';
         info.textContent = technical.join(' · ');
-        name.append(info);
+        details.append(info);
       }
       top.append(name);
 
@@ -6026,17 +6080,48 @@
         peers.append(quantity);
         actions.append(peers);
       }
-      function actionLink(href, label, path) {
+      bottom.append(actions);
+      details.append(bottom.cloneNode(true));
+
+      const detailUrl = '/torrents.php?action=details&id=' + id;
+      const detailIcon = 'M13 5h6v6m0-6-9 9m7-1v6H5V7h6';
+      const downloadIcon = 'M12 5v10m-4-4 4 4 4-4M5 16v4h14v-4';
+      function actionLink(href, label, path, withText = false) {
         const link = document.createElement('a');
         link.href = href;
         link.title = label;
         link.setAttribute('aria-label', label);
         link.innerHTML = icon('<path d="' + path + '"/>');
-        actions.append(link);
+        if (withText) link.append(label);
+        return link;
       }
-      actionLink('/torrents.php?action=details&id=' + id, 'Adatlap megnyitása', 'M13 5h6v6m0-6-9 9m7-1v6H5V7h6');
-      if (download) actionLink(download, 'Letöltés', 'M12 4v11m-4-4 4 4 4-4m-11 5v4h14v-4');
-      bottom.append(actions);
+      actions.append(actionLink(detailUrl, 'Adatlap megnyitása', detailIcon));
+      if (download) actions.append(actionLink(download, 'Letöltés', downloadIcon));
+
+      const detailActions = document.createElement('div');
+      detailActions.className = 'makeup-cinema-release-detail-actions';
+      detailActions.append(actionLink(detailUrl, 'Torrent adatlapja', detailIcon, true));
+      const downloads = document.createElement('div');
+      downloads.className = 'makeup-cinema-release-downloads';
+      const magnetTooltip = document.createElement('span');
+      magnetTooltip.className = 'makeup-cinema-magnet-tooltip';
+      magnetTooltip.title = 'Hamarosan';
+      const magnet = document.createElement('button');
+      magnet.type = 'button';
+      magnet.className = 'makeup-cinema-magnet';
+      magnet.disabled = true;
+      magnet.title = 'Hamarosan';
+      magnet.innerHTML = icon('<path d="M4 13V6h5v7a3 3 0 0 0 6 0V6h5v7a8 8 0 0 1-16 0ZM4 9h5m6 0h5"/>');
+      magnet.append('Magnet');
+      magnetTooltip.append(magnet);
+      downloads.append(magnetTooltip);
+      if (download) {
+        const link = actionLink(download, 'Letöltés', downloadIcon, true);
+        link.className = 'makeup-cinema-download';
+        downloads.append(link);
+      }
+      detailActions.append(downloads);
+      details.append(detailActions);
       row.append(top, bottom);
       list.append(row);
     }
