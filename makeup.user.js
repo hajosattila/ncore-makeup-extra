@@ -4348,6 +4348,12 @@
       #makeup-cinema button.makeup-cinema-poster { cursor: pointer; }
       html:has(.makeup-cinema-dialog[open]) { overflow: hidden; scrollbar-gutter: stable; }
       .makeup-cinema-dialog {
+        --makeup-cinema-surface: color-mix(in srgb,
+          var(--makeup-options-panel, var(--makeup-filter-surface, Canvas)) 62%, #101113);
+        --makeup-cinema-text: color-mix(in srgb, white 92%, var(--makeup-cinema-surface));
+        --makeup-cinema-muted: color-mix(in srgb, var(--makeup-cinema-text) 76%, var(--makeup-cinema-surface));
+        --makeup-cinema-border: color-mix(in srgb, var(--makeup-options-border, currentColor) 35%, transparent);
+        --makeup-cinema-hover: color-mix(in srgb, var(--makeup-options-hover, var(--makeup-cinema-accent)) 34%, var(--makeup-cinema-surface));
         box-sizing: border-box;
         width: min(86vw, 960px);
         max-width: none;
@@ -4356,7 +4362,7 @@
         padding: 0;
         overflow: auto;
         overscroll-behavior: contain;
-        border: 1px solid color-mix(in srgb, var(--makeup-cinema-accent) 30%, transparent);
+        border: 1px solid var(--makeup-cinema-border);
         border-radius: 12px;
         background: var(--makeup-cinema-surface);
         color: var(--makeup-cinema-text);
@@ -4398,17 +4404,23 @@
       }
       .makeup-cinema-close:is(:hover, :focus-visible) { opacity: 1; }
       .makeup-cinema-close svg { width: 18px; height: 18px; }
-      .makeup-cinema-dialog-content { padding: clamp(16px, 2.5vw, 24px); }
+      .makeup-cinema-dialog-content { --makeup-cinema-gutter: clamp(16px, 3.2vw, 32px); }
       .makeup-cinema-overview {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: clamp(12px, 2vw, 20px);
-        align-items: start;
-        padding-inline-end: 30px;
+        gap: clamp(12px, 3vw, 28px);
+        align-items: center;
+        padding: clamp(26px, 4vw, 48px) var(--makeup-cinema-gutter) clamp(20px, 3vw, 36px);
+        padding-inline-end: max(52px, var(--makeup-cinema-gutter));
+        background:
+          linear-gradient(to top, var(--makeup-cinema-surface),
+            color-mix(in srgb, var(--makeup-cinema-surface) 73%, transparent)),
+          var(--makeup-cinema-hero-art, none) center / cover no-repeat,
+          radial-gradient(ellipse at 75% 0%, var(--makeup-cinema-accent), var(--makeup-cinema-surface) 76%);
       }
-      .makeup-cinema-overview:has(> img) { grid-template-columns: min(96px, 23%) minmax(0, 1fr); }
+      .makeup-cinema-overview:has(> img) { grid-template-columns: min(112px, 26%) minmax(0, 1fr); }
       .makeup-cinema-overview:has(> img):has(.makeup-cinema-description) {
-        grid-template-columns: min(168px, 30%) minmax(0, 1fr);
+        grid-template-columns: min(152px, 29%) minmax(0, 1fr);
       }
       .makeup-cinema-overview > img {
         box-sizing: border-box;
@@ -4422,33 +4434,34 @@
       #makeup-cinema .makeup-cinema-dialog h2 {
         margin: 0 0 6px;
         color: var(--makeup-cinema-text);
-        font: 650 clamp(20px, 2.4vw, 28px)/1.2 system-ui, sans-serif;
+        font: 700 clamp(21px, 2.8vw, 32px)/1.16 system-ui, sans-serif;
       }
+      .makeup-cinema-title-year { color: var(--makeup-cinema-muted); font-size: .77em; font-weight: 500; white-space: nowrap; }
       #makeup-cinema .makeup-cinema-dialog h3 { margin: 0; color: var(--makeup-cinema-text); font-size: 16px; }
-      .makeup-cinema-overview p { margin: 6px 0; white-space: pre-line; }
+      .makeup-cinema-overview p { margin: 6px 0 0; white-space: pre-line; }
+      .makeup-cinema-overview .makeup-cinema-description { margin-top: 12px; max-width: 66ch; }
       .makeup-cinema-original { color: var(--makeup-cinema-muted); font-size: 13px; }
       .makeup-cinema-dialog .makeup-cinema-meta { gap: 8px; font-size: 13px; }
       .makeup-cinema-score {
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        color: #e4ba65;
+        color: var(--makeup-cinema-accent);
         font-weight: 650;
       }
       .makeup-cinema-score > b {
         border-radius: 4px;
         padding: 0 4px;
-        background: #e4ba65;
-        color: #21201b;
+        background: var(--makeup-cinema-accent);
+        color: var(--makeup-cinema-surface);
         font-size: 10px;
         line-height: 1.4;
       }
       .makeup-cinema-credit { color: var(--makeup-cinema-muted); font-size: 13px; }
       .makeup-cinema-overview, .makeup-cinema-releases { overflow-wrap: anywhere; }
       .makeup-cinema-releases {
-        margin-top: 20px;
-        padding-top: 16px;
-        border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent);
+        padding: 18px var(--makeup-cinema-gutter) 24px;
+        border-top: 1px solid var(--makeup-cinema-border);
       }
       .makeup-cinema-release-heading, .makeup-cinema-release-top, .makeup-cinema-release-bottom {
         display: flex;
@@ -4469,7 +4482,32 @@
         gap: 6px;
         margin: 12px 0;
       }
-      .makeup-cinema-release-filters[hidden] { display: none; }
+      .makeup-cinema-release-filters[hidden], .makeup-cinema-resolutions[hidden] { display: none; }
+      .makeup-cinema-resolutions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+        gap: 8px;
+        margin: 12px 0 0;
+      }
+      .makeup-cinema-dialog .makeup-cinema-resolution {
+        display: grid;
+        justify-items: start;
+        gap: 1px;
+        min-width: 0;
+        padding: 8px 12px;
+        border: 1px solid var(--makeup-cinema-border);
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--makeup-cinema-text) 5%, var(--makeup-cinema-surface));
+        cursor: pointer;
+        text-align: start;
+      }
+      .makeup-cinema-resolution > strong { font-size: 15px; }
+      .makeup-cinema-resolution > span { color: var(--makeup-cinema-muted); font-size: 12px; }
+      .makeup-cinema-dialog .makeup-cinema-resolution:hover { background: var(--makeup-cinema-hover); }
+      .makeup-cinema-dialog .makeup-cinema-resolution[aria-expanded="true"] {
+        border-color: var(--makeup-cinema-accent);
+        background: var(--makeup-cinema-hover);
+      }
       .makeup-cinema-release-filters button {
         min-height: 28px;
         padding: 2px 8px;
@@ -4484,10 +4522,10 @@
       }
       .makeup-cinema-releases ul {
         display: grid;
-        gap: 10px;
+        gap: 0;
         list-style: none;
         padding: 0;
-        margin: 10px 0 0;
+        margin: 8px 0 0;
       }
       .makeup-cinema-release-group {
         margin-top: 12px;
@@ -4519,16 +4557,20 @@
         font-weight: 400;
       }
       .makeup-cinema-release {
-        display: grid;
-        gap: 8px;
-        padding: 11px 12px;
-        border: 1px solid color-mix(in srgb, currentColor 6%, transparent);
-        border-radius: 8px;
-        background: color-mix(in srgb, var(--makeup-cinema-surface) 94%, var(--makeup-cinema-text));
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--makeup-cinema-border);
       }
-      .makeup-cinema-release-name { flex: 1 1 150px; }
-      .makeup-cinema-release-name summary { cursor: pointer; font-size: 15px; font-weight: 600; }
-      .makeup-cinema-release-full-name {
+      .makeup-cinema-release-top { justify-content: flex-start; }
+      .makeup-cinema-release:has(.makeup-cinema-release-name[open]) > .makeup-cinema-release-top { flex-basis: 100%; }
+      .makeup-cinema-release-name { min-width: 0; }
+      .makeup-cinema-release-name summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+      .makeup-cinema-release-name summary:hover { color: var(--makeup-cinema-accent); }
+      .makeup-cinema-release-full-name, .makeup-cinema-release-technical {
         margin-top: 4px;
         color: var(--makeup-cinema-muted);
         font-size: 12px;
@@ -4554,8 +4596,7 @@
       }
       .makeup-cinema-peers svg, .makeup-cinema-release-actions svg { width: 14px; height: 14px; }
       .makeup-cinema-peers { display: inline-flex; align-items: center; gap: 2px; }
-      .makeup-cinema-seeders { color: #a7cf9f; }
-      .makeup-cinema-leechers { color: #e6a19b; }
+      .makeup-cinema-peers { color: var(--makeup-cinema-text); }
       .makeup-cinema-release-actions a {
         display: inline-grid;
         place-items: center;
@@ -4565,10 +4606,24 @@
       #makeup-cinema .makeup-cinema-dialog a { color: var(--makeup-cinema-accent); text-decoration: underline; }
       #makeup-cinema .makeup-cinema-dialog a:hover { color: var(--makeup-cinema-text); }
       @media (max-width: 600px) {
+        .makeup-cinema-overview {
+          align-items: start;
+          padding-inline-end: var(--makeup-cinema-gutter);
+        }
+        .makeup-cinema-overview:has(> img) { grid-template-columns: min(96px, 30%) minmax(0, 1fr); }
+        .makeup-cinema-overview:has(> img):has(.makeup-cinema-description) {
+          grid-template-columns: min(104px, 31%) minmax(0, 1fr);
+        }
+        .makeup-cinema-overview-copy { display: contents; }
+        .makeup-cinema-overview-copy > h2 { align-self: center; padding-inline-end: 30px; }
+        .makeup-cinema-overview-copy > div { grid-column: 1 / -1; }
+        .makeup-cinema-overview-copy > div:empty { display: none; }
+        .makeup-cinema-resolutions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .makeup-cinema-resolution:only-child { grid-column: 1 / -1; }
         .makeup-cinema-dialog {
           inset: 0;
           margin: 0;
-          width: 100vw;
+          width: auto;
           height: 100dvh;
           max-height: none;
           border: 0;
@@ -5159,10 +5214,12 @@
       invoker = button;
       const overview = document.createElement('div');
       overview.className = 'makeup-cinema-overview';
+      // A future verified backdrop can supply --makeup-cinema-hero-art.
       let image;
       let posterSource;
       let failedPoster;
       const text = document.createElement('div');
+      text.className = 'makeup-cinema-overview-copy';
       const heading = document.createElement('h2');
       heading.id = 'makeup-cinema-content-title';
       text.append(heading);
@@ -5172,6 +5229,13 @@
       dialog.refresh = poster => {
         if (poster !== invoker) return;
         heading.textContent = cinemaDisplayTitle(data) || 'Tartalom részletei';
+        const year = data.year || data.releaseYear;
+        if (year) {
+          const label = document.createElement('span');
+          label.className = 'makeup-cinema-title-year';
+          label.textContent = '(' + year + ')';
+          heading.append('\u00a0', label);
+        }
         renderCinemaMetadata(metadata, { ...data, ...releaseDetails });
         const source = [data.poster, film.entry.cover].find(url => url !== failedPoster && usableCover(url));
         if (source !== posterSource) {
@@ -5269,11 +5333,10 @@
       paragraph('', details.originalTitle, 'makeup-cinema-original');
     }
     const rating = details.rating;
-    const year = details.year || details.releaseYear;
-    if (year || rating) {
+    const summary = [details.genre, details.duration].filter(Boolean);
+    if (rating || summary.length) {
       const line = document.createElement('p');
       line.className = 'makeup-cinema-meta';
-      if (year) line.append(year);
       if (rating) {
         const score = document.createElement('span');
         score.className = 'makeup-cinema-score';
@@ -5282,10 +5345,15 @@
         score.append(badge, rating);
         line.append(score);
       }
+      for (const value of summary) {
+        const part = document.createElement('span');
+        part.textContent = value;
+        line.append(part);
+      }
       container.append(line);
     }
     paragraph('', details.description, 'makeup-cinema-description');
-    paragraph('', [details.genre, details.duration, details.country].filter(Boolean).join(' · '), 'makeup-cinema-credit');
+    paragraph('Ország', details.country, 'makeup-cinema-credit');
     paragraph('Rendező', details.director, 'makeup-cinema-credit');
     paragraph('Szereplők', details.actors, 'makeup-cinema-credit');
     if (details.trailer) {
@@ -5590,10 +5658,11 @@
     const sourceSuffix = /(?:WEB-(?:DL|RIP)|BLU-RAY|E-AC-3|DTS-HD)(?:[._ ][^-]*)?$/i.test(title);
     const team = !sourceSuffix && !/^(?:HDR(?:10P?)?|DV|DOVI|SDR|REMUX|ATMOS|TRUEHD|AAC|FLAC|DL|RIP)$/i.test(tags.team[0] || '')
       ? tags.team[0] : undefined;
-    const titleLine = [resolution, stream, source].filter(Boolean).join(' ');
+    const edition = tags.edition[0];
+    const titleLine = [stream, source, edition === 'REMUX' ? edition : undefined].filter(Boolean).join(' ');
     return {
       resolution, dynamic, audio, team,
-      heading: titleLine || title,
+      heading: titleLine || 'Kiadás', edition,
       rank: resolution === '4K' ? 2160 : parseInt(resolution, 10) || 0,
     };
   }
@@ -5615,11 +5684,18 @@
     filters.className = 'makeup-cinema-release-filters';
     filters.setAttribute('role', 'group');
     filters.setAttribute('aria-label', 'Kiadások szűrése');
+    const categories = document.createElement('div');
+    categories.className = 'makeup-cinema-resolutions';
+    categories.setAttribute('role', 'group');
+    categories.setAttribute('aria-label', 'Felbontásválasztó');
     const results = document.createElement('div');
+    results.id = 'makeup-cinema-release-results';
     const groupStates = new Map();
     const selectedEpisodes = new Map();
-    section.append(heading, status, filters, results);
+    section.append(heading, status, filters, categories, results);
     let entries = [];
+    let series = false;
+    let category;
     let resolution;
     let dynamic;
     const choices = [
@@ -5627,58 +5703,138 @@
       ['DV', ['DV']], ['SDR', ['SDR']],
     ];
 
+    function makeFilter(type, value, action) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.type = type;
+      button.dataset.value = value;
+      button.textContent = value;
+      button.addEventListener('click', () => { action(); drawResults(); });
+      return button;
+    }
+
     function drawResults() {
-      const shown = entries.filter(entry => (!resolution || entry.fields.resolution === resolution) &&
-        (!dynamic || entry.fields.dynamic.some(label => dynamic[1].includes(label))));
-      count.textContent = shown.length === entries.length ? entries.length + ' kiadás' :
-        shown.length + ' / ' + entries.length + ' kiadás';
-      for (const group of results.querySelectorAll('.makeup-cinema-release-group')) {
-        groupStates.set(group.dataset.key, group.open);
-      }
+      const matching = entries.filter(entry => !dynamic || entry.fields.dynamic.some(label => dynamic[1].includes(label)));
+      let shown;
       const focused = document.activeElement;
       const focusedGroup = results.contains(focused) && focused.closest('.makeup-cinema-release-group');
-      if (shown.length) results.replaceChildren(groupCinemaReleases(shown, groupStates, selectedEpisodes));
-      else {
-        const empty = document.createElement('p');
-        empty.className = 'makeup-cinema-release-status';
-        empty.textContent = 'Nincs megjeleníthető kiadás.';
-        results.replaceChildren(empty);
+      if (series) {
+        shown = matching.filter(entry => !resolution || entry.fields.resolution === resolution);
+        for (const group of results.querySelectorAll('.makeup-cinema-release-group')) {
+          groupStates.set(group.dataset.key, group.open);
+        }
+        results.replaceChildren(shown.length ? groupCinemaReleases(shown, groupStates, selectedEpisodes) : emptyResult());
+      } else {
+        const byCategory = new Map([
+          ['2160p', []], ['1080p', []], ['720p', []], ['Egyéb felbontás', []],
+        ]);
+        for (const entry of matching) byCategory.get(cinemaResolutionCategory(entry.fields.resolution)).push(entry);
+        if (!byCategory.get(category)?.length) category = resolution = undefined;
+        const selected = byCategory.get(category);
+        if (resolution && !selected?.some(entry => entry.fields.resolution === resolution)) resolution = undefined;
+        shown = selected?.filter(entry => !resolution || entry.fields.resolution === resolution) || matching;
+        renderCategories(byCategory);
+        results.replaceChildren();
+        if (selected) {
+          if (category === 'Egyéb felbontás') {
+            const sizes = [...new Set(selected.map(entry => entry.fields.resolution).filter(Boolean))];
+            if (sizes.length) {
+              const extra = document.createElement('div');
+              extra.className = 'makeup-cinema-release-filters';
+              extra.setAttribute('role', 'group');
+              extra.setAttribute('aria-label', 'Egyéb felbontások szűrése');
+              for (const value of sizes) {
+                const button = makeFilter('resolution', value, () => { resolution = resolution === value ? undefined : value; });
+                button.setAttribute('aria-pressed', String(resolution === value));
+                extra.append(button);
+              }
+              results.append(extra);
+            }
+          }
+          results.append(shown.length ? cinemaReleaseRows(shown) : emptyResult());
+        } else if (!matching.length) results.append(emptyResult());
       }
+
+      count.textContent = shown.length === entries.length ? entries.length + ' kiadás' :
+        shown.length + ' / ' + entries.length + ' kiadás';
       if (focusedGroup) {
         const replacement = [...results.children].find(group => group.dataset.key === focusedGroup.dataset.key);
         const episode = [...(replacement?.querySelectorAll('.makeup-cinema-episode') || [])]
           .find(button => button.textContent === focused.textContent);
         (episode || replacement?.querySelector('summary') || filters.firstElementChild)?.focus({ preventScroll: true });
+      } else if (focused?.matches('button[data-category], button[data-type="resolution"]') &&
+          !focused.isConnected) {
+        const choices = focused.dataset.category ? categories.children : results.querySelectorAll('button[data-type="resolution"]');
+        const replacement = [...choices].find(button => button.dataset.category === focused.dataset.category &&
+          button.dataset.value === focused.dataset.value);
+        (replacement || categories.firstElementChild || filters.firstElementChild)?.focus({ preventScroll: true });
       }
       for (const button of filters.querySelectorAll('button')) {
         const { type, value } = button.dataset;
-        button.setAttribute('aria-pressed', String(type === 'all' ? !resolution && !dynamic :
+        button.setAttribute('aria-pressed', String(type === 'all' ? !category && !resolution && !dynamic :
           type === 'resolution' ? resolution === value : dynamic?.[0] === value));
       }
+    }
+
+    function emptyResult() {
+      const empty = document.createElement('p');
+      empty.className = 'makeup-cinema-release-status';
+      empty.textContent = 'Nincs megjeleníthető kiadás.';
+      return empty;
+    }
+
+    function renderCategories(byCategory) {
+      const fragment = document.createDocumentFragment();
+      for (const [label, releases] of byCategory) {
+        if (!releases.length) continue;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'makeup-cinema-resolution';
+        button.dataset.category = label;
+        button.setAttribute('aria-controls', results.id);
+        button.setAttribute('aria-expanded', String(category === label));
+        const name = document.createElement('strong');
+        name.textContent = label;
+        const total = document.createElement('span');
+        total.textContent = releases.length + ' kiadás';
+        button.append(name, total);
+        button.addEventListener('click', () => {
+          category = category === label ? undefined : label;
+          resolution = undefined;
+          drawResults();
+        });
+        fragment.append(button);
+      }
+      categories.replaceChildren(fragment);
+      categories.hidden = !categories.childElementCount;
     }
 
     function setReleases(releases) {
       entries = releases.map(release => ({ release, fields: cinemaReleaseFields(release) }))
         .sort((a, b) => b.fields.rank - a.fields.rank);
+      const nextSeries = entries.some(entry => cinemaSeriesGroup(entry.release));
+      if (series !== nextSeries) category = resolution = undefined;
+      series = nextSeries;
+      categories.hidden = series;
+      if (series) categories.replaceChildren();
       const sizes = [...new Set(entries.map(entry => entry.fields.resolution).filter(Boolean))];
       const ranges = choices.filter(([, labels]) => entries.some(entry => entry.fields.dynamic.some(label => labels.includes(label))));
       if (!sizes.includes(resolution)) resolution = undefined;
       if (!ranges.includes(dynamic)) dynamic = undefined;
       const previousFocus = filters.contains(document.activeElement) ? document.activeElement.dataset : undefined;
       const fragment = document.createDocumentFragment();
-      function filterButton(type, value, action) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.dataset.type = type;
-        button.dataset.value = value;
-        button.textContent = value;
-        button.addEventListener('click', () => { action(); drawResults(); });
-        fragment.append(button);
+      fragment.append(makeFilter('all', 'Összes', () => {
+        category = resolution = dynamic = undefined;
+      }));
+      if (series) {
+        for (const value of sizes) {
+          fragment.append(makeFilter('resolution', value, () => { resolution = resolution === value ? undefined : value; }));
+        }
       }
-      filterButton('all', 'Összes', () => { resolution = undefined; dynamic = undefined; });
-      for (const value of sizes) filterButton('resolution', value, () => { resolution = resolution === value ? undefined : value; });
-      for (const value of ranges) filterButton('dynamic', value[0], () => { dynamic = dynamic === value ? undefined : value; });
-      filters.hidden = !sizes.length && !ranges.length;
+      for (const value of ranges) {
+        fragment.append(makeFilter('dynamic', value[0], () => { dynamic = dynamic === value ? undefined : value; }));
+      }
+      filters.hidden = (!series || !sizes.length) && !ranges.length;
       filters.replaceChildren(fragment);
       drawResults();
       if (previousFocus && !filters.hidden) {
@@ -5777,13 +5933,17 @@
     return fragment;
   }
 
+  function cinemaResolutionCategory(resolution) {
+    if (resolution === '4K') return '2160p';
+    return ['2160p', '1080p', '720p'].includes(resolution) ? resolution : 'Egyéb felbontás';
+  }
+
   function cinemaResolutionGroups(entries) {
     const groups = new Map([
       ['2160p', []], ['1080p', []], ['720p', []], ['Egyéb felbontás', []],
     ]);
     for (const entry of entries) {
-      const resolution = entry.fields.resolution === '4K' ? '2160p' : entry.fields.resolution;
-      (groups.get(resolution) || groups.get('Egyéb felbontás')).push(entry);
+      groups.get(cinemaResolutionCategory(entry.fields.resolution)).push(entry);
     }
     const fragment = document.createDocumentFragment();
     for (const [label, releases] of groups) {
@@ -5809,23 +5969,24 @@
       const label = document.createElement('summary');
       label.textContent = fields.heading;
       label.title = title;
-      const full = document.createElement('div');
-      full.className = 'makeup-cinema-release-full-name';
-      full.textContent = title;
-      if (fields.heading === title) {
-        const plain = document.createElement('strong');
-        plain.textContent = title;
-        top.append(plain);
-      } else {
-        name.append(label, full);
-        top.append(name);
-      }
       if (fields.team) {
         const team = document.createElement('span');
         team.className = 'makeup-cinema-release-team';
-        team.textContent = fields.team;
-        top.append(team);
+        team.textContent = ' · ' + fields.team;
+        label.append(team);
       }
+      const full = document.createElement('div');
+      full.className = 'makeup-cinema-release-full-name';
+      full.textContent = title;
+      name.append(label, full);
+      const technical = [fields.resolution, fields.edition].filter(Boolean);
+      if (technical.length) {
+        const info = document.createElement('div');
+        info.className = 'makeup-cinema-release-technical';
+        info.textContent = technical.join(' · ');
+        name.append(info);
+      }
+      top.append(name);
 
       const bottom = document.createElement('div');
       bottom.className = 'makeup-cinema-release-bottom';
