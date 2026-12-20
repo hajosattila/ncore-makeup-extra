@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (Cinema View feature)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.88.8
+// @version      0.7.88.9
 // @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
@@ -3901,7 +3901,7 @@
   const cinemaVersions = watchTrending ? createCinemaResource(60_000, 20, readOtherVersions) : undefined;
   const cinemaDetails = watchTrending ? createCinemaResource(30 * 60_000, 24, readCinemaDetails) : undefined;
   const cinemaMetadataPriority = new WeakMap();
-  const cinemaSources = { fallback: 0, release: 1, catalog: 2, structured: 3, native: 4 };
+  const cinemaSources = { fallback: 0, release: 1, catalog: 2, structured: 3, storedNative: 4, native: 5 };
   const cinema = cinemaToggle ? createCinemaView() : undefined;
   refreshSportsVisibility = refreshTorrentList;
   refreshTorrentList();
@@ -4824,6 +4824,7 @@
       if (hideCoverless && !coverEntry) continue;
       film.entry = coverEntry || film.entries[0];
       const card = cards.get(key) || createCinemaCard(dialog);
+      captions.restoreYear(film);
       card.update(film);
       captions.watch(card);
       cards.set(key, card);
@@ -4853,6 +4854,11 @@
     const watched = new Map();
     const visible = new Set();
     const cached = new Map();
+    const yearCacheKey = 'cinemaVerifiedYears';
+    const cacheLimit = 96;
+    const yearLifetime = 30 * 60_000;
+    const savedYears = readSavedYears();
+
     let active;
     let timer;
     let paused = false;
@@ -4869,10 +4875,47 @@
       schedule();
     }) : undefined;
 
+    function readSavedYears(now = Date.now()) {
+      const years = new Map();
+      let entries;
+      try { entries = GM_getValue(yearCacheKey, []); } catch { return years; }
+      if (!Array.isArray(entries)) return years;
+      for (const entry of entries) {
+        if (!Array.isArray(entry) || entry.length !== 3) continue;
+        const [id, year, expires] = entry;
+        if (typeof id !== 'string' || !/^tt\d{7,}$/.test(id) ||
+            typeof year !== 'string' || cinemaYear(year) !== year ||
+            !Number.isSafeInteger(expires) || expires <= now || expires > now + yearLifetime) continue;
+        if (!years.has(id) || years.get(id)[1] < expires) years.set(id, [year, expires]);
+      }
+      return new Map([...years].sort((a, b) => b[1][1] - a[1][1]).slice(0, cacheLimit));
+    }
+
+    function restoreYear(film) {
+      const hit = savedYears.get(film.imdbId);
+      if (hit && hit[1] > Date.now()) {
+        // A fresh native detail response can still replace the stored year.
+        mergeCinemaMetadata(film.metadata, { year: hit[0] }, cinemaSources.storedNative);
+      }
+    }
+
     function remember(id, metadata) {
+      const now = Date.now();
       cached.delete(id);
-      if (cached.size >= 96) cached.delete(cached.keys().next().value);
-      cached.set(id, { metadata, expires: Date.now() + (metadata?.year ? 30 * 60_000 : 5 * 60_000) });
+      if (cached.size >= cacheLimit) cached.delete(cached.keys().next().value);
+      cached.set(id, { metadata, expires: now + (metadata?.year ? yearLifetime : 5 * 60_000) });
+      const year = metadata?.year;
+      if (metadata?.imdbId !== id || !/^tt\d{7,}$/.test(id) ||
+          typeof year !== 'string' || cinemaYear(year) !== year) return;
+
+      // Merge the latest stored entries so another open tab's results are retained.
+      const latest = readSavedYears(now);
+      latest.delete(id);
+      const entries = [[id, year, now + yearLifetime], ...[...latest].map(([key, value]) => [key, ...value])];
+      entries.length = Math.min(entries.length, cacheLimit);
+      savedYears.clear();
+      for (const [key, value, expires] of entries) savedYears.set(key, [value, expires]);
+      try { GM_setValue(yearCacheKey, entries); } catch { /* Keep the in-memory cache usable. */ }
     }
 
     function apply(card, metadata) {
@@ -4987,7 +5030,7 @@
     });
 
     return {
-      watch, forget, remember, pause, resume,
+      watch, forget, remember, restoreYear, pause, resume,
       stop() {
         cancelTimer();
         active?.controller.abort();
