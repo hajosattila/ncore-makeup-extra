@@ -9,6 +9,13 @@ A modern, customizable interface for nCore.
   <a href="https://ko-fi.com/archttila"><img src="https://img.shields.io/badge/Ko--fi-Support-ff5e5b?style=for-the-badge&amp;logo=ko-fi&amp;logoColor=white" alt="Ko-fi | Support"></a>
 </p>
 
+<p align="center">
+  <img src="images/nme-en-filters-clean.png" alt="The MAKEUP settings Filters tab" width="328">
+  <img src="images/nme-en-interface-clean.png" alt="The MAKEUP settings Interface tab" width="328">
+  <br>
+  <sub><i>The Makeup menu automatically adapts to the color scheme of the selected nCore theme.</i></sub>
+</p>
+
 <a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/fokep.png"><img src="images/fokep.png" alt="The nCore Makeup Extra torrent list with the Makeup menu open" width="840"></a>
 
 <p align="center">
