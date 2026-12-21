@@ -1,5 +1,10 @@
 # nCore Makeup Extra
 
+<p align="center">
+  <img src="images/nme-hu-filters-clean.png" alt="A MAKEUP beállítások Szűrés füle" width="328">
+  <img src="images/nme-hu-interface-clean.png" alt="A MAKEUP beállítások Felület füle" width="328">
+</p>
+
 <a href="https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/images/fokep.png"><img src="images/fokep.png" alt="Az nCore Makeup Extra torrentlistája nyitott Makeup menüvel" width="840"></a>
 
 <p align="center">
