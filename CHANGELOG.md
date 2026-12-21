@@ -2,6 +2,13 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.89 – Magyar és angol felület
+
+### Új funkció
+
+- A MAKEUP Felület fülén az Auto, HU és EN vezérlővel választható ki a nyelv. Automatikus módban a böngésző nyelve alapján jelenik meg a magyar vagy az angol felület.
+- A magyar változásnapló teljes marad. Az angol változásnapló ettől a kiadástól érhető el angolul.
+
 ## 0.7.88 – Karácsonyi MAKEUP gomb
 
 ### Finomítás

@@ -61,7 +61,7 @@
 - `testing`: the single shared desktop development/test branch for all desktop themes. Theme-specific fixes belong here and must be scoped by theme in code.
 - `theme/mobile`: independent mobile work. `extension`: independent browser-extension work.
 - Do not recreate permanent per-theme test branches. Temporary feature branches are appropriate only for a separately agreed larger task.
-- Implement and validate desktop changes on `testing`; release to `main` after the user's approval. Do not interpret approval to test as approval to release.
+- Implement and validate desktop changes on `testing` or the explicitly designated feature branch. Release to `main` after the user's approval. Do not interpret approval to test as approval to release.
 - Before pushing a desktop userscript change for user testing, increment `makeup.user.js` `@version` above the last distributed testing version using the existing testing version convention. Verify the testing update/download URLs and report the new version. This is not a stable release; documentation-only changes leave the version untouched.
 - Publish the official CHANGELOG.md and regenerate the embedded changelog at main release time. Keep unreleased test notes in commits/handoff documentation, not the official release log. Then bring the published baseline back to `testing`, preserving its test identity and unreleased work.
 - Keep branch-specific README, @name, @downloadURL and @updateURL correct. Never blindly merge the testing README/metadata into main. Do not publish experimental Mousy support accidentally with an unrelated fix.
@@ -77,9 +77,15 @@
 - Do not fabricate IMDb IDs, ratings, backdrops or other metadata. Gracefully handle missing site data.
 - Main README remains the full user documentation. Testing README stays brief with a green installation badge and main documentation link. Main hero image is images/fokep.png; replace that file when requested, not unrelated screenshots. Do not reintroduce the removed security/privacy section or screenshot-development disclaimer into README.
 
+## Localization
+- Use stable semantic keys and `t()` for new desktop userscript UI text, including accessibility labels and asynchronous messages. Provide Hungarian and English entries in `locales/`. Keep existing keys unless their meaning changes.
+- Keep stored values, filter identifiers, sorting and native nCore parsing independent of the selected NME language. Insert translations and interpolated values as text or DOM attributes.
+- Run `node scripts/sync-i18n.mjs` after editing dictionaries and commit the regenerated userscript. Run `node scripts/sync-i18n.mjs --check` before completion.
+- Write new user-facing changelog entries in both `CHANGELOG.md` and `CHANGELOG.en.md` at the applicable release step. Match versions and release order, then regenerate the embedded changelogs. Show only English entries in the English interface and retain the full history in Hungarian.
+
 ## Validation and reporting
 - Run checks proportional to the change; documentation-only edits need diff/scope checks, not application tests.
-- For userscript changes: `node --check makeup.user.js`, `node scripts/sync-changelog.mjs --check`, and `git diff --check`.
+- For userscript changes: `node --check makeup.user.js`, `node scripts/sync-changelog.mjs --check`, `node scripts/sync-i18n.mjs --check`, and `git diff --check`.
 - On a release, run `node scripts/sync-changelog.mjs` after editing CHANGELOG.md, then check it.
 - For layout changes, test affected themes and views, long names, anonymous uploaders, keyboard focus and enabled/disabled states. Verify hide/restore/manual rules if blacklist UI changes. Distinguish mocked/structural checks from actual browser verification.
 - Report what changed, checks performed and material limitations. Do not claim browser/theme validation without having performed it.
