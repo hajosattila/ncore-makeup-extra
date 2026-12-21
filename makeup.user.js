@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.92.1
+// @version      0.7.92.2
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -60,7 +60,7 @@
   if (isSpooky && !isTorrents && !isForum && !isRequests && !spookySitePages.includes(location.pathname)) return;
 
   // BEGIN GENERATED LOCALES
-  const translations = {"en":{"blocklist.empty":"The blocklist is empty.","blocklist.heading":"Blocklist","blocklist.hide":"Hide title","blocklist.manualRules":"Manual rules","blocklist.noHiddenTitles":"No hidden titles yet.","blocklist.noResults":"No matching blocklist entries.","blocklist.open":"Blocklist ▾","blocklist.restore":"Restore","blocklist.ruleHint":"One keyword or IMDb ID per line","blocklist.save":"Save","blocklist.search":"Search the blocklist","blocklist.searchPlaceholder":"Title, year or IMDb ID","blocklist.unknownTitle":"Unknown title","changelog.back":"Back to what’s new","changelog.change":"Change","changelog.changes":"Changes","changelog.feature":"New feature","changelog.fix":"Bug fix","changelog.full":"Full changelog","changelog.heading":"Changelog","changelog.improvement":"Improvement","changelog.notice":"Makeup changelog","changelog.whatsNew":"What’s new","common.close":"Close","details.thanks":"Thanks ({count})","layout.covers":"Cover view","layout.heading":"Layout","layout.wideList":"Wide list","list.cover":"Cover","list.filteredEmpty":"The filters hide all results on this page.","releases.any":"Any","releases.discHint":"Likely a full disc based on the release name.","releases.dynamicRange":"Range","releases.edition":"Edition","releases.episode":"Episode","releases.filters":"Filters","releases.fullDisc":"Full disc","releases.fullSeason":"Full season","releases.loadError":"Couldn’t load more releases. Try again.","releases.loaded":{"one":"{count} new release loaded.","other":"{count} new releases loaded."},"releases.loading":"Loading…","releases.matchCount":{"one":"{matched} / {count} release","other":"{matched} / {count} releases"},"releases.noneAdded":"No new releases.","releases.reset":"Reset","releases.resolution":"Resolution","releases.season":"Season","releases.showLess":"Hide extra releases","releases.showMore":"More releases","releases.source":"Source","releases.team":"Release group","settings.blocklist":"Enable blocklist","settings.categories":"Settings categories","settings.filtersTab":"Filters","settings.heading":"Settings","settings.hideAds":"Hide ads and promotions","settings.hideCoverless":"Only show results with covers","settings.hideSports":"Hide sports","settings.hideSportsHint":"Filters locally using sports keywords in release names.","settings.info":"About {label}","settings.interfaceTab":"Interface","settings.language":"Language","settings.languageAuto":"Automatic","settings.languageEn":"English","settings.languageHu":"Hungarian","settings.releaseFilters":"Enable release filters","settings.unavailable":"Unavailable in this view. Your setting is saved.","settings.updateNotices":"Update notifications","settings.watchDiscovery":"Show streaming shortcuts","support.action":"Support","support.form":"Ko-fi support form","support.heading":"Support development","support.invitation":"Want a mobile view?","support.mobile":"Support its development!","support.openKofi":"Open on Ko-fi","watch.heading":"What to watch?"},"hu":{"blocklist.empty":"Üres a tiltólista.","blocklist.heading":"Tiltólista","blocklist.hide":"Tartalom elrejtése","blocklist.manualRules":"Kézi szabályok","blocklist.noHiddenTitles":"Még nincs elrejtett cím.","blocklist.noResults":"Nincs találat a tiltólistában.","blocklist.open":"Tiltólista ▾","blocklist.restore":"Visszaállítás","blocklist.ruleHint":"Kulcsszó vagy IMDb-azonosító, soronként egy","blocklist.save":"Mentés","blocklist.search":"Keresés a tiltólistában","blocklist.searchPlaceholder":"Cím, év vagy IMDb-azonosító","blocklist.unknownTitle":"Ismeretlen cím","changelog.back":"Vissza az újdonságokhoz","changelog.change":"Változás","changelog.changes":"Változások","changelog.feature":"Új funkció","changelog.fix":"Hibajavítás","changelog.full":"Teljes változásnapló","changelog.heading":"Változásnapló","changelog.improvement":"Finomítás","changelog.notice":"Makeup változásnapló","changelog.whatsNew":"Újdonságok","common.close":"Bezárás","details.thanks":"Megköszönték ({count})","layout.covers":"Borítós nézet","layout.heading":"Elrendezés","layout.wideList":"Széles lista","list.cover":"Borító","list.filteredEmpty":"A szűrők az összes itteni találatot elrejtik.","releases.any":"Mindegy","releases.discHint":"Valószínűleg teljes lemez a kiadás neve alapján.","releases.dynamicRange":"Dinamika","releases.edition":"Kiadás","releases.episode":"Epizód","releases.filters":"Szűrők","releases.fullDisc":"Teljes lemez","releases.fullSeason":"Teljes évad","releases.loadError":"A verziók lekérése sikertelen. Próbáld újra.","releases.loaded":{"other":"Új verziók betöltve: {count}"},"releases.loading":"Betöltés…","releases.matchCount":{"other":"{matched} / {count} kiadás"},"releases.noneAdded":"Nincs új verzió.","releases.reset":"Alaphelyzet","releases.resolution":"Felbontás","releases.season":"Évad","releases.showLess":"További kiadások elrejtése","releases.showMore":"További kiadások","releases.source":"Forrás","releases.team":"Release","settings.blocklist":"Tiltólista alkalmazása","settings.categories":"Beállítási kategóriák","settings.filtersTab":"Szűrés","settings.heading":"Beállítások","settings.hideAds":"Hirdetések és felhívások elrejtése","settings.hideCoverless":"Csak borítós találatok","settings.hideSports":"Sporttartalmak elrejtése","settings.hideSportsHint":"Helyi szűrés a kiadás nevében található sportkulcsszavak alapján.","settings.info":"Információ – {label}","settings.interfaceTab":"Felület","settings.language":"Nyelv","settings.languageAuto":"Automatikus","settings.languageEn":"Angol","settings.languageHu":"Magyar","settings.releaseFilters":"Kiadásszűrők használata","settings.unavailable":"Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.","settings.updateNotices":"Frissítési értesítések","settings.watchDiscovery":"Streaminggombok megjelenítése","support.action":"Támogatás","support.form":"Ko-fi támogatási űrlap","support.heading":"Fejlesztés támogatása","support.invitation":"Szeretnél mobilnézetet?","support.mobile":"Támogasd a fejlesztését!","support.openKofi":"Megnyitás a Ko-fi oldalán","watch.heading":"Mit nézzek ma?"}};
+  const translations = {"en":{"blocklist.empty":"The blocklist is empty.","blocklist.heading":"Blocklist","blocklist.hide":"Hide title","blocklist.manualRules":"Manual rules","blocklist.noHiddenTitles":"No hidden titles yet.","blocklist.noResults":"No matching blocklist entries.","blocklist.open":"Blocklist ▾","blocklist.restore":"Restore","blocklist.ruleHint":"One keyword or IMDb ID per line","blocklist.save":"Save","blocklist.search":"Search the blocklist","blocklist.searchPlaceholder":"Title, year or IMDb ID","blocklist.unknownTitle":"Unknown title","changelog.back":"Back to what’s new","changelog.change":"Change","changelog.changes":"Changes","changelog.feature":"New feature","changelog.fix":"Bug fix","changelog.full":"Full changelog","changelog.heading":"Changelog","changelog.improvement":"Improvement","changelog.notice":"Makeup changelog","changelog.whatsNew":"What’s new","common.close":"Close","details.thanks":"Thanks ({count})","layout.covers":"Cover view","layout.heading":"Layout","layout.wideList":"Wide list","list.cover":"Cover","list.filteredEmpty":"The filters hide all results on this page.","releases.any":"Any","releases.discHint":"Likely a full disc based on the release name.","releases.dynamicRange":"Range","releases.edition":"Edition","releases.episode":"Episode","releases.filters":"Filters","releases.fullDisc":"Full disc","releases.fullSeason":"Full season","releases.loadError":"Couldn’t load more releases. Try again.","releases.loaded":{"one":"{count} new release loaded.","other":"{count} new releases loaded."},"releases.loading":"Loading…","releases.matchCount":{"one":"{matched} / {count} release","other":"{matched} / {count} releases"},"releases.noneAdded":"No new releases.","releases.reset":"Reset","releases.resolution":"Resolution","releases.season":"Season","releases.showLess":"Hide extra releases","releases.showMore":"More releases","releases.source":"Source","releases.team":"Release group","settings.blocklist":"Enable blocklist","settings.categories":"Settings categories","settings.filtersTab":"Filters","settings.heading":"Settings","settings.hideAds":"Hide ads and promotions","settings.hideCoverless":"Only show results with covers","settings.hideSports":"Hide sports","settings.hideSportsHint":"Filters locally using sports keywords in release names.","settings.info":"About {label}","settings.interfaceTab":"Interface","settings.languageEn":"English","settings.languageHu":"Hungarian","settings.languageSwitch":"Switch language to {language}","settings.releaseFilters":"Enable release filters","settings.unavailable":"Unavailable in this view. Your setting is saved.","settings.updateNotices":"Update notifications","settings.watchDiscovery":"Show streaming shortcuts","support.action":"Support","support.form":"Ko-fi support form","support.heading":"Support development","support.invitation":"Want a mobile view?","support.mobile":"Support its development!","support.openKofi":"Open on Ko-fi","watch.heading":"What to watch?"},"hu":{"blocklist.empty":"Üres a tiltólista.","blocklist.heading":"Tiltólista","blocklist.hide":"Tartalom elrejtése","blocklist.manualRules":"Kézi szabályok","blocklist.noHiddenTitles":"Még nincs elrejtett cím.","blocklist.noResults":"Nincs találat a tiltólistában.","blocklist.open":"Tiltólista ▾","blocklist.restore":"Visszaállítás","blocklist.ruleHint":"Kulcsszó vagy IMDb-azonosító, soronként egy","blocklist.save":"Mentés","blocklist.search":"Keresés a tiltólistában","blocklist.searchPlaceholder":"Cím, év vagy IMDb-azonosító","blocklist.unknownTitle":"Ismeretlen cím","changelog.back":"Vissza az újdonságokhoz","changelog.change":"Változás","changelog.changes":"Változások","changelog.feature":"Új funkció","changelog.fix":"Hibajavítás","changelog.full":"Teljes változásnapló","changelog.heading":"Változásnapló","changelog.improvement":"Finomítás","changelog.notice":"Makeup változásnapló","changelog.whatsNew":"Újdonságok","common.close":"Bezárás","details.thanks":"Megköszönték ({count})","layout.covers":"Borítós nézet","layout.heading":"Elrendezés","layout.wideList":"Széles lista","list.cover":"Borító","list.filteredEmpty":"A szűrők az összes itteni találatot elrejtik.","releases.any":"Mindegy","releases.discHint":"Valószínűleg teljes lemez a kiadás neve alapján.","releases.dynamicRange":"Dinamika","releases.edition":"Kiadás","releases.episode":"Epizód","releases.filters":"Szűrők","releases.fullDisc":"Teljes lemez","releases.fullSeason":"Teljes évad","releases.loadError":"A verziók lekérése sikertelen. Próbáld újra.","releases.loaded":{"other":"Új verziók betöltve: {count}"},"releases.loading":"Betöltés…","releases.matchCount":{"other":"{matched} / {count} kiadás"},"releases.noneAdded":"Nincs új verzió.","releases.reset":"Alaphelyzet","releases.resolution":"Felbontás","releases.season":"Évad","releases.showLess":"További kiadások elrejtése","releases.showMore":"További kiadások","releases.source":"Forrás","releases.team":"Release","settings.blocklist":"Tiltólista alkalmazása","settings.categories":"Beállítási kategóriák","settings.filtersTab":"Szűrés","settings.heading":"Beállítások","settings.hideAds":"Hirdetések és felhívások elrejtése","settings.hideCoverless":"Csak borítós találatok","settings.hideSports":"Sporttartalmak elrejtése","settings.hideSportsHint":"Helyi szűrés a kiadás nevében található sportkulcsszavak alapján.","settings.info":"Információ – {label}","settings.interfaceTab":"Felület","settings.languageEn":"Angol","settings.languageHu":"Magyar","settings.languageSwitch":"Váltás erre a nyelvre: {language}","settings.releaseFilters":"Kiadásszűrők használata","settings.unavailable":"Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.","settings.updateNotices":"Frissítési értesítések","settings.watchDiscovery":"Streaminggombok megjelenítése","support.action":"Támogatás","support.form":"Ko-fi támogatási űrlap","support.heading":"Fejlesztés támogatása","support.invitation":"Szeretnél mobilnézetet?","support.mobile":"Támogasd a fejlesztését!","support.openKofi":"Megnyitás a Ko-fi oldalán","watch.heading":"Mit nézzek ma?"}};
   // END GENERATED LOCALES
   const languageKey = 'makeupLanguage';
   const languageModes = ['auto', ...Object.keys(translations)];
@@ -471,8 +471,7 @@
       cursor: pointer;
     }
     .makeup-options-panel .makeup-settings-tab svg { width: 12px; height: 12px; }
-    .makeup-options-panel .makeup-settings-tab:is(:hover, :focus-visible, [aria-selected="true"]),
-    .makeup-options-panel .makeup-language-options input:checked + span {
+    .makeup-options-panel .makeup-settings-tab:is(:hover, :focus-visible, [aria-selected="true"]) {
       color: var(--makeup-options-accent, #9abb74);
       --makeup-active-border: color-mix(in srgb, currentColor 70%, transparent);
       border-color: var(--makeup-active-border);
@@ -490,50 +489,32 @@
     .makeup-option-setting {
       position: relative;
     }
-    .makeup-option-language {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .makeup-layout-heading {
+      position: relative;
     }
-    .makeup-language-options {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .makeup-options-panel .makeup-language-toggle {
+      position: absolute;
+      inset-inline-end: 1px;
+      top: 50%;
+      translate: 0 -50%;
+      box-sizing: border-box;
+      width: 26px;
+      height: 18px;
+      padding: 0;
       border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
       border-radius: 4px;
-    }
-    .makeup-language-options label {
-      position: relative;
-      display: block;
-    }
-    .makeup-language-options label + label {
-      border-inline-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
-    }
-    .makeup-language-options input {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      opacity: 0;
+      background: color-mix(in srgb, currentColor 4%, transparent);
+      color: inherit;
+      font: 550 10px/1 system-ui, sans-serif;
       cursor: pointer;
     }
-    .makeup-language-options span {
-      display: block;
-      padding: 3px 6px;
-      border-radius: 3px;
-      font: 550 11px/1.2 system-ui, sans-serif;
-      text-align: center;
-    }
-    .makeup-language-options label:hover span {
+    .makeup-options-panel .makeup-language-toggle:is(:hover, :focus-visible) {
+      color: var(--makeup-options-accent, currentColor);
       background: color-mix(in srgb, currentColor 10%, transparent);
     }
-    .makeup-language-options input:checked + span {
-      box-shadow: inset 0 0 0 1px var(--makeup-active-border);
-    }
-    .makeup-language-options input:focus-visible + span {
-      outline: 1px solid var(--makeup-options-accent, currentColor);
-      outline-offset: -1px;
+    .makeup-options-panel .makeup-language-toggle:focus-visible {
+      outline: 1px solid currentColor;
+      outline-offset: 1px;
     }
     .makeup-option-setting label:has(input:disabled) {
       color: color-mix(in srgb, currentColor 74%, var(--makeup-options-panel, #282828));
@@ -1057,7 +1038,23 @@
     controls.addEventListener('focusin', hidePreviewOutsideViews);
     const viewHeading = document.createElement('h2');
     viewHeading.textContent = t('layout.heading');
-    controls.append(viewHeading);
+    const layoutHeading = document.createElement('div');
+    layoutHeading.className = 'makeup-layout-heading';
+    const languageToggle = document.createElement('button');
+    languageToggle.type = 'button';
+    languageToggle.className = 'makeup-language-toggle';
+    languageToggle.textContent = locale.toUpperCase();
+    const nextLocale = locale === 'hu' ? 'en' : 'hu';
+    languageToggle.title = t('settings.languageSwitch', {
+      language: t(nextLocale === 'en' ? 'settings.languageEn' : 'settings.languageHu'),
+    });
+    languageToggle.setAttribute('aria-label', languageToggle.textContent + ' – ' + languageToggle.title);
+    languageToggle.addEventListener('click', () => {
+      GM_setValue(languageKey, nextLocale);
+      reloadWithMenu('language');
+    });
+    layoutHeading.append(viewHeading, languageToggle);
+    controls.append(layoutHeading);
     const views = [
       ['covers', t('layout.covers'), '<path fill="currentColor" stroke="none" opacity=".7" d="M7 8h13v12H7zm0 17h13v12H7zm0 17h13v12H7z"/><path d="M27 9h66m-66 5h47m-47 4h59m-59 8h61m-61 5h44m-44 4h62m-62 8h66m-66 5h43m-43 4h58"/>'],
       ['list', t('layout.wideList'), '<path d="M7 9h86M7 14h75M7 19h85M7 28h86M7 33h73M7 38h86M7 46h86M7 51h80M7 56h86"/>'],
@@ -1094,6 +1091,8 @@
         control.focus({ preventScroll: true });
       });
     }
+
+    restoreMenu('language', languageToggle);
 
     const choices = document.createElement('div');
     choices.className = 'makeup-view-choices';
@@ -1273,45 +1272,7 @@
       settingRows.push({ input, info, tooltip, capability });
       settingPages.get(tab).append(row);
     }
-    const languageRow = document.createElement('div');
-    languageRow.className = 'makeup-option-language';
-    const languageLabel = document.createElement('span');
-    languageLabel.id = 'makeup-language-label';
-    languageLabel.textContent = t('settings.language');
-    const languageOptions = document.createElement('div');
-    languageOptions.className = 'makeup-language-options';
-    languageOptions.setAttribute('role', 'radiogroup');
-    languageOptions.setAttribute('aria-labelledby', languageLabel.id);
-    for (const [mode, abbreviation, description] of [
-      ['auto', 'Auto', t('settings.languageAuto')],
-      ['hu', 'HU', t('settings.languageHu')],
-      ['en', 'EN', t('settings.languageEn')],
-    ]) {
-      const segment = document.createElement('label');
-      segment.title = description;
-      const input = document.createElement('input');
-      input.type = 'radio';
-      input.name = languageKey;
-      input.value = mode;
-      input.checked = languageMode === mode;
-      input.setAttribute('aria-label', description);
-      const text = document.createElement('span');
-      text.textContent = abbreviation;
-      segment.append(input, text);
-      languageOptions.append(segment);
-      if (input.checked) restoreMenu('language', input);
-    }
-    languageOptions.addEventListener('change', event => {
-      const { checked, value: mode } = event.target;
-      if (!checked || !languageModes.includes(mode)) return;
-      GM_setValue(languageKey, mode);
-      if (resolveLocale(mode) !== locale) reloadWithMenu('language');
-    });
-    languageRow.append(languageLabel, languageOptions);
-    settingPages.get('interface').append(languageRow);
-
-    const restoredTab = restoreControl === 'language' ? 'interface' :
-      settings.find(([, , key]) => restoreControl === 'setting:' + key)?.[4];
+    const restoredTab = settings.find(([, , key]) => restoreControl === 'setting:' + key)?.[4];
     const savedTab = GM_getValue(settingsTabKey, 'content');
     selectSettingsTab(restoredTab || (savedTab === 'interface' ? 'interface' : 'content'));
     function updateSettingAvailability(view) {
