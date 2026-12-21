@@ -1,9 +1,9 @@
-# nCore Makeup Extra – Desktop tesztverzió
+# nCore Makeup Extra – i18n feature build
 
-Az asztali témák közös fejlesztői tesztverziója (`testing`): nDefault, nCold, nSpring, BruteCore, Spookye és Xmas. Jelenleg a stabil asztali alkalmazáskódot használja. A Cinema View külön feature ágon tesztelhető.
+[![Install i18n test build](https://img.shields.io/badge/Install%20i18n%20test%20build-green?style=for-the-badge)](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/feature/i18n/makeup.user.js)
 
-[![Tesztverzió telepítése](https://img.shields.io/badge/Tesztverzi%C3%B3%20telep%C3%ADt%C3%A9se-green?style=for-the-badge)](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/testing/makeup.user.js)
+Choose **Automatic**, **Magyar**, or **English** under MAKEUP → **Interface** (Hungarian: **Felület**). Automatic mode follows the browser language. If the interface language changes, the page reloads and reopens the selector.
 
-[Stabil verzió és dokumentáció](https://github.com/hajosattila/ncore-makeup-extra/tree/main)
+This desktop feature build has its own update channel and Violentmonkey storage. Disable other desktop Makeup builds while testing.
 
-A desktop fejlesztéseket ezen az ágon teszteljük. Jóváhagyás után a stabil kiadás és a változásnapló a `main` ágra kerül. A mobilos felület és a böngészőbővítmény külön fejlesztés.
+[Stable app and documentation](https://github.com/hajosattila/ncore-makeup-extra/tree/main) · [English changelog](CHANGELOG.en.md) · [Magyar változásnapló](CHANGELOG.md)

@@ -1,0 +1,10 @@
+# nCore Makeup Extra – Changelog
+
+[Earlier releases in Hungarian](CHANGELOG.md)
+
+## 0.7.88.4 – Hungarian and English interface (i18n test build)
+
+### New feature
+
+- Choose Automatic, Hungarian or English under Interface in the MAKEUP settings. Automatic mode follows your browser language.
+- MAKEUP labels and new changelog entries are available in English. Older entries appear in Hungarian.

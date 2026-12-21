@@ -1,8 +1,9 @@
 // ==UserScript==
-// @name         nCore Makeup Extra (testing)
+// @name         nCore Makeup Extra (i18n)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.88.3
-// @description  Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
+// @version      0.7.88.4
+// @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
+// @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
 // @license      MIT
 // @match        https://ncore.pro/torrents.php*
@@ -20,8 +21,8 @@
 // @match        https://ncore.pro/inbox.php*
 // @match        https://ncore.pro/bookmarks.php*
 // @match        https://ncore.pro/log.php*
-// @downloadURL  https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/testing/makeup.user.js
-// @updateURL    https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/testing/makeup.user.js
+// @downloadURL  https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/feature/i18n/makeup.user.js
+// @updateURL    https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/feature/i18n/makeup.user.js
 // @require      https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.min.js#sha256=OaVG6prZf4v69dPg6PhVattBXkcOWQB62pdZ3ORyrao=
 // @grant        GM_info
 // @grant        GM_getValue
@@ -33,6 +34,8 @@
 
 (function () {
   'use strict';
+
+  if (document.getElementById('makeup-options-panel')) return;
 
   // Keep the userscript dependency separate from nCore's page-level jQuery.
   const $ = jQuery.noConflict(true);
@@ -53,6 +56,45 @@
   const utilityPages = ['/wiki.php', '/inbox.php', '/bookmarks.php', '/log.php', '/hitnrun.php', '/profile.php'];
   const spookySitePages = ['/', '/index.php', '/upload.php', '/recommended.php', '/helpdesk.php', '/users.php', ...utilityPages];
   if (isSpooky && !isTorrents && !isForum && !isRequests && !spookySitePages.includes(location.pathname)) return;
+
+  // BEGIN GENERATED LOCALES
+  const translations = {"en":{"blocklist.empty":"The blocklist is empty.","blocklist.heading":"Blocklist","blocklist.hide":"Hide title","blocklist.manualRules":"Manual rules","blocklist.noHiddenTitles":"No hidden titles yet.","blocklist.noResults":"No matching blocklist entries.","blocklist.open":"Blocklist ▾","blocklist.restore":"Restore","blocklist.ruleHint":"One keyword or IMDb ID per line","blocklist.save":"Save","blocklist.search":"Search the blocklist","blocklist.searchPlaceholder":"Title, year or IMDb ID","blocklist.unknownTitle":"Unknown title","changelog.back":"Back to what’s new","changelog.change":"Change","changelog.changes":"Changes","changelog.feature":"New feature","changelog.fix":"Bug fix","changelog.full":"Full changelog","changelog.heading":"Changelog","changelog.historicalFallback":"Older entries are available in Hungarian.","changelog.improvement":"Improvement","changelog.notice":"Makeup changelog","changelog.whatsNew":"What’s new","common.close":"Close","details.thanks":"Thanks ({count})","layout.covers":"Cover view","layout.heading":"Layout","layout.wideList":"Wide list","list.cover":"Cover","list.filteredEmpty":"The filters hide all results on this page.","releases.any":"Any","releases.discHint":"Likely a full disc based on the release name.","releases.dynamicRange":"Range","releases.edition":"Edition","releases.episode":"Episode","releases.filters":"Filters","releases.fullDisc":"Full disc","releases.fullSeason":"Full season","releases.loadError":"Couldn’t load more releases. Try again.","releases.loaded":{"one":"{count} new release loaded.","other":"{count} new releases loaded."},"releases.loading":"Loading…","releases.matchCount":{"one":"{matched} / {count} release","other":"{matched} / {count} releases"},"releases.noneAdded":"No new releases.","releases.reset":"Reset","releases.resolution":"Resolution","releases.season":"Season","releases.showLess":"Hide extra releases","releases.showMore":"More releases","releases.source":"Source","releases.team":"Release group","settings.blocklist":"Enable blocklist","settings.categories":"Settings categories","settings.filtersTab":"Filters","settings.heading":"Settings","settings.hideAds":"Hide ads and promotions","settings.hideCoverless":"Only show results with covers","settings.hideSports":"Hide sports","settings.hideSportsHint":"Filters locally using sports keywords in release names.","settings.info":"About {label}","settings.interfaceTab":"Interface","settings.language":"Language","settings.languageAuto":"Automatic","settings.languageEn":"English","settings.languageHu":"Magyar","settings.releaseFilters":"Enable release filters","settings.unavailable":"Unavailable in this view. Your setting is saved.","settings.updateNotices":"Update notifications","settings.watchDiscovery":"Show streaming shortcuts","support.action":"Support","support.form":"Ko-fi support form","support.heading":"Support development","support.invitation":"Buy me a coffee?","support.mobile":"Support the mobile view","support.openKofi":"Open on Ko-fi","watch.heading":"What to watch?"},"hu":{"blocklist.empty":"Üres a tiltólista.","blocklist.heading":"Tiltólista","blocklist.hide":"Tartalom elrejtése","blocklist.manualRules":"Kézi szabályok","blocklist.noHiddenTitles":"Még nincs elrejtett cím.","blocklist.noResults":"Nincs találat a tiltólistában.","blocklist.open":"Tiltólista ▾","blocklist.restore":"Visszaállítás","blocklist.ruleHint":"Kulcsszó vagy IMDb-azonosító, soronként egy","blocklist.save":"Mentés","blocklist.search":"Keresés a tiltólistában","blocklist.searchPlaceholder":"Cím, év vagy IMDb-azonosító","blocklist.unknownTitle":"Ismeretlen cím","changelog.back":"Vissza az újdonságokhoz","changelog.change":"Változás","changelog.changes":"Változások","changelog.feature":"Új funkció","changelog.fix":"Hibajavítás","changelog.full":"Teljes változásnapló","changelog.heading":"Változásnapló","changelog.historicalFallback":"A korábbi bejegyzések magyarul olvashatók.","changelog.improvement":"Finomítás","changelog.notice":"Makeup változásnapló","changelog.whatsNew":"Újdonságok","common.close":"Bezárás","details.thanks":"Megköszönték ({count})","layout.covers":"Borítós nézet","layout.heading":"Elrendezés","layout.wideList":"Széles lista","list.cover":"Borító","list.filteredEmpty":"A szűrők az összes itteni találatot elrejtik.","releases.any":"Mindegy","releases.discHint":"Valószínűleg teljes lemez a kiadás neve alapján.","releases.dynamicRange":"Dinamika","releases.edition":"Kiadás","releases.episode":"Epizód","releases.filters":"Szűrők","releases.fullDisc":"Teljes lemez","releases.fullSeason":"Teljes évad","releases.loadError":"A verziók lekérése sikertelen. Próbáld újra.","releases.loaded":{"other":"Új verziók betöltve: {count}"},"releases.loading":"Betöltés…","releases.matchCount":{"other":"{matched} / {count} kiadás"},"releases.noneAdded":"Nincs új verzió.","releases.reset":"Alaphelyzet","releases.resolution":"Felbontás","releases.season":"Évad","releases.showLess":"További kiadások elrejtése","releases.showMore":"További kiadások","releases.source":"Forrás","releases.team":"Release","settings.blocklist":"Tiltólista alkalmazása","settings.categories":"Beállítási kategóriák","settings.filtersTab":"Szűrés","settings.heading":"Beállítások","settings.hideAds":"Hirdetések és felhívások elrejtése","settings.hideCoverless":"Csak borítós találatok","settings.hideSports":"Sporttartalmak elrejtése","settings.hideSportsHint":"Helyi szűrés a kiadás nevében található sportkulcsszavak alapján.","settings.info":"Információ – {label}","settings.interfaceTab":"Felület","settings.language":"Nyelv","settings.languageAuto":"Automatikus","settings.languageEn":"English","settings.languageHu":"Magyar","settings.releaseFilters":"Kiadásszűrők használata","settings.unavailable":"Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.","settings.updateNotices":"Frissítési értesítések","settings.watchDiscovery":"Streaminggombok megjelenítése","support.action":"Támogatás","support.form":"Ko-fi támogatási űrlap","support.heading":"Fejlesztés támogatása","support.invitation":"Meghívsz egy kávéra?","support.mobile":"Mobilnézet támogatása","support.openKofi":"Megnyitás a Ko-fi oldalán","watch.heading":"Mit nézzek ma?"}};
+  // END GENERATED LOCALES
+  const languageKey = 'makeupLanguage';
+  const languageModes = ['auto', ...Object.keys(translations)];
+  const savedLanguage = GM_getValue(languageKey, 'auto');
+  const languageMode = languageModes.includes(savedLanguage) ? savedLanguage : 'auto';
+  const locale = resolveLocale(languageMode);
+  const pluralRules = new Map();
+
+  function resolveLocale(mode) {
+    if (mode !== 'auto') return mode;
+    const language = navigator.language;
+    if (typeof language !== 'string' || !language.trim()) return 'hu';
+    try {
+      const [tag] = Intl.getCanonicalLocales(language.trim().replaceAll('_', '-'));
+      if (!tag) return 'hu';
+      if (Object.hasOwn(translations, tag)) return tag;
+      const primary = tag.split('-')[0];
+      return Object.hasOwn(translations, primary) ? primary : 'en';
+    } catch {
+      return 'hu';
+    }
+  }
+
+  function t(key, values) {
+    let language = locale;
+    if (!Object.hasOwn(translations[language], key)) language = 'hu';
+    if (!Object.hasOwn(translations[language], key)) return key;
+
+    let message = translations[language][key];
+    if (typeof message !== 'string') {
+      if (!pluralRules.has(language)) pluralRules.set(language, new Intl.PluralRules(language));
+      message = message[pluralRules.get(language).select(values?.count)] ?? message.other;
+    }
+    return values ? message.replace(/\{([a-zA-Z][\w]*)\}/g,
+      (placeholder, name) => Object.hasOwn(values, name) ? String(values[name]) : placeholder) : message;
+  }
 
   const viewKey = 'torrentBrowserView';
   const migrationKey = 'torrentBrowserViewMigrated';
@@ -104,8 +146,9 @@
       sportsPhrases.some(phrase => title.includes(` ${phrase} `));
   }
   // BEGIN GENERATED CHANGELOG
-  const embeddedChangelog = "# nCore Makeup Extra – Változásnapló\n\n[Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)\n\n## 0.7.88 – Karácsonyi MAKEUP gomb\n\n### Finomítás\n\n- Az xMaS téma új karácsonyi MAKEUP gombot kapott, finom arany ragyogással és enyhe nagyítással rámutatáskor.\n\n## 0.7.87 – Rövidebb lista a borító mellett\n\n### Finomítás\n\n- Borítós nézetben az összecsukott csoportban legfeljebb négy kiadás látszik. A többi a További kiadások gombbal nyitható meg.\n\n## 0.7.86 – Bővített sportszűrő\n\n### Finomítás\n\n- A sportszűrő felismeri a Formula 1–3, az FA Cup, a FIFA World Cup, a kerékpáros közvetítések és a megadott NASCAR-sorozatok címváltozatait.\n\n## 0.7.85 – Kategóriák a változásnaplóban\n\n### Hibajavítás\n\n- A frissítési értesítőben és a teljes változásnaplóban az azonos kategóriájú tételek kiadásonként egy közös cím alatt jelennek meg. A korábbi kiadásokra is érvényes.\n\n## 0.7.84 – Elrendezésválasztó és beállításfeliratok\n\n### Finomítás\n\n- A két elrendezés közös keretet kapott, az aktív nézetet háttérkiemelés és alsó jelölés mutatja.\n- Az előnézeti ábrák 8%-kal kisebbek.\n- A Tartalom fül új neve Szűrés, a beállítások rövidebb feliratokat kaptak.\n\n## 0.7.82 – Kompakt streaminggombok\n\n### Finomítás\n\n- A streaminggombok egysoros, nagybetűs feliratokat és alacsonyabb, kompakt elrendezést kaptak. A keresés és a rangsorolás változatlan.\n\n## 0.7.81 – Belső sportszűrő\n\n### Finomítás\n\n- A sportszűrő helyben, tíz teljes kulcsszó alapján szűr, a keresőmezők és a személyes tiltólista módosítása nélkül.\n- A kapcsoló az aktuális találatokon oldalfrissítés nélkül működik, a további kiadásokra is vonatkozik.\n- A korábbi automatikus inverz sportcímke a megjelölt keresési URL-ekről eltávolításra kerül.\n\n## 0.7.80 – Füles beállítások és sportszűrő\n\n### Új funkció\n\n- Kompakt Tartalom és Felület fülek, a kiválasztott fül megjegyzésével.\n- Opcionális sportszűrés az nCore natív inverz sportcímkéjével. Az egyéni címkekeresés elsőbbséget élvez.\n\n## 0.7.79 – Lábléc finomítása\n\n### Finomítás\n\n- Nagyobb térköz az nmE logó és a projektnév között, a logó teljes befoglaló méretéhez igazított SVG.\n- Kissé alacsonyabb Ko-fi kártya, változatlan támogatási ablakkal.\n\n## 0.7.78 – Streamingválogatás és megújult arculat\n\n### Új funkció\n\n- „Mit nézzek ma?” – öt streamingplatform, egykattintásos, frissességgel súlyozott találati rangsor.\n- Verziófrissítési értesítő és helyben, offline megnyitható teljes változásnapló.\n\n### Finomítás\n\n- Új témakövető nmE logó és kompakt Ko-fi támogatási kártya, változatlan támogatási ablakkal.\n\n### Hibajavítás\n\n- Az értesítő teljes felülete fokozatosan elhalványul, az alsó időjelző megszűnt.\n- Rámutatáskor visszaáll a teljes láthatóság, távozáskor újraindul az időzítés.\n\n## 0.7.77 – Új nmE arculat\n\n### Finomítás\n\n- Az új, témakövető nmE vektoros logó váltja a korábbi emblémát a Makeup menü láblécében.\n- A Ko-fi támogatási kártya új csészeikont és kompakt, szívecskés Támogatás jelölést kapott. A támogatási ablak működése változatlan.\n\n## 0.7.76 – Fokozatosan halványuló értesítő\n\n### Hibajavítás\n\n- Az értesítő teljes ablaka az időjelzővel párhuzamosan halványul el, nem csak a visszaszámlálás végén.\n- Rámutatáskor az ablak visszanyeri teljes láthatóságát, távozáskor újraindul a visszaszámlálás.\n\n## 0.7.75 – Visszaállítható frissítési értesítő\n\n### Finomítás\n\n- Az egérrel vagy billentyűzettel elért értesítő elhalványulás közben is visszanyeri teljes láthatóságát.\n- A visszaszámlálás az értesítő elhagyása után újraindul; a kézzel visszakapcsolt értesítés is automatikusan eltűnik.\n- A teljes változásnapló továbbra is időkorlát nélkül olvasható.\n\n## 0.7.74 – Frissítési értesítő újranyitása\n\n### Finomítás\n\n- A frissítési értesítések visszakapcsolásakor az aktuális újdonságok azonnal megjelennek, automatikus eltűnés nélkül.\n- Kikapcsoláskor a megnyitott értesítő bezárul. A kapcsoló nem igényel oldalfrissítést.\n\n## 0.7.73 – Frissítési értesítő\n\n### Új funkció\n\n- Témakövető, automatikusan elhalványuló értesítő a Makeup menü alatt.\n- A teljes változásnapló helyben, offline is megnyitható.\n\n### Finomítás\n\n- A streamingválogatás 7, 14 vagy 30 napos időablakot részesít előnyben a betöltött találatok alapján.\n\n## 0.7.72 – Streaming rangsorolás\n\n- Frissességgel súlyozott népszerűségi rangsor a streamingtalálatokhoz.\n\n## 0.7.71 – Streaming beállítás\n\n- A „Mit nézzek ma?” szekció alapértelmezetten aktív, külön kapcsolóval kikapcsolható.\n\n## 0.7.70 – Streaming rendezés\n\n- Aktuális letöltési aktivitás szerinti rendezés.\n\n## 0.7.69 – Streaming gyorsgombok\n\n- Öt streamingplatform gyorselérése a Makeup menüben.\n\n## 0.7.68 – Nem támogatott témák\n\n- Nem támogatott témán a Makeup kezelőfelülete és az Eredeti nézet gomb sem jelenik meg.\n\n## 0.7.67 – Egységes Makeup arculat\n\n- A MAKEUP gomb és a menü lábléce frissült. A teljes projektnév mellett a témaszínű nM+ embléma, alatta a verzió és a szerző neve jelenik meg.\n\n## 0.7.66 – Egységes ikonkiemelés\n\n- A változásnapló és a GitHub ikonja azonos méretű, középre igazított hoverhátteret kapott.\n\n## 0.7.65 – Kompakt Makeup menü és tiltólista a Széles listában\n\n- A Borítós nézet és a Széles lista témához igazodó kártyaként választható a kompaktabb Makeup menüben.\n- Nézetváltás után az aktív kártyán egyetlen kijelölőkeret látszik. A korábban mentett Eredeti nézet Borítós nézetre vált, a többi beállítás megmarad.\n- A változásnapló ikonja 5 px-szel közelebb került a GitHub ikonhoz.\n- Széles listában a Tiltólista a Böngésző fejlécéből nyitható meg. A Feltöltő cellában lévő szem ikon külön sor nélkül rejti el a tartalmat.\n- IMDb-azonosító nélkül az elrejtés a teljes release-nevet használja kézi szabályként.\n\n## 0.7.60 – Kereső és torrentlista\n\n- A Kereső & Lapozó lenyitott alkategóriái középre igazodnak Borítós nézetben és Széles listában.\n- A Default témacsaládban javult a hosszú torrentnevek sortörése és a rövid találati oldalak magassága.\n- A tiltólista Borítós nézetben aktív. Széles listára váltva a mentett szabályok és a beállítás megmaradnak.\n\n## 0.7.56 – Biztonsági és adatvédelmi szigorítás\n\n- Támogatott jQuery-verzió, ellenőrzött függőséghash és elkülönített jQuery-példány.\n- Engedélyezett képforrások, referrer nélküli képbetöltés és a további kiadások HTML-válaszának elkülönített feldolgozása.\n- Szűkebb futtatási jogosultságok és felhasználói aktiváláshoz kötött Ko-fi beágyazás.\n\n## 0.7.55 – Elrendezésválasztás a Makeup menüben\n\n- Az Elrendezés menü előnézetei jelzik, hogy a választás a torrentlistára és az aloldalakra is vonatkozik. Eredeti nézetben az nCore natív elrendezése jelenik meg, a Makeup menü és a reklámelrejtés továbbra is elérhető.\n- Rámutatáskor és billentyűzetes fókusznál a menü előre jelzi a választott elrendezésben elérhető funkciókat. Az inaktív beállítások megőrzik a korábbi állapotukat.\n- A kiadásszűrők és a borító nélküli találatok elrejtése Borítós nézetben, a tiltólista Borítós nézetben és Széles listában érhető el.\n\n## 0.7.49 – Szélesebb aloldalak Brutecore témán\n\n- A Könyvjelzők, a Napló, az Üzenetek, a Wiki, a Barátok és a Hit and Run Brutecore témán is a széles elrendezéshez igazodik.\n- A Barátok kártyáin az adatok az avatar mellett maradnak, a művelet gombja a kártya jobb széléhez igazodik.\n- A feltöltött torrentek típusikonjai a saját sorukban maradnak a profilon.\n\n## 0.7.47 – Szélesebb aloldalak Spookye témán\n\n- A Könyvjelzők, a Napló, az Üzenetek, a Wiki, a Barátok és a Hit and Run Spookye témán is a széles elrendezéshez igazodik.\n- A Hit and Run megőrzi a téma fejlécét és sorstílusát. A fejléc és az adatsorok szélei igazodnak, a teljes torrentnevek külön adatlaplekérés nélkül jelennek meg.\n- A feltöltött torrentek listájában a letöltések, a seedelők és a letöltők számai a megfelelő oszlopba kerülnek.\n\n## 0.7.44 – Hit and Run fejlécszélek\n\n- A fejléc két széle az adatsorok keretéhez igazodik.\n\n## 0.7.43 – A Hit and Run fejléc igazítása\n\n- A natív fejléc és az adatsorok azonos oszlopszélességet használnak, a plusz helyet a névoszlop kapja.\n\n## 0.7.42 – Natív Hit and Run sorok\n\n- A széles H&R lista az nCore eredeti sorstílusát használja. A teljes torrentnév a natív hivatkozásból jelenik meg, további adatlapkérés nélkül.\n\n## 0.7.41 – Hit and Run megjelenés\n\n- A Hit and Run széles táblázata ismét a téma váltakozó sorháttérszíneit használja, a fejléc háttere kitölti az oszlopokat.\n\n## 0.7.40 – Teljes nevek a Hit and Run listában\n\n- A Hit and Run táblázat fejlécének háttere egybefüggő, a sorokból eltűntek a függőleges elválasztók.\n- Ha a lista csak rövidített nevet ad meg, a Makeup az adott torrent adatlapjáról tölti be a teljes nevet, és a munkamenetben megjegyzi.\n\n## 0.7.39 – Hit and Run fejléc és torrentnevek\n\n- A Hit and Run fejléc háttere kitölti az oszlopokat, a torrentnevek balra igazodnak. A teljes név megjelenik, ha elérhető az oldal metaadataiban.\n\n## 0.7.38 – Stabil Hit and Run sorok\n\n- A Hit and Run sorai egérmozgás közben is megtartják a szélességüket. Az oszlopfejlécek az értékek fölé igazodnak, a hosszú torrentnevek törhetők.\n\n## 0.7.37 – Hit and Run\n\n- A Default témacsaládban a Hit and Run táblázata igazodik a széles kerethez. A fejléc és az adatsorok közös oszlopkiosztást használnak.\n\n## 0.7.36 – Szélesebb aloldalak\n\n- A Makeup a Könyvjelzők, az Üzenetek és a Napló oldalán is betöltődik.\n- Default témán az aloldalak szélesebb kerethez igazodnak. A Könyvjelzők és a Hit and Run listájában több hely jut a torrentneveknek, a profilon pedig igazodnak az aktív és a feltöltött torrentek oszlopai.\n\n## 0.7.33 – Témához igazított tiltólista\n\n- A „Tartalom elrejtése” lenyíló panelje a kiadásszűrő opcióival közös, témához igazított színpalettát használ.\n\n## 0.7.32 – Megköszönték lista\n\n- Köszönés után a meglévő „Megköszönték” lista frissül. A nevek ismét egyetlen lenyílóból érhetők el.\n\n## 0.7.31 – Tiltólista és támogatási kártya\n\n- Default témában a lenyitott tiltólista a kiadásszűrő legördülőjéhez igazított szürke hátteret és keretet kapott.\n- A Ko-fi kártya alcíme „Mobilnézet támogatása”. A Changelog és GitHub ikon közelebb került egymáshoz.\n\n## 0.7.26 – Kompaktabb Makeup menü\n\n- Egérrel kompaktabb lett a három nézetgomb, érintőkijelzőn megmaradtak a nagyobb célfelületek.\n- Nézetváltás után a Makeup menü nyitva jelenik meg, a fókusz a kiválasztott nézetre kerül.\n- Az előnézetek egységes, sötétebb hátteret kaptak. A listás minták méretjelölése közelebb került a táblázathoz.\n\n## 0.7.21 – Projektlábléc és listás előnézetek\n\n- A Makeup menü láblécében a projektnév mellett látszik a telepített verzió. A változásnapló és a GitHub külön ikonról érhető el.\n- A témához illeszkedő „Meghívsz egy kávéra?” kártya az oldalon belüli Ko-fi ablakot nyitja meg.\n- A Széles lista és az Eredeti nézet előnézete ugyanazokat a mintaneveket mutatja. Az Eredeti nézet középre igazított, keskenyebb táblázatában a nevek rövidülnek. A Széles listában két név egy sorban kifér, a leghosszabb a következő sorban folytatódik.\n- A névoszlop alatti jelölés mutatja a szélességkülönbséget. A háttér és a kiemelések az aktív témához igazodnak.\n\n## 0.7.12–0.7.15 – Menü és előnézetek\n\n- A menü újratöltés után is nyitva jelenik meg, ha egy beállítást módosítasz. A fókusz visszakerül az átállított kapcsolóra.\n- Egyértelműbbek lettek a kiadásszűrők és a tiltólista kapcsolói. A reklámelrejtés a beállítások végére került.\n- A listás előnézetek a Név, Feltöltve, Méret sorrendet követik. A mintanevek megmutatják az Eredeti nézet rövidítését és a Széles lista sortörését is.\n- A Ko-fi űrlap az oldalon belüli ablakban nyílik meg, a Ko-fi oldal pedig külön lapon is elérhető innen.\n\n## 0.7.0–0.7.1 – Új Makeup menü\n\n- A Borítós, a Széles lista és az Eredeti nézet saját előnézetet kapott. Az előnézet egérrel és billentyűzettel is megjeleníthető.\n- Egy csoport alapból legfeljebb öt kiadást mutat. A kiadásszűrők az összecsukott kiadások között is keresnek.\n- A feltételezett teljes lemezről szóló jelzés aktív kiadásszűréskor látható.\n- Brutecore témában a hosszú nevek jobban kihasználják a névoszlopot, és a hover-jelölés helyben marad. Az „Új” ikon a kérdőjel vagy a pipa előtt jelenik meg.\n- Ko-fi támogatás a Makeup menüből és a GitHub projektoldalról.\n\n## 0.6.171-ig – Főbb korábbi változások\n\n- IMDb-alapú borítós csoportosítás, önálló Széles lista és visszaváltható Eredeti nézet.\n- Kombinálható kiadásszűrők, többek között évad, epizód, felbontás, forrás, kiadástípus, dinamika és release szerint.\n- Kereshető tiltólista mentett IMDb-azonosítókkal és kulcsszavakkal. A borító nélküli találatok és az ismert reklámok külön kapcsolóval rejthetők el.\n- Spookye és xMaS tématámogatás, témafüggő fejléc- és láblécjavítások, valamint egységesebb feltöltési űrlap.\n";
+  const embeddedChangelogs = {"hu":"# nCore Makeup Extra – Változásnapló\n\n[Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)\n\n## 0.7.88.4 – Magyar és angol felület (i18n tesztverzió)\n\n### Új funkció\n\n- A MAKEUP beállítások Felület fülén automatikus, magyar vagy angol nyelv választható. Automatikus módban a bővítmény a böngésző nyelvét használja.\n- A MAKEUP feliratai és az új változásnapló-bejegyzések angolul is elérhetők. A korábbi bejegyzések magyarul jelennek meg.\n\n## 0.7.88 – Karácsonyi MAKEUP gomb\n\n### Finomítás\n\n- Az xMaS téma új karácsonyi MAKEUP gombot kapott, finom arany ragyogással és enyhe nagyítással rámutatáskor.\n\n## 0.7.87 – Rövidebb lista a borító mellett\n\n### Finomítás\n\n- Borítós nézetben az összecsukott csoportban legfeljebb négy kiadás látszik. A többi a További kiadások gombbal nyitható meg.\n\n## 0.7.86 – Bővített sportszűrő\n\n### Finomítás\n\n- A sportszűrő felismeri a Formula 1–3, az FA Cup, a FIFA World Cup, a kerékpáros közvetítések és a megadott NASCAR-sorozatok címváltozatait.\n\n## 0.7.85 – Kategóriák a változásnaplóban\n\n### Hibajavítás\n\n- A frissítési értesítőben és a teljes változásnaplóban az azonos kategóriájú tételek kiadásonként egy közös cím alatt jelennek meg. A korábbi kiadásokra is érvényes.\n\n## 0.7.84 – Elrendezésválasztó és beállításfeliratok\n\n### Finomítás\n\n- A két elrendezés közös keretet kapott, az aktív nézetet háttérkiemelés és alsó jelölés mutatja.\n- Az előnézeti ábrák 8%-kal kisebbek.\n- A Tartalom fül új neve Szűrés, a beállítások rövidebb feliratokat kaptak.\n\n## 0.7.82 – Kompakt streaminggombok\n\n### Finomítás\n\n- A streaminggombok egysoros, nagybetűs feliratokat és alacsonyabb, kompakt elrendezést kaptak. A keresés és a rangsorolás változatlan.\n\n## 0.7.81 – Belső sportszűrő\n\n### Finomítás\n\n- A sportszűrő helyben, tíz teljes kulcsszó alapján szűr, a keresőmezők és a személyes tiltólista módosítása nélkül.\n- A kapcsoló az aktuális találatokon oldalfrissítés nélkül működik, a további kiadásokra is vonatkozik.\n- A korábbi automatikus inverz sportcímke a megjelölt keresési URL-ekről eltávolításra kerül.\n\n## 0.7.80 – Füles beállítások és sportszűrő\n\n### Új funkció\n\n- Kompakt Tartalom és Felület fülek, a kiválasztott fül megjegyzésével.\n- Opcionális sportszűrés az nCore natív inverz sportcímkéjével. Az egyéni címkekeresés elsőbbséget élvez.\n\n## 0.7.79 – Lábléc finomítása\n\n### Finomítás\n\n- Nagyobb térköz az nmE logó és a projektnév között, a logó teljes befoglaló méretéhez igazított SVG.\n- Kissé alacsonyabb Ko-fi kártya, változatlan támogatási ablakkal.\n\n## 0.7.78 – Streamingválogatás és megújult arculat\n\n### Új funkció\n\n- „Mit nézzek ma?” – öt streamingplatform, egykattintásos, frissességgel súlyozott találati rangsor.\n- Verziófrissítési értesítő és helyben, offline megnyitható teljes változásnapló.\n\n### Finomítás\n\n- Új témakövető nmE logó és kompakt Ko-fi támogatási kártya, változatlan támogatási ablakkal.\n\n### Hibajavítás\n\n- Az értesítő teljes felülete fokozatosan elhalványul, az alsó időjelző megszűnt.\n- Rámutatáskor visszaáll a teljes láthatóság, távozáskor újraindul az időzítés.\n\n## 0.7.77 – Új nmE arculat\n\n### Finomítás\n\n- Az új, témakövető nmE vektoros logó váltja a korábbi emblémát a Makeup menü láblécében.\n- A Ko-fi támogatási kártya új csészeikont és kompakt, szívecskés Támogatás jelölést kapott. A támogatási ablak működése változatlan.\n\n## 0.7.76 – Fokozatosan halványuló értesítő\n\n### Hibajavítás\n\n- Az értesítő teljes ablaka az időjelzővel párhuzamosan halványul el, nem csak a visszaszámlálás végén.\n- Rámutatáskor az ablak visszanyeri teljes láthatóságát, távozáskor újraindul a visszaszámlálás.\n\n## 0.7.75 – Visszaállítható frissítési értesítő\n\n### Finomítás\n\n- Az egérrel vagy billentyűzettel elért értesítő elhalványulás közben is visszanyeri teljes láthatóságát.\n- A visszaszámlálás az értesítő elhagyása után újraindul; a kézzel visszakapcsolt értesítés is automatikusan eltűnik.\n- A teljes változásnapló továbbra is időkorlát nélkül olvasható.\n\n## 0.7.74 – Frissítési értesítő újranyitása\n\n### Finomítás\n\n- A frissítési értesítések visszakapcsolásakor az aktuális újdonságok azonnal megjelennek, automatikus eltűnés nélkül.\n- Kikapcsoláskor a megnyitott értesítő bezárul. A kapcsoló nem igényel oldalfrissítést.\n\n## 0.7.73 – Frissítési értesítő\n\n### Új funkció\n\n- Témakövető, automatikusan elhalványuló értesítő a Makeup menü alatt.\n- A teljes változásnapló helyben, offline is megnyitható.\n\n### Finomítás\n\n- A streamingválogatás 7, 14 vagy 30 napos időablakot részesít előnyben a betöltött találatok alapján.\n\n## 0.7.72 – Streaming rangsorolás\n\n- Frissességgel súlyozott népszerűségi rangsor a streamingtalálatokhoz.\n\n## 0.7.71 – Streaming beállítás\n\n- A „Mit nézzek ma?” szekció alapértelmezetten aktív, külön kapcsolóval kikapcsolható.\n\n## 0.7.70 – Streaming rendezés\n\n- Aktuális letöltési aktivitás szerinti rendezés.\n\n## 0.7.69 – Streaming gyorsgombok\n\n- Öt streamingplatform gyorselérése a Makeup menüben.\n\n## 0.7.68 – Nem támogatott témák\n\n- Nem támogatott témán a Makeup kezelőfelülete és az Eredeti nézet gomb sem jelenik meg.\n\n## 0.7.67 – Egységes Makeup arculat\n\n- A MAKEUP gomb és a menü lábléce frissült. A teljes projektnév mellett a témaszínű nM+ embléma, alatta a verzió és a szerző neve jelenik meg.\n\n## 0.7.66 – Egységes ikonkiemelés\n\n- A változásnapló és a GitHub ikonja azonos méretű, középre igazított hoverhátteret kapott.\n\n## 0.7.65 – Kompakt Makeup menü és tiltólista a Széles listában\n\n- A Borítós nézet és a Széles lista témához igazodó kártyaként választható a kompaktabb Makeup menüben.\n- Nézetváltás után az aktív kártyán egyetlen kijelölőkeret látszik. A korábban mentett Eredeti nézet Borítós nézetre vált, a többi beállítás megmarad.\n- A változásnapló ikonja 5 px-szel közelebb került a GitHub ikonhoz.\n- Széles listában a Tiltólista a Böngésző fejlécéből nyitható meg. A Feltöltő cellában lévő szem ikon külön sor nélkül rejti el a tartalmat.\n- IMDb-azonosító nélkül az elrejtés a teljes release-nevet használja kézi szabályként.\n\n## 0.7.60 – Kereső és torrentlista\n\n- A Kereső & Lapozó lenyitott alkategóriái középre igazodnak Borítós nézetben és Széles listában.\n- A Default témacsaládban javult a hosszú torrentnevek sortörése és a rövid találati oldalak magassága.\n- A tiltólista Borítós nézetben aktív. Széles listára váltva a mentett szabályok és a beállítás megmaradnak.\n\n## 0.7.56 – Biztonsági és adatvédelmi szigorítás\n\n- Támogatott jQuery-verzió, ellenőrzött függőséghash és elkülönített jQuery-példány.\n- Engedélyezett képforrások, referrer nélküli képbetöltés és a további kiadások HTML-válaszának elkülönített feldolgozása.\n- Szűkebb futtatási jogosultságok és felhasználói aktiváláshoz kötött Ko-fi beágyazás.\n\n## 0.7.55 – Elrendezésválasztás a Makeup menüben\n\n- Az Elrendezés menü előnézetei jelzik, hogy a választás a torrentlistára és az aloldalakra is vonatkozik. Eredeti nézetben az nCore natív elrendezése jelenik meg, a Makeup menü és a reklámelrejtés továbbra is elérhető.\n- Rámutatáskor és billentyűzetes fókusznál a menü előre jelzi a választott elrendezésben elérhető funkciókat. Az inaktív beállítások megőrzik a korábbi állapotukat.\n- A kiadásszűrők és a borító nélküli találatok elrejtése Borítós nézetben, a tiltólista Borítós nézetben és Széles listában érhető el.\n\n## 0.7.49 – Szélesebb aloldalak Brutecore témán\n\n- A Könyvjelzők, a Napló, az Üzenetek, a Wiki, a Barátok és a Hit and Run Brutecore témán is a széles elrendezéshez igazodik.\n- A Barátok kártyáin az adatok az avatar mellett maradnak, a művelet gombja a kártya jobb széléhez igazodik.\n- A feltöltött torrentek típusikonjai a saját sorukban maradnak a profilon.\n\n## 0.7.47 – Szélesebb aloldalak Spookye témán\n\n- A Könyvjelzők, a Napló, az Üzenetek, a Wiki, a Barátok és a Hit and Run Spookye témán is a széles elrendezéshez igazodik.\n- A Hit and Run megőrzi a téma fejlécét és sorstílusát. A fejléc és az adatsorok szélei igazodnak, a teljes torrentnevek külön adatlaplekérés nélkül jelennek meg.\n- A feltöltött torrentek listájában a letöltések, a seedelők és a letöltők számai a megfelelő oszlopba kerülnek.\n\n## 0.7.44 – Hit and Run fejlécszélek\n\n- A fejléc két széle az adatsorok keretéhez igazodik.\n\n## 0.7.43 – A Hit and Run fejléc igazítása\n\n- A natív fejléc és az adatsorok azonos oszlopszélességet használnak, a plusz helyet a névoszlop kapja.\n\n## 0.7.42 – Natív Hit and Run sorok\n\n- A széles H&R lista az nCore eredeti sorstílusát használja. A teljes torrentnév a natív hivatkozásból jelenik meg, további adatlapkérés nélkül.\n\n## 0.7.41 – Hit and Run megjelenés\n\n- A Hit and Run széles táblázata ismét a téma váltakozó sorháttérszíneit használja, a fejléc háttere kitölti az oszlopokat.\n\n## 0.7.40 – Teljes nevek a Hit and Run listában\n\n- A Hit and Run táblázat fejlécének háttere egybefüggő, a sorokból eltűntek a függőleges elválasztók.\n- Ha a lista csak rövidített nevet ad meg, a Makeup az adott torrent adatlapjáról tölti be a teljes nevet, és a munkamenetben megjegyzi.\n\n## 0.7.39 – Hit and Run fejléc és torrentnevek\n\n- A Hit and Run fejléc háttere kitölti az oszlopokat, a torrentnevek balra igazodnak. A teljes név megjelenik, ha elérhető az oldal metaadataiban.\n\n## 0.7.38 – Stabil Hit and Run sorok\n\n- A Hit and Run sorai egérmozgás közben is megtartják a szélességüket. Az oszlopfejlécek az értékek fölé igazodnak, a hosszú torrentnevek törhetők.\n\n## 0.7.37 – Hit and Run\n\n- A Default témacsaládban a Hit and Run táblázata igazodik a széles kerethez. A fejléc és az adatsorok közös oszlopkiosztást használnak.\n\n## 0.7.36 – Szélesebb aloldalak\n\n- A Makeup a Könyvjelzők, az Üzenetek és a Napló oldalán is betöltődik.\n- Default témán az aloldalak szélesebb kerethez igazodnak. A Könyvjelzők és a Hit and Run listájában több hely jut a torrentneveknek, a profilon pedig igazodnak az aktív és a feltöltött torrentek oszlopai.\n\n## 0.7.33 – Témához igazított tiltólista\n\n- A „Tartalom elrejtése” lenyíló panelje a kiadásszűrő opcióival közös, témához igazított színpalettát használ.\n\n## 0.7.32 – Megköszönték lista\n\n- Köszönés után a meglévő „Megköszönték” lista frissül. A nevek ismét egyetlen lenyílóból érhetők el.\n\n## 0.7.31 – Tiltólista és támogatási kártya\n\n- Default témában a lenyitott tiltólista a kiadásszűrő legördülőjéhez igazított szürke hátteret és keretet kapott.\n- A Ko-fi kártya alcíme „Mobilnézet támogatása”. A Changelog és GitHub ikon közelebb került egymáshoz.\n\n## 0.7.26 – Kompaktabb Makeup menü\n\n- Egérrel kompaktabb lett a három nézetgomb, érintőkijelzőn megmaradtak a nagyobb célfelületek.\n- Nézetváltás után a Makeup menü nyitva jelenik meg, a fókusz a kiválasztott nézetre kerül.\n- Az előnézetek egységes, sötétebb hátteret kaptak. A listás minták méretjelölése közelebb került a táblázathoz.\n\n## 0.7.21 – Projektlábléc és listás előnézetek\n\n- A Makeup menü láblécében a projektnév mellett látszik a telepített verzió. A változásnapló és a GitHub külön ikonról érhető el.\n- A témához illeszkedő „Meghívsz egy kávéra?” kártya az oldalon belüli Ko-fi ablakot nyitja meg.\n- A Széles lista és az Eredeti nézet előnézete ugyanazokat a mintaneveket mutatja. Az Eredeti nézet középre igazított, keskenyebb táblázatában a nevek rövidülnek. A Széles listában két név egy sorban kifér, a leghosszabb a következő sorban folytatódik.\n- A névoszlop alatti jelölés mutatja a szélességkülönbséget. A háttér és a kiemelések az aktív témához igazodnak.\n\n## 0.7.12–0.7.15 – Menü és előnézetek\n\n- A menü újratöltés után is nyitva jelenik meg, ha egy beállítást módosítasz. A fókusz visszakerül az átállított kapcsolóra.\n- Egyértelműbbek lettek a kiadásszűrők és a tiltólista kapcsolói. A reklámelrejtés a beállítások végére került.\n- A listás előnézetek a Név, Feltöltve, Méret sorrendet követik. A mintanevek megmutatják az Eredeti nézet rövidítését és a Széles lista sortörését is.\n- A Ko-fi űrlap az oldalon belüli ablakban nyílik meg, a Ko-fi oldal pedig külön lapon is elérhető innen.\n\n## 0.7.0–0.7.1 – Új Makeup menü\n\n- A Borítós, a Széles lista és az Eredeti nézet saját előnézetet kapott. Az előnézet egérrel és billentyűzettel is megjeleníthető.\n- Egy csoport alapból legfeljebb öt kiadást mutat. A kiadásszűrők az összecsukott kiadások között is keresnek.\n- A feltételezett teljes lemezről szóló jelzés aktív kiadásszűréskor látható.\n- Brutecore témában a hosszú nevek jobban kihasználják a névoszlopot, és a hover-jelölés helyben marad. Az „Új” ikon a kérdőjel vagy a pipa előtt jelenik meg.\n- Ko-fi támogatás a Makeup menüből és a GitHub projektoldalról.\n\n## 0.6.171-ig – Főbb korábbi változások\n\n- IMDb-alapú borítós csoportosítás, önálló Széles lista és visszaváltható Eredeti nézet.\n- Kombinálható kiadásszűrők, többek között évad, epizód, felbontás, forrás, kiadástípus, dinamika és release szerint.\n- Kereshető tiltólista mentett IMDb-azonosítókkal és kulcsszavakkal. A borító nélküli találatok és az ismert reklámok külön kapcsolóval rejthetők el.\n- Spookye és xMaS tématámogatás, témafüggő fejléc- és láblécjavítások, valamint egységesebb feltöltési űrlap.\n","en":"# nCore Makeup Extra – Changelog\n\n[Earlier releases in Hungarian](CHANGELOG.md)\n\n## 0.7.88.4 – Hungarian and English interface (i18n test build)\n\n### New feature\n\n- Choose Automatic, Hungarian or English under Interface in the MAKEUP settings. Automatic mode follows your browser language.\n- MAKEUP labels and new changelog entries are available in English. Older entries appear in Hungarian.\n"};
   // END GENERATED CHANGELOG
+  const changelogFiles = { hu: 'CHANGELOG.md', en: 'CHANGELOG.en.md' };
   const watchProviders = [
     { label: 'NETFLIX', name: 'Netflix', query: 'NF.WEB-DL' },
     { label: 'HBO', name: 'HBO Max', query: 'HMAX.WEB-DL' },
@@ -442,6 +485,25 @@
     .makeup-settings-page[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
     .makeup-option-setting {
       position: relative;
+    }
+    .makeup-view-controls .makeup-option-language {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      cursor: default;
+    }
+    .makeup-option-language select {
+      padding: 2px 6px;
+      max-width: 100%;
+      border: 1px solid var(--makeup-options-border, currentColor);
+      border-radius: 4px;
+      background: var(--makeup-options-panel);
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .makeup-option-language select:focus-visible {
+      outline: 1px solid var(--makeup-options-accent, currentColor);
+      outline-offset: 2px;
     }
     .makeup-option-setting label:has(input:disabled) {
       color: color-mix(in srgb, currentColor 74%, var(--makeup-options-panel, #282828));
@@ -896,6 +958,7 @@
   if (theme) {
     const options = document.createElement('div');
     options.className = 'makeup-options';
+    options.lang = locale;
     const trigger = document.createElement('button');
     trigger.type = 'button';
     trigger.className = 'makeup-toggle';
@@ -954,11 +1017,11 @@
     controls.addEventListener('pointerover', hidePreviewOutsideViews);
     controls.addEventListener('focusin', hidePreviewOutsideViews);
     const viewHeading = document.createElement('h2');
-    viewHeading.textContent = 'Elrendezés';
+    viewHeading.textContent = t('layout.heading');
     controls.append(viewHeading);
     const views = [
-      ['covers', 'Borítós nézet', '<path fill="currentColor" stroke="none" opacity=".7" d="M7 8h13v12H7zm0 17h13v12H7zm0 17h13v12H7z"/><path d="M27 9h66m-66 5h47m-47 4h59m-59 8h61m-61 5h44m-44 4h62m-62 8h66m-66 5h43m-43 4h58"/>'],
-      ['list', 'Széles lista', '<path d="M7 9h86M7 14h75M7 19h85M7 28h86M7 33h73M7 38h86M7 46h86M7 51h80M7 56h86"/>'],
+      ['covers', t('layout.covers'), '<path fill="currentColor" stroke="none" opacity=".7" d="M7 8h13v12H7zm0 17h13v12H7zm0 17h13v12H7z"/><path d="M27 9h66m-66 5h47m-47 4h59m-59 8h61m-61 5h44m-44 4h62m-62 8h66m-66 5h43m-43 4h58"/>'],
+      ['list', t('layout.wideList'), '<path d="M7 9h86M7 14h75M7 19h85M7 28h86M7 33h73M7 38h86M7 46h86M7 51h80M7 56h86"/>'],
     ];
     const icon = path => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' + path + '</svg>';
     const menuRestoreKey = 'ncore-makeup-menu-restore:' + location.pathname + location.search;
@@ -996,7 +1059,8 @@
       const choice = document.createElement('button');
       choice.type = 'button';
       choice.className = 'makeup-toggle makeup-view-choice';
-      choice.innerHTML = '<svg viewBox="0 0 100 62" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="98" height="60" rx="4"/>' + symbol + '</svg><span>' + title + '</span>';
+      choice.innerHTML = '<svg viewBox="0 0 100 62" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="98" height="60" rx="4"/>' + symbol + '</svg><span></span>';
+      choice.lastElementChild.textContent = title;
       choice.setAttribute('aria-pressed', String(currentView === key));
       choice.addEventListener('pointerenter', () => updateSettingAvailability(key));
       choice.addEventListener('focus', () => updateSettingAvailability(key));
@@ -1019,7 +1083,7 @@
 
     const watchHeading = document.createElement('h2');
     watchHeading.id = 'makeup-watch-heading';
-    watchHeading.textContent = 'Mit nézzek ma?';
+    watchHeading.textContent = t('watch.heading');
     const watchChoices = document.createElement('div');
     watchChoices.className = 'makeup-watch-choices';
     watchChoices.setAttribute('role', 'group');
@@ -1048,15 +1112,15 @@
     }
     if (savedWatchDiscovery) controls.append(watchHeading, watchChoices);
     const settingsHeading = document.createElement('h2');
-    settingsHeading.textContent = 'Beállítások';
+    settingsHeading.textContent = t('settings.heading');
     controls.append(settingsHeading);
     const infoIcon = icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v1"/>');
-    const unavailableText = 'Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.';
+    const unavailableText = t('settings.unavailable');
     const settingRows = [];
     const tabs = document.createElement('div');
     tabs.className = 'makeup-settings-tabs';
     tabs.setAttribute('role', 'tablist');
-    tabs.setAttribute('aria-label', 'Beállítási kategóriák');
+    tabs.setAttribute('aria-label', t('settings.categories'));
     const pages = document.createElement('div');
     pages.className = 'makeup-settings-pages';
     const settingTabs = new Map(), settingPages = new Map();
@@ -1073,8 +1137,8 @@
       if (focus) settingTabs.get(key)?.focus();
     }
     for (const [key, title, symbol] of [
-      ['content', 'Szűrés', '<path d="M3 4h18l-7 8v7l-4 2v-9z"/>'],
-      ['interface', 'Felület', '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>'],
+      ['content', t('settings.filtersTab'), '<path d="M3 4h18l-7 8v7l-4 2v-9z"/>'],
+      ['interface', t('settings.interfaceTab'), '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>'],
     ]) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -1082,7 +1146,8 @@
       button.id = 'makeup-settings-tab-' + key;
       button.setAttribute('role', 'tab');
       button.setAttribute('aria-controls', 'makeup-settings-page-' + key);
-      button.innerHTML = icon(symbol) + '<span>' + title + '</span>';
+      button.innerHTML = icon(symbol) + '<span></span>';
+      button.lastElementChild.textContent = title;
       button.addEventListener('click', () => selectSettingsTab(key));
       button.addEventListener('keydown', event => {
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
@@ -1102,13 +1167,13 @@
     }
     controls.append(tabs, pages);
     const settings = [
-      ['Kiadásszűrők használata', savedReleaseFilters, releaseFiltersKey, 'releaseFilters', 'content'],
-      ['Tiltólista alkalmazása', savedBlocklist, blocklistEnabledKey, 'blocklist', 'content'],
-      ['Csak borítós találatok', savedHideCoverless, hideCoverlessKey, 'hideCoverless', 'content'],
-      ['Sporttartalmak elrejtése', savedHideSports, hideSportsKey, 'hideSports', 'content'],
-      ['Streaminggombok megjelenítése', savedWatchDiscovery, watchDiscoveryKey, 'watchDiscovery', 'interface'],
-      ['Hirdetések és felhívások elrejtése', savedHideAds, hideAdsKey, 'hideAds', 'interface'],
-      ['Frissítési értesítések', savedUpdateNotices, updateNoticesKey, 'updateNotices', 'interface'],
+      [t('settings.releaseFilters'), savedReleaseFilters, releaseFiltersKey, 'releaseFilters', 'content'],
+      [t('settings.blocklist'), savedBlocklist, blocklistEnabledKey, 'blocklist', 'content'],
+      [t('settings.hideCoverless'), savedHideCoverless, hideCoverlessKey, 'hideCoverless', 'content'],
+      [t('settings.hideSports'), savedHideSports, hideSportsKey, 'hideSports', 'content'],
+      [t('settings.watchDiscovery'), savedWatchDiscovery, watchDiscoveryKey, 'watchDiscovery', 'interface'],
+      [t('settings.hideAds'), savedHideAds, hideAdsKey, 'hideAds', 'interface'],
+      [t('settings.updateNotices'), savedUpdateNotices, updateNoticesKey, 'updateNotices', 'interface'],
     ];
     for (const [label, checked, key, capability, tab] of settings) {
       const row = document.createElement('div');
@@ -1134,7 +1199,7 @@
       });
       restoreMenu('setting:' + key, input);
       field.append(input, label);
-      if (key === hideSportsKey) field.title = 'Helyi szűrés a kiadás nevében található sportkulcsszavak alapján.';
+      if (key === hideSportsKey) field.title = t('settings.hideSportsHint');
       row.append(field);
       const info = document.createElement('button');
       const tooltip = document.createElement('span');
@@ -1144,7 +1209,7 @@
       tooltip.textContent = unavailableText;
       info.type = 'button';
       info.className = 'makeup-option-info';
-      info.setAttribute('aria-label', 'Információ – ' + label);
+      info.setAttribute('aria-label', t('settings.info', { label }));
       info.setAttribute('aria-describedby', tooltip.id);
       info.setAttribute('aria-expanded', 'false');
       info.innerHTML = infoIcon;
@@ -1156,7 +1221,29 @@
       settingRows.push({ input, info, tooltip, capability });
       settingPages.get(tab).append(row);
     }
-    const restoredTab = settings.find(([, , key]) => restoreControl === 'setting:' + key)?.[4];
+    const languageLabel = document.createElement('label');
+    languageLabel.className = 'makeup-option-language';
+    languageLabel.textContent = t('settings.language');
+    const languageSelect = document.createElement('select');
+    languageSelect.name = languageKey;
+    languageSelect.append(
+      new Option(t('settings.languageAuto'), 'auto'),
+      new Option(t('settings.languageHu'), 'hu'),
+      new Option(t('settings.languageEn'), 'en'),
+    );
+    languageSelect.value = languageMode;
+    languageSelect.addEventListener('change', () => {
+      const mode = languageSelect.value;
+      if (!languageModes.includes(mode)) return;
+      GM_setValue(languageKey, mode);
+      if (resolveLocale(mode) !== locale) reloadWithMenu('language');
+    });
+    languageLabel.append(languageSelect);
+    settingPages.get('interface').append(languageLabel);
+    restoreMenu('language', languageSelect);
+
+    const restoredTab = restoreControl === 'language' ? 'interface' :
+      settings.find(([, , key]) => restoreControl === 'setting:' + key)?.[4];
     const savedTab = GM_getValue(settingsTabKey, 'content');
     selectSettingsTab(restoredTab || (savedTab === 'interface' ? 'interface' : 'content'));
     function updateSettingAvailability(view) {
@@ -1174,8 +1261,11 @@
     support.rel = 'noopener noreferrer';
     support.innerHTML = '<span class="makeup-other-cup">' +
       icon('<path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 9h2a2 2 0 0 1 0 4h-2M3 21h15M8 3v3m4-3v3"/>') +
-      '</span><span class="makeup-other-support-text"><span>Meghívsz egy kávéra?</span><small>Mobilnézet támogatása</small></span>' +
-      '<span class="makeup-other-open">' + icon('<path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z"/>') + '<span>Támogatás</span></span>';
+      '</span><span class="makeup-other-support-text"><span></span><small></small></span>' +
+      '<span class="makeup-other-open">' + icon('<path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z"/>') + '<span></span></span>';
+    support.querySelector('.makeup-other-support-text span').textContent = t('support.invitation');
+    support.querySelector('small').textContent = t('support.mobile');
+    support.querySelector('.makeup-other-open span').textContent = t('support.action');
     support.setAttribute('aria-haspopup', 'dialog');
     support.addEventListener('click', event => {
       if (!event.isTrusted) {
@@ -1187,15 +1277,18 @@
       setOpen(false);
       const dialog = document.createElement('dialog');
       dialog.className = 'makeup-support-dialog';
+      dialog.lang = locale;
       dialog.dataset.makeupOptionsTheme = theme;
       dialog.setAttribute('aria-labelledby', 'makeup-support-title');
-      dialog.innerHTML = '<div class="makeup-support-header"><h2 id="makeup-support-title">Fejlesztés támogatása</h2><form method="dialog"><button class="makeup-toggle" autofocus>Bezárás</button></form></div>';
+      dialog.innerHTML = '<div class="makeup-support-header"><h2 id="makeup-support-title"></h2><form method="dialog"><button class="makeup-toggle" autofocus></button></form></div>';
+      dialog.querySelector('h2').textContent = t('support.heading');
+      dialog.querySelector('button').textContent = t('common.close');
       const directLink = support.cloneNode(false);
       directLink.removeAttribute('aria-haspopup');
       directLink.removeAttribute('class');
-      directLink.textContent = 'Megnyitás a Ko-fi oldalán';
+      directLink.textContent = t('support.openKofi');
       const frame = document.createElement('iframe');
-      frame.title = 'Ko-fi támogatási űrlap';
+      frame.title = t('support.form');
       frame.referrerPolicy = 'no-referrer';
       frame.src = support.href + '/?hidefeed=true&widget=true&embed=true';
       dialog.append(frame, directLink);
@@ -1232,10 +1325,10 @@
     github.innerHTML = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.48-2.7-.95-2.7-.95-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.35-1.01.08-2.11 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.43 1.1.16 1.91.08 2.11.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.21c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>';
 
     const changelog = document.createElement('a');
-    changelog.href = projectUrl + '/blob/main/CHANGELOG.md';
+    changelog.href = projectUrl + '/blob/feature/i18n/' + (changelogFiles[locale] ?? changelogFiles.hu);
     changelog.target = support.target;
     changelog.rel = support.rel;
-    changelog.title = 'Changelog';
+    changelog.title = t('changelog.heading');
     changelog.setAttribute('aria-label', changelog.title);
     changelog.innerHTML = icon('<path d="M3 12a9 9 0 1 1 2.65 6.36M3 6v6h6m3-5v5l3 2"/>');
     const otherLinks = document.createElement('div');
@@ -1250,7 +1343,7 @@
     versionLabel.href = changelog.href;
     versionLabel.target = changelog.target;
     versionLabel.rel = changelog.rel;
-    versionLabel.title = 'Változásnapló';
+    versionLabel.title = t('changelog.heading');
     versionLabel.className = 'makeup-other-version';
     versionLabel.textContent = version ? 'v' + version + ' · Archttila' : 'Archttila';
     const mark = document.createElement('span');
@@ -1275,43 +1368,70 @@
     options.append(trigger, panel);
 
     function createUpdateNotice() {
-      const categories = {
-        'Új funkció': '<circle cx="12" cy="12" r="9"/><path d="M12 8v8m-4-4h8"/>',
-        'Finomítás': '<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>',
-        'Hibajavítás': '<path d="M14 6a5 5 0 0 0-6 6L3 17l4 4 5-5a5 5 0 0 0 6-6l-4 3-3-3z"/>',
-        'Változás': '<path d="M4 12h16M12 4v16"/>',
+      const categoryIcons = {
+        feature: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8m-4-4h8"/>',
+        improvement: '<path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>',
+        fix: '<path d="M14 6a5 5 0 0 0-6 6L3 17l4 4 5-5a5 5 0 0 0 6-6l-4 3-3-3z"/>',
+        change: '<path d="M4 12h16M12 4v16"/>',
       };
-      const releases = [];
-      let release, category = 'Változás';
-      for (const line of embeddedChangelog.split(/\r?\n/)) {
-        if (line.startsWith('## ')) {
-          release = { title: line.slice(3), items: [] };
-          releases.push(release);
-          category = 'Változás';
-        } else if (line.startsWith('### ')) {
-          category = line.slice(4);
-        } else if (release && line.startsWith('- ')) {
-          release.items.push({ category, text: line.slice(2) });
+      const categoryLabels = {
+        feature: t('changelog.feature'),
+        improvement: t('changelog.improvement'),
+        fix: t('changelog.fix'),
+        change: t('changelog.change'),
+      };
+      // Markdown headings describe the source document, independently of the UI language.
+      const sourceCategories = new Map([
+        ['Új funkció', 'feature'], ['New feature', 'feature'],
+        ['Finomítás', 'improvement'], ['Improvement', 'improvement'],
+        ['Hibajavítás', 'fix'], ['Bug fix', 'fix'],
+        ['Változás', 'change'], ['Change', 'change'],
+      ]);
+      function parseChangelog(language) {
+        const entries = new Map();
+        let release, category = 'change';
+        for (const line of (embeddedChangelogs[language] ?? '').split(/\r?\n/)) {
+          const version = line.match(/^## (\d+(?:\.\d+)+)(?= |$)/)?.[1];
+          if (version) {
+            release = { title: line.slice(3), items: [], language };
+            entries.set(version, release);
+            category = 'change';
+          } else if (line.startsWith('### ')) {
+            category = sourceCategories.get(line.slice(4)) ?? 'change';
+          } else if (release && line.startsWith('- ')) {
+            release.items.push({ category, text: line.slice(2) });
+          }
         }
+        return entries;
       }
+      function localizedReleases() {
+        const original = parseChangelog('hu');
+        if (locale === 'hu') return [...original.values()];
+        const translated = parseChangelog(locale);
+        return [...original].map(([version, entry]) => translated.get(version) ?? entry);
+      }
+      let releases;
       const notice = document.createElement('section');
       notice.className = 'makeup-update-notice';
       notice.id = 'makeup-update-notice';
       notice.hidden = true;
-      notice.setAttribute('aria-label', 'Makeup változásnapló');
+      notice.lang = locale;
+      notice.setAttribute('aria-label', t('changelog.notice'));
       notice.innerHTML = '<div class="makeup-update-head">' +
         icon('<path d="M3 12a9 9 0 1 1 2.65 6.36M3 6v6h6m3-5v5l3 2"/>') +
-        '<strong>Újdonságok</strong><span class="makeup-update-version"></span>' +
-        '<button type="button" class="makeup-update-close" aria-label="Bezárás">' +
+        '<strong></strong><span class="makeup-update-version"></span>' +
+        '<button type="button" class="makeup-update-close">' +
         icon('<path d="m6 6 12 12M18 6 6 18"/>') + '</button></div>' +
-        '<div class="makeup-update-body" tabindex="0" role="region" aria-label="Változások"></div>' +
-        '<div class="makeup-update-footer"><button type="button" aria-expanded="false">Teljes változásnapló</button>' +
+        '<div class="makeup-update-body" tabindex="0" role="region"></div>' +
+        '<div class="makeup-update-footer"><button type="button" aria-expanded="false"></button>' +
         '<a target="_blank" rel="noopener noreferrer" hidden>GitHub ↗</a></div>';
       const heading = notice.querySelector('strong');
       const body = notice.querySelector('.makeup-update-body');
       const close = notice.querySelector('.makeup-update-close');
       const expand = notice.querySelector('.makeup-update-footer button');
       const external = notice.querySelector('.makeup-update-footer a');
+      close.setAttribute('aria-label', t('common.close'));
+      body.setAttribute('aria-label', t('changelog.changes'));
       notice.querySelector('.makeup-update-version').textContent = version ? 'v' + version : '';
       external.href = changelog.href;
       options.append(notice);
@@ -1345,15 +1465,22 @@
       }
       function render() {
         body.replaceChildren();
-        heading.textContent = expanded ? 'Változásnapló' : 'Újdonságok';
-        expand.textContent = expanded ? 'Vissza az újdonságokhoz' : 'Teljes változásnapló';
+        heading.textContent = expanded ? t('changelog.heading') : t('changelog.whatsNew');
+        expand.textContent = expanded ? t('changelog.back') : t('changelog.full');
         expand.setAttribute('aria-expanded', String(expanded));
         external.hidden = !expanded;
+        releases ??= localizedReleases();
         const shown = expanded ? releases : releases.slice(0, 1);
+        if (shown.some(entry => entry.language !== locale)) {
+          const fallback = document.createElement('small');
+          fallback.textContent = t('changelog.historicalFallback');
+          body.append(fallback);
+        }
         for (const entry of shown) {
           if (expanded) {
             const title = document.createElement('div');
             title.className = 'makeup-update-release';
+            title.lang = entry.language;
             title.textContent = entry.title;
             body.append(title);
           }
@@ -1365,16 +1492,17 @@
           for (const [category, texts] of groups) {
             const row = document.createElement('div');
             row.className = 'makeup-update-item';
-            row.innerHTML = icon(categories[category] || categories['Változás']);
+            row.innerHTML = icon(categoryIcons[category]);
             const content = document.createElement('div');
-            if (!expanded || category !== 'Változás') {
+            if (!expanded || category !== 'change') {
               const label = document.createElement('span');
               label.className = 'makeup-update-category';
-              label.textContent = category;
+              label.textContent = categoryLabels[category];
               content.append(label);
             }
             const list = document.createElement('ul');
             list.className = 'makeup-update-items';
+            list.lang = entry.language;
             for (const text of texts) {
               const description = document.createElement('li');
               description.textContent = text;
@@ -3592,7 +3720,8 @@
       const label = existing?.firstElementChild || document.createElement('summary');
       const names = existing?.lastElementChild || document.createElement('div');
       list.className = 'makeup-thanks-list';
-      label.textContent = `Megköszönték (${profiles})`;
+      label.lang = locale;
+      label.textContent = t('details.thanks', { count: profiles });
 
       const button = thanks.querySelector('.g_koszi')?.closest('a');
       const buttonRow = button?.closest('p') || button;
@@ -3737,18 +3866,19 @@
       <div class="box_alap">
         <table class="alcim"><tbody><tr>
           <td><div class="alcim_bal"></div></td>
-          <td>Borító</td>
+          <td class="makeup-cover-heading"></td>
           <td><div class="alcim_jobb"></div></td>
         </tr></tbody></table>
       </div>
     `);
+    $headings.find('.makeup-cover-heading').attr('lang', locale).text(t('list.cover'));
     $headings.children('.box_alap_utolso').remove();
     $headings.children('.box_alap').last().removeClass('box_alap').addClass('box_alap_utolso');
   }
 
   const $header = $browser.children('.lista_fej').addClass('makeup-browser-header');
   $header.contents().wrapAll('<span class="makeup-browser-title"></span>');
-  const $empty = $('<div class="makeup-empty" hidden>A szűrők az összes itteni találatot elrejtik.</div>');
+  const $empty = $('<div class="makeup-empty" hidden>').attr('lang', locale).text(t('list.filteredEmpty'));
   const imdbRulePattern = /^((?:ch|co|ev|nm|tt)\d{7,}(?:\/\d{4}(?:-\d)?)?)(?:\s+\((.*)\))?$/i;
   const blocklistKey = 'blocklist';
   let blocklist = blocklistEnabled ? GM_getValue(blocklistKey, '') : '';
@@ -3759,25 +3889,31 @@
   let imdbYearQueue = Promise.resolve();
   const $blocklistPanel = $(`
     <div class="makeup-blocklist-panel" id="makeup-blocklist-panel" hidden>
-      <input class="makeup-blocklist-search" type="search" aria-label="Keresés a tiltólistában" placeholder="Cím, év vagy IMDb-azonosító" hidden>
+      <input class="makeup-blocklist-search" type="search" hidden>
       <ul></ul>
       <p class="makeup-blocklist-status" role="status"></p>
       <details>
-        <summary>Kézi szabályok</summary>
+        <summary></summary>
         <div class="makeup-release-filter-body"><div>
           <form>
-            <label for="makeup-blocklist-rules">Kulcsszó vagy IMDb-azonosító, soronként egy</label>
+            <label for="makeup-blocklist-rules"></label>
             <textarea id="makeup-blocklist-rules" rows="4"></textarea>
-            <button type="submit" class="makeup-button">Mentés</button>
+            <button type="submit" class="makeup-button"></button>
           </form>
         </div></div>
       </details>
     </div>
-  `);
+  `).attr('lang', locale);
   const $blocklistFallback = $('<div class="makeup-blocklist-fallback" hidden>');
   if (blocklistEnabled) {
-    $blocklistPanel.find('input[type="search"]').on('input', filterBlocklist);
-    addBlocklistTrigger($blocklistFallback, 'Tiltólista ▾');
+    $blocklistPanel.find('input[type="search"]').attr({
+      'aria-label': t('blocklist.search'),
+      placeholder: t('blocklist.searchPlaceholder'),
+    }).on('input', filterBlocklist);
+    $blocklistPanel.find('summary').text(t('blocklist.manualRules'));
+    $blocklistPanel.find('form label').text(t('blocklist.ruleHint'));
+    $blocklistPanel.find('button[type="submit"]').text(t('blocklist.save'));
+    addBlocklistTrigger($blocklistFallback, t('blocklist.open'));
     $blocklistPanel.find('form').on('submit', event => {
       event.preventDefault();
       saveBlocklist($blocklistPanel.find('textarea').val());
@@ -3796,6 +3932,11 @@
     readBlocklist();
   }
   const collapsedReleaseLimit = 4;
+  const releaseFilterOrder = {
+    hdr: ['SDR', 'HDR', 'HDR10', 'HDR10+', 'Dolby Vision', 'HLG'],
+    edition: ['Encode', 'REMUX', 'fullDisc'],
+  };
+  const anyReleaseLabel = t('releases.any');
   const groups = [];
   const failedCovers = new Set();
   let coverRefreshFrame;
@@ -3892,16 +4033,19 @@
       const group = groups.find(entry => entry.imdbId?.toLowerCase() === id.toLowerCase());
       const title = savedYear?.[1] || savedTitle || group?.blocklistTitle;
       const year = savedYear?.[2] || savedYear?.[3] || group?.blocklistYear;
-      const label = title || 'Ismeretlen cím';
+      const label = title || t('blocklist.unknownTitle');
       const $label = $('<span>').text(year ? label + ' (' + year + ')' : label);
-      const $item = $('<li>').attr('data-imdb-id', id).append($label).appendTo($titles);
+      const $item = $('<li>').append($label).appendTo($titles);
+      const searchText = (year) => normalizeTitle([title, year, id].filter(Boolean).join(' '));
+      $item[0].dataset.searchText = searchText(year);
       if (!year) lookupBlocklistYear(id).then(imdbYear => {
         if (imdbYear && $label[0].isConnected) {
           $label.text(label + ' (' + imdbYear + ')');
+          $item[0].dataset.searchText = searchText(imdbYear);
           filterBlocklist();
         }
       });
-      $('<button type="button" class="makeup-button">Visszaállítás</button>').appendTo($item).on('click', () => {
+      $('<button type="button" class="makeup-button">').text(t('blocklist.restore')).appendTo($item).on('click', () => {
         const oldButtons = $titles.find('li:not([hidden]) > button').get();
         const index = oldButtons.indexOf($item.children('button')[0]);
         saveBlocklist(blocklist.split(/\r?\n/).filter(entry => entry.trim() !== rule).join('\n'));
@@ -3970,13 +4114,13 @@
     $search.prop('hidden', $items.length < 8 && !$search.val());
     let matches = 0;
     $items.each(function () {
-      const match = normalizeTitle(this.firstElementChild.textContent + ' ' + this.dataset.imdbId).includes(query);
+      const match = this.dataset.searchText.includes(query);
       this.hidden = !match;
       if (match) matches++;
     });
-    const emptyMessage = blocklist.trim() ? 'Még nincs elrejtett cím.' : 'Üres a tiltólista.';
+    const emptyMessage = blocklist.trim() ? t('blocklist.noHiddenTitles') : t('blocklist.empty');
     $blocklistPanel.children('.makeup-blocklist-status')
-      .text($items.length ? 'Nincs találat a tiltólistában.' : emptyMessage)
+      .text($items.length ? t('blocklist.noResults') : emptyMessage)
       .prop('hidden', matches > 0);
   }
 
@@ -3990,8 +4134,8 @@
   }
 
   function addBlocklistTrigger($parent, label) {
-    $('<button type="button" class="makeup-button" aria-label="Tiltólista" aria-expanded="false" aria-controls="makeup-blocklist-panel">')
-      .text(label).appendTo($parent).on('click', function () {
+    $('<button type="button" class="makeup-button" aria-expanded="false" aria-controls="makeup-blocklist-panel">')
+      .attr({ lang: locale, 'aria-label': t('blocklist.heading') }).text(label).appendTo($parent).on('click', function () {
         const wasOpen = activeBlocklistButton === this;
         closeBlocklist();
         if (wasOpen) return;
@@ -4050,7 +4194,7 @@
       if (group.versionsButton) {
         group.versionsButton.hidden = filtering;
         const expanded = Boolean(showOtherVersions);
-        const label = expanded ? 'További kiadások elrejtése' : 'További kiadások';
+        const label = expanded ? t('releases.showLess') : t('releases.showMore');
         if (group.versionsButton.textContent !== label) group.versionsButton.textContent = label;
         group.versionsButton.setAttribute('aria-expanded', String(expanded));
       }
@@ -4074,7 +4218,7 @@
       group.element.hidden = !matched && !(group.releaseFilters && eligible);
       showGroup ||= !group.element.hidden;
       if (group.releaseCount) {
-        const label = `${matched} / ${eligible} kiadás`;
+        const label = t('releases.matchCount', { count: eligible, matched });
         if (group.releaseCount.textContent !== label) group.releaseCount.textContent = label;
       }
       if (group.cover) {
@@ -4134,8 +4278,9 @@
     if (releaseFiltersEnabled) group.filterPanel = createReleaseFilters(group, $content[0]);
     const $actions = $('<div class="makeup-group-actions">').appendTo($info);
     if (source) {
-      const $feedback = $('<div class="makeup-release-feedback" role="status">').appendTo($content);
-      const $button = $('<button type="button" class="makeup-button">További kiadások</button>').appendTo($actions);
+      const $feedback = $('<div class="makeup-release-feedback" role="status">').attr('lang', locale).appendTo($content);
+      const $button = $('<button type="button" class="makeup-button">').attr('lang', locale)
+        .text(t('releases.showMore')).appendTo($actions);
       group.versionsButton = $button[0];
       const load = () => loadOtherVersions(group, $entries, source.id, $button, $feedback);
       $button.on('click', () => {
@@ -4154,8 +4299,8 @@
   function addGroupBlocklistActions(group, first, catalogTitle, $actions) {
     const release = first.title.match(/^(.+?)[ ._-]+(?:((?:19|20)\d{2})[ ._-]+)?(?:S\d{1,2}(?:E\d{1,3})?|\d{3,4}[pi]|UHD|BluRay|WEB(?:[ ._-]?(?:DL|Rip))?|BDRip|DVDRip)\b/i);
     group.blocklistTitle = (catalogTitle || release?.[1].replace(/[._]+/g, ' ') || first.title).trim();
-    const label = 'Tartalom elrejtése';
-    const $button = $('<button type="button">');
+    const label = t('blocklist.hide');
+    const $button = $('<button type="button">').attr('lang', locale);
     if (wideList) {
       const uploaderLink = $actions.find('a')[0];
       if (uploaderLink) $button[0].style.setProperty('--makeup-wide-hide-accent', getComputedStyle(uploaderLink).color);
@@ -4195,7 +4340,7 @@
       const end = Number(standard[3]);
       for (let next = episodes.at(-1) + 1; next <= end; next++) episodes.push(next);
     }
-    return { season: [season], episode: episodes.length ? episodes.map(String) : ['Teljes évad'] };
+    return { season: [season], episode: episodes.length ? episodes.map(String) : ['fullSeason'] };
   }
 
   function releaseTeam(title) {
@@ -4217,7 +4362,7 @@
     const encode = discRip || (bluRay && !discSize && /\b(?:x264|x265|x266|av1)\b/.test(words))
       || ((bluRay || discSize || fullDisc) && /\b(?:re ?encode|encode)\b/.test(words));
     const inferredDisc = discSize && !fullDisc && !remux && !encode;
-    const edition = remux ? ['REMUX'] : fullDisc || inferredDisc ? ['Teljes lemez'] : encode ? ['Encode'] : [];
+    const edition = remux ? ['REMUX'] : fullDisc || inferredDisc ? ['fullDisc'] : encode ? ['Encode'] : [];
     const hdr = [
       /\b(?:hdr10plus|hdr10p)\b|\bhdr10\+/i.test(title) && 'HDR10+',
       /\bhdr10\b(?!\+)/i.test(title) && 'HDR10',
@@ -4263,21 +4408,22 @@
   function createReleaseFilters(group, content) {
     const panel = document.createElement('details');
     panel.className = 'makeup-release-filters';
+    panel.lang = locale;
     const summary = document.createElement('summary');
-    summary.textContent = 'Szűrők';
+    summary.textContent = t('releases.filters');
     const fields = document.createElement('div');
     fields.className = 'makeup-release-filter-fields';
     const seriesFields = document.createElement('div');
     seriesFields.className = 'makeup-series-filter-fields';
     group.seriesFields = seriesFields;
     group.releaseFilters = Object.entries({
-      season: 'Évad',
-      episode: 'Epizód',
-      resolution: 'Felbontás',
-      source: 'Forrás',
-      edition: 'Kiadás',
-      hdr: 'Dinamika',
-      team: 'Release',
+      season: t('releases.season'),
+      episode: t('releases.episode'),
+      resolution: t('releases.resolution'),
+      source: t('releases.source'),
+      edition: t('releases.edition'),
+      hdr: t('releases.dynamicRange'),
+      team: t('releases.team'),
     }).map(([key, title]) => {
       const label = document.createElement('label');
       label.textContent = title;
@@ -4294,7 +4440,7 @@
     const reset = document.createElement('button');
     reset.type = 'button';
     reset.className = 'makeup-button makeup-filter-reset';
-    reset.textContent = 'Alaphelyzet';
+    reset.textContent = t('releases.reset');
     reset.addEventListener('click', () => {
       keepFilterPosition(reset, () => {
         for (const { select } of group.releaseFilters) select.value = '';
@@ -4343,10 +4489,14 @@
       const entries = key === 'episode' && !season.value ? [] :
         allEntries.filter(entry => matchesReleaseFilters(entry, constraints));
       const available = new Set(entries.flatMap(({ tags }) => tags[key]));
-      const values = key === 'hdr'
-        ? ['SDR', 'HDR', 'HDR10', 'HDR10+', 'Dolby Vision', 'HLG'].filter(value => available.has(value))
+      const orderedValues = releaseFilterOrder[key];
+      const values = orderedValues ? orderedValues.filter(value => available.has(value))
         : [...available].sort((a, b) => a.localeCompare(b, 'hu', { numeric: true }));
-      select.replaceChildren(new Option('Mindegy', ''), ...values.map(value => new Option(value, value)));
+      select.replaceChildren(new Option(anyReleaseLabel, ''), ...values.map(value => {
+        const name = key === 'edition' && value === 'fullDisc' ? t('releases.fullDisc')
+          : key === 'episode' && value === 'fullSeason' ? t('releases.fullSeason') : value;
+        return new Option(name, value);
+      }));
       select.value = selected;
       label.hidden = key === 'episode' ? !season.value : !values.length;
       hasOptions ||= values.length > 0;
@@ -4384,7 +4534,8 @@
     if (tags?.inferredDisc && titleBar) {
       const hint = document.createElement('span');
       hint.className = 'makeup-disc-hint';
-      hint.title = 'Valószínűleg teljes lemez a kiadás neve alapján.';
+      hint.lang = locale;
+      hint.title = t('releases.discHint');
       hint.setAttribute('aria-label', hint.title);
       hint.textContent = 'ⓘ';
       titleBar.append(hint);
@@ -4434,9 +4585,9 @@
 
   function loadOtherVersions(group, $entries, id, $button, $feedback) {
     if ($button.prop('disabled')) return;
-    const loadError = 'A verziók lekérése sikertelen. Próbáld újra.';
+    const loadError = t('releases.loadError');
     $button.prop('disabled', true);
-    $feedback.text('Betöltés…');
+    $feedback.text(t('releases.loading'));
 
     $.get(location.origin + '/ajax.php', { action: 'other_versions', id: group.imdbId.slice(2), fid: id, details: 1 }, null, 'html')
       .done((html) => {
@@ -4477,7 +4628,7 @@
             refreshTorrentList();
           }
         }
-        $feedback.text(added ? `Új verziók betöltve: ${added}` : 'Nincs új verzió.');
+        $feedback.text(added ? t('releases.loaded', { count: added }) : t('releases.noneAdded'));
       })
       .fail(() => $feedback.text(loadError))
       .always(() => $button.prop('disabled', false));

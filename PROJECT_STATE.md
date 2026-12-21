@@ -1,13 +1,14 @@
 # Project state
 
 ## Snapshot and continuation
-Repository: hajosattila/ncore-makeup-extra. Current development branch: `testing`.
+Repository: hajosattila/ncore-makeup-extra. Current development branch: `feature/i18n`, based on `testing` at `9e91dd1`.
 This snapshot follows the v0.7.88 release (`8c958d5`). Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
 
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.88, `8c958d5` |
 | testing | Main v0.7.88 code baseline, distributed as testing 0.7.88.3 |
+| feature/i18n | Isolated Hungarian/English desktop build 0.7.88.4 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
 | extension | Separate browser extension, last inspected `dc33987` |
@@ -19,7 +20,7 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Main v0.7.87 shows up to four releases in collapsed cover groups.
 - Main v0.7.86 expands the local sports filter with Formula, cycling, cup and NASCAR series titles.
 - Main v0.7.85 groups update notice and changelog items by category within each release, including older entries.
-- Main supports nDefault, nCold, nSpring, BruteCore, Spookye and Xmas; Mousy is experimental on testing only.
+- Main and the active desktop test baseline support nDefault, nCold, nSpring, BruteCore, Spookye and Xmas.
 - Grouped cover view and native wide list; dynamic release filters, blacklist/manual rules, coverless filtering, local keyword-based sports filtering and optional streaming discovery buttons.
 - Main v0.7.84: shared frame for the two view choices, selected background/bottom indicator, previews scaled to 92%, `Tartalom` renamed `Szűrés`, shorter setting labels. Settings icons and positions were retained.
 - Menu identity: compact uppercase MAKEUP trigger; compact project footer with logo, full nCore Makeup Extra name, version and Archttila author. Changelog/GitHub controls have matching compact hover areas. Support section remains.
@@ -29,7 +30,16 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 
 ## Experimental desktop work
 - The testing script tracks the stable application baseline. The previous testing tip (`ed938c3`) and experimental Mousy work remain in its history and on `feature/cinema-view`.
-- Cinema View development and visual review continue on `feature/cinema-view`. Integration into testing requires explicit approval.
+- Cinema View development is paused on `feature/cinema-view`. Migrate its interface to the shared localization API when it is ready for integration. Cinema View and i18n integration into `testing` each require explicit approval.
+
+## Desktop localization
+- `locales/hu.json` and `locales/en.json` are the translation sources. `scripts/sync-i18n.mjs` validates and embeds them in the standalone userscript. The lookup supports named parameters, plural forms and per-key Hungarian fallback.
+- `makeupLanguage` defaults to `auto`: use Hungarian for a Hungarian browser language, English for other valid browser languages and Hungarian if the browser language is absent or invalid. Explicit choices override detection.
+- The selector is in MAKEUP → Interface. A changed effective language reloads the page through the existing menu restore path and focuses the selector. Saving a mode with the same effective language avoids a reload. This keeps menu, list and asynchronous content on one locale without additional DOM observers or timers.
+- The feature build uses its own Violentmonkey identity and update URL. Its storage is isolated from other builds. All existing keys and formats are retained, and the language selector only adds `makeupLanguage`.
+- Release filter values and blocklist search use underlying identifiers and data. A placeholder for an unknown title stays display-only.
+- The bilingual 0.7.88.4 notes are for the feature channel. At integration, reconcile the branch metadata and release notes with the destination. The expanded English changelog labels historical Hungarian entries and marks their text with the Hungarian language tag.
+- Validation used the required Node checks and routed Chromium fixtures covering both locales and all six theme IDs at desktop and narrow widths. Authenticated nCore and the Violentmonkey update flow still need manual verification if requested.
 
 ## UI decisions and regression-sensitive areas
 - Wide-list hide action should be a discreet 14–16px eye-off icon inline beside the uploader where stable, with the original Hungarian action as title/aria-label. No extra row or table column, extra wrapping or increased row height.
@@ -48,8 +58,8 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 ## Important files/components
 - makeup.user.js: userscript metadata; early theme guard; injected CSS; MAKEUP/settings/footer; createUpdateNotice parser/render; refreshTorrentList/addGroup/addEntry; release filters; blacklist actions/read/save/filter/restore; alignDetailPanels and theme-specific forum/utility layout.
 - GM storage includes torrentBrowserView, blocklist, blocklistEnabled, releaseFiltersEnabled, hideCoverless, hideSportsEvents, watchDiscoveryEnabled, hideAdBanners, updateNoticesEnabled, makeupSettingsTab and makeupLastSeenVersion. Preserve compatibility.
-- CHANGELOG.md: official released history. Embedded copy is generated, not manually edited.
-- scripts/sync-changelog.mjs: generates/checks the embedded changelog.
+- CHANGELOG.md and CHANGELOG.en.md: Hungarian release history and matching English entries starting with i18n. The embedded copies are generated.
+- scripts/sync-changelog.mjs and scripts/sync-i18n.mjs: generate and check embedded release notes and UI dictionaries.
 - README.md: branch-specific documentation and install link.
 - images/: screenshots and hero; fonts/creepster/: Spookye font assets.
 
