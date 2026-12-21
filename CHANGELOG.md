@@ -2,6 +2,12 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.92.4 – Egységes beállításmagyarázatok (tesztverzió)
+
+### Finomítás
+
+- Mind a nyolc kapcsolható beállítás rövid, magyar és angol funkciómagyarázatot kapott.
+
 ## 0.7.92 – Greasy Fork angol lokalizáció
 
 ### Hibajavítás

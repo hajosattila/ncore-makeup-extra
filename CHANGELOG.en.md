@@ -1,5 +1,11 @@
 # nCore Makeup Extra – Changelog
 
+## 0.7.92.4 – Consistent setting hints (testing)
+
+### Improvement
+
+- All eight settings now have short explanations in Hungarian and English.
+
 ## 0.7.92 – Greasy Fork English localization
 
 ### Bug fix
