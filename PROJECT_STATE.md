@@ -7,7 +7,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.89 |
-| testing | Main v0.7.89 code baseline, testing channel 0.7.89.1 |
+| testing | Desktop testing 0.7.89.2, including streaming menu persistence |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -29,7 +29,7 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Unsupported themes show no Makeup UI.
 
 ## Experimental desktop work
-- The testing script tracks the stable application baseline. The previous testing tip (`ed938c3`) and experimental Mousy work remain in its history and on `feature/cinema-view`.
+- Testing 0.7.89.2 restores the MAKEUP menu after same-tab streaming provider navigation. Outside clicks, page scroll, Escape and the trigger close the menu. Internal interactions keep it open. The previous testing tip (`ed938c3`) and experimental Mousy work remain in its history and on `feature/cinema-view`.
 - Cinema View development is paused on `feature/cinema-view`. Migrate its interface to the shared localization API when it is ready for integration. Cinema View integration into `testing` requires explicit approval.
 
 ## Desktop localization

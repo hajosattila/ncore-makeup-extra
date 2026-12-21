@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.89.1
+// @version      0.7.89.2
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
 // @author       Archttila
@@ -1012,11 +1012,19 @@
       const offset = Math.max(8 - bounds.left, 0) - Math.max(bounds.right + 8 - document.documentElement.clientWidth, 0);
       panel.style.setProperty('--makeup-panel-offset', offset + 'px');
     }
+    function closeOnPageScroll() {
+      setOpen(false);
+    }
     function setOpen(open) {
       trigger.setAttribute('aria-expanded', String(open));
       panel.hidden = !open;
       resetViewPreview();
-      if (open) fitPanel();
+      if (open) {
+        fitPanel();
+        document.addEventListener('scroll', closeOnPageScroll, { passive: true });
+      } else {
+        document.removeEventListener('scroll', closeOnPageScroll);
+      }
       updateNotice?.place();
     }
     window.addEventListener('resize', () => {
@@ -1024,15 +1032,16 @@
       updateNotice?.place();
     });
     trigger.addEventListener('click', () => setOpen(panel.hidden));
-    options.addEventListener('keydown', event => {
-      if (event.key !== 'Escape') return;
-      if (updateNotice?.closeIfOpen()) { trigger.focus(); return; }
-      if (panel.hidden) return;
-      setOpen(false);
-      trigger.focus();
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (panel.hidden && !options.contains(event.target)) return;
+      const noticeClosed = updateNotice?.closeIfOpen();
+      if (!panel.hidden) setOpen(false);
+      else if (!noticeClosed) return;
+      trigger.focus({ preventScroll: true });
     });
     document.addEventListener('click', event => {
-      if (!options.contains(event.target)) setOpen(false);
+      if (!panel.hidden && !options.contains(event.target)) setOpen(false);
     });
     const controls = document.createElement('section');
     controls.className = 'makeup-view-controls';
@@ -1052,21 +1061,25 @@
       ['list', t('layout.wideList'), '<path d="M7 9h86M7 14h75M7 19h85M7 28h86M7 33h73M7 38h86M7 46h86M7 51h80M7 56h86"/>'],
     ];
     const icon = path => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' + path + '</svg>';
-    const menuRestoreKey = 'ncore-makeup-menu-restore:' + location.pathname + location.search;
+    const menuRestoreKey = url => 'ncore-makeup-menu-restore:' + url.pathname + url.search;
     let restoreControl;
     try {
-      restoreControl = sessionStorage.getItem(menuRestoreKey);
-      sessionStorage.removeItem(menuRestoreKey);
+      restoreControl = sessionStorage.getItem(menuRestoreKey(location));
+      sessionStorage.removeItem(menuRestoreKey(location));
     } catch {
       // The menu still works when the browser blocks session storage.
     }
 
-    function reloadWithMenu(controlKey) {
+    function rememberMenu(controlKey, destination = location) {
       try {
-        sessionStorage.setItem(menuRestoreKey, controlKey);
+        sessionStorage.setItem(menuRestoreKey(destination), controlKey);
       } catch {
-        // Reload even if the menu state cannot be restored.
+        // Navigation still works when the browser blocks session storage.
       }
+    }
+
+    function reloadWithMenu(controlKey) {
+      rememberMenu(controlKey);
       location.reload();
     }
 
@@ -1136,8 +1149,17 @@
         choice.setAttribute('aria-current', 'page');
       }
       choice.textContent = label;
+      if (savedWatchDiscovery) restoreMenu('watch:' + query, choice);
       watchChoices.append(choice);
     }
+    watchChoices.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+          event.metaKey || event.shiftKey || event.altKey) return;
+      const choice = event.target.closest('a');
+      if (!choice || choice.href === location.href) return;
+      const destination = new URL(choice.href);
+      rememberMenu('watch:' + destination.searchParams.get('mire'), destination);
+    });
     if (savedWatchDiscovery) controls.append(watchHeading, watchChoices);
     const settingsHeading = document.createElement('h2');
     settingsHeading.textContent = t('settings.heading');
