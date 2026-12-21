@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.93.1
+// @version      0.7.93.2
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -1298,7 +1298,10 @@
         page.setAttribute('aria-hidden', String(!selected));
         page.inert = !selected;
       }
-      GM_setValue(settingsTabKey, key);
+      if (key !== savedTab) {
+        GM_setValue(settingsTabKey, key);
+        savedTab = key;
+      }
       if (focus) settingTabs.get(key)?.focus();
     }
     for (const [key, title, symbol] of [
@@ -1388,7 +1391,7 @@
       settingPages.get(tab).append(row);
     }
     const restoredTab = settings.find(([, , key]) => restoreControl === 'setting:' + key)?.[4];
-    const savedTab = GM_getValue(settingsTabKey, 'content');
+    let savedTab = GM_getValue(settingsTabKey, 'content');
     selectSettingsTab(restoredTab || (savedTab === 'interface' ? 'interface' : 'content'));
     function updateSettingAvailability(view) {
       const available = viewCapabilities(view);
@@ -3827,7 +3830,12 @@
     if (otherVersions) {
       const showOtherTitles = () => otherVersions.querySelectorAll('.box_txt_ownfree ' + detailLink).forEach(showFullTitle);
       showOtherTitles();
-      new MutationObserver(showOtherTitles).observe(otherVersions, { childList: true, subtree: true });
+      const observer = new MutationObserver(() => {
+        showOtherTitles();
+        // Clear the synchronous text replacements so they do not trigger another scan.
+        observer.takeRecords();
+      });
+      observer.observe(otherVersions, { childList: true, subtree: true });
     }
     alignDetailPanels(otherVersions);
     return;
