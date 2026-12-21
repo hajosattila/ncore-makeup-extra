@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.92.6
+// @version      0.7.92.7
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -347,6 +347,54 @@
     }
     .makeup-toggle:hover {
       background: var(--makeup-options-hover, #444);
+    }
+    .makeup-options[data-makeup-options-theme="brutecore"] > .makeup-toggle {
+      --makeup-trigger-surface: #303237;
+      --makeup-trigger-accent: var(--makeup-options-border, #838383);
+    }
+    .makeup-options[data-makeup-options-theme="default"] > .makeup-toggle {
+      --makeup-trigger-surface: linear-gradient(#4f4d49, #383632);
+      --makeup-trigger-accent: var(--makeup-options-accent);
+    }
+    .makeup-options[data-makeup-options-theme="ncold"] > .makeup-toggle {
+      --makeup-trigger-surface: linear-gradient(#354b5d, #263745);
+      --makeup-trigger-accent: var(--makeup-options-accent);
+    }
+    .makeup-options[data-makeup-options-theme="nspring"] > .makeup-toggle {
+      --makeup-trigger-surface: #354535;
+      --makeup-trigger-accent: var(--makeup-options-accent);
+    }
+    .makeup-options:is([data-makeup-options-theme="brutecore"], [data-makeup-options-theme="default"],
+      [data-makeup-options-theme="ncold"], [data-makeup-options-theme="nspring"]) > .makeup-toggle {
+      border-color: color-mix(in srgb, var(--makeup-trigger-accent) 72%, transparent);
+      background: linear-gradient(var(--makeup-trigger-tint, transparent), var(--makeup-trigger-tint, transparent)),
+        var(--makeup-trigger-surface);
+    }
+    .makeup-options:is([data-makeup-options-theme="brutecore"], [data-makeup-options-theme="default"],
+      [data-makeup-options-theme="ncold"], [data-makeup-options-theme="nspring"]) > .makeup-toggle:hover {
+      --makeup-trigger-tint: color-mix(in srgb, var(--makeup-trigger-accent) 14%, transparent);
+    }
+    .makeup-options:is([data-makeup-options-theme="brutecore"], [data-makeup-options-theme="default"],
+      [data-makeup-options-theme="ncold"], [data-makeup-options-theme="nspring"]) > .makeup-toggle:is(:active, [aria-expanded="true"]) {
+      --makeup-trigger-tint: color-mix(in srgb, var(--makeup-trigger-accent) 23%, transparent);
+      border-color: var(--makeup-trigger-accent);
+    }
+    .makeup-options:is([data-makeup-options-theme="ncold"], [data-makeup-options-theme="nspring"]) > .makeup-toggle {
+      position: relative;
+      padding-inline: 13px 3px;
+    }
+    .makeup-options[data-makeup-options-theme="ncold"] > .makeup-toggle {
+      box-shadow: inset 0 1px color-mix(in srgb, var(--makeup-trigger-accent) 25%, transparent);
+    }
+    .makeup-trigger-icon {
+      position: absolute;
+      inset-inline-start: 3px;
+      top: 50%;
+      translate: 0 -50%;
+      width: 8px;
+      height: 8px;
+      color: var(--makeup-trigger-accent);
+      pointer-events: none;
     }
     .makeup-options[data-makeup-options-theme="xmas"] > .makeup-toggle {
       display: block;
@@ -1032,6 +1080,16 @@
       trigger.append(artwork);
     } else {
       trigger.textContent = 'MAKEUP';
+      const triggerIconPath = {
+        ncold: 'M6 1v10M1.7 3.5l8.6 5M1.7 8.5l8.6-5M4.6 2l1.4 1.4L7.4 2M4.6 10l1.4-1.4L7.4 10',
+        nspring: 'M2 9c0-5 3-7 8-7 0 5-2 8-7 8M1.5 10.5 7 5',
+      }[theme];
+      if (triggerIconPath) {
+        trigger.insertAdjacentHTML('afterbegin',
+          '<svg class="makeup-trigger-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" ' +
+          'stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' +
+          triggerIconPath + '"/></svg>');
+      }
     }
     trigger.setAttribute('aria-controls', 'makeup-options-panel');
     const panel = document.createElement('div');
@@ -1344,7 +1402,9 @@
     support.target = '_blank';
     support.rel = 'noopener noreferrer';
     support.innerHTML = '<span class="makeup-other-cup"><span class="makeup-cup-trail" aria-hidden="true"></span>' +
-      icon('<path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 9h2a2 2 0 0 1 0 4h-2M3 21h15M8 3v3m4-3v3"/>') +
+      // The cup path spans x=3 to 20, so center its 24-unit viewBox at x=11.5.
+      icon('<path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 9h2a2 2 0 0 1 0 4h-2M3 21h15M8 3v3m4-3v3"/>')
+        .replace('viewBox="0 0 24 24"', 'viewBox="-0.5 0 24 24"') +
       '</span><span class="makeup-other-support-text"><span></span><small></small></span>' +
       '<span class="makeup-other-open">' + icon('<path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z"/>') + '<span></span></span>';
     support.querySelector('.makeup-other-support-text span').textContent = t('support.invitation');
