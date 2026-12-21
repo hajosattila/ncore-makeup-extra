@@ -1,6 +1,6 @@
 # nCore Makeup Extra – i18n feature build
 
-[![Install i18n test build](https://img.shields.io/badge/Install%20i18n%20test%20build-green?style=for-the-badge)](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/feature/i18n/makeup.user.js)
+[![Telepítés | i18n](https://img.shields.io/badge/Telep%C3%ADt%C3%A9s-i18n-34713c?style=for-the-badge)](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/feature/i18n/makeup.user.js)
 
 Choose **Auto**, **HU**, or **EN** under MAKEUP → **Interface** (Hungarian: **Felület**). Automatic mode follows the browser language. If the interface language changes, the page reloads and reopens the selector.
 
