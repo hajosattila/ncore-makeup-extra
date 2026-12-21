@@ -2,13 +2,13 @@
 
 ## Snapshot and continuation
 Repository: hajosattila/ncore-makeup-extra. Cinema View development branch: `feature/cinema-view`, based on testing `ed938c3`.
-This snapshot follows the v0.7.88 release (`8c958d5`). Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
+Handoff baseline: feature build 0.7.88.17 at `f7253af`. The working tree was clean before this documentation update. Main and testing refs were verified read-only. Verify remote refs again before continuing.
 
 | Branch | Purpose / baseline |
 | --- | --- |
-| main | Stable desktop v0.7.88, `8c958d5` |
-| testing | Main v0.7.88 code baseline, distributed as testing 0.7.88.3 |
-| feature/cinema-view | Isolated Cinema View development and update channel |
+| main | Stable desktop v0.7.88, verified tip `c4495ba` |
+| testing | Main v0.7.88 code baseline, testing 0.7.88.3, verified tip `9e91dd1` |
+| feature/cinema-view | Distributed feature 0.7.88.17, application tip `f7253af` |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
 | extension | Separate browser extension, last inspected `dc33987` |
 
@@ -39,7 +39,9 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Modal UI phase 1 is distributed in feature build 0.7.88.17 for authenticated nCore acceptance testing. The theme-aware header uses a gradient until a verified backdrop can be supplied. Films use initially closed, counted resolution cards with one active category and compact expandable release rows. HDR/DV/SDR filters apply to the category counts. For other resolutions, the detail list still offers exact resolution filters. Series retain their season and episode controls. Backdrop sourcing and any separate series redesign are deferred. When the source is missing, release headings use explicit range tags or recognized audio.
 - The modal refinement aligns the header poster and title at the top and adds a shared details panel for film and series releases. Collapsed rows expose icon links. Expanded rows show labeled detail and download actions, using the existing validated native download URL when available. Magnet is a disabled placeholder. Authenticated nCore verification is pending.
 - The download fix reads the native signed link from the existing Cinema detail response and attaches it only to the same torrent ID. It also accepts a validated link already present in native inline details. Signed links stay in the current request context. User activation of a collapsed row with no existing link shows a loading status and reuses the bounded detail request cache to fetch only that torrent. The collapsed action group includes a disabled Magnet icon and a download button. Activating that button resolves a missing link before starting the native download, with loading and error feedback. Reopening the row reuses the result. Unclassified release headings read “Egyéb kiadás”.
-- Chromium fixtures covered six theme IDs, grid and list restoration, pagination, retries, deduplication, modal metadata and filters, keyboard focus, touch and request abort. Verify live nCore markup, Ray Gunn and Tore captions, available years, SDR badges and automatic update manually. Integration into testing requires explicit approval.
+- Validation: earlier routed Chromium fixtures covered six theme IDs, grid/list restoration, pagination, retries, deduplication, modal filters, keyboard focus, touch and request abort. The latest icon/download change was tested in default desktop and narrow Xmas fixtures, including an intercepted download, missing links and HTTP errors. These tests are simulated; authenticated nCore acceptance of 0.7.88.17 remains pending.
+- Relevant application milestones: `a53d2a7` modal UI phase 1; `050868a` header and expanded actions; `359a0df` user-triggered download lookup; `f7253af` three compact action icons, loading/error feedback and final heading fallback. All are pushed to this feature branch. There are no unpublished application changes at handoff.
+- Native DOM evidence came from anonymized nCore HTML/JavaScript exports supplied in chat. Their scripts were not executed. Those attachments and scratch browser tests are not repository fixtures; request fresh evidence if a live DOM problem cannot be reproduced from repository code.
 
 ## UI decisions and regression-sensitive areas
 - Wide-list hide action should be a discreet 14–16px eye-off icon inline beside the uploader where stable, with the original Hungarian action as title/aria-label. No extra row or table column, extra wrapping or increased row height.
@@ -64,4 +66,8 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - images/: screenshots and hero; fonts/creepster/: Spookye font assets.
 
 ## Next steps
-Any future Mousy implementation is a separate task. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.
+- Await the user's live nCore test of feature 0.7.88.17, especially download behavior in collapsed/expanded rows, correct torrent IDs, missing-link feedback, and series releases. No remaining reported defect is confirmed fixed in the authenticated site until that acceptance test.
+- Continue Cinema work on `feature/cinema-view`. Integration into testing or main requires explicit destination approval. Session closure authorizes documentation handoff only. The user explicitly requested no main changes.
+- Backdrop sourcing, Magnet functionality and further series UI redesign remain deferred. Magnet is disabled with the “Hamarosan” tooltip.
+- A download link unavailable in all existing responses is fetched only on actual user activation. Opening a row resolves its link without downloading; clicking its download control resolves the link and starts the native download. Do not introduce bulk download-link prefetching.
+- Any future Mousy implementation is a separate task. Mobile and extension require explicit separate requests.
