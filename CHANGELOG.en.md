@@ -1,5 +1,11 @@
 # nCore Makeup Extra – Changelog
 
+## 0.7.92 – Greasy Fork English localization
+
+### Bug fix
+
+- Synchronize the English name and description in the userscript metadata header for Greasy Fork.
+
 ## 0.7.91 – Keep the streaming menu open
 
 ### Improvement

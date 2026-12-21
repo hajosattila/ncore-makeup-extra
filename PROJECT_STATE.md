@@ -1,13 +1,13 @@
 # Project state
 
 ## Snapshot and continuation
-Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.91. Desktop development continues on `testing`.
+Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.92. Desktop development continues on `testing`.
 Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
 
 | Branch | Purpose / baseline |
 | --- | --- |
-| main | Stable desktop v0.7.91 |
-| testing | Desktop testing 0.7.91.1, aligned with the stable application baseline |
+| main | Stable desktop v0.7.92 |
+| testing | Desktop testing 0.7.92.1, aligned with the stable application baseline |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -16,6 +16,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
 
 ## Released desktop state
+- Main v0.7.92 adds synchronized English metadata name and description for Greasy Fork.
 - Main v0.7.91 keeps the MAKEUP menu open across same-tab streaming provider selection. Outside clicks, page scroll, Escape and the trigger close the menu. The user verified the behavior on the live site with testing 0.7.90.1.
 - Main v0.7.90 updates the localized Ko-fi card heading and subtitle for mobile view development support.
 - Main v0.7.88 ships the embedded xMaS menu button artwork.
