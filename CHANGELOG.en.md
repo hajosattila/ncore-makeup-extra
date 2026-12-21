@@ -2,6 +2,12 @@
 
 [Earlier releases in Hungarian](CHANGELOG.md)
 
+## 0.7.88.7 – Changelogs by language
+
+### Improvement
+
+- The English changelog starts with the introduction of localization and shows English entries only.
+
 ## 0.7.88.6 – Theme-matched language selector
 
 ### Improvement
@@ -19,4 +25,4 @@
 ### New feature
 
 - Choose Automatic, Hungarian or English under Interface in the MAKEUP settings. Automatic mode follows your browser language.
-- MAKEUP labels and new changelog entries are available in English. Older entries appear in Hungarian.
+- MAKEUP labels and new changelog entries are available in English.

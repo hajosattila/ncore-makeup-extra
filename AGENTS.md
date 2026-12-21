@@ -81,7 +81,7 @@
 - Use stable semantic keys and `t()` for new desktop userscript UI text, including accessibility labels and asynchronous messages. Provide Hungarian and English entries in `locales/`. Keep existing keys unless their meaning changes.
 - Keep stored values, filter identifiers, sorting and native nCore parsing independent of the selected NME language. Insert translations and interpolated values as text or DOM attributes.
 - Run `node scripts/sync-i18n.mjs` after editing dictionaries and commit the regenerated userscript. Run `node scripts/sync-i18n.mjs --check` before completion.
-- Write new user-facing changelog entries in both `CHANGELOG.md` and `CHANGELOG.en.md` at the applicable release step. Match versions and release order, then regenerate the embedded changelogs.
+- Write new user-facing changelog entries in both `CHANGELOG.md` and `CHANGELOG.en.md` at the applicable release step. Match versions and release order, then regenerate the embedded changelogs. Show only English entries in the English interface and retain the full history in Hungarian.
 
 ## Validation and reporting
 - Run checks proportional to the change; documentation-only edits need diff/scope checks, not application tests.
