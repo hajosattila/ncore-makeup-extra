@@ -1,5 +1,18 @@
 # nCore Makeup Extra – Changelog
 
+## 0.7.94 – Targeted list refreshes and blocklist fixes
+
+### Improvement
+
+- Changing release filters, expanding or collapsing a group, or loading more releases reevaluates only that group. Row striping and visibility summaries still cover the whole list.
+- Technical tags are computed only for groups with release filters. Filtering and blocklist matching reuse the normalized release name.
+- An IMDb index supplies group data to the blocklist. When a year arrives, only the affected row is updated.
+- Skip writes when the selected settings tab is unchanged and avoid scanning release titles again after the script updates them on the torrent details page.
+
+### Bug fix
+
+- Newly hidden releases without IMDb identifiers appear in the visual blocklist and can be restored there. The panel states when only manual rules are saved.
+
 ## 0.7.93 – Simpler MAKEUP controls
 
 ### Improvement
