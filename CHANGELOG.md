@@ -2,6 +2,12 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.88.6 – Témához igazodó nyelvválasztó
+
+### Finomítás
+
+- Az aktív nyelvi szegmens a Szűrés és Felület fülek kiemelőszíneit használja.
+
 ## 0.7.88.5 – Kompakt nyelvválasztó
 
 ### Finomítás

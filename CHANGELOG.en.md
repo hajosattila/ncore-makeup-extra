@@ -2,6 +2,12 @@
 
 [Earlier releases in Hungarian](CHANGELOG.md)
 
+## 0.7.88.6 – Theme-matched language selector
+
+### Improvement
+
+- The selected language segment uses the same highlight colors as the Filters and Interface tabs.
+
 ## 0.7.88.5 – Compact language selector
 
 ### Improvement

@@ -8,7 +8,7 @@ This snapshot follows the v0.7.88 release (`8c958d5`). Verify remote refs before
 | --- | --- |
 | main | Stable desktop v0.7.88, `8c958d5` |
 | testing | Main v0.7.88 code baseline, distributed as testing 0.7.88.3 |
-| feature/i18n | Isolated Hungarian/English desktop build 0.7.88.5 |
+| feature/i18n | Isolated Hungarian/English desktop build 0.7.88.6 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
 | extension | Separate browser extension, last inspected `dc33987` |
@@ -35,10 +35,10 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 ## Desktop localization
 - `locales/hu.json` and `locales/en.json` are the translation sources. `scripts/sync-i18n.mjs` validates and embeds them in the standalone userscript. The lookup supports named parameters, plural forms and per-key Hungarian fallback.
 - `makeupLanguage` defaults to `auto`: use Hungarian for a Hungarian browser language, English for other valid browser languages and Hungarian if the browser language is absent or invalid. Explicit choices override detection.
-- The compact Auto / HU / EN radio group is in MAKEUP → Interface. A changed effective language reloads the page through the existing menu restore path and focuses the selector. Saving a mode with the same effective language avoids a reload. This keeps menu, list and asynchronous content on one locale without additional DOM observers or timers.
+- The compact Auto / HU / EN radio group is in MAKEUP → Interface. Its selected segment uses the settings tab color palette. A changed effective language reloads the page through the existing menu restore path and focuses the selector. Saving a mode with the same effective language avoids a reload. This keeps menu, list and asynchronous content on one locale without additional DOM observers or timers.
 - The feature build uses its own Violentmonkey identity and update URL. Its storage is isolated from other builds. All existing keys and formats are retained, and the language selector only adds `makeupLanguage`.
 - Release filter values and blocklist search use underlying identifiers and data. A placeholder for an unknown title stays display-only.
-- The bilingual 0.7.88.4 and 0.7.88.5 notes are for the feature channel. At integration, reconcile the branch metadata and release notes with the destination. The expanded English changelog labels historical Hungarian entries and marks their text with the Hungarian language tag.
+- The bilingual 0.7.88.4–0.7.88.6 notes are for the feature channel. At integration, reconcile the branch metadata and release notes with the destination. The expanded English changelog labels historical Hungarian entries and marks their text with the Hungarian language tag.
 - Validation used the required Node checks and routed Chromium fixtures covering both locales and all six theme IDs at desktop and narrow widths. Authenticated nCore and the Violentmonkey update flow still need manual verification if requested.
 
 ## UI decisions and regression-sensitive areas
