@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.92.5
+// @version      0.7.92.6
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -883,21 +883,29 @@
       border-radius: 7px;
       background: color-mix(in srgb, var(--makeup-footer-accent) 10%, transparent);
     }
+    .makeup-cup-trail {
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      pointer-events: none;
+    }
     @media (prefers-reduced-motion: no-preference) {
       @supports (mask-composite: exclude) {
-        .makeup-options-panel:not([hidden]) .makeup-other-cup::after {
+        .makeup-options-panel:not([hidden]) .makeup-cup-trail {
+          filter: drop-shadow(0 0 1.25px color-mix(in srgb, var(--makeup-footer-accent) 48%, transparent));
+        }
+        .makeup-options-panel:not([hidden]) .makeup-cup-trail::after {
           content: "";
           position: absolute;
-          inset: -1px;
+          inset: 0;
           border-radius: inherit;
-          padding: 1px;
-          pointer-events: none;
+          padding: 2px;
           background: conic-gradient(from var(--makeup-cup-trail-angle),
-            transparent 0deg, color-mix(in srgb, var(--makeup-footer-accent) 70%, transparent) 48deg,
-            transparent 60deg);
+            transparent 0deg, color-mix(in srgb, var(--makeup-footer-accent) 55%, transparent) 46deg,
+            color-mix(in oklch, var(--makeup-footer-accent) 68%, white) 74deg, transparent 90deg);
           mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
           mask-composite: exclude;
-          animation: makeup-cup-trail 6s linear infinite;
+          animation: makeup-cup-trail 4s linear infinite;
         }
       }
     }
@@ -1335,7 +1343,7 @@
     support.href = 'https://ko-fi.com/archttila';
     support.target = '_blank';
     support.rel = 'noopener noreferrer';
-    support.innerHTML = '<span class="makeup-other-cup">' +
+    support.innerHTML = '<span class="makeup-other-cup"><span class="makeup-cup-trail" aria-hidden="true"></span>' +
       icon('<path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 9h2a2 2 0 0 1 0 4h-2M3 21h15M8 3v3m4-3v3"/>') +
       '</span><span class="makeup-other-support-text"><span></span><small></small></span>' +
       '<span class="makeup-other-open">' + icon('<path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 21l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z"/>') + '<span></span></span>';
