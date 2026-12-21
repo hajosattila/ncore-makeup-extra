@@ -4080,6 +4080,7 @@
   };
   const anyReleaseLabel = t('releases.any');
   const groups = [];
+  const firstGroupByImdb = new Map();
   const failedCovers = new Set();
   let coverRefreshFrame;
 
@@ -4172,7 +4173,7 @@
       if (!match) continue;
       const [, id, savedTitle] = match;
       const savedYear = savedTitle?.match(/^(.*?)(?:,\s*((?:19|20)\d{2})|\s+\(((?:19|20)\d{2})\))$/);
-      const group = groups.find(entry => entry.imdbId?.toLowerCase() === id.toLowerCase());
+      const group = firstGroupByImdb.get(id.toLowerCase());
       const title = savedYear?.[1] || savedTitle || group?.blocklistTitle;
       const year = savedYear?.[2] || savedYear?.[3] || group?.blocklistYear;
       const label = title || t('blocklist.unknownTitle');
@@ -4184,7 +4185,14 @@
         if (imdbYear && $label[0].isConnected) {
           $label.text(label + ' (' + imdbYear + ')');
           $item[0].dataset.searchText = searchText(imdbYear);
-          filterBlocklist();
+          const query = normalizeTitle($blocklistPanel.find('input[type="search"]').val());
+          if (!query) return;
+          const item = $item[0];
+          const hidden = !item.dataset.searchText.includes(query);
+          if (hidden === item.hidden) return;
+          item.hidden = hidden;
+          $blocklistPanel.children('.makeup-blocklist-status')
+            .prop('hidden', !hidden || Boolean($titles[0].querySelector('li:not([hidden])')));
         }
       });
       $('<button type="button" class="makeup-button">').text(t('blocklist.restore')).appendTo($item).on('click', () => {
@@ -4394,6 +4402,10 @@
     const usesReleaseFilters = releaseFiltersEnabled && Boolean(first.imdbId) && !wideList;
     const group = { imdbId: first.imdbId, element: $group[0], entries: [], usesReleaseFilters };
     groups.push(group);
+    if (blocklistEnabled && group.imdbId && !firstGroupByImdb.has(group.imdbId)) {
+      // Wide view can have multiple rows for one IMDb ID. Keep the first group.
+      firstGroupByImdb.set(group.imdbId, group);
+    }
 
     if (hasCovers && (first.imdbId || first.cover)) {
       group.cover = createImage(undefined, '');
