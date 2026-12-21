@@ -1,14 +1,14 @@
 # Project state
 
 ## Snapshot and continuation
-Repository: hajosattila/ncore-makeup-extra. Current development branch: `feature/i18n`, based on `testing` at `9e91dd1`.
-This snapshot follows the v0.7.88 release (`8c958d5`). Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
+Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.89. Desktop development continues on `testing`.
+Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
 
 | Branch | Purpose / baseline |
 | --- | --- |
-| main | Stable desktop v0.7.88, `8c958d5` |
-| testing | Main v0.7.88 code baseline, distributed as testing 0.7.88.3 |
-| feature/i18n | Isolated Hungarian/English desktop build 0.7.88.7 |
+| main | Stable desktop v0.7.89 |
+| testing | Main v0.7.89 code baseline, testing channel 0.7.89.1 |
+| feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
 | extension | Separate browser extension, last inspected `dc33987` |
@@ -30,7 +30,7 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 
 ## Experimental desktop work
 - The testing script tracks the stable application baseline. The previous testing tip (`ed938c3`) and experimental Mousy work remain in its history and on `feature/cinema-view`.
-- Cinema View development is paused on `feature/cinema-view`. Migrate its interface to the shared localization API when it is ready for integration. Cinema View and i18n integration into `testing` each require explicit approval.
+- Cinema View development is paused on `feature/cinema-view`. Migrate its interface to the shared localization API when it is ready for integration. Cinema View integration into `testing` requires explicit approval.
 
 ## Desktop localization
 - `locales/hu.json` and `locales/en.json` are the translation sources. `scripts/sync-i18n.mjs` validates and embeds them in the standalone userscript. The lookup supports named parameters, plural forms and per-key Hungarian fallback.
@@ -38,8 +38,8 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - The compact Auto / HU / EN radio group is in MAKEUP → Interface. Its selected segment uses the settings tab color palette. A changed effective language reloads the page through the existing menu restore path and focuses the selector. Saving a mode with the same effective language avoids a reload. This keeps menu, list and asynchronous content on one locale without additional DOM observers or timers.
 - The feature build uses its own Violentmonkey identity and update URL. Its storage is isolated from other builds. All existing keys and formats are retained, and the language selector only adds `makeupLanguage`.
 - Release filter values and blocklist search use underlying identifiers and data. A placeholder for an unknown title stays display-only.
-- The bilingual 0.7.88.4–0.7.88.7 notes are for the feature channel. At integration, reconcile the branch metadata and release notes with the destination. The English interface displays only English entries from the start of localization. The Hungarian interface displays the full Hungarian history.
-- Validation used the required Node checks and routed Chromium fixtures covering both locales and all six theme IDs at desktop and narrow widths. Authenticated nCore and the Violentmonkey update flow still need manual verification if requested.
+- Stable bilingual release notes begin at v0.7.89. The feature channel retains its test notes. The English interface displays only English entries from the start of localization. The Hungarian interface displays the full Hungarian history.
+- The user approved the tested i18n implementation. The release changelog was verified in routed Chromium fixtures for both languages and all six desktop themes.
 
 ## UI decisions and regression-sensitive areas
 - Wide-list hide action should be a discreet 14–16px eye-off icon inline beside the uploader where stable, with the original Hungarian action as title/aria-label. No extra row or table column, extra wrapping or increased row height.

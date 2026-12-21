@@ -17,7 +17,9 @@ for (const [locale, changelog] of Object.entries(changelogs)) {
     if (!/^- \S/m.test(body)) throw new Error(`Empty ${locale} changelog entry for ${entry[1]}.`);
   }
 }
-if (versions.en.some((version, index) => version !== versions.hu[index])) {
+const firstBilingualVersion = '0.7.89';
+if (versions.en.at(-1) !== firstBilingualVersion ||
+    versions.en.some((version, index) => version !== versions.hu[index])) {
   throw new Error('Every new Hungarian changelog entry needs a matching English entry in release order.');
 }
 

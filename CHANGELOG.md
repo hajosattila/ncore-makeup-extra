@@ -2,30 +2,12 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
-## 0.7.88.7 – Nyelvenkénti változásnapló
-
-### Finomítás
-
-- Az angol változásnapló az i18n bevezetésétől kezdődő angol bejegyzéseket mutatja. A magyar változásnapló teljes marad.
-
-## 0.7.88.6 – Témához igazodó nyelvválasztó
-
-### Finomítás
-
-- Az aktív nyelvi szegmens a Szűrés és Felület fülek kiemelőszíneit használja.
-
-## 0.7.88.5 – Kompakt nyelvválasztó
-
-### Finomítás
-
-- A nyelv az Auto, HU és EN gombokkal választható ki a Felület fülön.
-
-## 0.7.88.4 – Magyar és angol felület (i18n tesztverzió)
+## 0.7.89 – Magyar és angol felület
 
 ### Új funkció
 
-- A MAKEUP beállítások Felület fülén automatikus, magyar vagy angol nyelv választható. Automatikus módban a bővítmény a böngésző nyelvét használja.
-- A MAKEUP feliratai és az új változásnapló-bejegyzések angolul is elérhetők.
+- A MAKEUP Felület fülén az Auto, HU és EN vezérlővel választható ki a nyelv. Automatikus módban a böngésző nyelve alapján jelenik meg a magyar vagy az angol felület.
+- A magyar változásnapló teljes marad. Az angol változásnapló ettől a kiadástól érhető el angolul.
 
 ## 0.7.88 – Karácsonyi MAKEUP gomb
 
