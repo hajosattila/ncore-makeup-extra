@@ -2,7 +2,7 @@
 
 Az asztali témák közös fejlesztői tesztverziója (`testing`): nDefault, nCold, nSpring, BruteCore, Spookye és Xmas. A tesztverzió magyar és angol felületet kínál. A Cinema View külön feature ágon tesztelhető.
 
-[![Tesztverzió telepítése](https://img.shields.io/badge/Tesztverzi%C3%B3%20telep%C3%ADt%C3%A9se-green?style=for-the-badge)](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/testing/makeup.user.js)
+[![Telepítés | Testing](https://img.shields.io/badge/Telep%C3%ADt%C3%A9s-Testing-34713c?style=for-the-badge)](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/testing/makeup.user.js)
 
 [Stabil verzió és dokumentáció](https://github.com/hajosattila/ncore-makeup-extra/tree/main)
 
