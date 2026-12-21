@@ -2,6 +2,12 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.90 – Mobilnézet támogatása
+
+### Finomítás
+
+- A Ko-fi kártya címsora és alcíme a mobilnézet fejlesztésének támogatását kéri.
+
 ## 0.7.89 – Magyar és angol felület
 
 ### Új funkció
