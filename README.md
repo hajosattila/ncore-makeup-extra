@@ -6,4 +6,6 @@ Az asztali témák közös fejlesztői tesztverziója (`testing`): nDefault, nCo
 
 [Stabil verzió és dokumentáció](https://github.com/hajosattila/ncore-makeup-extra/tree/main)
 
+A tesztelés jelenlegi fókusza a **Mit nézzek ma?** gyorshivatkozások működése. Szolgáltatóváltáskor a Makeup menü nyitva marad. Ellenőrizd az egymás utáni váltásokat, valamint a bezárást külső kattintással, oldalgörgetéssel, Escape-pel és a Makeup gombbal.
+
 A desktop fejlesztéseket ezen az ágon teszteljük. Jóváhagyás után a stabil kiadás és a változásnapló a `main` ágra kerül. A mobilos felület és a böngészőbővítmény külön fejlesztés.
