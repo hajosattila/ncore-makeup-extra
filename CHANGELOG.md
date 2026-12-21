@@ -2,6 +2,12 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.92 – Greasy Fork angol lokalizáció
+
+### Hibajavítás
+
+- A userscript metadata fejlécében az angol név és leírás szinkronizálása javítja a Greasy Fork angol nyelvű megjelenítését.
+
 ## 0.7.91 – A streamingmenü nyitva marad
 
 ### Finomítás
