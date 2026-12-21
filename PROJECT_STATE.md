@@ -63,10 +63,9 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - README.md: branch-specific documentation and install link.
 - images/: screenshots and hero; fonts/creepster/: Spookye font assets.
 
-## README refresh review
-- The bilingual public README draft is on `docs/readme-refresh`. Both versions link to the stable installation channel and use the existing hero and feature gallery.
-- English settings panel images `images/nme-en-filters-clean.png` and `images/nme-en-interface-clean.png` are missing. The English draft omits that panel pair until the original assets are supplied.
-- Public README review and any later updates to development branch documentation require separate approval.
+## Public documentation
+- The approved Hungarian and English READMEs share a layout with localized settings screenshots and links to the stable desktop userscript.
+- Development branches maintain their own README and installation channel.
 
 ## Next steps
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.
