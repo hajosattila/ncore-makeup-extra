@@ -2,6 +2,12 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.88.5 – Kompakt nyelvválasztó
+
+### Finomítás
+
+- A nyelv az Auto, HU és EN gombokkal választható ki a Felület fülön.
+
 ## 0.7.88.4 – Magyar és angol felület (i18n tesztverzió)
 
 ### Új funkció

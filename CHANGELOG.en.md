@@ -2,6 +2,12 @@
 
 [Earlier releases in Hungarian](CHANGELOG.md)
 
+## 0.7.88.5 – Compact language selector
+
+### Improvement
+
+- Choose your language with the Auto, HU and EN controls in the Interface tab.
+
 ## 0.7.88.4 – Hungarian and English interface (i18n test build)
 
 ### New feature
