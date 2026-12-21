@@ -19,7 +19,7 @@
 
 Az **nCore Makeup Extra** egy nyílt forráskódú userscript, amely modernebb, áttekinthetőbb és testreszabhatóbb felületet biztosít az nCore torrentböngészőjéhez. Intelligens tartalomcsoportosítással, dinamikus kiadásszűrőkkel és személyre szabható elrendezésekkel teszi kényelmesebbé a böngészést.
 
-[![Telepítés](https://img.shields.io/badge/Telep%C3%ADt%C3%A9s-userscript-34713c?style=for-the-badge)](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/makeup.user.js) [![Támogatás a Ko-fi-on](https://img.shields.io/badge/Ko--fi-T%C3%A1mogat%C3%A1s-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/archttila)
+[![Telepítés | Userscript](https://img.shields.io/badge/Telep%C3%ADt%C3%A9s-Userscript-34713c?style=for-the-badge)](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/main/makeup.user.js) [![Támogatás a Ko-fi-on](https://img.shields.io/badge/Ko--fi-T%C3%A1mogat%C3%A1s-ff5e5b?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/archttila)
 
 > [!IMPORTANT]
 > A script az **nDefault**, az **nCold**, az **nSpring**, a **Brutecore**, a **Spookye** és az **xMaS** témát támogatja. A script minden oldalbetöltéskor automatikusan felismeri a témát. Témaváltás után töltsd újra az oldalt.
