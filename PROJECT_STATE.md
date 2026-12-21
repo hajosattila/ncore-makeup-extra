@@ -1,13 +1,13 @@
 # Project state
 
 ## Snapshot and continuation
-Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.92. Desktop development continues on `testing`.
+Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.93. Desktop development continues on `testing`.
 Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
 
 | Branch | Purpose / baseline |
 | --- | --- |
-| main | Stable desktop v0.7.92 |
-| testing | Desktop testing 0.7.92.7 with four themed MAKEUP buttons and a centered Ko-fi cup |
+| main | Stable desktop v0.7.93 |
+| testing | Desktop testing 0.7.93.1, aligned with the stable application baseline |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -16,6 +16,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
 
 ## Released desktop state
+- Main v0.7.93 adds the HU / EN toggle, bilingual setting hints, and optional direct none.st links. It restyles the four base MAKEUP buttons and centers the Ko-fi cup with a four-second border trail that respects reduced motion.
 - Main v0.7.92 adds synchronized English metadata name and description for Greasy Fork.
 - Main v0.7.91 keeps the MAKEUP menu open across same-tab streaming provider selection. Outside clicks, page scroll, Escape and the trigger close the menu. The user verified the behavior on the live site with testing 0.7.90.1.
 - Main v0.7.90 updates the localized Ko-fi card heading and subtitle for mobile view development support.
@@ -32,17 +33,13 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Unsupported themes show no Makeup UI.
 
 ## Experimental desktop work
-- Testing 0.7.92.7 restyles the MAKEUP trigger for BruteCore, nDefault, nCold and nSpring. The Ko-fi cup viewBox centers the visible path without moving the frame or its animation.
-- Testing 0.7.92.6 refines the Ko-fi cup border trail with a four-second loop, a brighter quarter-length sweep and a soft halo. It respects reduced motion and uses the existing footer accent.
-- Testing 0.7.92.4 assigns localized native title hints from the settings definitions and records the change in both testing changelogs.
-- Testing 0.7.92.3 adds the Direct links option under Interface, off by default. It unwraps none.st HTTP(S) destinations, adds noreferrer to existing rel tokens and handles clicks on links added later through the existing document listener.
 - The testing script tracks the stable application baseline. The previous testing tip (`ed938c3`) and experimental Mousy work remain in its history and on `feature/cinema-view`.
 - Cinema View development is paused on `feature/cinema-view`. Migrate its interface to the shared localization API when it is ready for integration. Cinema View integration into `testing` requires explicit approval.
 
 ## Desktop localization
 - `locales/hu.json` and `locales/en.json` are the translation sources. `scripts/sync-i18n.mjs` validates and embeds them in the standalone userscript. The lookup supports named parameters, plural forms and per-key Hungarian fallback.
 - `makeupLanguage` defaults to `auto`: use Hungarian for a Hungarian browser language, English for other valid browser languages and Hungarian if the browser language is absent or invalid. Explicit choices override detection.
-- On testing 0.7.92.2, the HU / EN button at the right edge of the Layout heading shows the effective language. Activating it saves the other language and reloads through the existing menu restore path, which restores focus to the button. Existing automatic preferences still use browser detection.
+- The HU / EN button at the right edge of the Layout heading shows the effective language. Activating it saves the other language and reloads through the existing menu restore path, which restores focus to the button. Existing automatic preferences still use browser detection.
 - The feature build uses its own Violentmonkey identity and update URL. Its storage is isolated from other builds. All existing keys and formats are retained, and the language selector only adds `makeupLanguage`.
 - Release filter values and blocklist search use underlying identifiers and data. A placeholder for an unknown title stays display-only.
 - Stable bilingual release notes begin at v0.7.89. The feature channel retains its test notes. The English interface displays only English entries from the start of localization. The Hungarian interface displays the full Hungarian history.

@@ -2,11 +2,15 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
-## 0.7.92.4 – Egységes beállításmagyarázatok (tesztverzió)
+## 0.7.93 – Egyszerűbb MAKEUP vezérlők
 
 ### Finomítás
 
-- Mind a nyolc kapcsolható beállítás rövid, magyar és angol funkciómagyarázatot kapott.
+- Az Elrendezés címsorába került HU / EN gomb egy kattintással vált nyelvet. Az első használatkor továbbra is a böngésző nyelve számít, a kézi választást megjegyzi a script.
+- Mind a nyolc kapcsolható beállítás magyar és angol súgószöveget kapott.
+- A Közvetlen linkek beállítás a none.st átirányításokat közvetlen HTTP(S) hivatkozásra cseréli. Alapértelmezetten ki van kapcsolva.
+- Megújult a MAKEUP gomb a BruteCore, nDefault, nCold és nSpring témában. A BruteCore grafitszürke felületet és türkizzöld kontúrt kapott.
+- A Ko-fi csésze rajza középre került. Keretén nyitott menünél négy másodperces, témaszínű fénycsóva fut körbe. A csökkentett mozgás beállítása kikapcsolja az animációt.
 
 ## 0.7.92 – Greasy Fork angol lokalizáció
 
