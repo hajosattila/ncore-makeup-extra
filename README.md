@@ -1,6 +1,6 @@
 # nCore Makeup Extra – Cinema View feature
 
-Ez az ág a Cinema View kísérleti asztali változata.
+Ez az ág a Cinema View kísérleti asztali változata. A fejlesztés jelenleg szünetel. Az itteni próba a Cinema View saját tesztverziójára vonatkozik.
 
 [![Telepítés | Cinema View](https://img.shields.io/badge/Telep%C3%ADt%C3%A9s-Cinema%20View-34713c?style=for-the-badge)](https://raw.githubusercontent.com/hajosattila/ncore-makeup-extra/feature/cinema-view/makeup.user.js)
 
