@@ -1,5 +1,11 @@
 # nCore Makeup Extra – Changelog
 
+## 0.7.91 – Keep the streaming menu open
+
+### Improvement
+
+- The MAKEUP menu stays open when you select a streaming provider and reopens after same-tab navigation. Click outside, scroll the page, press Escape, or select the MAKEUP button to close it.
+
 ## 0.7.90 – Support mobile view development
 
 ### Improvement

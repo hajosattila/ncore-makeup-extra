@@ -1,13 +1,13 @@
 # Project state
 
 ## Snapshot and continuation
-Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.90. Desktop development continues on `testing`.
+Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.91. Desktop development continues on `testing`.
 Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
 
 | Branch | Purpose / baseline |
 | --- | --- |
-| main | Stable desktop v0.7.90 |
-| testing | Desktop testing 0.7.90.1, including localized Ko-fi card copy and streaming menu persistence |
+| main | Stable desktop v0.7.91 |
+| testing | Desktop testing 0.7.91.1, aligned with the stable application baseline |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -16,6 +16,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
 
 ## Released desktop state
+- Main v0.7.91 keeps the MAKEUP menu open across same-tab streaming provider selection. Outside clicks, page scroll, Escape and the trigger close the menu. The user verified the behavior on the live site with testing 0.7.90.1.
 - Main v0.7.90 updates the localized Ko-fi card heading and subtitle for mobile view development support.
 - Main v0.7.88 ships the embedded xMaS menu button artwork.
 - Main v0.7.87 shows up to four releases in collapsed cover groups.
@@ -30,9 +31,7 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Unsupported themes show no Makeup UI.
 
 ## Experimental desktop work
-- Testing 0.7.90.1 includes the published v0.7.90 changelog and keeps the separate streaming menu changes.
-- Testing 0.7.89.3 updates the Ko-fi card heading and subtitle in both languages to invite support for mobile view development.
-- Testing 0.7.89.2 restores the MAKEUP menu after same-tab streaming provider navigation. Outside clicks, page scroll, Escape and the trigger close the menu. Internal interactions keep it open. The previous testing tip (`ed938c3`) and experimental Mousy work remain in its history and on `feature/cinema-view`.
+- The testing script tracks the stable application baseline. The previous testing tip (`ed938c3`) and experimental Mousy work remain in its history and on `feature/cinema-view`.
 - Cinema View development is paused on `feature/cinema-view`. Migrate its interface to the shared localization API when it is ready for integration. Cinema View integration into `testing` requires explicit approval.
 
 ## Desktop localization
@@ -65,6 +64,10 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - scripts/sync-changelog.mjs and scripts/sync-i18n.mjs: generate and check embedded release notes and UI dictionaries.
 - README.md: branch-specific documentation and install link.
 - images/: screenshots and hero; fonts/creepster/: Spookye font assets.
+
+## Public documentation
+- The approved Hungarian and English READMEs share a layout with localized settings screenshots and links to the stable desktop userscript.
+- Development branches maintain their own README and installation channel.
 
 ## Next steps
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.
