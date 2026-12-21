@@ -349,8 +349,10 @@
       background: var(--makeup-options-hover, #444);
     }
     .makeup-options[data-makeup-options-theme="brutecore"] > .makeup-toggle {
-      --makeup-trigger-surface: #303237;
-      --makeup-trigger-accent: var(--makeup-options-border, #838383);
+      --makeup-trigger-surface: #2b3030;
+      --makeup-trigger-accent: #537d70;
+      --makeup-trigger-outline: var(--makeup-trigger-accent);
+      color: #fff;
     }
     .makeup-options[data-makeup-options-theme="default"] > .makeup-toggle {
       --makeup-trigger-surface: linear-gradient(#4f4d49, #383632);
@@ -366,7 +368,7 @@
     }
     .makeup-options:is([data-makeup-options-theme="brutecore"], [data-makeup-options-theme="default"],
       [data-makeup-options-theme="ncold"], [data-makeup-options-theme="nspring"]) > .makeup-toggle {
-      border-color: color-mix(in srgb, var(--makeup-trigger-accent) 72%, transparent);
+      border-color: var(--makeup-trigger-outline, color-mix(in srgb, var(--makeup-trigger-accent) 72%, transparent));
       background: linear-gradient(var(--makeup-trigger-tint, transparent), var(--makeup-trigger-tint, transparent)),
         var(--makeup-trigger-surface);
     }
