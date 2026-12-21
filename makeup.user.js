@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.93.3
+// @version      0.7.93.4
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -4309,62 +4309,70 @@
     return cover && !failedCovers.has(cover);
   }
 
-  function refreshTorrentList() {
+  function refreshTorrentGroup(group) {
+    const hideWithoutCover = hideCoverless && !group.entries.some(entry => usableCover(entry.cover));
+    const blocked = blockedIds.has(group.imdbId?.toLowerCase());
+    const allowedEntries = new Set(hideWithoutCover || blocked ? [] : group.entries.filter(entry =>
+      !(savedHideSports && isSportsTitle(entry.normalizedTitle)) &&
+      !blockedKeywords.some(keyword => entry.normalizedTitle.includes(keyword))
+    ));
+    let activeFilters = [];
+    if (group.releaseFilters) {
+      const previous = group.filterableEntries;
+      group.filterableEntries = allowedEntries;
+      if (previous?.size !== allowedEntries.size ||
+          [...allowedEntries].some(entry => !previous.has(entry))) {
+        refreshReleaseFilters(group);
+      }
+      activeFilters = selectedReleaseFilters(group);
+    }
+    const filtering = activeFilters.length > 0;
+    group.element.classList.toggle('makeup-filtering', filtering);
+    const showOtherVersions = filtering || group.showOtherVersions;
+    if (group.versionsButton) {
+      group.versionsButton.hidden = filtering;
+      const expanded = Boolean(showOtherVersions);
+      const label = expanded ? t('releases.showLess') : t('releases.showMore');
+      if (group.versionsButton.textContent !== label) group.versionsButton.textContent = label;
+      group.versionsButton.setAttribute('aria-expanded', String(expanded));
+    }
+    let eligible = 0;
+    let matched = 0;
+    for (const entry of group.entries) {
+      const eligibleEntry = allowedEntries.has(entry) && (showOtherVersions ||
+        (!entry.additionalVersion && (!group.versionsButton || eligible < collapsedReleaseLimit)));
+      if (eligibleEntry) eligible++;
+      entry.element.hidden = !eligibleEntry || !matchesReleaseFilters(entry, activeFilters);
+      if (!entry.element.hidden) matched++;
+    }
+    group.element.hidden = !matched && !(group.releaseFilters && eligible);
+    if (group.releaseCount) {
+      const label = t('releases.matchCount', { count: eligible, matched });
+      if (group.releaseCount.textContent !== label) group.releaseCount.textContent = label;
+    }
+  }
+
+  function refreshTorrentList(changedGroup) {
+    // A failed cover can be shared by multiple groups.
+    if (changedGroup && !coverRefreshFrame) refreshTorrentGroup(changedGroup);
+    else groups.forEach(refreshTorrentGroup);
+
     let visibleRows = 0;
     let showGroup = false;
     for (const group of groups) {
-      const groupCover = group.entries.find((entry) => usableCover(entry.cover))?.cover;
-      const hideWithoutCover = hideCoverless && !groupCover;
-      const blocked = blockedIds.has(group.imdbId?.toLowerCase());
-      const allowedEntries = new Set(hideWithoutCover || blocked ? [] : group.entries.filter(entry =>
-        !(savedHideSports && isSportsTitle(entry.normalizedTitle)) &&
-        !blockedKeywords.some(keyword => entry.normalizedTitle.includes(keyword))
-      ));
-      let activeFilters = [];
-      if (group.releaseFilters) {
-        const previous = group.filterableEntries;
-        group.filterableEntries = allowedEntries;
-        if (previous?.size !== allowedEntries.size ||
-            [...allowedEntries].some(entry => !previous.has(entry))) {
-          refreshReleaseFilters(group);
-        }
-        activeFilters = selectedReleaseFilters(group);
-      }
-      const filtering = activeFilters.length > 0;
-      group.element.classList.toggle('makeup-filtering', filtering);
-      const showOtherVersions = filtering || group.showOtherVersions;
-      if (group.versionsButton) {
-        group.versionsButton.hidden = filtering;
-        const expanded = Boolean(showOtherVersions);
-        const label = expanded ? t('releases.showLess') : t('releases.showMore');
-        if (group.versionsButton.textContent !== label) group.versionsButton.textContent = label;
-        group.versionsButton.setAttribute('aria-expanded', String(expanded));
-      }
-      let eligible = 0;
-      let matched = 0;
+      showGroup ||= !group.element.hidden;
       let firstCover;
       for (const entry of group.entries) {
-        const eligibleEntry = allowedEntries.has(entry) && (showOtherVersions ||
-          (!entry.additionalVersion && (!group.versionsButton || eligible < collapsedReleaseLimit)));
-        if (eligibleEntry) eligible++;
-        entry.element.hidden = !eligibleEntry || !matchesReleaseFilters(entry, activeFilters);
         if (entry.element.hidden) continue;
-        matched++;
         const even = visibleRows++ % 2 === 0;
         entry.rowClasses?.toggle('box_nagy', even);
         entry.rowClasses?.toggle('box_nagy2', !even);
         entry.detailClasses?.toggle('torrent_lenyilo2', even);
         entry.detailClasses?.toggle('torrent_lenyilo', !even);
-        if (usableCover(entry.cover)) firstCover ||= entry.cover;
-      }
-      group.element.hidden = !matched && !(group.releaseFilters && eligible);
-      showGroup ||= !group.element.hidden;
-      if (group.releaseCount) {
-        const label = t('releases.matchCount', { count: eligible, matched });
-        if (group.releaseCount.textContent !== label) group.releaseCount.textContent = label;
+        if (group.cover && !firstCover && usableCover(entry.cover)) firstCover = entry.cover;
       }
       if (group.cover) {
-        firstCover ||= groupCover;
+        firstCover ||= group.entries.find(entry => usableCover(entry.cover))?.cover;
         if (firstCover && group.cover.getAttribute('src') !== firstCover) group.cover.src = firstCover;
         if (!firstCover) group.cover.removeAttribute('src');
         group.cover.hidden = !firstCover;
@@ -4428,7 +4436,7 @@
       const load = () => loadOtherVersions(group, $entries, source.id, $button, $feedback);
       $button.on('click', () => {
         group.showOtherVersions = $button.attr('aria-expanded') !== 'true';
-        keepFilterPosition(group.versionsButton, refreshTorrentList);
+        keepFilterPosition(group.versionsButton, () => refreshTorrentList(group));
         if (group.showOtherVersions && !group.versionsLoaded) load();
       });
       group.filterPanel?.addEventListener('toggle', () => {
@@ -4587,7 +4595,7 @@
       keepFilterPosition(reset, () => {
         for (const { select } of group.releaseFilters) select.value = '';
         refreshReleaseFilters(group);
-        refreshTorrentList();
+        refreshTorrentList(group);
       });
     });
     fields.append(reset, group.releaseCount);
@@ -4597,7 +4605,7 @@
       keepFilterPosition(event.target, () => {
         if (event.target === season) episode.value = '';
         refreshReleaseFilters(group);
-        refreshTorrentList();
+        refreshTorrentList(group);
       });
     });
     const body = document.createElement('div');
@@ -4766,9 +4774,9 @@
             : panel?.open && (panel.contains(focused) ? focused : panel.firstElementChild);
           const bounds = anchor && anchor.getBoundingClientRect();
           if (bounds && bounds.bottom > 0 && bounds.top < window.innerHeight) {
-            keepFilterPosition(anchor, refreshTorrentList);
+            keepFilterPosition(anchor, () => refreshTorrentList(group));
           } else {
-            refreshTorrentList();
+            refreshTorrentList(group);
           }
         }
         $feedback.text(added ? t('releases.loaded', { count: added }) : t('releases.noneAdded'));
