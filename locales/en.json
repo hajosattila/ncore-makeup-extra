@@ -57,6 +57,8 @@
   "releases.team": "Release group",
   "settings.blocklist": "Enable blocklist",
   "settings.categories": "Settings categories",
+  "settings.directLinks": "Direct links",
+  "settings.directLinksHint": "Open external links without redirects.",
   "settings.filtersTab": "Filters",
   "settings.heading": "Settings",
   "settings.hideAds": "Hide ads and promotions",

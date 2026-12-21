@@ -55,6 +55,8 @@
   "releases.team": "Release",
   "settings.blocklist": "Tiltólista alkalmazása",
   "settings.categories": "Beállítási kategóriák",
+  "settings.directLinks": "Közvetlen linkek",
+  "settings.directLinksHint": "Külső linkek megnyitása átirányítás nélkül.",
   "settings.filtersTab": "Szűrés",
   "settings.heading": "Beállítások",
   "settings.hideAds": "Hirdetések és felhívások elrejtése",

@@ -7,7 +7,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.92 |
-| testing | Desktop testing 0.7.92.2 with the compact language toggle |
+| testing | Desktop testing 0.7.92.3 with opt-in direct links and the compact language toggle |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -32,6 +32,7 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Unsupported themes show no Makeup UI.
 
 ## Experimental desktop work
+- Testing 0.7.92.3 adds the Direct links option under Interface, off by default. It unwraps none.st HTTP(S) destinations, adds noreferrer to existing rel tokens and handles clicks on links added later through the existing document listener.
 - The testing script tracks the stable application baseline. The previous testing tip (`ed938c3`) and experimental Mousy work remain in its history and on `feature/cinema-view`.
 - Cinema View development is paused on `feature/cinema-view`. Migrate its interface to the shared localization API when it is ready for integration. Cinema View integration into `testing` requires explicit approval.
 
@@ -60,7 +61,7 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 
 ## Important files/components
 - makeup.user.js: userscript metadata; early theme guard; injected CSS; MAKEUP/settings/footer; createUpdateNotice parser/render; refreshTorrentList/addGroup/addEntry; release filters; blacklist actions/read/save/filter/restore; alignDetailPanels and theme-specific forum/utility layout.
-- GM storage includes torrentBrowserView, blocklist, blocklistEnabled, releaseFiltersEnabled, hideCoverless, hideSportsEvents, watchDiscoveryEnabled, hideAdBanners, updateNoticesEnabled, makeupSettingsTab and makeupLastSeenVersion. Preserve compatibility.
+- GM storage includes torrentBrowserView, blocklist, blocklistEnabled, releaseFiltersEnabled, hideCoverless, hideSportsEvents, watchDiscoveryEnabled, hideAdBanners, directLinksEnabled, updateNoticesEnabled, makeupSettingsTab and makeupLastSeenVersion. Preserve compatibility.
 - CHANGELOG.md and CHANGELOG.en.md: Hungarian release history and matching English entries starting with i18n. The embedded copies are generated.
 - scripts/sync-changelog.mjs and scripts/sync-i18n.mjs: generate and check embedded release notes and UI dictionaries.
 - README.md: branch-specific documentation and install link.
