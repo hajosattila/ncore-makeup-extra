@@ -1,13 +1,13 @@
 # Project state
 
 ## Snapshot and continuation
-Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.93. Desktop development continues on `testing`.
+Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.94. Desktop development continues on `testing`.
 Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
 
 | Branch | Purpose / baseline |
 | --- | --- |
-| main | Stable desktop v0.7.93 |
-| testing | Desktop testing 0.7.93.5 with blocklist audit and display fixes |
+| main | Stable desktop v0.7.94 |
+| testing | Desktop testing 0.7.94.1, aligned with the stable application baseline |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -16,6 +16,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
 
 ## Released desktop state
+- Main v0.7.94 ships the accepted performance audit fixes and restores visual blocklist support for newly hidden releases without IMDb identifiers.
 - Main v0.7.93 adds the HU / EN toggle, bilingual setting hints, and optional direct none.st links. It restyles the four base MAKEUP buttons and centers the Ko-fi cup with a four-second border trail that respects reduced motion.
 - Main v0.7.92 adds synchronized English metadata name and description for Greasy Fork.
 - Main v0.7.91 keeps the MAKEUP menu open across same-tab streaming provider selection. Outside clicks, page scroll, Escape and the trigger close the menu. The user verified the behavior on the live site with testing 0.7.90.1.
@@ -33,13 +34,14 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Unsupported themes show no Makeup UI.
 
 ## Experimental desktop work
-- Testing 0.7.93.5 indexes the first group per IMDb ID and updates only the affected search row when a year arrives (PERF-003). PERF-004 remains deferred. In the Chromium fixture, eight linear group searches became eight index lookups and two arriving years triggered no full search passes.
-- BUG-001 is fixed for new automatic title rules. Their display titles are stored separately under `blocklistAutomaticTitles` while the existing rule text and matching semantics remain intact. Historical unmarked rules are indistinguishable from manual keywords and stay editable there. Remove a legacy rule and hide the release again to give it a visual row. Routed Chromium fixtures verified both views and languages across all six desktop themes.
-- Testing 0.7.93.4 limits release filter changes, group expansion and AJAX additions to one group eligibility pass (PERF-001). Row striping, cover selection and list summaries still use the full list. Sports, blocklist changes and shared cover failures still reevaluate all groups. Routed Chromium fixtures matched previous results in both views across all six themes and reduced local eligibility passes from three groups to one per refresh. The user accepted PERF-001 after live nCore testing.
-- Testing 0.7.93.3 computes technical release tags only for groups with release filters and reuses the normalized release title (PERF-002). Filter panels are still initialized before interaction. Routed Chromium fixtures verified all six desktop themes, both filter settings, wide view, and additional releases. The user accepted PERF-002 after live nCore testing.
-- Testing 0.7.93.2 skips unchanged settings tab writes (PERF-005) and avoids the extra title scan caused by its own text replacements in the other-versions observer (PERF-006). Routed Chromium fixtures covered all six desktop themes, tab persistence, and initial and dynamic title updates. The user accepted both fixes after live nCore testing.
 - The testing script tracks the stable application baseline. The previous testing tip (`ed938c3`) and experimental Mousy work remain in its history and on `feature/cinema-view`.
 - Cinema View development is paused on `feature/cinema-view`. Migrate its interface to the shared localization API when it is ready for integration. Cinema View integration into `testing` requires explicit approval.
+
+## Performance audit status
+- The accepted implementation phase is complete in stable 0.7.94. The user confirmed live nCore testing of testing 0.7.93.5. The release includes local group eligibility updates (PERF-001), conditional technical tag processing (PERF-002), indexed IMDb group lookups and row-level search updates (PERF-003), unchanged settings write suppression (PERF-005), and removal of the extra detail title scan (PERF-006).
+- BUG-001 is closed for new automatic title rules. Their display titles are stored under `blocklistAutomaticTitles` alongside the existing normalized release-name rules. Normalization is intentional. Historical unmarked rules are indistinguishable from manual keywords and stay editable there. Remove a legacy rule and hide the release again to give it a visual row.
+- PERF-004 remains deferred: the IMDb year lookup queue can continue after the blocklist closes.
+- PERF-007 (wide-list style reads), PERF-008 (detail-panel layout), PERF-009 (cover image loading), and PERF-010 (initialization timing and duplicate injection) remain open for runtime profiling.
 
 ## Desktop localization
 - `locales/hu.json` and `locales/en.json` are the translation sources. `scripts/sync-i18n.mjs` validates and embeds them in the standalone userscript. The lookup supports named parameters, plural forms and per-key Hungarian fallback.
