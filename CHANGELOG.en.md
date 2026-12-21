@@ -1,5 +1,11 @@
 # nCore Makeup Extra – Changelog
 
+## 0.7.90 – Support mobile view development
+
+### Improvement
+
+- The Ko-fi card heading and subtitle invite support for mobile view development.
+
 ## 0.7.89 – Hungarian and English interface
 
 ### New feature

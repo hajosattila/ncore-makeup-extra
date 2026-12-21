@@ -1,13 +1,13 @@
 # Project state
 
 ## Snapshot and continuation
-Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.89. Desktop development continues on `testing`.
+Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.90. Desktop development continues on `testing`.
 Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
 
 | Branch | Purpose / baseline |
 | --- | --- |
-| main | Stable desktop v0.7.89 |
-| testing | Main v0.7.89 code baseline, testing channel 0.7.89.1 |
+| main | Stable desktop v0.7.90 |
+| testing | Desktop testing 0.7.89.3, including localized Ko-fi card copy and unreleased streaming menu persistence |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -16,6 +16,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
 
 ## Released desktop state
+- Main v0.7.90 updates the localized Ko-fi card heading and subtitle for mobile view development support.
 - Main v0.7.88 ships the embedded xMaS menu button artwork.
 - Main v0.7.87 shows up to four releases in collapsed cover groups.
 - Main v0.7.86 expands the local sports filter with Formula, cycling, cup and NASCAR series titles.
