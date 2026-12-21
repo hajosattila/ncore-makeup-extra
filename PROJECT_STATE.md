@@ -7,7 +7,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.92 |
-| testing | Desktop testing 0.7.92.4 with localized hints for all eight settings |
+| testing | Desktop testing 0.7.92.5 with a theme-colored Ko-fi cup border animation |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -32,6 +32,7 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Unsupported themes show no Makeup UI.
 
 ## Experimental desktop work
+- Testing 0.7.92.5 adds a six-second CSS light trail to the Ko-fi cup border while the menu is open. It respects reduced motion and uses the existing footer accent.
 - Testing 0.7.92.4 assigns localized native title hints from the settings definitions and records the change in both testing changelogs.
 - Testing 0.7.92.3 adds the Direct links option under Interface, off by default. It unwraps none.st HTTP(S) destinations, adds noreferrer to existing rel tokens and handles clicks on links added later through the existing document listener.
 - The testing script tracks the stable application baseline. The previous testing tip (`ed938c3`) and experimental Mousy work remain in its history and on `feature/cinema-view`.

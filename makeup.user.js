@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.92.4
+// @version      0.7.92.5
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -864,7 +864,16 @@
       border-color: var(--makeup-footer-accent);
       background: color-mix(in srgb, var(--makeup-footer-accent) 10%, var(--makeup-options-panel, #282828));
     }
+    @property --makeup-cup-trail-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 0turn;
+    }
+    @keyframes makeup-cup-trail {
+      to { --makeup-cup-trail-angle: 1turn; }
+    }
     .makeup-other-cup {
+      position: relative;
       box-sizing: border-box;
       display: grid;
       place-items: center;
@@ -873,6 +882,24 @@
       border: 1px solid color-mix(in srgb, var(--makeup-footer-accent) 45%, transparent);
       border-radius: 7px;
       background: color-mix(in srgb, var(--makeup-footer-accent) 10%, transparent);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      @supports (mask-composite: exclude) {
+        .makeup-options-panel:not([hidden]) .makeup-other-cup::after {
+          content: "";
+          position: absolute;
+          inset: -1px;
+          border-radius: inherit;
+          padding: 1px;
+          pointer-events: none;
+          background: conic-gradient(from var(--makeup-cup-trail-angle),
+            transparent 0deg, color-mix(in srgb, var(--makeup-footer-accent) 70%, transparent) 48deg,
+            transparent 60deg);
+          mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          mask-composite: exclude;
+          animation: makeup-cup-trail 6s linear infinite;
+        }
+      }
     }
     .makeup-other-link .makeup-other-cup svg {
       width: 22px;
