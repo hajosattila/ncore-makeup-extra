@@ -2,6 +2,12 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.91 – A streamingmenü nyitva marad
+
+### Finomítás
+
+- Szolgáltató választásakor a MAKEUP menü nyitva marad, az azonos lapon megnyíló találatoknál pedig újra megjelenik. Külső kattintással, az oldal görgetésével, az Escape billentyűvel vagy a MAKEUP gombbal bezárható.
+
 ## 0.7.90 – Mobilnézet támogatása
 
 ### Finomítás
