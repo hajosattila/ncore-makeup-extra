@@ -7,7 +7,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.93 |
-| testing | Desktop testing 0.7.93.2 with targeted performance audit fixes |
+| testing | Desktop testing 0.7.93.3 with targeted performance audit fixes |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -33,7 +33,8 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Unsupported themes show no Makeup UI.
 
 ## Experimental desktop work
-- Testing 0.7.93.2 skips unchanged settings tab writes (PERF-005) and avoids the extra title scan caused by its own text replacements in the other-versions observer (PERF-006). Routed Chromium fixtures covered all six desktop themes, tab persistence, and initial and dynamic title updates.
+- Testing 0.7.93.3 computes technical release tags only for groups with release filters and reuses the normalized release title (PERF-002). Filter panels are still initialized before interaction. Routed Chromium fixtures verified all six desktop themes, both filter settings, wide view, and additional releases.
+- Testing 0.7.93.2 skips unchanged settings tab writes (PERF-005) and avoids the extra title scan caused by its own text replacements in the other-versions observer (PERF-006). Routed Chromium fixtures covered all six desktop themes, tab persistence, and initial and dynamic title updates. The user accepted both fixes after live nCore testing.
 - The testing script tracks the stable application baseline. The previous testing tip (`ed938c3`) and experimental Mousy work remain in its history and on `feature/cinema-view`.
 - Cinema View development is paused on `feature/cinema-view`. Migrate its interface to the shared localization API when it is ready for integration. Cinema View integration into `testing` requires explicit approval.
 

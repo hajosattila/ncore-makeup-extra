@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.93.2
+// @version      0.7.93.3
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -4383,7 +4383,8 @@
     const $cover = $('<div class="makeup-cover">').appendTo($group);
     const $content = $('<div>').appendTo($group);
     const $entries = $('<div>').appendTo($content);
-    const group = { imdbId: first.imdbId, element: $group[0], entries: [] };
+    const usesReleaseFilters = releaseFiltersEnabled && Boolean(first.imdbId) && !wideList;
+    const group = { imdbId: first.imdbId, element: $group[0], entries: [], usesReleaseFilters };
     groups.push(group);
 
     if (hasCovers && (first.imdbId || first.cover)) {
@@ -4407,7 +4408,7 @@
     const $rank = first.imdbId && !wideList ? $(first.row).find('.siterank').first().detach() : $();
     for (const torrent of torrents) addEntry(group, $entries, torrent);
 
-    if (wideList && blocklistEnabled && (first.imdbId || normalizeTitle(first.title))) {
+    if (wideList && blocklistEnabled && (first.imdbId || group.entries[0].normalizedTitle)) {
       const $uploader = $(first.row).find('.box_feltolto2').first();
       if ($uploader.length) addGroupBlocklistActions(group, first, catalogTitle, $uploader);
     }
@@ -4417,7 +4418,7 @@
     const $info = $('<div class="makeup-group-info">').append($rank).appendTo($content);
     const source = torrents.find((torrent) => torrent.id);
     group.canLoadVersions = Boolean(source);
-    if (releaseFiltersEnabled) group.filterPanel = createReleaseFilters(group, $content[0]);
+    if (group.usesReleaseFilters) group.filterPanel = createReleaseFilters(group, $content[0]);
     const $actions = $('<div class="makeup-group-actions">').appendTo($info);
     if (source) {
       const $feedback = $('<div class="makeup-release-feedback" role="status">').attr('lang', locale).appendTo($content);
@@ -4458,7 +4459,7 @@
       const label = [title, year && !title.endsWith('(' + year + ')') ? year : ''].filter(Boolean).join(', ');
       const rule = group.imdbId
         ? (label ? group.imdbId + ' (' + label + ')' : group.imdbId)
-        : normalizeTitle(first.title);
+        : group.entries[0].normalizedTitle;
       saveBlocklist([blocklist, rule].filter(Boolean).join('\n'));
       const nextTrigger = $browser.find('[aria-controls="makeup-blocklist-panel"]:visible')[0];
       nextTrigger?.focus();
@@ -4493,8 +4494,7 @@
     return team.length <= 30 ? [team.toUpperCase()] : [];
   }
 
-  function releaseTags(title) {
-    const words = normalizeTitle(title);
+  function releaseTags(title, words) {
     const bluRay = /\b(?:blu ?ray|uhd ?bd)\b/.test(words);
     const discSize = /\b(?:uhd ?)?bd ?(?:25|50|66|100)\b/.test(words);
     const discRip = /\b(?:uhd ?)?(?:bd ?rip|br ?rip)\b/.test(words);
@@ -4672,7 +4672,8 @@
       }
     }
     const titleBar = torrent.row.querySelector('.tabla_szoveg');
-    const tags = releaseTags(torrent.title);
+    const normalizedTitle = normalizeTitle(torrent.title);
+    const tags = group.usesReleaseFilters ? releaseTags(torrent.title, normalizedTitle) : undefined;
     if (tags?.inferredDisc && titleBar) {
       const hint = document.createElement('span');
       hint.className = 'makeup-disc-hint';
@@ -4721,7 +4722,7 @@
       detailClasses: torrent.detail?.classList,
       cover: torrent.cover,
       tags,
-      normalizedTitle: normalizeTitle(torrent.title),
+      normalizedTitle,
     });
   }
 
