@@ -7,7 +7,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.95 |
-| testing | Desktop testing 0.7.95.5, related-release AJAX reliability (REL-004) |
+| testing | Desktop testing 0.7.95.6, defensive URL handling (REL-005 and REL-006) |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -98,11 +98,12 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - The user accepted Phase 2 (REL-003) in testing 0.7.95.3 after live verification. IMDb lookups skip malformed entries and resolve even when a cache write fails. The valid year still reaches the blocklist and its search index. Routed Chromium checks passed in both views and languages across all six themes, including subsequent requests after failures.
 - The user accepted Phase 3 (SEC-001) in testing 0.7.95.4 after all six targeted live checks passed. Preference and blocklist writes from the UI require trusted activation of their controls. Manual rules save from the trusted Save button activation. Session state can restore a displayed tab without writing the tab preference. Automatic migration, the seen-version marker, and the IMDb cache remain independent.
 - Routed Chromium checks passed in both languages and views across all six themes. Synthetic and programmatic actions left preferences and blocklist rules unchanged. Real pointer and keyboard input covered labels, checkboxes, settings tabs, hiding, restoring, saving manual rules, and menu focus after reload. The fixture checked keyboard operation and the update toggle's accessible description. Screen readers, other browser engines, and native userscript-manager interaction were outside this verification. Trusted event checks do not isolate the UI from page scripts or prevent page manipulation around a genuine user action.
-
-- Phase 4 (REL-004) is in testing 0.7.95.5. Related-release requests time out after 10 seconds and can be retried by reopening the group. Complete, identifiable results are marked loaded even if every ID is already listed. Partial results retain valid rows and remain retryable without duplicating them. Empty bodies and mini-list containers without rows keep the existing feedback and remain retryable until live evidence confirms the empty-result contract. No verified live samples distinguish an empty result from an expired session.
+- The user accepted Phase 4 (REL-004) in testing 0.7.95.5 after all three targeted live checks passed. Related-release requests time out after 10 seconds and can be retried by reopening the group. Complete, identifiable results are marked loaded even if every ID is already listed. Partial results retain valid rows and remain retryable without duplicating them. Empty bodies and mini-list containers without rows keep the existing feedback and remain retryable until live evidence confirms the empty-result contract. No verified live samples distinguish an empty result from an expired session. This is a documented, non-blocking release limitation.
 - Routed Chromium checks passed in both languages and both views across all six themes. Wide view correctly did not request related releases. Focused SEC-001 and REL-001–003 regressions passed in both views and languages on nDefault.
 
+- Phase 5 (REL-005 and REL-006) is in testing 0.7.95.6. Theme detection and the streaming pager skip individual malformed URLs. Direct links rewrite only parseable absolute HTTP(S) destinations, using the original captured destination and retaining existing rel tokens. Routed Chromium checks passed in both languages and views across all six themes, with direct links both enabled and disabled. A separate unsupported-theme check left the page unmodified.
+
 ## Next steps
-- Verify Phase 4 on live nCore and record the status and response shape for an empty related-release result and an expired session, if observed. PERF-004 remains deferred. The feature freeze remains in effect.
+- Verify Phase 5 on live nCore. Record the status and response shape for an empty related-release result and an expired session if observed. PERF-004 remains deferred. The feature freeze remains in effect.
 
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.

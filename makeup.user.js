@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.95.5
+// @version      0.7.95.6
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -44,8 +44,16 @@
 
   if (!document.getElementById('main_all')) return;
 
+  function parseUrl(value, base) {
+    try {
+      return new URL(value, base);
+    } catch {
+      return undefined;
+    }
+  }
+
   const theme = [...document.querySelectorAll('link[rel~="stylesheet"][href]')]
-    .map(({ href }) => new URL(href).pathname.match(/^\/styles\/(default|brutecore|ncold|nspring|spooky|xmas)\//i)?.[1]?.toLowerCase())
+    .map(({ href }) => parseUrl(href)?.pathname.match(/^\/styles\/(default|brutecore|ncold|nspring|spooky|xmas)\//i)?.[1]?.toLowerCase())
     .find(Boolean);
   if (!theme) return;
 
@@ -244,7 +252,8 @@
 
   function makeLinkDirect(link) {
     const destination = derefererPattern.exec(link.href)?.[1];
-    if (!destination || !/^https?:\/\//i.test(destination)) return;
+    // Require an explicit authority and keep the original destination spelling after validation.
+    if (!destination || !/^https?:\/\/[^/\\?#]/i.test(destination) || !parseUrl(destination)) return;
     link.relList.add('noreferrer');
     link.href = destination;
   }
@@ -4028,8 +4037,8 @@
   }
   if (watchTrending) {
     for (const link of document.querySelectorAll('#pager_top a[href], #pager_bottom a[href]')) {
-      const url = new URL(link.href, location.href);
-      if (isWatchSearch(url) && url.searchParams.get('mire') === params.get('mire')) {
+      const url = parseUrl(link.href, location.href);
+      if (url && isWatchSearch(url) && url.searchParams.get('mire') === params.get('mire')) {
         setHash(url, watchTrendingHash, true);
         link.href = url.href;
       }
