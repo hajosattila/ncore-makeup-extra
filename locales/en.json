@@ -4,6 +4,7 @@
   "blocklist.empty": "The blocklist is empty.",
   "blocklist.heading": "Blocklist",
   "blocklist.hide": "Hide title",
+  "blocklist.invalidStorage": "Stored blocklist data has an invalid format. Blocklist edits are paused and the original data is preserved.",
   "blocklist.keepDraft": "Keep draft and continue editing",
   "blocklist.manualOnly": "Only manual blocklist rules are saved.",
   "blocklist.manualRules": "Manual rules",

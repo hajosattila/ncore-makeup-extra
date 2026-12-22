@@ -4,6 +4,7 @@
   "blocklist.empty": "Üres a tiltólista.",
   "blocklist.heading": "Tiltólista",
   "blocklist.hide": "Tartalom elrejtése",
+  "blocklist.invalidStorage": "A tárolt tiltólista-adat formátuma érvénytelen. A tiltólista módosításai szünetelnek, az eredeti adat megmaradt.",
   "blocklist.keepDraft": "Piszkozat megtartása és szerkesztés folytatása",
   "blocklist.manualOnly": "Csak kézi tiltószabályok vannak mentve.",
   "blocklist.manualRules": "Kézi szabályok",
