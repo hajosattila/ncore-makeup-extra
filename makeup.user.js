@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.96.1
+// @version      0.7.96.2
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -183,6 +183,7 @@
   let refreshSportsVisibility;
   const sportsKeywords = new Set([
     'futball', 'nba', 'nfl', 'ufc', 'nhl', 'wwe', 'uefa', 'darts', 'motogp', 'kezilabda', 'formula1', 'formula2', 'formula3', 'cycling',
+    'supercars',
   ]);
   const sportsPhrases = [
     'formula 1', 'formula 2', 'formula 3', 'fa cup', 'fifa world cup',

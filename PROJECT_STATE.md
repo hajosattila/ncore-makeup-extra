@@ -7,7 +7,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.96 |
-| testing | Desktop testing 0.7.96.1, synchronized to the stable application baseline |
+| testing | Desktop testing 0.7.96.2, adds the `supercars` sports keyword |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -109,6 +109,7 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - Routed Chromium checks passed in both languages and views across all six themes. The fixture covered line separators, empty labels, exact stored rules, reload, visual restoration, manual and non-IMDb rules, and trusted activation.
 
 ## Next steps
+- Testing 0.7.96.2 adds `supercars` to the existing sports filter. The user confirmed 68 sports matches and accepted that *Secrets of the Supercars* may also be filtered.
 - Next scheduled audit: Code Quality & Technical Debt. The feature freeze remains in effect. Record the empty related-release and expired-session response shapes if observed.
 
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.
