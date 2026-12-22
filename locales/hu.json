@@ -56,7 +56,7 @@
   "releases.showLess": "További kiadások elrejtése",
   "releases.showMore": "További kiadások",
   "releases.source": "Forrás",
-  "releases.team": "Kiadói csoport",
+  "releases.team": "Release group",
   "settings.blocklist": "Tiltólista alkalmazása",
   "settings.blocklistHint": "A tiltólistán szereplő tartalmak elrejtése.",
   "settings.categories": "Beállítási kategóriák",

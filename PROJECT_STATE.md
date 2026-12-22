@@ -7,7 +7,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.94 |
-| testing | Desktop testing 0.7.94.5 with release terminology and hint key validation |
+| testing | Desktop testing 0.7.94.6 with the shared Release group label |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -59,6 +59,8 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Testing 0.7.94.3 validates blocklist rules, title metadata, and the seen-version marker (SETTINGS-002). Invalid blocklist storage is preserved and writes are blocked with a localized warning. All eight switches accept only boolean values and otherwise use their existing defaults (SETTINGS-003). Routed Chromium fixtures verified stored types, write protection, and valid preferences in both views and languages across all six themes. The SETTINGS-001 two-tab and BUG-001 display checks passed again. The user accepted SETTINGS-002 and SETTINGS-003 after live nCore testing.
 - Testing 0.7.94.4 exposes all eight existing hints as checkbox descriptions while preserving native hover hints and the separate unavailable-state explanations (LOC-001). The direct links and streaming hints describe their actual scope in both languages (LOC-002). Routed Chromium fixtures verified accessible descriptions, keyboard focus, and unchanged menu screenshots across all six themes. The user accepted LOC-001 and LOC-002 after live nCore testing.
 - Testing 0.7.94.5 standardizes Hungarian torrent release terminology (LOC-003), validates settings hint keys in both dictionaries (LOC-004), and adopts the final direct-links hint wording without changing link handling. Chromium fixtures verified both languages across all six themes at 320 and 1280 px. Isolated negative checks rejected typos in all eight indirect hint references and missing keys in either dictionary.
+- The user accepted LOC-003 and LOC-004 after live nCore testing. All seven confirmed audit fixes (SETTINGS-001 through SETTINGS-003 and LOC-001 through LOC-004) are accepted.
+- Testing 0.7.94.6 uses the established torrent and Scene term “Release group” in both languages. Use the same label in the Hungarian stable README when publishing this change.
 - Live verification pending: SETTINGS-004 (streaming menu restore after URL rewrites) and LOC-005 (native text matching for promotions and the thank-you heading).
 
 ## UI decisions and regression-sensitive areas
