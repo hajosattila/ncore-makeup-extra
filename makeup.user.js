@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra
 // @name:en      nCore Makeup Extra
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.95
+// @version      0.7.96
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -44,8 +44,16 @@
 
   if (!document.getElementById('main_all')) return;
 
+  function parseUrl(value, base) {
+    try {
+      return new URL(value, base);
+    } catch {
+      return undefined;
+    }
+  }
+
   const theme = [...document.querySelectorAll('link[rel~="stylesheet"][href]')]
-    .map(({ href }) => new URL(href).pathname.match(/^\/styles\/(default|brutecore|ncold|nspring|spooky|xmas)\//i)?.[1]?.toLowerCase())
+    .map(({ href }) => parseUrl(href)?.pathname.match(/^\/styles\/(default|brutecore|ncold|nspring|spooky|xmas)\//i)?.[1]?.toLowerCase())
     .find(Boolean);
   if (!theme) return;
 
@@ -60,11 +68,12 @@
   if (isSpooky && !isTorrents && !isForum && !isRequests && !spookySitePages.includes(location.pathname)) return;
 
   // BEGIN GENERATED LOCALES
-  const translations = {"en":{"blocklist.conflict":"The blocklist changed while you were editing. Your draft is still here. Compare it with the saved rules and merge the changes you want before saving again.","blocklist.currentRules":"Currently saved rules","blocklist.empty":"The blocklist is empty.","blocklist.heading":"Blocklist","blocklist.hide":"Hide title","blocklist.invalidStorage":"Stored blocklist data has an invalid format. Blocklist edits are paused and the original data is preserved.","blocklist.keepDraft":"Keep draft and continue editing","blocklist.manualOnly":"Only manual blocklist rules are saved.","blocklist.manualRules":"Manual rules","blocklist.noResults":"No matching blocklist entries.","blocklist.open":"Blocklist ▾","blocklist.restore":"Restore","blocklist.ruleHint":"One keyword or IMDb ID per line","blocklist.save":"Save","blocklist.search":"Search the blocklist","blocklist.searchPlaceholder":"Title, year or IMDb ID","blocklist.unknownTitle":"Unknown title","changelog.back":"Back to what’s new","changelog.change":"Change","changelog.changes":"Changes","changelog.feature":"New feature","changelog.fix":"Bug fix","changelog.full":"Full changelog","changelog.heading":"Changelog","changelog.improvement":"Improvement","changelog.notice":"Makeup changelog","changelog.whatsNew":"What’s new","common.close":"Close","details.thanks":"Thanks ({count})","layout.covers":"Cover view","layout.heading":"Layout","layout.wideList":"Wide list","list.cover":"Cover","list.filteredEmpty":"The filters hide all results on this page.","releases.any":"Any","releases.discHint":"Likely a full disc based on the release name.","releases.dynamicRange":"Range","releases.edition":"Edition","releases.episode":"Episode","releases.filters":"Filters","releases.fullDisc":"Full disc","releases.fullSeason":"Full season","releases.loadError":"Couldn’t load more releases. Try again.","releases.loaded":{"one":"{count} new release loaded.","other":"{count} new releases loaded."},"releases.loading":"Loading…","releases.matchCount":{"one":"{matched} / {count} release","other":"{matched} / {count} releases"},"releases.noneAdded":"No new releases.","releases.reset":"Reset","releases.resolution":"Resolution","releases.season":"Season","releases.showLess":"Hide extra releases","releases.showMore":"More releases","releases.source":"Source","releases.team":"Release group","settings.blocklist":"Enable blocklist","settings.blocklistHint":"Hide content matching the blocklist.","settings.categories":"Settings categories","settings.directLinks":"Direct links","settings.directLinksHint":"Opens the destination directly instead of redirecting.","settings.filtersTab":"Filters","settings.heading":"Settings","settings.hideAds":"Hide ads and promotions","settings.hideAdsHint":"Hide advertisements and promotions on the site.","settings.hideCoverless":"Only show results with covers","settings.hideCoverlessHint":"Hide results without cover images.","settings.hideSports":"Hide sports","settings.hideSportsHint":"Filters locally using sports keywords in release names.","settings.info":"About {label}","settings.interfaceTab":"Interface","settings.languageEn":"English","settings.languageHu":"Hungarian","settings.languageSwitch":"Switch language to {language}","settings.releaseFilters":"Enable release filters","settings.releaseFiltersHint":"Filter releases by technical attributes.","settings.unavailable":"Unavailable in this view. Your setting is saved.","settings.updateNotices":"Update notifications","settings.updateNoticesHint":"Show notifications about new script versions.","settings.watchDiscovery":"Show streaming shortcuts","settings.watchDiscoveryHint":"The buttons open provider-specific nCore searches and rank newer, more active releases higher.","support.action":"Support","support.form":"Ko-fi support form","support.heading":"Support development","support.invitation":"Want a mobile view?","support.mobile":"Support its development!","support.openKofi":"Open on Ko-fi","watch.heading":"What to watch?"},"hu":{"blocklist.conflict":"A tiltólista szerkesztés közben megváltozott. A piszkozatod megmaradt. Vesd össze a közben mentett szabályokkal, és egyesítsd a kívánt változtatásokat, mielőtt újra mented.","blocklist.currentRules":"Közben mentett szabályok","blocklist.empty":"Üres a tiltólista.","blocklist.heading":"Tiltólista","blocklist.hide":"Tartalom elrejtése","blocklist.invalidStorage":"A tárolt tiltólista-adat formátuma érvénytelen. A tiltólista módosításai szünetelnek, az eredeti adat megmaradt.","blocklist.keepDraft":"Piszkozat megtartása és szerkesztés folytatása","blocklist.manualOnly":"Csak kézi tiltószabályok vannak mentve.","blocklist.manualRules":"Kézi szabályok","blocklist.noResults":"Nincs találat a tiltólistában.","blocklist.open":"Tiltólista ▾","blocklist.restore":"Visszaállítás","blocklist.ruleHint":"Kulcsszó vagy IMDb-azonosító, soronként egy","blocklist.save":"Mentés","blocklist.search":"Keresés a tiltólistában","blocklist.searchPlaceholder":"Cím, év vagy IMDb-azonosító","blocklist.unknownTitle":"Ismeretlen cím","changelog.back":"Vissza az újdonságokhoz","changelog.change":"Változás","changelog.changes":"Változások","changelog.feature":"Új funkció","changelog.fix":"Hibajavítás","changelog.full":"Teljes változásnapló","changelog.heading":"Változásnapló","changelog.improvement":"Finomítás","changelog.notice":"Makeup változásnapló","changelog.whatsNew":"Újdonságok","common.close":"Bezárás","details.thanks":"Megköszönték ({count})","layout.covers":"Borítós nézet","layout.heading":"Elrendezés","layout.wideList":"Széles lista","list.cover":"Borító","list.filteredEmpty":"A szűrők az összes itteni találatot elrejtik.","releases.any":"Mindegy","releases.discHint":"Valószínűleg teljes lemez a kiadás neve alapján.","releases.dynamicRange":"Dinamika","releases.edition":"Kiadás","releases.episode":"Epizód","releases.filters":"Szűrők","releases.fullDisc":"Teljes lemez","releases.fullSeason":"Teljes évad","releases.loadError":"Nem sikerült betölteni a további kiadásokat. Próbáld újra.","releases.loaded":{"other":"Új kiadások betöltve: {count}"},"releases.loading":"Betöltés…","releases.matchCount":{"other":"{matched} / {count} kiadás"},"releases.noneAdded":"Nincs új kiadás.","releases.reset":"Alaphelyzet","releases.resolution":"Felbontás","releases.season":"Évad","releases.showLess":"További kiadások elrejtése","releases.showMore":"További kiadások","releases.source":"Forrás","releases.team":"Release group","settings.blocklist":"Tiltólista alkalmazása","settings.blocklistHint":"A tiltólistán szereplő tartalmak elrejtése.","settings.categories":"Beállítási kategóriák","settings.directLinks":"Közvetlen linkek","settings.directLinksHint":"Átirányítás helyett közvetlenül a céloldalt nyitja meg.","settings.filtersTab":"Szűrés","settings.heading":"Beállítások","settings.hideAds":"Hirdetések és felhívások elrejtése","settings.hideAdsHint":"Az oldalon megjelenő hirdetések és felhívások elrejtése.","settings.hideCoverless":"Csak borítós találatok","settings.hideCoverlessHint":"Borító nélküli találatok elrejtése.","settings.hideSports":"Sporttartalmak elrejtése","settings.hideSportsHint":"Helyi szűrés a kiadás nevében található sportkulcsszavak alapján.","settings.info":"Információ – {label}","settings.interfaceTab":"Felület","settings.languageEn":"Angol","settings.languageHu":"Magyar","settings.languageSwitch":"Váltás erre a nyelvre: {language}","settings.releaseFilters":"Kiadásszűrők használata","settings.releaseFiltersHint":"Kiadások szűrése technikai jellemzőik alapján.","settings.unavailable":"Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.","settings.updateNotices":"Frissítési értesítések","settings.updateNoticesHint":"Értesítés a script új verzióiról.","settings.watchDiscovery":"Streaminggombok megjelenítése","settings.watchDiscoveryHint":"A gombok szolgáltatónként nCore-keresést nyitnak, és az újabb, aktívabb kiadásokat előre sorolják.","support.action":"Támogatás","support.form":"Ko-fi támogatási űrlap","support.heading":"Fejlesztés támogatása","support.invitation":"Szeretnél mobilnézetet?","support.mobile":"Támogasd a fejlesztését!","support.openKofi":"Megnyitás a Ko-fi oldalán","watch.heading":"Mit nézzek ma?"}};
+  const translations = {"en":{"blocklist.conflict":"The blocklist changed while you were editing. Your draft is still here. Compare it with the saved rules and merge the changes you want before saving again.","blocklist.currentRules":"Currently saved rules","blocklist.empty":"The blocklist is empty.","blocklist.heading":"Blocklist","blocklist.hide":"Hide title","blocklist.invalidStorage":"Stored blocklist data has an invalid format. Blocklist edits are paused and the original data is preserved.","blocklist.keepDraft":"Keep draft and continue editing","blocklist.manualOnly":"Only manual blocklist rules are saved.","blocklist.manualRules":"Manual rules","blocklist.noResults":"No matching blocklist entries.","blocklist.open":"Blocklist ▾","blocklist.partialWrite":"The blocklist was only partially saved. Check it before retrying.","blocklist.readError":"Could not read the blocklist. Editing is paused until it can be read.","blocklist.restore":"Restore","blocklist.ruleHint":"One keyword or IMDb ID per line","blocklist.save":"Save","blocklist.search":"Search the blocklist","blocklist.searchPlaceholder":"Title, year or IMDb ID","blocklist.unknownTitle":"Unknown title","blocklist.writeError":"Could not save the blocklist.","changelog.back":"Back to what’s new","changelog.change":"Change","changelog.changes":"Changes","changelog.feature":"New feature","changelog.fix":"Bug fix","changelog.full":"Full changelog","changelog.heading":"Changelog","changelog.improvement":"Improvement","changelog.notice":"Makeup changelog","changelog.whatsNew":"What’s new","common.close":"Close","details.thanks":"Thanks ({count})","layout.covers":"Cover view","layout.heading":"Layout","layout.wideList":"Wide list","list.cover":"Cover","list.filteredEmpty":"The filters hide all results on this page.","releases.any":"Any","releases.discHint":"Likely a full disc based on the release name.","releases.dynamicRange":"Range","releases.edition":"Edition","releases.episode":"Episode","releases.filters":"Filters","releases.fullDisc":"Full disc","releases.fullSeason":"Full season","releases.loadError":"Couldn’t load more releases. Try again.","releases.loaded":{"one":"{count} new release loaded.","other":"{count} new releases loaded."},"releases.loading":"Loading…","releases.matchCount":{"one":"{matched} / {count} release","other":"{matched} / {count} releases"},"releases.noneAdded":"No new releases.","releases.reset":"Reset","releases.resolution":"Resolution","releases.season":"Season","releases.showLess":"Hide extra releases","releases.showMore":"More releases","releases.source":"Source","releases.team":"Release group","settings.blocklist":"Enable blocklist","settings.blocklistHint":"Hide content matching the blocklist.","settings.categories":"Settings categories","settings.directLinks":"Direct links","settings.directLinksHint":"Opens the destination directly instead of redirecting.","settings.filtersTab":"Filters","settings.heading":"Settings","settings.hideAds":"Hide ads and promotions","settings.hideAdsHint":"Hide advertisements and promotions on the site.","settings.hideCoverless":"Only show results with covers","settings.hideCoverlessHint":"Hide results without cover images.","settings.hideSports":"Hide sports","settings.hideSportsHint":"Filters locally using sports keywords in release names.","settings.info":"About {label}","settings.interfaceTab":"Interface","settings.languageEn":"English","settings.languageHu":"Hungarian","settings.languageSwitch":"Switch language to {language}","settings.readError":"Could not read some Makeup settings. Defaults are in use.","settings.releaseFilters":"Enable release filters","settings.releaseFiltersHint":"Filter releases by technical attributes.","settings.unavailable":"Unavailable in this view. Your setting is saved.","settings.updateNotices":"Update notifications","settings.updateNoticesHint":"Show notifications about new script versions.","settings.watchDiscovery":"Show streaming shortcuts","settings.watchDiscoveryHint":"The buttons open provider-specific nCore searches and rank newer, more active releases higher.","settings.writeError":"Could not save the Makeup setting.","support.action":"Support","support.form":"Ko-fi support form","support.heading":"Support development","support.invitation":"Want a mobile view?","support.mobile":"Support its development!","support.openKofi":"Open on Ko-fi","watch.heading":"What to watch?"},"hu":{"blocklist.conflict":"A tiltólista szerkesztés közben megváltozott. A piszkozatod megmaradt. Vesd össze a közben mentett szabályokkal, és egyesítsd a kívánt változtatásokat, mielőtt újra mented.","blocklist.currentRules":"Közben mentett szabályok","blocklist.empty":"Üres a tiltólista.","blocklist.heading":"Tiltólista","blocklist.hide":"Tartalom elrejtése","blocklist.invalidStorage":"A tárolt tiltólista-adat formátuma érvénytelen. A tiltólista módosításai szünetelnek, az eredeti adat megmaradt.","blocklist.keepDraft":"Piszkozat megtartása és szerkesztés folytatása","blocklist.manualOnly":"Csak kézi tiltószabályok vannak mentve.","blocklist.manualRules":"Kézi szabályok","blocklist.noResults":"Nincs találat a tiltólistában.","blocklist.open":"Tiltólista ▾","blocklist.partialWrite":"A tiltólista csak részben mentődött. Újrapróbálkozás előtt ellenőrizd.","blocklist.readError":"Nem sikerült beolvasni a tiltólistát. Addig nem módosítható.","blocklist.restore":"Visszaállítás","blocklist.ruleHint":"Kulcsszó vagy IMDb-azonosító, soronként egy","blocklist.save":"Mentés","blocklist.search":"Keresés a tiltólistában","blocklist.searchPlaceholder":"Cím, év vagy IMDb-azonosító","blocklist.unknownTitle":"Ismeretlen cím","blocklist.writeError":"Nem sikerült menteni a tiltólistát.","changelog.back":"Vissza az újdonságokhoz","changelog.change":"Változás","changelog.changes":"Változások","changelog.feature":"Új funkció","changelog.fix":"Hibajavítás","changelog.full":"Teljes változásnapló","changelog.heading":"Változásnapló","changelog.improvement":"Finomítás","changelog.notice":"Makeup változásnapló","changelog.whatsNew":"Újdonságok","common.close":"Bezárás","details.thanks":"Megköszönték ({count})","layout.covers":"Borítós nézet","layout.heading":"Elrendezés","layout.wideList":"Széles lista","list.cover":"Borító","list.filteredEmpty":"A szűrők az összes itteni találatot elrejtik.","releases.any":"Mindegy","releases.discHint":"Valószínűleg teljes lemez a kiadás neve alapján.","releases.dynamicRange":"Dinamika","releases.edition":"Kiadás","releases.episode":"Epizód","releases.filters":"Szűrők","releases.fullDisc":"Teljes lemez","releases.fullSeason":"Teljes évad","releases.loadError":"Nem sikerült betölteni a további kiadásokat. Próbáld újra.","releases.loaded":{"other":"Új kiadások betöltve: {count}"},"releases.loading":"Betöltés…","releases.matchCount":{"other":"{matched} / {count} kiadás"},"releases.noneAdded":"Nincs új kiadás.","releases.reset":"Alaphelyzet","releases.resolution":"Felbontás","releases.season":"Évad","releases.showLess":"További kiadások elrejtése","releases.showMore":"További kiadások","releases.source":"Forrás","releases.team":"Release group","settings.blocklist":"Tiltólista alkalmazása","settings.blocklistHint":"A tiltólistán szereplő tartalmak elrejtése.","settings.categories":"Beállítási kategóriák","settings.directLinks":"Közvetlen linkek","settings.directLinksHint":"Átirányítás helyett közvetlenül a céloldalt nyitja meg.","settings.filtersTab":"Szűrés","settings.heading":"Beállítások","settings.hideAds":"Hirdetések és felhívások elrejtése","settings.hideAdsHint":"Az oldalon megjelenő hirdetések és felhívások elrejtése.","settings.hideCoverless":"Csak borítós találatok","settings.hideCoverlessHint":"Borító nélküli találatok elrejtése.","settings.hideSports":"Sporttartalmak elrejtése","settings.hideSportsHint":"Helyi szűrés a kiadás nevében található sportkulcsszavak alapján.","settings.info":"Információ – {label}","settings.interfaceTab":"Felület","settings.languageEn":"Angol","settings.languageHu":"Magyar","settings.languageSwitch":"Váltás erre a nyelvre: {language}","settings.readError":"Néhány Makeup-beállítás nem olvasható. Helyettük az alapértékek érvényesek.","settings.releaseFilters":"Kiadásszűrők használata","settings.releaseFiltersHint":"Kiadások szűrése technikai jellemzőik alapján.","settings.unavailable":"Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.","settings.updateNotices":"Frissítési értesítések","settings.updateNoticesHint":"Értesítés a script új verzióiról.","settings.watchDiscovery":"Streaminggombok megjelenítése","settings.watchDiscoveryHint":"A gombok szolgáltatónként nCore-keresést nyitnak, és az újabb, aktívabb kiadásokat előre sorolják.","settings.writeError":"Nem sikerült menteni a Makeup-beállítást.","support.action":"Támogatás","support.form":"Ko-fi támogatási űrlap","support.heading":"Fejlesztés támogatása","support.invitation":"Szeretnél mobilnézetet?","support.mobile":"Támogasd a fejlesztését!","support.openKofi":"Megnyitás a Ko-fi oldalán","watch.heading":"Mit nézzek ma?"}};
   // END GENERATED LOCALES
   const languageKey = 'makeupLanguage';
   const languageModes = ['auto', ...Object.keys(translations)];
-  const savedLanguage = GM_getValue(languageKey, 'auto');
+  const preferenceWarnings = new Set();
+  const savedLanguage = readPreference(languageKey, 'auto');
   const languageMode = languageModes.includes(savedLanguage) ? savedLanguage : 'auto';
   const locale = resolveLocale(languageMode);
   const pluralRules = new Map();
@@ -100,11 +109,11 @@
 
   const viewKey = 'torrentBrowserView';
   const migrationKey = 'torrentBrowserViewMigrated';
-  const existingInstallation = GM_getValue(migrationKey, false);
-  const savedView = GM_getValue(viewKey, 'covers');
+  const existingInstallation = readPreference(migrationKey, false);
+  const savedView = readPreference(viewKey, 'covers');
   const currentView = savedView === 'list' ? 'list' : 'covers';
-  if (savedView === 'original') GM_setValue(viewKey, currentView);
-  if (!GM_getValue(migrationKey, false)) GM_setValue(migrationKey, true);
+  if (savedView === 'original') writePreference(viewKey, currentView);
+  if (!existingInstallation) writePreference(migrationKey, true);
   const originalView = currentView === 'original';
   const wideList = currentView === 'list';
   function viewCapabilities(view) {
@@ -130,8 +139,37 @@
   const settingsTabKey = 'makeupSettingsTab';
   const seenVersionKey = 'makeupLastSeenVersion';
   const releaseFiltersKey = 'releaseFiltersEnabled';
+  function warnAboutPreferences(key) {
+    // Defer localization until initialization resolves the interface language.
+    if (preferenceWarnings.has(key)) return;
+    preferenceWarnings.add(key);
+    requestAnimationFrame(() => {
+      preferenceWarnings.delete(key);
+      window.alert(t(key));
+    });
+  }
+
+  function readPreference(key, fallback) {
+    try {
+      return GM_getValue(key, fallback);
+    } catch {
+      warnAboutPreferences('settings.readError');
+      return fallback;
+    }
+  }
+
+  function writePreference(key, value) {
+    try {
+      GM_setValue(key, value);
+      return true;
+    } catch {
+      warnAboutPreferences('settings.writeError');
+      return false;
+    }
+  }
+
   function readBooleanPreference(key, fallback) {
-    const value = GM_getValue(key, fallback);
+    const value = readPreference(key, fallback);
     return typeof value === 'boolean' ? value : fallback;
   }
 
@@ -156,7 +194,7 @@
       sportsPhrases.some(phrase => title.includes(` ${phrase} `));
   }
   // BEGIN GENERATED CHANGELOG
-  const embeddedChangelogs = {"hu":"# nCore Makeup Extra – Változásnapló\n\n[Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)\n\n## 0.7.95 – Megbízhatóbb beállítások és érthetőbb súgók\n\n### Finomítás\n\n- A képernyőolvasók felolvassák mind a nyolc kapcsoló súgóját. Pontosabb lett a Közvetlen linkek és a streaminggombok magyarázata.\n- A további torrentkiadások betöltési üzenetei egységesek. A „Release group” szűrő neve mindkét nyelven azonos.\n\n### Hibajavítás\n\n- A tiltólista módosításai a legutóbb beolvasott mentett szabályokra épülnek. Ha kézi szerkesztés közben másik lapon változik a lista, a script jelzi az ütközést és megőrzi a piszkozatot.\n- A kapcsolók és a frissítési értesítő érvénytelen mentett értéknél alapértéket használnak. A hibás formátumú tiltólista-adat megmarad, és a script figyelmeztet, ha emiatt nem menthető módosítás.\n\n## 0.7.94 – Célzott listafrissítés és tiltólista-javítás\n\n### Finomítás\n\n- A kiadásszűrő módosításakor, a csoport nyitásakor vagy zárásakor és további kiadások betöltésekor csak az érintett csoport szűrési feltételei futnak újra. A sorszínezés és az összesítés továbbra is az egész listára érvényes.\n- A technikai címkék csak a kiadásszűrővel rendelkező csoportokhoz készülnek el. A szűrés és a tiltólista újrahasználja a normalizált kiadásnevet.\n- Az IMDb-csoportokat a tiltólista indexből keresi ki. Egy évszám beérkezésekor csak az érintett sor frissül.\n- A script kihagyja a változatlan beállításfül újbóli mentését és a saját címátírása által kiváltott ismételt bejárást a torrent részletoldalán.\n\n### Hibajavítás\n\n- Az újonnan elrejtett, IMDb-azonosító nélküli kiadások megjelennek a vizuális tiltólistában, és onnan visszaállíthatók. Ha csak kézi szabályok vannak mentve, a panel ezt jelzi.\n\n## 0.7.93 – Egyszerűbb MAKEUP vezérlők\n\n### Finomítás\n\n- Az Elrendezés címsorába került HU / EN gomb egy kattintással vált nyelvet. Az első használatkor továbbra is a böngésző nyelve számít, a kézi választást megjegyzi a script.\n- Mind a nyolc kapcsolható beállítás magyar és angol súgószöveget kapott.\n- A Közvetlen linkek beállítás a none.st átirányításokat közvetlen HTTP(S) hivatkozásra cseréli. Alapértelmezetten ki van kapcsolva.\n- Megújult a MAKEUP gomb a BruteCore, nDefault, nCold és nSpring témában. A BruteCore grafitszürke felületet és türkizzöld kontúrt kapott.\n- A Ko-fi csésze rajza középre került. Keretén nyitott menünél négy másodperces, témaszínű fénycsóva fut körbe. A csökkentett mozgás beállítása kikapcsolja az animációt.\n\n## 0.7.92 – Greasy Fork angol lokalizáció\n\n### Hibajavítás\n\n- A userscript metadata fejlécében az angol név és leírás szinkronizálása javítja a Greasy Fork angol nyelvű megjelenítését.\n\n## 0.7.91 – A streamingmenü nyitva marad\n\n### Finomítás\n\n- Szolgáltató választásakor a MAKEUP menü nyitva marad, az azonos lapon megnyíló találatoknál pedig újra megjelenik. Külső kattintással, az oldal görgetésével, az Escape billentyűvel vagy a MAKEUP gombbal bezárható.\n\n## 0.7.90 – Mobilnézet támogatása\n\n### Finomítás\n\n- A Ko-fi kártya címsora és alcíme a mobilnézet fejlesztésének támogatását kéri.\n\n## 0.7.89 – Magyar és angol felület\n\n### Új funkció\n\n- A MAKEUP Felület fülén az Auto, HU és EN vezérlővel választható ki a nyelv. Automatikus módban a böngésző nyelve alapján jelenik meg a magyar vagy az angol felület.\n- A magyar változásnapló teljes marad. Az angol változásnapló ettől a kiadástól érhető el angolul.\n\n## 0.7.88 – Karácsonyi MAKEUP gomb\n\n### Finomítás\n\n- Az xMaS téma új karácsonyi MAKEUP gombot kapott, finom arany ragyogással és enyhe nagyítással rámutatáskor.\n\n## 0.7.87 – Rövidebb lista a borító mellett\n\n### Finomítás\n\n- Borítós nézetben az összecsukott csoportban legfeljebb négy kiadás látszik. A többi a További kiadások gombbal nyitható meg.\n\n## 0.7.86 – Bővített sportszűrő\n\n### Finomítás\n\n- A sportszűrő felismeri a Formula 1–3, az FA Cup, a FIFA World Cup, a kerékpáros közvetítések és a megadott NASCAR-sorozatok címváltozatait.\n\n## 0.7.85 – Kategóriák a változásnaplóban\n\n### Hibajavítás\n\n- A frissítési értesítőben és a teljes változásnaplóban az azonos kategóriájú tételek kiadásonként egy közös cím alatt jelennek meg. A korábbi kiadásokra is érvényes.\n\n## 0.7.84 – Elrendezésválasztó és beállításfeliratok\n\n### Finomítás\n\n- A két elrendezés közös keretet kapott, az aktív nézetet háttérkiemelés és alsó jelölés mutatja.\n- Az előnézeti ábrák 8%-kal kisebbek.\n- A Tartalom fül új neve Szűrés, a beállítások rövidebb feliratokat kaptak.\n\n## 0.7.82 – Kompakt streaminggombok\n\n### Finomítás\n\n- A streaminggombok egysoros, nagybetűs feliratokat és alacsonyabb, kompakt elrendezést kaptak. A keresés és a rangsorolás változatlan.\n\n## 0.7.81 – Belső sportszűrő\n\n### Finomítás\n\n- A sportszűrő helyben, tíz teljes kulcsszó alapján szűr, a keresőmezők és a személyes tiltólista módosítása nélkül.\n- A kapcsoló az aktuális találatokon oldalfrissítés nélkül működik, a további kiadásokra is vonatkozik.\n- A korábbi automatikus inverz sportcímke a megjelölt keresési URL-ekről eltávolításra kerül.\n\n## 0.7.80 – Füles beállítások és sportszűrő\n\n### Új funkció\n\n- Kompakt Tartalom és Felület fülek, a kiválasztott fül megjegyzésével.\n- Opcionális sportszűrés az nCore natív inverz sportcímkéjével. Az egyéni címkekeresés elsőbbséget élvez.\n\n## 0.7.79 – Lábléc finomítása\n\n### Finomítás\n\n- Nagyobb térköz az nmE logó és a projektnév között, a logó teljes befoglaló méretéhez igazított SVG.\n- Kissé alacsonyabb Ko-fi kártya, változatlan támogatási ablakkal.\n\n## 0.7.78 – Streamingválogatás és megújult arculat\n\n### Új funkció\n\n- „Mit nézzek ma?” – öt streamingplatform, egykattintásos, frissességgel súlyozott találati rangsor.\n- Verziófrissítési értesítő és helyben, offline megnyitható teljes változásnapló.\n\n### Finomítás\n\n- Új témakövető nmE logó és kompakt Ko-fi támogatási kártya, változatlan támogatási ablakkal.\n\n### Hibajavítás\n\n- Az értesítő teljes felülete fokozatosan elhalványul, az alsó időjelző megszűnt.\n- Rámutatáskor visszaáll a teljes láthatóság, távozáskor újraindul az időzítés.\n\n## 0.7.77 – Új nmE arculat\n\n### Finomítás\n\n- Az új, témakövető nmE vektoros logó váltja a korábbi emblémát a Makeup menü láblécében.\n- A Ko-fi támogatási kártya új csészeikont és kompakt, szívecskés Támogatás jelölést kapott. A támogatási ablak működése változatlan.\n\n## 0.7.76 – Fokozatosan halványuló értesítő\n\n### Hibajavítás\n\n- Az értesítő teljes ablaka az időjelzővel párhuzamosan halványul el, nem csak a visszaszámlálás végén.\n- Rámutatáskor az ablak visszanyeri teljes láthatóságát, távozáskor újraindul a visszaszámlálás.\n\n## 0.7.75 – Visszaállítható frissítési értesítő\n\n### Finomítás\n\n- Az egérrel vagy billentyűzettel elért értesítő elhalványulás közben is visszanyeri teljes láthatóságát.\n- A visszaszámlálás az értesítő elhagyása után újraindul; a kézzel visszakapcsolt értesítés is automatikusan eltűnik.\n- A teljes változásnapló továbbra is időkorlát nélkül olvasható.\n\n## 0.7.74 – Frissítési értesítő újranyitása\n\n### Finomítás\n\n- A frissítési értesítések visszakapcsolásakor az aktuális újdonságok azonnal megjelennek, automatikus eltűnés nélkül.\n- Kikapcsoláskor a megnyitott értesítő bezárul. A kapcsoló nem igényel oldalfrissítést.\n\n## 0.7.73 – Frissítési értesítő\n\n### Új funkció\n\n- Témakövető, automatikusan elhalványuló értesítő a Makeup menü alatt.\n- A teljes változásnapló helyben, offline is megnyitható.\n\n### Finomítás\n\n- A streamingválogatás 7, 14 vagy 30 napos időablakot részesít előnyben a betöltött találatok alapján.\n\n## 0.7.72 – Streaming rangsorolás\n\n- Frissességgel súlyozott népszerűségi rangsor a streamingtalálatokhoz.\n\n## 0.7.71 – Streaming beállítás\n\n- A „Mit nézzek ma?” szekció alapértelmezetten aktív, külön kapcsolóval kikapcsolható.\n\n## 0.7.70 – Streaming rendezés\n\n- Aktuális letöltési aktivitás szerinti rendezés.\n\n## 0.7.69 – Streaming gyorsgombok\n\n- Öt streamingplatform gyorselérése a Makeup menüben.\n\n## 0.7.68 – Nem támogatott témák\n\n- Nem támogatott témán a Makeup kezelőfelülete és az Eredeti nézet gomb sem jelenik meg.\n\n## 0.7.67 – Egységes Makeup arculat\n\n- A MAKEUP gomb és a menü lábléce frissült. A teljes projektnév mellett a témaszínű nM+ embléma, alatta a verzió és a szerző neve jelenik meg.\n\n## 0.7.66 – Egységes ikonkiemelés\n\n- A változásnapló és a GitHub ikonja azonos méretű, középre igazított hoverhátteret kapott.\n\n## 0.7.65 – Kompakt Makeup menü és tiltólista a Széles listában\n\n- A Borítós nézet és a Széles lista témához igazodó kártyaként választható a kompaktabb Makeup menüben.\n- Nézetváltás után az aktív kártyán egyetlen kijelölőkeret látszik. A korábban mentett Eredeti nézet Borítós nézetre vált, a többi beállítás megmarad.\n- A változásnapló ikonja 5 px-szel közelebb került a GitHub ikonhoz.\n- Széles listában a Tiltólista a Böngésző fejlécéből nyitható meg. A Feltöltő cellában lévő szem ikon külön sor nélkül rejti el a tartalmat.\n- IMDb-azonosító nélkül az elrejtés a teljes release-nevet használja kézi szabályként.\n\n## 0.7.60 – Kereső és torrentlista\n\n- A Kereső & Lapozó lenyitott alkategóriái középre igazodnak Borítós nézetben és Széles listában.\n- A Default témacsaládban javult a hosszú torrentnevek sortörése és a rövid találati oldalak magassága.\n- A tiltólista Borítós nézetben aktív. Széles listára váltva a mentett szabályok és a beállítás megmaradnak.\n\n## 0.7.56 – Biztonsági és adatvédelmi szigorítás\n\n- Támogatott jQuery-verzió, ellenőrzött függőséghash és elkülönített jQuery-példány.\n- Engedélyezett képforrások, referrer nélküli képbetöltés és a további kiadások HTML-válaszának elkülönített feldolgozása.\n- Szűkebb futtatási jogosultságok és felhasználói aktiváláshoz kötött Ko-fi beágyazás.\n\n## 0.7.55 – Elrendezésválasztás a Makeup menüben\n\n- Az Elrendezés menü előnézetei jelzik, hogy a választás a torrentlistára és az aloldalakra is vonatkozik. Eredeti nézetben az nCore natív elrendezése jelenik meg, a Makeup menü és a reklámelrejtés továbbra is elérhető.\n- Rámutatáskor és billentyűzetes fókusznál a menü előre jelzi a választott elrendezésben elérhető funkciókat. Az inaktív beállítások megőrzik a korábbi állapotukat.\n- A kiadásszűrők és a borító nélküli találatok elrejtése Borítós nézetben, a tiltólista Borítós nézetben és Széles listában érhető el.\n\n## 0.7.49 – Szélesebb aloldalak Brutecore témán\n\n- A Könyvjelzők, a Napló, az Üzenetek, a Wiki, a Barátok és a Hit and Run Brutecore témán is a széles elrendezéshez igazodik.\n- A Barátok kártyáin az adatok az avatar mellett maradnak, a művelet gombja a kártya jobb széléhez igazodik.\n- A feltöltött torrentek típusikonjai a saját sorukban maradnak a profilon.\n\n## 0.7.47 – Szélesebb aloldalak Spookye témán\n\n- A Könyvjelzők, a Napló, az Üzenetek, a Wiki, a Barátok és a Hit and Run Spookye témán is a széles elrendezéshez igazodik.\n- A Hit and Run megőrzi a téma fejlécét és sorstílusát. A fejléc és az adatsorok szélei igazodnak, a teljes torrentnevek külön adatlaplekérés nélkül jelennek meg.\n- A feltöltött torrentek listájában a letöltések, a seedelők és a letöltők számai a megfelelő oszlopba kerülnek.\n\n## 0.7.44 – Hit and Run fejlécszélek\n\n- A fejléc két széle az adatsorok keretéhez igazodik.\n\n## 0.7.43 – A Hit and Run fejléc igazítása\n\n- A natív fejléc és az adatsorok azonos oszlopszélességet használnak, a plusz helyet a névoszlop kapja.\n\n## 0.7.42 – Natív Hit and Run sorok\n\n- A széles H&R lista az nCore eredeti sorstílusát használja. A teljes torrentnév a natív hivatkozásból jelenik meg, további adatlapkérés nélkül.\n\n## 0.7.41 – Hit and Run megjelenés\n\n- A Hit and Run széles táblázata ismét a téma váltakozó sorháttérszíneit használja, a fejléc háttere kitölti az oszlopokat.\n\n## 0.7.40 – Teljes nevek a Hit and Run listában\n\n- A Hit and Run táblázat fejlécének háttere egybefüggő, a sorokból eltűntek a függőleges elválasztók.\n- Ha a lista csak rövidített nevet ad meg, a Makeup az adott torrent adatlapjáról tölti be a teljes nevet, és a munkamenetben megjegyzi.\n\n## 0.7.39 – Hit and Run fejléc és torrentnevek\n\n- A Hit and Run fejléc háttere kitölti az oszlopokat, a torrentnevek balra igazodnak. A teljes név megjelenik, ha elérhető az oldal metaadataiban.\n\n## 0.7.38 – Stabil Hit and Run sorok\n\n- A Hit and Run sorai egérmozgás közben is megtartják a szélességüket. Az oszlopfejlécek az értékek fölé igazodnak, a hosszú torrentnevek törhetők.\n\n## 0.7.37 – Hit and Run\n\n- A Default témacsaládban a Hit and Run táblázata igazodik a széles kerethez. A fejléc és az adatsorok közös oszlopkiosztást használnak.\n\n## 0.7.36 – Szélesebb aloldalak\n\n- A Makeup a Könyvjelzők, az Üzenetek és a Napló oldalán is betöltődik.\n- Default témán az aloldalak szélesebb kerethez igazodnak. A Könyvjelzők és a Hit and Run listájában több hely jut a torrentneveknek, a profilon pedig igazodnak az aktív és a feltöltött torrentek oszlopai.\n\n## 0.7.33 – Témához igazított tiltólista\n\n- A „Tartalom elrejtése” lenyíló panelje a kiadásszűrő opcióival közös, témához igazított színpalettát használ.\n\n## 0.7.32 – Megköszönték lista\n\n- Köszönés után a meglévő „Megköszönték” lista frissül. A nevek ismét egyetlen lenyílóból érhetők el.\n\n## 0.7.31 – Tiltólista és támogatási kártya\n\n- Default témában a lenyitott tiltólista a kiadásszűrő legördülőjéhez igazított szürke hátteret és keretet kapott.\n- A Ko-fi kártya alcíme „Mobilnézet támogatása”. A Changelog és GitHub ikon közelebb került egymáshoz.\n\n## 0.7.26 – Kompaktabb Makeup menü\n\n- Egérrel kompaktabb lett a három nézetgomb, érintőkijelzőn megmaradtak a nagyobb célfelületek.\n- Nézetváltás után a Makeup menü nyitva jelenik meg, a fókusz a kiválasztott nézetre kerül.\n- Az előnézetek egységes, sötétebb hátteret kaptak. A listás minták méretjelölése közelebb került a táblázathoz.\n\n## 0.7.21 – Projektlábléc és listás előnézetek\n\n- A Makeup menü láblécében a projektnév mellett látszik a telepített verzió. A változásnapló és a GitHub külön ikonról érhető el.\n- A témához illeszkedő „Meghívsz egy kávéra?” kártya az oldalon belüli Ko-fi ablakot nyitja meg.\n- A Széles lista és az Eredeti nézet előnézete ugyanazokat a mintaneveket mutatja. Az Eredeti nézet középre igazított, keskenyebb táblázatában a nevek rövidülnek. A Széles listában két név egy sorban kifér, a leghosszabb a következő sorban folytatódik.\n- A névoszlop alatti jelölés mutatja a szélességkülönbséget. A háttér és a kiemelések az aktív témához igazodnak.\n\n## 0.7.12–0.7.15 – Menü és előnézetek\n\n- A menü újratöltés után is nyitva jelenik meg, ha egy beállítást módosítasz. A fókusz visszakerül az átállított kapcsolóra.\n- Egyértelműbbek lettek a kiadásszűrők és a tiltólista kapcsolói. A reklámelrejtés a beállítások végére került.\n- A listás előnézetek a Név, Feltöltve, Méret sorrendet követik. A mintanevek megmutatják az Eredeti nézet rövidítését és a Széles lista sortörését is.\n- A Ko-fi űrlap az oldalon belüli ablakban nyílik meg, a Ko-fi oldal pedig külön lapon is elérhető innen.\n\n## 0.7.0–0.7.1 – Új Makeup menü\n\n- A Borítós, a Széles lista és az Eredeti nézet saját előnézetet kapott. Az előnézet egérrel és billentyűzettel is megjeleníthető.\n- Egy csoport alapból legfeljebb öt kiadást mutat. A kiadásszűrők az összecsukott kiadások között is keresnek.\n- A feltételezett teljes lemezről szóló jelzés aktív kiadásszűréskor látható.\n- Brutecore témában a hosszú nevek jobban kihasználják a névoszlopot, és a hover-jelölés helyben marad. Az „Új” ikon a kérdőjel vagy a pipa előtt jelenik meg.\n- Ko-fi támogatás a Makeup menüből és a GitHub projektoldalról.\n\n## 0.6.171-ig – Főbb korábbi változások\n\n- IMDb-alapú borítós csoportosítás, önálló Széles lista és visszaváltható Eredeti nézet.\n- Kombinálható kiadásszűrők, többek között évad, epizód, felbontás, forrás, kiadástípus, dinamika és release szerint.\n- Kereshető tiltólista mentett IMDb-azonosítókkal és kulcsszavakkal. A borító nélküli találatok és az ismert reklámok külön kapcsolóval rejthetők el.\n- Spookye és xMaS tématámogatás, témafüggő fejléc- és láblécjavítások, valamint egységesebb feltöltési űrlap.\n","en":"# nCore Makeup Extra – Changelog\n\n## 0.7.95 – More reliable settings and clearer hints\n\n### Improvement\n\n- Screen readers announce the hints for all eight toggles. The Direct links and streaming shortcut hints explain what the controls do.\n- Messages about loading more torrent releases use consistent terminology. The filter is called “Release group” in both languages.\n\n### Bug fix\n\n- Blocklist edits use freshly read saved rules. If another tab changes the list during manual editing, the script warns about the conflict and keeps the draft.\n- Toggles and update notifications fall back to defaults for invalid saved values. The script preserves malformed blocklist data and warns when it prevents edits from being saved.\n\n## 0.7.94 – Targeted list refreshes and blocklist fixes\n\n### Improvement\n\n- Changing release filters, expanding or collapsing a group, or loading more releases reevaluates only that group. Row striping and visibility summaries still cover the whole list.\n- Technical tags are computed only for groups with release filters. Filtering and blocklist matching reuse the normalized release name.\n- An IMDb index supplies group data to the blocklist. When a year arrives, only the affected row is updated.\n- Skip writes when the selected settings tab is unchanged and avoid scanning release titles again after the script updates them on the torrent details page.\n\n### Bug fix\n\n- Newly hidden releases without IMDb identifiers appear in the visual blocklist and can be restored there. The panel states when only manual rules are saved.\n\n## 0.7.93 – Simpler MAKEUP controls\n\n### Improvement\n\n- The HU / EN button in the Layout heading switches languages with one click. The script detects the browser language on first use and remembers manual selections.\n- All eight toggle settings have Hungarian and English hints.\n- The optional Direct links setting unwraps none.st redirects to direct HTTP(S) URLs. It is off by default.\n- The MAKEUP button has a new design in BruteCore, nDefault, nCold, and nSpring. BruteCore uses a graphite surface and a teal outline.\n- The Ko-fi cup icon is centered. Its border shows a four-second light trail in the theme accent while the menu is open. Reduced motion disables the animation.\n\n## 0.7.92 – Greasy Fork English localization\n\n### Bug fix\n\n- Synchronize the English name and description in the userscript metadata header for Greasy Fork.\n\n## 0.7.91 – Keep the streaming menu open\n\n### Improvement\n\n- The MAKEUP menu stays open when you select a streaming provider and reopens after same-tab navigation. Click outside, scroll the page, press Escape, or select the MAKEUP button to close it.\n\n## 0.7.90 – Support mobile view development\n\n### Improvement\n\n- The Ko-fi card heading and subtitle invite support for mobile view development.\n\n## 0.7.89 – Hungarian and English interface\n\n### New feature\n\n- Choose Auto, HU or EN in the MAKEUP Interface tab. Automatic mode uses the browser language to select Hungarian or English.\n- English release notes start with this release. The Hungarian changelog retains the full release history.\n"};
+  const embeddedChangelogs = {"hu":"# nCore Makeup Extra – Változásnapló\n\n[Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)\n\n## 0.7.96 – Megbízhatóbb mentés és betöltés\n\n### Hibajavítás\n\n- Mentési hiba esetén a kapcsolók visszaállnak az utolsó alkalmazott állapotukra. Ha a tiltólista csak részben menthető, a script jelzi a hibát, és megőrzi a piszkozatot.\n- Az IMDb-évszámok lekérése egy hibás válasz után is folytatódik.\n- A tartós beállítás- és tiltólistamódosításokhoz a felhasználónak kell aktiválnia a megfelelő vezérlőt.\n- Ha a további kiadások betöltése hibát jelez vagy túllépi az időkorlátot, újra lehet próbálni.\n- A témafelismerés és a streaminglapozó átugorja a hibás hivatkozásokat.\n- A Közvetlen linkek beállítás csak érvényes HTTP- vagy HTTPS-célcímre írja át a hivatkozást.\n- Az automatikus IMDb-tiltások több soros cím esetén is egyetlen szabályként mentődnek.\n\n## 0.7.95 – Megbízhatóbb beállítások és érthetőbb súgók\n\n### Finomítás\n\n- A képernyőolvasók felolvassák mind a nyolc kapcsoló súgóját. Pontosabb lett a Közvetlen linkek és a streaminggombok magyarázata.\n- A további torrentkiadások betöltési üzenetei egységesek. A „Release group” szűrő neve mindkét nyelven azonos.\n\n### Hibajavítás\n\n- A tiltólista módosításai a legutóbb beolvasott mentett szabályokra épülnek. Ha kézi szerkesztés közben másik lapon változik a lista, a script jelzi az ütközést és megőrzi a piszkozatot.\n- A kapcsolók és a frissítési értesítő érvénytelen mentett értéknél alapértéket használnak. A hibás formátumú tiltólista-adat megmarad, és a script figyelmeztet, ha emiatt nem menthető módosítás.\n\n## 0.7.94 – Célzott listafrissítés és tiltólista-javítás\n\n### Finomítás\n\n- A kiadásszűrő módosításakor, a csoport nyitásakor vagy zárásakor és további kiadások betöltésekor csak az érintett csoport szűrési feltételei futnak újra. A sorszínezés és az összesítés továbbra is az egész listára érvényes.\n- A technikai címkék csak a kiadásszűrővel rendelkező csoportokhoz készülnek el. A szűrés és a tiltólista újrahasználja a normalizált kiadásnevet.\n- Az IMDb-csoportokat a tiltólista indexből keresi ki. Egy évszám beérkezésekor csak az érintett sor frissül.\n- A script kihagyja a változatlan beállításfül újbóli mentését és a saját címátírása által kiváltott ismételt bejárást a torrent részletoldalán.\n\n### Hibajavítás\n\n- Az újonnan elrejtett, IMDb-azonosító nélküli kiadások megjelennek a vizuális tiltólistában, és onnan visszaállíthatók. Ha csak kézi szabályok vannak mentve, a panel ezt jelzi.\n\n## 0.7.93 – Egyszerűbb MAKEUP vezérlők\n\n### Finomítás\n\n- Az Elrendezés címsorába került HU / EN gomb egy kattintással vált nyelvet. Az első használatkor továbbra is a böngésző nyelve számít, a kézi választást megjegyzi a script.\n- Mind a nyolc kapcsolható beállítás magyar és angol súgószöveget kapott.\n- A Közvetlen linkek beállítás a none.st átirányításokat közvetlen HTTP(S) hivatkozásra cseréli. Alapértelmezetten ki van kapcsolva.\n- Megújult a MAKEUP gomb a BruteCore, nDefault, nCold és nSpring témában. A BruteCore grafitszürke felületet és türkizzöld kontúrt kapott.\n- A Ko-fi csésze rajza középre került. Keretén nyitott menünél négy másodperces, témaszínű fénycsóva fut körbe. A csökkentett mozgás beállítása kikapcsolja az animációt.\n\n## 0.7.92 – Greasy Fork angol lokalizáció\n\n### Hibajavítás\n\n- A userscript metadata fejlécében az angol név és leírás szinkronizálása javítja a Greasy Fork angol nyelvű megjelenítését.\n\n## 0.7.91 – A streamingmenü nyitva marad\n\n### Finomítás\n\n- Szolgáltató választásakor a MAKEUP menü nyitva marad, az azonos lapon megnyíló találatoknál pedig újra megjelenik. Külső kattintással, az oldal görgetésével, az Escape billentyűvel vagy a MAKEUP gombbal bezárható.\n\n## 0.7.90 – Mobilnézet támogatása\n\n### Finomítás\n\n- A Ko-fi kártya címsora és alcíme a mobilnézet fejlesztésének támogatását kéri.\n\n## 0.7.89 – Magyar és angol felület\n\n### Új funkció\n\n- A MAKEUP Felület fülén az Auto, HU és EN vezérlővel választható ki a nyelv. Automatikus módban a böngésző nyelve alapján jelenik meg a magyar vagy az angol felület.\n- A magyar változásnapló teljes marad. Az angol változásnapló ettől a kiadástól érhető el angolul.\n\n## 0.7.88 – Karácsonyi MAKEUP gomb\n\n### Finomítás\n\n- Az xMaS téma új karácsonyi MAKEUP gombot kapott, finom arany ragyogással és enyhe nagyítással rámutatáskor.\n\n## 0.7.87 – Rövidebb lista a borító mellett\n\n### Finomítás\n\n- Borítós nézetben az összecsukott csoportban legfeljebb négy kiadás látszik. A többi a További kiadások gombbal nyitható meg.\n\n## 0.7.86 – Bővített sportszűrő\n\n### Finomítás\n\n- A sportszűrő felismeri a Formula 1–3, az FA Cup, a FIFA World Cup, a kerékpáros közvetítések és a megadott NASCAR-sorozatok címváltozatait.\n\n## 0.7.85 – Kategóriák a változásnaplóban\n\n### Hibajavítás\n\n- A frissítési értesítőben és a teljes változásnaplóban az azonos kategóriájú tételek kiadásonként egy közös cím alatt jelennek meg. A korábbi kiadásokra is érvényes.\n\n## 0.7.84 – Elrendezésválasztó és beállításfeliratok\n\n### Finomítás\n\n- A két elrendezés közös keretet kapott, az aktív nézetet háttérkiemelés és alsó jelölés mutatja.\n- Az előnézeti ábrák 8%-kal kisebbek.\n- A Tartalom fül új neve Szűrés, a beállítások rövidebb feliratokat kaptak.\n\n## 0.7.82 – Kompakt streaminggombok\n\n### Finomítás\n\n- A streaminggombok egysoros, nagybetűs feliratokat és alacsonyabb, kompakt elrendezést kaptak. A keresés és a rangsorolás változatlan.\n\n## 0.7.81 – Belső sportszűrő\n\n### Finomítás\n\n- A sportszűrő helyben, tíz teljes kulcsszó alapján szűr, a keresőmezők és a személyes tiltólista módosítása nélkül.\n- A kapcsoló az aktuális találatokon oldalfrissítés nélkül működik, a további kiadásokra is vonatkozik.\n- A korábbi automatikus inverz sportcímke a megjelölt keresési URL-ekről eltávolításra kerül.\n\n## 0.7.80 – Füles beállítások és sportszűrő\n\n### Új funkció\n\n- Kompakt Tartalom és Felület fülek, a kiválasztott fül megjegyzésével.\n- Opcionális sportszűrés az nCore natív inverz sportcímkéjével. Az egyéni címkekeresés elsőbbséget élvez.\n\n## 0.7.79 – Lábléc finomítása\n\n### Finomítás\n\n- Nagyobb térköz az nmE logó és a projektnév között, a logó teljes befoglaló méretéhez igazított SVG.\n- Kissé alacsonyabb Ko-fi kártya, változatlan támogatási ablakkal.\n\n## 0.7.78 – Streamingválogatás és megújult arculat\n\n### Új funkció\n\n- „Mit nézzek ma?” – öt streamingplatform, egykattintásos, frissességgel súlyozott találati rangsor.\n- Verziófrissítési értesítő és helyben, offline megnyitható teljes változásnapló.\n\n### Finomítás\n\n- Új témakövető nmE logó és kompakt Ko-fi támogatási kártya, változatlan támogatási ablakkal.\n\n### Hibajavítás\n\n- Az értesítő teljes felülete fokozatosan elhalványul, az alsó időjelző megszűnt.\n- Rámutatáskor visszaáll a teljes láthatóság, távozáskor újraindul az időzítés.\n\n## 0.7.77 – Új nmE arculat\n\n### Finomítás\n\n- Az új, témakövető nmE vektoros logó váltja a korábbi emblémát a Makeup menü láblécében.\n- A Ko-fi támogatási kártya új csészeikont és kompakt, szívecskés Támogatás jelölést kapott. A támogatási ablak működése változatlan.\n\n## 0.7.76 – Fokozatosan halványuló értesítő\n\n### Hibajavítás\n\n- Az értesítő teljes ablaka az időjelzővel párhuzamosan halványul el, nem csak a visszaszámlálás végén.\n- Rámutatáskor az ablak visszanyeri teljes láthatóságát, távozáskor újraindul a visszaszámlálás.\n\n## 0.7.75 – Visszaállítható frissítési értesítő\n\n### Finomítás\n\n- Az egérrel vagy billentyűzettel elért értesítő elhalványulás közben is visszanyeri teljes láthatóságát.\n- A visszaszámlálás az értesítő elhagyása után újraindul; a kézzel visszakapcsolt értesítés is automatikusan eltűnik.\n- A teljes változásnapló továbbra is időkorlát nélkül olvasható.\n\n## 0.7.74 – Frissítési értesítő újranyitása\n\n### Finomítás\n\n- A frissítési értesítések visszakapcsolásakor az aktuális újdonságok azonnal megjelennek, automatikus eltűnés nélkül.\n- Kikapcsoláskor a megnyitott értesítő bezárul. A kapcsoló nem igényel oldalfrissítést.\n\n## 0.7.73 – Frissítési értesítő\n\n### Új funkció\n\n- Témakövető, automatikusan elhalványuló értesítő a Makeup menü alatt.\n- A teljes változásnapló helyben, offline is megnyitható.\n\n### Finomítás\n\n- A streamingválogatás 7, 14 vagy 30 napos időablakot részesít előnyben a betöltött találatok alapján.\n\n## 0.7.72 – Streaming rangsorolás\n\n- Frissességgel súlyozott népszerűségi rangsor a streamingtalálatokhoz.\n\n## 0.7.71 – Streaming beállítás\n\n- A „Mit nézzek ma?” szekció alapértelmezetten aktív, külön kapcsolóval kikapcsolható.\n\n## 0.7.70 – Streaming rendezés\n\n- Aktuális letöltési aktivitás szerinti rendezés.\n\n## 0.7.69 – Streaming gyorsgombok\n\n- Öt streamingplatform gyorselérése a Makeup menüben.\n\n## 0.7.68 – Nem támogatott témák\n\n- Nem támogatott témán a Makeup kezelőfelülete és az Eredeti nézet gomb sem jelenik meg.\n\n## 0.7.67 – Egységes Makeup arculat\n\n- A MAKEUP gomb és a menü lábléce frissült. A teljes projektnév mellett a témaszínű nM+ embléma, alatta a verzió és a szerző neve jelenik meg.\n\n## 0.7.66 – Egységes ikonkiemelés\n\n- A változásnapló és a GitHub ikonja azonos méretű, középre igazított hoverhátteret kapott.\n\n## 0.7.65 – Kompakt Makeup menü és tiltólista a Széles listában\n\n- A Borítós nézet és a Széles lista témához igazodó kártyaként választható a kompaktabb Makeup menüben.\n- Nézetváltás után az aktív kártyán egyetlen kijelölőkeret látszik. A korábban mentett Eredeti nézet Borítós nézetre vált, a többi beállítás megmarad.\n- A változásnapló ikonja 5 px-szel közelebb került a GitHub ikonhoz.\n- Széles listában a Tiltólista a Böngésző fejlécéből nyitható meg. A Feltöltő cellában lévő szem ikon külön sor nélkül rejti el a tartalmat.\n- IMDb-azonosító nélkül az elrejtés a teljes release-nevet használja kézi szabályként.\n\n## 0.7.60 – Kereső és torrentlista\n\n- A Kereső & Lapozó lenyitott alkategóriái középre igazodnak Borítós nézetben és Széles listában.\n- A Default témacsaládban javult a hosszú torrentnevek sortörése és a rövid találati oldalak magassága.\n- A tiltólista Borítós nézetben aktív. Széles listára váltva a mentett szabályok és a beállítás megmaradnak.\n\n## 0.7.56 – Biztonsági és adatvédelmi szigorítás\n\n- Támogatott jQuery-verzió, ellenőrzött függőséghash és elkülönített jQuery-példány.\n- Engedélyezett képforrások, referrer nélküli képbetöltés és a további kiadások HTML-válaszának elkülönített feldolgozása.\n- Szűkebb futtatási jogosultságok és felhasználói aktiváláshoz kötött Ko-fi beágyazás.\n\n## 0.7.55 – Elrendezésválasztás a Makeup menüben\n\n- Az Elrendezés menü előnézetei jelzik, hogy a választás a torrentlistára és az aloldalakra is vonatkozik. Eredeti nézetben az nCore natív elrendezése jelenik meg, a Makeup menü és a reklámelrejtés továbbra is elérhető.\n- Rámutatáskor és billentyűzetes fókusznál a menü előre jelzi a választott elrendezésben elérhető funkciókat. Az inaktív beállítások megőrzik a korábbi állapotukat.\n- A kiadásszűrők és a borító nélküli találatok elrejtése Borítós nézetben, a tiltólista Borítós nézetben és Széles listában érhető el.\n\n## 0.7.49 – Szélesebb aloldalak Brutecore témán\n\n- A Könyvjelzők, a Napló, az Üzenetek, a Wiki, a Barátok és a Hit and Run Brutecore témán is a széles elrendezéshez igazodik.\n- A Barátok kártyáin az adatok az avatar mellett maradnak, a művelet gombja a kártya jobb széléhez igazodik.\n- A feltöltött torrentek típusikonjai a saját sorukban maradnak a profilon.\n\n## 0.7.47 – Szélesebb aloldalak Spookye témán\n\n- A Könyvjelzők, a Napló, az Üzenetek, a Wiki, a Barátok és a Hit and Run Spookye témán is a széles elrendezéshez igazodik.\n- A Hit and Run megőrzi a téma fejlécét és sorstílusát. A fejléc és az adatsorok szélei igazodnak, a teljes torrentnevek külön adatlaplekérés nélkül jelennek meg.\n- A feltöltött torrentek listájában a letöltések, a seedelők és a letöltők számai a megfelelő oszlopba kerülnek.\n\n## 0.7.44 – Hit and Run fejlécszélek\n\n- A fejléc két széle az adatsorok keretéhez igazodik.\n\n## 0.7.43 – A Hit and Run fejléc igazítása\n\n- A natív fejléc és az adatsorok azonos oszlopszélességet használnak, a plusz helyet a névoszlop kapja.\n\n## 0.7.42 – Natív Hit and Run sorok\n\n- A széles H&R lista az nCore eredeti sorstílusát használja. A teljes torrentnév a natív hivatkozásból jelenik meg, további adatlapkérés nélkül.\n\n## 0.7.41 – Hit and Run megjelenés\n\n- A Hit and Run széles táblázata ismét a téma váltakozó sorháttérszíneit használja, a fejléc háttere kitölti az oszlopokat.\n\n## 0.7.40 – Teljes nevek a Hit and Run listában\n\n- A Hit and Run táblázat fejlécének háttere egybefüggő, a sorokból eltűntek a függőleges elválasztók.\n- Ha a lista csak rövidített nevet ad meg, a Makeup az adott torrent adatlapjáról tölti be a teljes nevet, és a munkamenetben megjegyzi.\n\n## 0.7.39 – Hit and Run fejléc és torrentnevek\n\n- A Hit and Run fejléc háttere kitölti az oszlopokat, a torrentnevek balra igazodnak. A teljes név megjelenik, ha elérhető az oldal metaadataiban.\n\n## 0.7.38 – Stabil Hit and Run sorok\n\n- A Hit and Run sorai egérmozgás közben is megtartják a szélességüket. Az oszlopfejlécek az értékek fölé igazodnak, a hosszú torrentnevek törhetők.\n\n## 0.7.37 – Hit and Run\n\n- A Default témacsaládban a Hit and Run táblázata igazodik a széles kerethez. A fejléc és az adatsorok közös oszlopkiosztást használnak.\n\n## 0.7.36 – Szélesebb aloldalak\n\n- A Makeup a Könyvjelzők, az Üzenetek és a Napló oldalán is betöltődik.\n- Default témán az aloldalak szélesebb kerethez igazodnak. A Könyvjelzők és a Hit and Run listájában több hely jut a torrentneveknek, a profilon pedig igazodnak az aktív és a feltöltött torrentek oszlopai.\n\n## 0.7.33 – Témához igazított tiltólista\n\n- A „Tartalom elrejtése” lenyíló panelje a kiadásszűrő opcióival közös, témához igazított színpalettát használ.\n\n## 0.7.32 – Megköszönték lista\n\n- Köszönés után a meglévő „Megköszönték” lista frissül. A nevek ismét egyetlen lenyílóból érhetők el.\n\n## 0.7.31 – Tiltólista és támogatási kártya\n\n- Default témában a lenyitott tiltólista a kiadásszűrő legördülőjéhez igazított szürke hátteret és keretet kapott.\n- A Ko-fi kártya alcíme „Mobilnézet támogatása”. A Changelog és GitHub ikon közelebb került egymáshoz.\n\n## 0.7.26 – Kompaktabb Makeup menü\n\n- Egérrel kompaktabb lett a három nézetgomb, érintőkijelzőn megmaradtak a nagyobb célfelületek.\n- Nézetváltás után a Makeup menü nyitva jelenik meg, a fókusz a kiválasztott nézetre kerül.\n- Az előnézetek egységes, sötétebb hátteret kaptak. A listás minták méretjelölése közelebb került a táblázathoz.\n\n## 0.7.21 – Projektlábléc és listás előnézetek\n\n- A Makeup menü láblécében a projektnév mellett látszik a telepített verzió. A változásnapló és a GitHub külön ikonról érhető el.\n- A témához illeszkedő „Meghívsz egy kávéra?” kártya az oldalon belüli Ko-fi ablakot nyitja meg.\n- A Széles lista és az Eredeti nézet előnézete ugyanazokat a mintaneveket mutatja. Az Eredeti nézet középre igazított, keskenyebb táblázatában a nevek rövidülnek. A Széles listában két név egy sorban kifér, a leghosszabb a következő sorban folytatódik.\n- A névoszlop alatti jelölés mutatja a szélességkülönbséget. A háttér és a kiemelések az aktív témához igazodnak.\n\n## 0.7.12–0.7.15 – Menü és előnézetek\n\n- A menü újratöltés után is nyitva jelenik meg, ha egy beállítást módosítasz. A fókusz visszakerül az átállított kapcsolóra.\n- Egyértelműbbek lettek a kiadásszűrők és a tiltólista kapcsolói. A reklámelrejtés a beállítások végére került.\n- A listás előnézetek a Név, Feltöltve, Méret sorrendet követik. A mintanevek megmutatják az Eredeti nézet rövidítését és a Széles lista sortörését is.\n- A Ko-fi űrlap az oldalon belüli ablakban nyílik meg, a Ko-fi oldal pedig külön lapon is elérhető innen.\n\n## 0.7.0–0.7.1 – Új Makeup menü\n\n- A Borítós, a Széles lista és az Eredeti nézet saját előnézetet kapott. Az előnézet egérrel és billentyűzettel is megjeleníthető.\n- Egy csoport alapból legfeljebb öt kiadást mutat. A kiadásszűrők az összecsukott kiadások között is keresnek.\n- A feltételezett teljes lemezről szóló jelzés aktív kiadásszűréskor látható.\n- Brutecore témában a hosszú nevek jobban kihasználják a névoszlopot, és a hover-jelölés helyben marad. Az „Új” ikon a kérdőjel vagy a pipa előtt jelenik meg.\n- Ko-fi támogatás a Makeup menüből és a GitHub projektoldalról.\n\n## 0.6.171-ig – Főbb korábbi változások\n\n- IMDb-alapú borítós csoportosítás, önálló Széles lista és visszaváltható Eredeti nézet.\n- Kombinálható kiadásszűrők, többek között évad, epizód, felbontás, forrás, kiadástípus, dinamika és release szerint.\n- Kereshető tiltólista mentett IMDb-azonosítókkal és kulcsszavakkal. A borító nélküli találatok és az ismert reklámok külön kapcsolóval rejthetők el.\n- Spookye és xMaS tématámogatás, témafüggő fejléc- és láblécjavítások, valamint egységesebb feltöltési űrlap.\n","en":"# nCore Makeup Extra – Changelog\n\n## 0.7.96 – More reliable saving and loading\n\n### Bug fix\n\n- If saving fails, toggles return to their last applied state. If only part of the blocklist can be saved, the script reports the error and keeps the draft.\n- IMDb year lookups continue after an invalid response.\n- Persistent settings and blocklist changes require the user to activate the relevant control.\n- If loading more releases fails or times out, you can retry it.\n- Theme detection and streaming pagination skip invalid links.\n- The Direct links setting rewrites a link only when it has a valid HTTP or HTTPS destination.\n- Automatic IMDb blocks are saved as a single rule even when the title spans multiple lines.\n\n## 0.7.95 – More reliable settings and clearer hints\n\n### Improvement\n\n- Screen readers announce the hints for all eight toggles. The Direct links and streaming shortcut hints explain what the controls do.\n- Messages about loading more torrent releases use consistent terminology. The filter is called “Release group” in both languages.\n\n### Bug fix\n\n- Blocklist edits use freshly read saved rules. If another tab changes the list during manual editing, the script warns about the conflict and keeps the draft.\n- Toggles and update notifications fall back to defaults for invalid saved values. The script preserves malformed blocklist data and warns when it prevents edits from being saved.\n\n## 0.7.94 – Targeted list refreshes and blocklist fixes\n\n### Improvement\n\n- Changing release filters, expanding or collapsing a group, or loading more releases reevaluates only that group. Row striping and visibility summaries still cover the whole list.\n- Technical tags are computed only for groups with release filters. Filtering and blocklist matching reuse the normalized release name.\n- An IMDb index supplies group data to the blocklist. When a year arrives, only the affected row is updated.\n- Skip writes when the selected settings tab is unchanged and avoid scanning release titles again after the script updates them on the torrent details page.\n\n### Bug fix\n\n- Newly hidden releases without IMDb identifiers appear in the visual blocklist and can be restored there. The panel states when only manual rules are saved.\n\n## 0.7.93 – Simpler MAKEUP controls\n\n### Improvement\n\n- The HU / EN button in the Layout heading switches languages with one click. The script detects the browser language on first use and remembers manual selections.\n- All eight toggle settings have Hungarian and English hints.\n- The optional Direct links setting unwraps none.st redirects to direct HTTP(S) URLs. It is off by default.\n- The MAKEUP button has a new design in BruteCore, nDefault, nCold, and nSpring. BruteCore uses a graphite surface and a teal outline.\n- The Ko-fi cup icon is centered. Its border shows a four-second light trail in the theme accent while the menu is open. Reduced motion disables the animation.\n\n## 0.7.92 – Greasy Fork English localization\n\n### Bug fix\n\n- Synchronize the English name and description in the userscript metadata header for Greasy Fork.\n\n## 0.7.91 – Keep the streaming menu open\n\n### Improvement\n\n- The MAKEUP menu stays open when you select a streaming provider and reopens after same-tab navigation. Click outside, scroll the page, press Escape, or select the MAKEUP button to close it.\n\n## 0.7.90 – Support mobile view development\n\n### Improvement\n\n- The Ko-fi card heading and subtitle invite support for mobile view development.\n\n## 0.7.89 – Hungarian and English interface\n\n### New feature\n\n- Choose Auto, HU or EN in the MAKEUP Interface tab. Automatic mode uses the browser language to select Hungarian or English.\n- English release notes start with this release. The Hungarian changelog retains the full release history.\n"};
   // END GENERATED CHANGELOG
   const changelogFiles = { hu: 'CHANGELOG.md', en: 'CHANGELOG.en.md' };
   const watchProviders = [
@@ -214,7 +252,8 @@
 
   function makeLinkDirect(link) {
     const destination = derefererPattern.exec(link.href)?.[1];
-    if (!destination || !/^https?:\/\//i.test(destination)) return;
+    // Require an explicit authority and keep the original destination spelling after validation.
+    if (!destination || !/^https?:\/\/[^/\\?#]/i.test(destination) || !parseUrl(destination)) return;
     link.relList.add('noreferrer');
     link.href = destination;
   }
@@ -1168,8 +1207,8 @@
       language: t(nextLocale === 'en' ? 'settings.languageEn' : 'settings.languageHu'),
     });
     languageToggle.setAttribute('aria-label', languageToggle.textContent + ' – ' + languageToggle.title);
-    languageToggle.addEventListener('click', () => {
-      GM_setValue(languageKey, nextLocale);
+    languageToggle.addEventListener('click', event => {
+      if (!event.isTrusted || !writePreference(languageKey, nextLocale)) return;
       reloadWithMenu('language');
     });
     layoutHeading.append(viewHeading, languageToggle);
@@ -1225,9 +1264,9 @@
       choice.setAttribute('aria-pressed', String(currentView === key));
       choice.addEventListener('pointerenter', () => updateSettingAvailability(key));
       choice.addEventListener('focus', () => updateSettingAvailability(key));
-      choice.addEventListener('click', () => {
-        if (currentView === key) return;
-        GM_setValue(viewKey, key);
+      choice.addEventListener('click', event => {
+        if (!event.isTrusted || currentView === key) return;
+        if (!writePreference(viewKey, key)) return;
         reloadWithMenu('view:' + key);
       });
       restoreMenu('view:' + key, panel);
@@ -1273,7 +1312,7 @@
       watchChoices.append(choice);
     }
     watchChoices.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+      if (!event.isTrusted || event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
           event.metaKey || event.shiftKey || event.altKey) return;
       const choice = event.target.closest('a');
       if (!choice || choice.href === location.href) return;
@@ -1294,7 +1333,7 @@
     const pages = document.createElement('div');
     pages.className = 'makeup-settings-pages';
     const settingTabs = new Map(), settingPages = new Map();
-    function selectSettingsTab(key, focus = false) {
+    function selectSettingsTab(key, { focus = false, persist = false } = {}) {
       for (const [id, button] of settingTabs) {
         const selected = id === key;
         button.setAttribute('aria-selected', String(selected));
@@ -1303,10 +1342,7 @@
         page.setAttribute('aria-hidden', String(!selected));
         page.inert = !selected;
       }
-      if (key !== savedTab) {
-        GM_setValue(settingsTabKey, key);
-        savedTab = key;
-      }
+      if (persist && key !== savedTab && writePreference(settingsTabKey, key)) savedTab = key;
       if (focus) settingTabs.get(key)?.focus();
     }
     for (const [key, title, symbol] of [
@@ -1321,12 +1357,14 @@
       button.setAttribute('aria-controls', 'makeup-settings-page-' + key);
       button.innerHTML = icon(symbol) + '<span></span>';
       button.lastElementChild.textContent = title;
-      button.addEventListener('click', () => selectSettingsTab(key));
+      button.addEventListener('click', event => {
+        if (event.isTrusted) selectSettingsTab(key, { persist: true });
+      });
       button.addEventListener('keydown', event => {
-        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        if (!event.isTrusted || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
         event.preventDefault();
         selectSettingsTab(event.key === 'Home' ? 'content' : event.key === 'End' ? 'interface' :
-          key === 'content' ? 'interface' : 'content', true);
+          key === 'content' ? 'interface' : 'content', { focus: true, persist: true });
       });
       const page = document.createElement('div');
       page.className = 'makeup-settings-page';
@@ -1355,10 +1393,19 @@
       const field = document.createElement('label');
       const input = document.createElement('input');
       input.type = 'checkbox';
-      input.checked = checked;
-      input.addEventListener('change', () => {
-        if (input.disabled || !capabilities[capability]) return;
-        GM_setValue(key, input.checked);
+      let applied = checked;
+      input.checked = applied;
+      // Native checkbox activation updates checked before click. Programmatic clicks can still produce change.
+      input.addEventListener('click', event => {
+        if (!event.isTrusted || input.disabled || !capabilities[capability]) {
+          event.preventDefault();
+          return;
+        }
+        if (!writePreference(key, input.checked)) {
+          input.checked = applied;
+          return;
+        }
+        applied = input.checked;
         if (key === hideSportsKey) {
           savedHideSports = input.checked;
           refreshSportsVisibility?.();
@@ -1401,8 +1448,9 @@
       settingPages.get(tab).append(row);
     }
     const restoredTab = settings.find(([, , key]) => restoreControl === 'setting:' + key)?.[4];
-    let savedTab = GM_getValue(settingsTabKey, 'content');
-    selectSettingsTab(restoredTab || (savedTab === 'interface' ? 'interface' : 'content'));
+    let savedTab = readPreference(settingsTabKey, 'content');
+    // Session state can restore the displayed tab, but must not persist a preference.
+    selectSettingsTab(restoredTab || (savedTab === 'interface' ? 'interface' : 'content'), { persist: !restoredTab });
     function updateSettingAvailability(view) {
       const available = viewCapabilities(view);
       for (const { input, info, tooltip, capability } of settingRows) {
@@ -1737,7 +1785,7 @@
       }
       function start() {
         if (!version) return;
-        const savedVersion = GM_getValue(seenVersionKey, '');
+        const savedVersion = readPreference(seenVersionKey, '');
         const previous = typeof savedVersion === 'string' && /^\d+(?:\.\d+)*$/.test(savedVersion)
           ? savedVersion : '';
         if (previous === version) return;
@@ -1750,7 +1798,7 @@
           return false;
         };
         if (previous && !isNewer(version, previous)) return;
-        GM_setValue(seenVersionKey, version);
+        writePreference(seenVersionKey, version);
         if (savedUpdateNotices && (previous || existingInstallation)) show(true);
       }
       return { place, start, show, closeIfOpen() { if (notice.hidden) return false; hide(); return true; } };
@@ -3989,8 +4037,8 @@
   }
   if (watchTrending) {
     for (const link of document.querySelectorAll('#pager_top a[href], #pager_bottom a[href]')) {
-      const url = new URL(link.href, location.href);
-      if (isWatchSearch(url) && url.searchParams.get('mire') === params.get('mire')) {
+      const url = parseUrl(link.href, location.href);
+      if (url && isWatchSearch(url) && url.searchParams.get('mire') === params.get('mire')) {
         setHash(url, watchTrendingHash, true);
         link.href = url.href;
       }
@@ -4036,8 +4084,9 @@
   const imdbRulePattern = /^((?:ch|co|ev|nm|tt)\d{7,}(?:\/\d{4}(?:-\d)?)?)(?:\s+\((.*)\))?$/i;
   const blocklistKey = 'blocklist';
   const automaticTitleRulesKey = 'blocklistAutomaticTitles';
-  let { rules: blocklist, titles: automaticTitleRules, invalid: invalidBlocklistStorage } = blocklistEnabled
-    ? readStoredBlocklist() : { rules: '', titles: new Map(), invalid: false };
+  let { rules: blocklist = '', titles: automaticTitleRules = new Map(), warning: blocklistStorageWarning } =
+    blocklistEnabled ? readStoredBlocklist() : {};
+  let blocklistSaveWarning;
   let blocklistEditorBase;
   let blocklistConflict;
   let blockedIds = new Set();
@@ -4079,10 +4128,11 @@
     }).on('input', filterBlocklist);
     $blocklistPanel.find('summary').text(t('blocklist.manualRules'));
     $blocklistPanel.find('label[for="makeup-blocklist-rules"]').text(t('blocklist.ruleHint'));
-    $blocklistPanel.find('button[type="submit"]').text(t('blocklist.save'));
+    const saveButton = $blocklistPanel.find('button[type="submit"]').text(t('blocklist.save'))[0];
     $blocklistConflict.find('label').text(t('blocklist.currentRules'));
-    $blocklistConflict.find('button').text(t('blocklist.keepDraft')).on('click', () => {
-      if (!blocklistConflict) return;
+    const keepDraft = $blocklistConflict.find('button').text(t('blocklist.keepDraft'))[0];
+    keepDraft.addEventListener('click', event => {
+      if (!event.isTrusted || !blocklistConflict) return;
       blocklistEditorBase = blocklistConflict;
       clearBlocklistConflict();
       $blocklistEditor[0].focus();
@@ -4091,13 +4141,16 @@
     $blocklistPanel.children('details').on('toggle', event => {
       if (!event.currentTarget.open || !activeBlocklistButton || blocklistEditorDirty()) return;
       const current = readStoredBlocklist();
-      if (current.invalid !== invalidBlocklistStorage || current.rules !== blocklist ||
-          !sameBlocklistTitles(current.titles, automaticTitleRules)) {
+      if (current.warning !== blocklistStorageWarning || (current.rules !== undefined &&
+          (current.rules !== blocklist || !sameBlocklistTitles(current.titles, automaticTitleRules)))) {
         applyBlocklist(current);
       }
     });
-    $blocklistPanel.find('form').on('submit', event => {
+    // requestSubmit() can fire a trusted submit event without user activation.
+    saveButton.form.addEventListener('submit', event => event.preventDefault());
+    saveButton.addEventListener('click', event => {
       event.preventDefault();
+      if (!event.isTrusted) return;
       const current = readStoredBlocklist();
       if (!canWriteBlocklist(current)) return;
       const draft = $blocklistEditor.val();
@@ -4109,9 +4162,7 @@
         $blocklistConflict.find('textarea').val(current.rules);
         $blocklistConflict.prop('hidden', false).find('[role="alert"]').text(t('blocklist.conflict'));
       } else {
-        blocklistEditorBase = undefined;
-        clearBlocklistConflict();
-        saveBlocklist(current, draft);
+        saveBlocklist(current, draft, undefined, true);
       }
     });
     $(document).on('click', event => {
@@ -4205,8 +4256,13 @@
   }
 
   function readStoredBlocklist() {
-    const rules = GM_getValue(blocklistKey, '');
-    const storedTitles = GM_getValue(automaticTitleRulesKey, {});
+    let rules, storedTitles;
+    try {
+      rules = GM_getValue(blocklistKey, '');
+      storedTitles = GM_getValue(automaticTitleRulesKey, {});
+    } catch {
+      return { warning: 'blocklist.readError' };
+    }
     const validRules = typeof rules === 'string';
     const validTitleObject = Object.prototype.toString.call(storedTitles) === '[object Object]';
     const entries = validTitleObject ? Object.entries(storedTitles) : [];
@@ -4214,7 +4270,7 @@
     return {
       rules: validRules ? rules : '',
       titles: validRules ? titles : new Map(),
-      invalid: !validRules || !validTitleObject || titles.size !== entries.length,
+      warning: !validRules || !validTitleObject || titles.size !== entries.length ? 'blocklist.invalidStorage' : undefined,
     };
   }
 
@@ -4232,14 +4288,14 @@
   }
 
   function canWriteBlocklist(current) {
-    if (!current.invalid) return true;
+    if (!current.warning) return true;
     applyBlocklist(current);
-    if (!activeBlocklistButton) window.alert(t('blocklist.invalidStorage'));
+    if (!activeBlocklistButton) window.alert(t(current.warning));
     return false;
   }
 
-  function applyBlocklist({ rules, titles, invalid = false }) {
-    invalidBlocklistStorage = invalid;
+  function applyBlocklist({ rules = blocklist, titles = automaticTitleRules, warning }) {
+    blocklistStorageWarning = warning;
     const rulesChanged = rules !== blocklist;
     blocklist = rules;
     automaticTitleRules = titles;
@@ -4252,7 +4308,7 @@
     else update();
   }
 
-  function saveBlocklist(previous, value, automaticTitle) {
+  function saveBlocklist(previous, value, automaticTitle, fromEditor = false) {
     const rules = value === previous.rules ? value : value.trim();
     let titles = previous.titles;
     if (titles.size || automaticTitle) {
@@ -4270,11 +4326,27 @@
       }
     }
     // The managers do not expose a conditional write or a transaction for these keys.
-    if (rules !== previous.rules) GM_setValue(blocklistKey, rules);
-    if (!sameBlocklistTitles(titles, previous.titles)) {
-      GM_setValue(automaticTitleRulesKey, Object.fromEntries(titles));
+    let rulesWritten = false;
+    try {
+      if (rules !== previous.rules) {
+        GM_setValue(blocklistKey, rules);
+        rulesWritten = true;
+      }
+      if (!sameBlocklistTitles(titles, previous.titles)) {
+        GM_setValue(automaticTitleRulesKey, Object.fromEntries(titles));
+      }
+    } catch {
+      blocklistSaveWarning = rulesWritten ? 'blocklist.partialWrite' : 'blocklist.writeError';
+      applyBlocklist(readStoredBlocklist());
+      if (!activeBlocklistButton) {
+        window.alert([blocklistSaveWarning, blocklistStorageWarning].filter(Boolean).map(key => t(key)).join(' '));
+      }
+      return false;
     }
+    blocklistSaveWarning = undefined;
+    if (fromEditor) blocklistEditorBase = undefined;
     applyBlocklist({ rules, titles });
+    return true;
   }
 
   function renderBlocklist() {
@@ -4310,16 +4382,18 @@
             .prop('hidden', !hidden || Boolean($titles[0].querySelector('li:not([hidden])')));
         }
       });
-      $('<button type="button" class="makeup-button">').text(t('blocklist.restore')).appendTo($item).on('click', () => {
+      const restoreButton = $('<button type="button" class="makeup-button">').text(t('blocklist.restore')).appendTo($item)[0];
+      restoreButton.addEventListener('click', event => {
+        if (!event.isTrusted) return;
         const oldButtons = $titles.find('li:not([hidden]) > button').get();
         const index = oldButtons.indexOf($item.children('button')[0]);
         const current = readStoredBlocklist();
-        const lines = current.rules.split(/\r?\n/);
         if (!canWriteBlocklist(current)) return;
+        const lines = current.rules.split(/\r?\n/);
         // A formerly automatic rule may have been replaced by a manual rule on another tab.
         if (id || current.titles.has(rule)) {
           const remaining = lines.filter(entry => entry.trim() !== rule);
-          saveBlocklist(current, remaining.length === lines.length ? current.rules : remaining.join('\n'));
+          if (!saveBlocklist(current, remaining.length === lines.length ? current.rules : remaining.join('\n'))) return;
         } else {
           applyBlocklist(current);
         }
@@ -4341,9 +4415,10 @@
     }
     filterBlocklist();
     $titles.scrollTop(scrollTop);
+    const warnings = [blocklistSaveWarning, blocklistStorageWarning].filter(Boolean);
     $blocklistPanel.children('.makeup-blocklist-storage-warning')
-      .prop('hidden', !invalidBlocklistStorage)
-      .text(invalidBlocklistStorage ? t('blocklist.invalidStorage') : '');
+      .prop('hidden', !warnings.length)
+      .text(warnings.map(key => t(key)).join(' '));
     if (!blocklistEditorDirty()) {
       blocklistEditorBase = { rules: blocklist, titles: automaticTitleRules };
       $blocklistEditor.val(blocklist);
@@ -4366,16 +4441,19 @@
           timeout: 5000,
           responseType: 'json',
           onload(response) {
-            const matches = response.response?.d;
-            const year = response.status === 200 && Array.isArray(matches)
-              ? matches.find(entry => entry.id === id)?.y
+            const matches = response?.response?.d;
+            const year = response?.status === 200 && Array.isArray(matches)
+              ? matches.find(entry => entry && typeof entry === 'object' && !Array.isArray(entry) &&
+                entry.id === id && Number.isInteger(entry.y) && entry.y >= 1800 && entry.y <= 2100)?.y
               : undefined;
-            if (Number.isInteger(year) && year >= 1800 && year <= 2100) {
-              GM_setValue(cacheKey, year);
-              resolve(year);
-            } else {
-              resolve();
+            if (year !== undefined) {
+              try {
+                GM_setValue(cacheKey, year);
+              } catch {
+                // A failed cache write must not discard the result or stall the queue.
+              }
             }
+            resolve(year);
           },
           onerror: () => resolve(),
           ontimeout: () => resolve(),
@@ -4445,7 +4523,8 @@
   function updateBlocklistFallback() {
     const anchoredHere = activeBlocklistButton?.parentElement === $blocklistFallback[0];
     const hasVisibleTrigger = groups.some(group => group.hasBlocklistTrigger && !group.element.hidden);
-    $blocklistFallback.prop('hidden', !wideList && !anchoredHere && (hasVisibleTrigger || !blocklist));
+    const hasBlocklistState = blocklist || blocklistStorageWarning || blocklistSaveWarning;
+    $blocklistFallback.prop('hidden', !wideList && !anchoredHere && (hasVisibleTrigger || !hasBlocklistState));
   }
 
   function usableCover(cover) {
@@ -4600,7 +4679,12 @@
 
   function addGroupBlocklistActions(group, first, catalogTitle, $actions) {
     const release = first.title.match(/^(.+?)[ ._-]+(?:((?:19|20)\d{2})[ ._-]+)?(?:S\d{1,2}(?:E\d{1,3})?|\d{3,4}[pi]|UHD|BluRay|WEB(?:[ ._-]?(?:DL|Rip))?|BDRip|DVDRip)\b/i);
-    group.blocklistTitle = (catalogTitle || release?.[1].replace(/[._]+/g, ' ') || first.title).trim();
+    const blocklistTitle = (catalogTitle || release?.[1].replace(/[._]+/g, ' ') || first.title).trim();
+    // An IMDb label must occupy one stored rule, while ordinary spacing stays intact.
+    group.blocklistTitle = group.imdbId
+      ? blocklistTitle.replace(/[\s\u0085]+/g, whitespace =>
+        /[\r\n\v\f\u0085\u2028\u2029]/.test(whitespace) ? ' ' : whitespace).trim()
+      : blocklistTitle;
     const label = t('blocklist.hide');
     const $button = $('<button type="button">').attr('lang', locale);
     if (wideList) {
@@ -4613,7 +4697,8 @@
     } else {
       $button.addClass('makeup-button').text(label).appendTo($('<div class="makeup-hide-split">').appendTo($actions));
     }
-    $button.on('click', () => {
+    $button[0].addEventListener('click', event => {
+      if (!event.isTrusted) return;
       const { blocklistTitle: title, blocklistYear: year } = group;
       const label = [title, year && !title.endsWith('(' + year + ')') ? year : ''].filter(Boolean).join(', ');
       const normalizedTitle = group.entries[0].normalizedTitle;
@@ -4902,32 +4987,42 @@
     $button.prop('disabled', true);
     $feedback.text(t('releases.loading'));
 
-    $.get(location.origin + '/ajax.php', { action: 'other_versions', id: group.imdbId.slice(2), fid: id, details: 1 }, null, 'html')
+    $.ajax({
+      url: location.origin + '/ajax.php',
+      method: 'GET',
+      data: { action: 'other_versions', id: group.imdbId.slice(2), fid: id, details: 1 },
+      dataType: 'html',
+      timeout: 10000,
+    })
       .done((html) => {
+        if (typeof html !== 'string') {
+          $feedback.text(loadError);
+          return;
+        }
         // A template keeps response resources and scripts inert while extracting text and IDs.
         const template = document.createElement('template');
         template.innerHTML = html;
         const response = template.content;
         const rows = response.querySelectorAll('.box_torrent_mini, .box_torrent_mini2');
         const initialLength = group.entries.length;
-        let hasRelease = false;
+        let invalidResponse = false;
         for (const row of rows) {
           const link = row.querySelector('.box_txt_ownfree a[href*="action=details"], .torrent_txt_mini a[href*="action=details"], .torrent_txt_mini2 a[href*="action=details"]')
             || row.querySelector('a[href*="torrents.php?action=details"]:not([href*="peers="])');
           const versionId = torrentId(link);
-          if (!versionId) continue;
-          hasRelease = true;
+          if (!versionId) {
+            invalidResponse = true;
+            continue;
+          }
           if (torrentIds.has(versionId)) continue;
 
           addEntry(group, $entries, createVersion(row, link, versionId), true);
           torrentIds.add(versionId);
         }
 
-        if (!hasRelease && (rows.length || (html.trim() && !response.querySelector('.lista_mini_error, .lista_mini_all')))) {
-          $feedback.text(loadError);
-          return;
+        if (!rows.length && html.trim() && !response.querySelector('.lista_mini_error, .lista_mini_all')) {
+          invalidResponse = true;
         }
-        group.versionsLoaded = true;
         const added = group.entries.length - initialLength;
         if (added) {
           const focused = document.activeElement;
@@ -4941,7 +5036,9 @@
             refreshTorrentList(group);
           }
         }
-        $feedback.text(added ? t('releases.loaded', { count: added }) : t('releases.noneAdded'));
+        // Empty bodies and mini-list containers alone do not prove a successful empty result.
+        group.versionsLoaded = rows.length > 0 && !invalidResponse;
+        $feedback.text(invalidResponse ? loadError : added ? t('releases.loaded', { count: added }) : t('releases.noneAdded'));
       })
       .fail(() => $feedback.text(loadError))
       .always(() => $button.prop('disabled', false));

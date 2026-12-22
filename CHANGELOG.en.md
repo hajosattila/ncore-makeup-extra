@@ -1,5 +1,17 @@
 # nCore Makeup Extra – Changelog
 
+## 0.7.96 – More reliable saving and loading
+
+### Bug fix
+
+- If saving fails, toggles return to their last applied state. If only part of the blocklist can be saved, the script reports the error and keeps the draft.
+- IMDb year lookups continue after an invalid response.
+- Persistent settings and blocklist changes require the user to activate the relevant control.
+- If loading more releases fails or times out, you can retry it.
+- Theme detection and streaming pagination skip invalid links.
+- The Direct links setting rewrites a link only when it has a valid HTTP or HTTPS destination.
+- Automatic IMDb blocks are saved as a single rule even when the title spans multiple lines.
+
 ## 0.7.95 – More reliable settings and clearer hints
 
 ### Improvement

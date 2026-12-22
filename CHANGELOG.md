@@ -2,6 +2,18 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.96 – Megbízhatóbb mentés és betöltés
+
+### Hibajavítás
+
+- Mentési hiba esetén a kapcsolók visszaállnak az utolsó alkalmazott állapotukra. Ha a tiltólista csak részben menthető, a script jelzi a hibát, és megőrzi a piszkozatot.
+- Az IMDb-évszámok lekérése egy hibás válasz után is folytatódik.
+- A tartós beállítás- és tiltólistamódosításokhoz a felhasználónak kell aktiválnia a megfelelő vezérlőt.
+- Ha a további kiadások betöltése hibát jelez vagy túllépi az időkorlátot, újra lehet próbálni.
+- A témafelismerés és a streaminglapozó átugorja a hibás hivatkozásokat.
+- A Közvetlen linkek beállítás csak érvényes HTTP- vagy HTTPS-célcímre írja át a hivatkozást.
+- Az automatikus IMDb-tiltások több soros cím esetén is egyetlen szabályként mentődnek.
+
 ## 0.7.95 – Megbízhatóbb beállítások és érthetőbb súgók
 
 ### Finomítás
