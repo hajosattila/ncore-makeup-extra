@@ -7,7 +7,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.95 |
-| testing | Desktop testing 0.7.95.2, storage integrity fixes (REL-001 and REL-002) |
+| testing | Desktop testing 0.7.95.3, IMDb queue reliability fix (REL-003) |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -91,11 +91,12 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - Development branches maintain their own README and installation channel.
 
 ## Security & Reliability Audit
-- Audited stable 0.7.95 (`b985c24`). Phase 1 (REL-001 and REL-002) is in testing 0.7.95.2. Preference failures produce localized warnings, failed toggle writes restore the applied value, and blocklist read failures keep the list usable while blocking edits until storage is readable.
+- Audited stable 0.7.95 (`b985c24`). The user accepted Phase 1 (REL-001 and REL-002) in testing 0.7.95.2 after all four targeted live checks passed. Preference failures produce localized warnings, failed toggle writes restore the applied value, and blocklist read failures keep the list usable while blocking edits until storage is readable.
 - A failed blocklist write rereads both existing keys. The UI reconciles to the returned state or keeps its last readable snapshot when recovery fails. Manual drafts survive and changed snapshots still require conflict review. No automatic rollback writes over another tab. The two-key storage API remains non-atomic.
-- Routed Chromium fault and shared-storage regressions passed in both views and languages across all six themes. Live userscript-manager verification is pending.
+- Routed Chromium fault and shared-storage regressions for Phase 1 passed in both views and languages across all six themes.
+- Phase 2 (REL-003) is in testing 0.7.95.3. IMDb lookups skip malformed entries and resolve even when a cache write fails. The valid year still reaches the blocklist and its search index. Routed Chromium checks passed in both views and languages across all six themes, including subsequent requests after failures. Live verification is pending.
 
 ## Next steps
-- Verify Phase 1 on live nCore. Remaining Security & Reliability Audit findings are outside this phase. The feature freeze remains in effect.
+- Verify Phase 2 on live nCore. PERF-004 remains deferred. The feature freeze remains in effect.
 
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.

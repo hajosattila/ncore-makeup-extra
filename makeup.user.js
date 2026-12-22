@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.95.2
+// @version      0.7.95.3
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -4419,16 +4419,19 @@
           timeout: 5000,
           responseType: 'json',
           onload(response) {
-            const matches = response.response?.d;
-            const year = response.status === 200 && Array.isArray(matches)
-              ? matches.find(entry => entry.id === id)?.y
+            const matches = response?.response?.d;
+            const year = response?.status === 200 && Array.isArray(matches)
+              ? matches.find(entry => entry && typeof entry === 'object' && !Array.isArray(entry) &&
+                entry.id === id && Number.isInteger(entry.y) && entry.y >= 1800 && entry.y <= 2100)?.y
               : undefined;
-            if (Number.isInteger(year) && year >= 1800 && year <= 2100) {
-              GM_setValue(cacheKey, year);
-              resolve(year);
-            } else {
-              resolve();
+            if (year !== undefined) {
+              try {
+                GM_setValue(cacheKey, year);
+              } catch {
+                // A failed cache write must not discard the result or stall the queue.
+              }
             }
+            resolve(year);
           },
           onerror: () => resolve(),
           ontimeout: () => resolve(),
