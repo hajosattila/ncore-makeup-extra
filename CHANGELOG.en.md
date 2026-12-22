@@ -1,5 +1,17 @@
 # nCore Makeup Extra – Changelog
 
+## 0.7.95 – More reliable settings and clearer hints
+
+### Improvement
+
+- Screen readers announce the hints for all eight toggles. The Direct links and streaming shortcut hints explain what the controls do.
+- Messages about loading more torrent releases use consistent terminology. The filter is called “Release group” in both languages.
+
+### Bug fix
+
+- Blocklist edits use freshly read saved rules. If another tab changes the list during manual editing, the script warns about the conflict and keeps the draft.
+- Toggles and update notifications fall back to defaults for invalid saved values. The script preserves malformed blocklist data and warns when it prevents edits from being saved.
+
 ## 0.7.94 – Targeted list refreshes and blocklist fixes
 
 ### Improvement
