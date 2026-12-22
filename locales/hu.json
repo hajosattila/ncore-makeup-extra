@@ -1,7 +1,10 @@
 {
+  "blocklist.conflict": "A tiltólista szerkesztés közben megváltozott. A piszkozatod megmaradt. Vesd össze a közben mentett szabályokkal, és egyesítsd a kívánt változtatásokat, mielőtt újra mented.",
+  "blocklist.currentRules": "Közben mentett szabályok",
   "blocklist.empty": "Üres a tiltólista.",
   "blocklist.heading": "Tiltólista",
   "blocklist.hide": "Tartalom elrejtése",
+  "blocklist.keepDraft": "Piszkozat megtartása és szerkesztés folytatása",
   "blocklist.manualOnly": "Csak kézi tiltószabályok vannak mentve.",
   "blocklist.manualRules": "Kézi szabályok",
   "blocklist.noResults": "Nincs találat a tiltólistában.",

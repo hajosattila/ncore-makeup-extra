@@ -7,7 +7,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.94 |
-| testing | Desktop testing 0.7.94.1, aligned with the stable application baseline |
+| testing | Desktop testing 0.7.94.2 with blocklist conflict protection |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -51,6 +51,13 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Release filter values and blocklist search use underlying identifiers and data. A placeholder for an unknown title stays display-only.
 - Stable bilingual release notes begin at v0.7.89. The feature channel retains its test notes. The English interface displays only English entries from the start of localization. The Hungarian interface displays the full Hungarian history.
 - The user approved the tested i18n implementation. The release changelog was verified in routed Chromium fixtures for both languages and all six desktop themes.
+
+## Localization and settings audit status
+- The stable audit covered main 0.7.94 (`3195db0`) with testing 0.7.94.1 (`40a1b8d`) as the comparison baseline. Both dictionaries were complete and the language and view controls passed routed Chromium checks for all six desktop themes.
+- SETTINGS-001 is implemented in testing 0.7.94.2. Automatic add and restore use fresh rule and title data. Manual saves check the editor snapshot and preserve the draft on conflict. Raw rule and automatic title storage formats are unchanged.
+- The [Violentmonkey](https://violentmonkey.github.io/api/gm/#gm_setvalue) and [Tampermonkey](https://www.tampermonkey.net/documentation.php?locale=en&q=GM_values#api:GM_setValue) storage APIs document reads, writes, and change notifications. They do not promise an atomic conditional read-modify-write or a transaction across the two keys. Concurrent writes or delayed propagation can still lose an update or temporarily separate rules from their title metadata. Chromium fixtures passed sequential writes and editor conflicts in both views and languages across all six themes. A 75 ms stagger preserved both writes in the fixture, while same-time writes could still lose one. The fixture models shared storage rather than manager timing.
+- Open: SETTINGS-002 (malformed blocklist and version values), SETTINGS-003 (invalid boolean types), LOC-001 (accessible hints), LOC-002 (hint scope), LOC-003 (Hungarian release terminology), and LOC-004 (checking indirect translation keys).
+- Live verification pending: SETTINGS-004 (streaming menu restore after URL rewrites) and LOC-005 (native text matching for promotions and the thank-you heading).
 
 ## UI decisions and regression-sensitive areas
 - Wide-list hide action should be a discreet 14–16px eye-off icon inline beside the uploader where stable, with the original Hungarian action as title/aria-label. No extra row or table column, extra wrapping or increased row height.

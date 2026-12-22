@@ -1,7 +1,10 @@
 {
+  "blocklist.conflict": "The blocklist changed while you were editing. Your draft is still here. Compare it with the saved rules and merge the changes you want before saving again.",
+  "blocklist.currentRules": "Currently saved rules",
   "blocklist.empty": "The blocklist is empty.",
   "blocklist.heading": "Blocklist",
   "blocklist.hide": "Hide title",
+  "blocklist.keepDraft": "Keep draft and continue editing",
   "blocklist.manualOnly": "Only manual blocklist rules are saved.",
   "blocklist.manualRules": "Manual rules",
   "blocklist.noResults": "No matching blocklist entries.",
