@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.95.1
+// @version      0.7.95.2
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -60,11 +60,12 @@
   if (isSpooky && !isTorrents && !isForum && !isRequests && !spookySitePages.includes(location.pathname)) return;
 
   // BEGIN GENERATED LOCALES
-  const translations = {"en":{"blocklist.conflict":"The blocklist changed while you were editing. Your draft is still here. Compare it with the saved rules and merge the changes you want before saving again.","blocklist.currentRules":"Currently saved rules","blocklist.empty":"The blocklist is empty.","blocklist.heading":"Blocklist","blocklist.hide":"Hide title","blocklist.invalidStorage":"Stored blocklist data has an invalid format. Blocklist edits are paused and the original data is preserved.","blocklist.keepDraft":"Keep draft and continue editing","blocklist.manualOnly":"Only manual blocklist rules are saved.","blocklist.manualRules":"Manual rules","blocklist.noResults":"No matching blocklist entries.","blocklist.open":"Blocklist ▾","blocklist.restore":"Restore","blocklist.ruleHint":"One keyword or IMDb ID per line","blocklist.save":"Save","blocklist.search":"Search the blocklist","blocklist.searchPlaceholder":"Title, year or IMDb ID","blocklist.unknownTitle":"Unknown title","changelog.back":"Back to what’s new","changelog.change":"Change","changelog.changes":"Changes","changelog.feature":"New feature","changelog.fix":"Bug fix","changelog.full":"Full changelog","changelog.heading":"Changelog","changelog.improvement":"Improvement","changelog.notice":"Makeup changelog","changelog.whatsNew":"What’s new","common.close":"Close","details.thanks":"Thanks ({count})","layout.covers":"Cover view","layout.heading":"Layout","layout.wideList":"Wide list","list.cover":"Cover","list.filteredEmpty":"The filters hide all results on this page.","releases.any":"Any","releases.discHint":"Likely a full disc based on the release name.","releases.dynamicRange":"Range","releases.edition":"Edition","releases.episode":"Episode","releases.filters":"Filters","releases.fullDisc":"Full disc","releases.fullSeason":"Full season","releases.loadError":"Couldn’t load more releases. Try again.","releases.loaded":{"one":"{count} new release loaded.","other":"{count} new releases loaded."},"releases.loading":"Loading…","releases.matchCount":{"one":"{matched} / {count} release","other":"{matched} / {count} releases"},"releases.noneAdded":"No new releases.","releases.reset":"Reset","releases.resolution":"Resolution","releases.season":"Season","releases.showLess":"Hide extra releases","releases.showMore":"More releases","releases.source":"Source","releases.team":"Release group","settings.blocklist":"Enable blocklist","settings.blocklistHint":"Hide content matching the blocklist.","settings.categories":"Settings categories","settings.directLinks":"Direct links","settings.directLinksHint":"Opens the destination directly instead of redirecting.","settings.filtersTab":"Filters","settings.heading":"Settings","settings.hideAds":"Hide ads and promotions","settings.hideAdsHint":"Hide advertisements and promotions on the site.","settings.hideCoverless":"Only show results with covers","settings.hideCoverlessHint":"Hide results without cover images.","settings.hideSports":"Hide sports","settings.hideSportsHint":"Filters locally using sports keywords in release names.","settings.info":"About {label}","settings.interfaceTab":"Interface","settings.languageEn":"English","settings.languageHu":"Hungarian","settings.languageSwitch":"Switch language to {language}","settings.releaseFilters":"Enable release filters","settings.releaseFiltersHint":"Filter releases by technical attributes.","settings.unavailable":"Unavailable in this view. Your setting is saved.","settings.updateNotices":"Update notifications","settings.updateNoticesHint":"Show notifications about new script versions.","settings.watchDiscovery":"Show streaming shortcuts","settings.watchDiscoveryHint":"The buttons open provider-specific nCore searches and rank newer, more active releases higher.","support.action":"Support","support.form":"Ko-fi support form","support.heading":"Support development","support.invitation":"Want a mobile view?","support.mobile":"Support its development!","support.openKofi":"Open on Ko-fi","watch.heading":"What to watch?"},"hu":{"blocklist.conflict":"A tiltólista szerkesztés közben megváltozott. A piszkozatod megmaradt. Vesd össze a közben mentett szabályokkal, és egyesítsd a kívánt változtatásokat, mielőtt újra mented.","blocklist.currentRules":"Közben mentett szabályok","blocklist.empty":"Üres a tiltólista.","blocklist.heading":"Tiltólista","blocklist.hide":"Tartalom elrejtése","blocklist.invalidStorage":"A tárolt tiltólista-adat formátuma érvénytelen. A tiltólista módosításai szünetelnek, az eredeti adat megmaradt.","blocklist.keepDraft":"Piszkozat megtartása és szerkesztés folytatása","blocklist.manualOnly":"Csak kézi tiltószabályok vannak mentve.","blocklist.manualRules":"Kézi szabályok","blocklist.noResults":"Nincs találat a tiltólistában.","blocklist.open":"Tiltólista ▾","blocklist.restore":"Visszaállítás","blocklist.ruleHint":"Kulcsszó vagy IMDb-azonosító, soronként egy","blocklist.save":"Mentés","blocklist.search":"Keresés a tiltólistában","blocklist.searchPlaceholder":"Cím, év vagy IMDb-azonosító","blocklist.unknownTitle":"Ismeretlen cím","changelog.back":"Vissza az újdonságokhoz","changelog.change":"Változás","changelog.changes":"Változások","changelog.feature":"Új funkció","changelog.fix":"Hibajavítás","changelog.full":"Teljes változásnapló","changelog.heading":"Változásnapló","changelog.improvement":"Finomítás","changelog.notice":"Makeup változásnapló","changelog.whatsNew":"Újdonságok","common.close":"Bezárás","details.thanks":"Megköszönték ({count})","layout.covers":"Borítós nézet","layout.heading":"Elrendezés","layout.wideList":"Széles lista","list.cover":"Borító","list.filteredEmpty":"A szűrők az összes itteni találatot elrejtik.","releases.any":"Mindegy","releases.discHint":"Valószínűleg teljes lemez a kiadás neve alapján.","releases.dynamicRange":"Dinamika","releases.edition":"Kiadás","releases.episode":"Epizód","releases.filters":"Szűrők","releases.fullDisc":"Teljes lemez","releases.fullSeason":"Teljes évad","releases.loadError":"Nem sikerült betölteni a további kiadásokat. Próbáld újra.","releases.loaded":{"other":"Új kiadások betöltve: {count}"},"releases.loading":"Betöltés…","releases.matchCount":{"other":"{matched} / {count} kiadás"},"releases.noneAdded":"Nincs új kiadás.","releases.reset":"Alaphelyzet","releases.resolution":"Felbontás","releases.season":"Évad","releases.showLess":"További kiadások elrejtése","releases.showMore":"További kiadások","releases.source":"Forrás","releases.team":"Release group","settings.blocklist":"Tiltólista alkalmazása","settings.blocklistHint":"A tiltólistán szereplő tartalmak elrejtése.","settings.categories":"Beállítási kategóriák","settings.directLinks":"Közvetlen linkek","settings.directLinksHint":"Átirányítás helyett közvetlenül a céloldalt nyitja meg.","settings.filtersTab":"Szűrés","settings.heading":"Beállítások","settings.hideAds":"Hirdetések és felhívások elrejtése","settings.hideAdsHint":"Az oldalon megjelenő hirdetések és felhívások elrejtése.","settings.hideCoverless":"Csak borítós találatok","settings.hideCoverlessHint":"Borító nélküli találatok elrejtése.","settings.hideSports":"Sporttartalmak elrejtése","settings.hideSportsHint":"Helyi szűrés a kiadás nevében található sportkulcsszavak alapján.","settings.info":"Információ – {label}","settings.interfaceTab":"Felület","settings.languageEn":"Angol","settings.languageHu":"Magyar","settings.languageSwitch":"Váltás erre a nyelvre: {language}","settings.releaseFilters":"Kiadásszűrők használata","settings.releaseFiltersHint":"Kiadások szűrése technikai jellemzőik alapján.","settings.unavailable":"Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.","settings.updateNotices":"Frissítési értesítések","settings.updateNoticesHint":"Értesítés a script új verzióiról.","settings.watchDiscovery":"Streaminggombok megjelenítése","settings.watchDiscoveryHint":"A gombok szolgáltatónként nCore-keresést nyitnak, és az újabb, aktívabb kiadásokat előre sorolják.","support.action":"Támogatás","support.form":"Ko-fi támogatási űrlap","support.heading":"Fejlesztés támogatása","support.invitation":"Szeretnél mobilnézetet?","support.mobile":"Támogasd a fejlesztését!","support.openKofi":"Megnyitás a Ko-fi oldalán","watch.heading":"Mit nézzek ma?"}};
+  const translations = {"en":{"blocklist.conflict":"The blocklist changed while you were editing. Your draft is still here. Compare it with the saved rules and merge the changes you want before saving again.","blocklist.currentRules":"Currently saved rules","blocklist.empty":"The blocklist is empty.","blocklist.heading":"Blocklist","blocklist.hide":"Hide title","blocklist.invalidStorage":"Stored blocklist data has an invalid format. Blocklist edits are paused and the original data is preserved.","blocklist.keepDraft":"Keep draft and continue editing","blocklist.manualOnly":"Only manual blocklist rules are saved.","blocklist.manualRules":"Manual rules","blocklist.noResults":"No matching blocklist entries.","blocklist.open":"Blocklist ▾","blocklist.partialWrite":"The blocklist was only partially saved. Check it before retrying.","blocklist.readError":"Could not read the blocklist. Editing is paused until it can be read.","blocklist.restore":"Restore","blocklist.ruleHint":"One keyword or IMDb ID per line","blocklist.save":"Save","blocklist.search":"Search the blocklist","blocklist.searchPlaceholder":"Title, year or IMDb ID","blocklist.unknownTitle":"Unknown title","blocklist.writeError":"Could not save the blocklist.","changelog.back":"Back to what’s new","changelog.change":"Change","changelog.changes":"Changes","changelog.feature":"New feature","changelog.fix":"Bug fix","changelog.full":"Full changelog","changelog.heading":"Changelog","changelog.improvement":"Improvement","changelog.notice":"Makeup changelog","changelog.whatsNew":"What’s new","common.close":"Close","details.thanks":"Thanks ({count})","layout.covers":"Cover view","layout.heading":"Layout","layout.wideList":"Wide list","list.cover":"Cover","list.filteredEmpty":"The filters hide all results on this page.","releases.any":"Any","releases.discHint":"Likely a full disc based on the release name.","releases.dynamicRange":"Range","releases.edition":"Edition","releases.episode":"Episode","releases.filters":"Filters","releases.fullDisc":"Full disc","releases.fullSeason":"Full season","releases.loadError":"Couldn’t load more releases. Try again.","releases.loaded":{"one":"{count} new release loaded.","other":"{count} new releases loaded."},"releases.loading":"Loading…","releases.matchCount":{"one":"{matched} / {count} release","other":"{matched} / {count} releases"},"releases.noneAdded":"No new releases.","releases.reset":"Reset","releases.resolution":"Resolution","releases.season":"Season","releases.showLess":"Hide extra releases","releases.showMore":"More releases","releases.source":"Source","releases.team":"Release group","settings.blocklist":"Enable blocklist","settings.blocklistHint":"Hide content matching the blocklist.","settings.categories":"Settings categories","settings.directLinks":"Direct links","settings.directLinksHint":"Opens the destination directly instead of redirecting.","settings.filtersTab":"Filters","settings.heading":"Settings","settings.hideAds":"Hide ads and promotions","settings.hideAdsHint":"Hide advertisements and promotions on the site.","settings.hideCoverless":"Only show results with covers","settings.hideCoverlessHint":"Hide results without cover images.","settings.hideSports":"Hide sports","settings.hideSportsHint":"Filters locally using sports keywords in release names.","settings.info":"About {label}","settings.interfaceTab":"Interface","settings.languageEn":"English","settings.languageHu":"Hungarian","settings.languageSwitch":"Switch language to {language}","settings.readError":"Could not read some Makeup settings. Defaults are in use.","settings.releaseFilters":"Enable release filters","settings.releaseFiltersHint":"Filter releases by technical attributes.","settings.unavailable":"Unavailable in this view. Your setting is saved.","settings.updateNotices":"Update notifications","settings.updateNoticesHint":"Show notifications about new script versions.","settings.watchDiscovery":"Show streaming shortcuts","settings.watchDiscoveryHint":"The buttons open provider-specific nCore searches and rank newer, more active releases higher.","settings.writeError":"Could not save the Makeup setting.","support.action":"Support","support.form":"Ko-fi support form","support.heading":"Support development","support.invitation":"Want a mobile view?","support.mobile":"Support its development!","support.openKofi":"Open on Ko-fi","watch.heading":"What to watch?"},"hu":{"blocklist.conflict":"A tiltólista szerkesztés közben megváltozott. A piszkozatod megmaradt. Vesd össze a közben mentett szabályokkal, és egyesítsd a kívánt változtatásokat, mielőtt újra mented.","blocklist.currentRules":"Közben mentett szabályok","blocklist.empty":"Üres a tiltólista.","blocklist.heading":"Tiltólista","blocklist.hide":"Tartalom elrejtése","blocklist.invalidStorage":"A tárolt tiltólista-adat formátuma érvénytelen. A tiltólista módosításai szünetelnek, az eredeti adat megmaradt.","blocklist.keepDraft":"Piszkozat megtartása és szerkesztés folytatása","blocklist.manualOnly":"Csak kézi tiltószabályok vannak mentve.","blocklist.manualRules":"Kézi szabályok","blocklist.noResults":"Nincs találat a tiltólistában.","blocklist.open":"Tiltólista ▾","blocklist.partialWrite":"A tiltólista csak részben mentődött. Újrapróbálkozás előtt ellenőrizd.","blocklist.readError":"Nem sikerült beolvasni a tiltólistát. Addig nem módosítható.","blocklist.restore":"Visszaállítás","blocklist.ruleHint":"Kulcsszó vagy IMDb-azonosító, soronként egy","blocklist.save":"Mentés","blocklist.search":"Keresés a tiltólistában","blocklist.searchPlaceholder":"Cím, év vagy IMDb-azonosító","blocklist.unknownTitle":"Ismeretlen cím","blocklist.writeError":"Nem sikerült menteni a tiltólistát.","changelog.back":"Vissza az újdonságokhoz","changelog.change":"Változás","changelog.changes":"Változások","changelog.feature":"Új funkció","changelog.fix":"Hibajavítás","changelog.full":"Teljes változásnapló","changelog.heading":"Változásnapló","changelog.improvement":"Finomítás","changelog.notice":"Makeup változásnapló","changelog.whatsNew":"Újdonságok","common.close":"Bezárás","details.thanks":"Megköszönték ({count})","layout.covers":"Borítós nézet","layout.heading":"Elrendezés","layout.wideList":"Széles lista","list.cover":"Borító","list.filteredEmpty":"A szűrők az összes itteni találatot elrejtik.","releases.any":"Mindegy","releases.discHint":"Valószínűleg teljes lemez a kiadás neve alapján.","releases.dynamicRange":"Dinamika","releases.edition":"Kiadás","releases.episode":"Epizód","releases.filters":"Szűrők","releases.fullDisc":"Teljes lemez","releases.fullSeason":"Teljes évad","releases.loadError":"Nem sikerült betölteni a további kiadásokat. Próbáld újra.","releases.loaded":{"other":"Új kiadások betöltve: {count}"},"releases.loading":"Betöltés…","releases.matchCount":{"other":"{matched} / {count} kiadás"},"releases.noneAdded":"Nincs új kiadás.","releases.reset":"Alaphelyzet","releases.resolution":"Felbontás","releases.season":"Évad","releases.showLess":"További kiadások elrejtése","releases.showMore":"További kiadások","releases.source":"Forrás","releases.team":"Release group","settings.blocklist":"Tiltólista alkalmazása","settings.blocklistHint":"A tiltólistán szereplő tartalmak elrejtése.","settings.categories":"Beállítási kategóriák","settings.directLinks":"Közvetlen linkek","settings.directLinksHint":"Átirányítás helyett közvetlenül a céloldalt nyitja meg.","settings.filtersTab":"Szűrés","settings.heading":"Beállítások","settings.hideAds":"Hirdetések és felhívások elrejtése","settings.hideAdsHint":"Az oldalon megjelenő hirdetések és felhívások elrejtése.","settings.hideCoverless":"Csak borítós találatok","settings.hideCoverlessHint":"Borító nélküli találatok elrejtése.","settings.hideSports":"Sporttartalmak elrejtése","settings.hideSportsHint":"Helyi szűrés a kiadás nevében található sportkulcsszavak alapján.","settings.info":"Információ – {label}","settings.interfaceTab":"Felület","settings.languageEn":"Angol","settings.languageHu":"Magyar","settings.languageSwitch":"Váltás erre a nyelvre: {language}","settings.readError":"Néhány Makeup-beállítás nem olvasható. Helyettük az alapértékek érvényesek.","settings.releaseFilters":"Kiadásszűrők használata","settings.releaseFiltersHint":"Kiadások szűrése technikai jellemzőik alapján.","settings.unavailable":"Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.","settings.updateNotices":"Frissítési értesítések","settings.updateNoticesHint":"Értesítés a script új verzióiról.","settings.watchDiscovery":"Streaminggombok megjelenítése","settings.watchDiscoveryHint":"A gombok szolgáltatónként nCore-keresést nyitnak, és az újabb, aktívabb kiadásokat előre sorolják.","settings.writeError":"Nem sikerült menteni a Makeup-beállítást.","support.action":"Támogatás","support.form":"Ko-fi támogatási űrlap","support.heading":"Fejlesztés támogatása","support.invitation":"Szeretnél mobilnézetet?","support.mobile":"Támogasd a fejlesztését!","support.openKofi":"Megnyitás a Ko-fi oldalán","watch.heading":"Mit nézzek ma?"}};
   // END GENERATED LOCALES
   const languageKey = 'makeupLanguage';
   const languageModes = ['auto', ...Object.keys(translations)];
-  const savedLanguage = GM_getValue(languageKey, 'auto');
+  const preferenceWarnings = new Set();
+  const savedLanguage = readPreference(languageKey, 'auto');
   const languageMode = languageModes.includes(savedLanguage) ? savedLanguage : 'auto';
   const locale = resolveLocale(languageMode);
   const pluralRules = new Map();
@@ -100,11 +101,11 @@
 
   const viewKey = 'torrentBrowserView';
   const migrationKey = 'torrentBrowserViewMigrated';
-  const existingInstallation = GM_getValue(migrationKey, false);
-  const savedView = GM_getValue(viewKey, 'covers');
+  const existingInstallation = readPreference(migrationKey, false);
+  const savedView = readPreference(viewKey, 'covers');
   const currentView = savedView === 'list' ? 'list' : 'covers';
-  if (savedView === 'original') GM_setValue(viewKey, currentView);
-  if (!GM_getValue(migrationKey, false)) GM_setValue(migrationKey, true);
+  if (savedView === 'original') writePreference(viewKey, currentView);
+  if (!existingInstallation) writePreference(migrationKey, true);
   const originalView = currentView === 'original';
   const wideList = currentView === 'list';
   function viewCapabilities(view) {
@@ -130,8 +131,37 @@
   const settingsTabKey = 'makeupSettingsTab';
   const seenVersionKey = 'makeupLastSeenVersion';
   const releaseFiltersKey = 'releaseFiltersEnabled';
+  function warnAboutPreferences(key) {
+    // Defer localization until initialization resolves the interface language.
+    if (preferenceWarnings.has(key)) return;
+    preferenceWarnings.add(key);
+    requestAnimationFrame(() => {
+      preferenceWarnings.delete(key);
+      window.alert(t(key));
+    });
+  }
+
+  function readPreference(key, fallback) {
+    try {
+      return GM_getValue(key, fallback);
+    } catch {
+      warnAboutPreferences('settings.readError');
+      return fallback;
+    }
+  }
+
+  function writePreference(key, value) {
+    try {
+      GM_setValue(key, value);
+      return true;
+    } catch {
+      warnAboutPreferences('settings.writeError');
+      return false;
+    }
+  }
+
   function readBooleanPreference(key, fallback) {
-    const value = GM_getValue(key, fallback);
+    const value = readPreference(key, fallback);
     return typeof value === 'boolean' ? value : fallback;
   }
 
@@ -1169,7 +1199,7 @@
     });
     languageToggle.setAttribute('aria-label', languageToggle.textContent + ' – ' + languageToggle.title);
     languageToggle.addEventListener('click', () => {
-      GM_setValue(languageKey, nextLocale);
+      if (!writePreference(languageKey, nextLocale)) return;
       reloadWithMenu('language');
     });
     layoutHeading.append(viewHeading, languageToggle);
@@ -1227,7 +1257,7 @@
       choice.addEventListener('focus', () => updateSettingAvailability(key));
       choice.addEventListener('click', () => {
         if (currentView === key) return;
-        GM_setValue(viewKey, key);
+        if (!writePreference(viewKey, key)) return;
         reloadWithMenu('view:' + key);
       });
       restoreMenu('view:' + key, panel);
@@ -1303,10 +1333,7 @@
         page.setAttribute('aria-hidden', String(!selected));
         page.inert = !selected;
       }
-      if (key !== savedTab) {
-        GM_setValue(settingsTabKey, key);
-        savedTab = key;
-      }
+      if (key !== savedTab && writePreference(settingsTabKey, key)) savedTab = key;
       if (focus) settingTabs.get(key)?.focus();
     }
     for (const [key, title, symbol] of [
@@ -1355,10 +1382,15 @@
       const field = document.createElement('label');
       const input = document.createElement('input');
       input.type = 'checkbox';
-      input.checked = checked;
+      let applied = checked;
+      input.checked = applied;
       input.addEventListener('change', () => {
         if (input.disabled || !capabilities[capability]) return;
-        GM_setValue(key, input.checked);
+        if (!writePreference(key, input.checked)) {
+          input.checked = applied;
+          return;
+        }
+        applied = input.checked;
         if (key === hideSportsKey) {
           savedHideSports = input.checked;
           refreshSportsVisibility?.();
@@ -1401,7 +1433,7 @@
       settingPages.get(tab).append(row);
     }
     const restoredTab = settings.find(([, , key]) => restoreControl === 'setting:' + key)?.[4];
-    let savedTab = GM_getValue(settingsTabKey, 'content');
+    let savedTab = readPreference(settingsTabKey, 'content');
     selectSettingsTab(restoredTab || (savedTab === 'interface' ? 'interface' : 'content'));
     function updateSettingAvailability(view) {
       const available = viewCapabilities(view);
@@ -1737,7 +1769,7 @@
       }
       function start() {
         if (!version) return;
-        const savedVersion = GM_getValue(seenVersionKey, '');
+        const savedVersion = readPreference(seenVersionKey, '');
         const previous = typeof savedVersion === 'string' && /^\d+(?:\.\d+)*$/.test(savedVersion)
           ? savedVersion : '';
         if (previous === version) return;
@@ -1750,7 +1782,7 @@
           return false;
         };
         if (previous && !isNewer(version, previous)) return;
-        GM_setValue(seenVersionKey, version);
+        writePreference(seenVersionKey, version);
         if (savedUpdateNotices && (previous || existingInstallation)) show(true);
       }
       return { place, start, show, closeIfOpen() { if (notice.hidden) return false; hide(); return true; } };
@@ -4036,8 +4068,9 @@
   const imdbRulePattern = /^((?:ch|co|ev|nm|tt)\d{7,}(?:\/\d{4}(?:-\d)?)?)(?:\s+\((.*)\))?$/i;
   const blocklistKey = 'blocklist';
   const automaticTitleRulesKey = 'blocklistAutomaticTitles';
-  let { rules: blocklist, titles: automaticTitleRules, invalid: invalidBlocklistStorage } = blocklistEnabled
-    ? readStoredBlocklist() : { rules: '', titles: new Map(), invalid: false };
+  let { rules: blocklist = '', titles: automaticTitleRules = new Map(), warning: blocklistStorageWarning } =
+    blocklistEnabled ? readStoredBlocklist() : {};
+  let blocklistSaveWarning;
   let blocklistEditorBase;
   let blocklistConflict;
   let blockedIds = new Set();
@@ -4091,8 +4124,8 @@
     $blocklistPanel.children('details').on('toggle', event => {
       if (!event.currentTarget.open || !activeBlocklistButton || blocklistEditorDirty()) return;
       const current = readStoredBlocklist();
-      if (current.invalid !== invalidBlocklistStorage || current.rules !== blocklist ||
-          !sameBlocklistTitles(current.titles, automaticTitleRules)) {
+      if (current.warning !== blocklistStorageWarning || (current.rules !== undefined &&
+          (current.rules !== blocklist || !sameBlocklistTitles(current.titles, automaticTitleRules)))) {
         applyBlocklist(current);
       }
     });
@@ -4109,9 +4142,7 @@
         $blocklistConflict.find('textarea').val(current.rules);
         $blocklistConflict.prop('hidden', false).find('[role="alert"]').text(t('blocklist.conflict'));
       } else {
-        blocklistEditorBase = undefined;
-        clearBlocklistConflict();
-        saveBlocklist(current, draft);
+        saveBlocklist(current, draft, undefined, true);
       }
     });
     $(document).on('click', event => {
@@ -4205,8 +4236,13 @@
   }
 
   function readStoredBlocklist() {
-    const rules = GM_getValue(blocklistKey, '');
-    const storedTitles = GM_getValue(automaticTitleRulesKey, {});
+    let rules, storedTitles;
+    try {
+      rules = GM_getValue(blocklistKey, '');
+      storedTitles = GM_getValue(automaticTitleRulesKey, {});
+    } catch {
+      return { warning: 'blocklist.readError' };
+    }
     const validRules = typeof rules === 'string';
     const validTitleObject = Object.prototype.toString.call(storedTitles) === '[object Object]';
     const entries = validTitleObject ? Object.entries(storedTitles) : [];
@@ -4214,7 +4250,7 @@
     return {
       rules: validRules ? rules : '',
       titles: validRules ? titles : new Map(),
-      invalid: !validRules || !validTitleObject || titles.size !== entries.length,
+      warning: !validRules || !validTitleObject || titles.size !== entries.length ? 'blocklist.invalidStorage' : undefined,
     };
   }
 
@@ -4232,14 +4268,14 @@
   }
 
   function canWriteBlocklist(current) {
-    if (!current.invalid) return true;
+    if (!current.warning) return true;
     applyBlocklist(current);
-    if (!activeBlocklistButton) window.alert(t('blocklist.invalidStorage'));
+    if (!activeBlocklistButton) window.alert(t(current.warning));
     return false;
   }
 
-  function applyBlocklist({ rules, titles, invalid = false }) {
-    invalidBlocklistStorage = invalid;
+  function applyBlocklist({ rules = blocklist, titles = automaticTitleRules, warning }) {
+    blocklistStorageWarning = warning;
     const rulesChanged = rules !== blocklist;
     blocklist = rules;
     automaticTitleRules = titles;
@@ -4252,7 +4288,7 @@
     else update();
   }
 
-  function saveBlocklist(previous, value, automaticTitle) {
+  function saveBlocklist(previous, value, automaticTitle, fromEditor = false) {
     const rules = value === previous.rules ? value : value.trim();
     let titles = previous.titles;
     if (titles.size || automaticTitle) {
@@ -4270,11 +4306,27 @@
       }
     }
     // The managers do not expose a conditional write or a transaction for these keys.
-    if (rules !== previous.rules) GM_setValue(blocklistKey, rules);
-    if (!sameBlocklistTitles(titles, previous.titles)) {
-      GM_setValue(automaticTitleRulesKey, Object.fromEntries(titles));
+    let rulesWritten = false;
+    try {
+      if (rules !== previous.rules) {
+        GM_setValue(blocklistKey, rules);
+        rulesWritten = true;
+      }
+      if (!sameBlocklistTitles(titles, previous.titles)) {
+        GM_setValue(automaticTitleRulesKey, Object.fromEntries(titles));
+      }
+    } catch {
+      blocklistSaveWarning = rulesWritten ? 'blocklist.partialWrite' : 'blocklist.writeError';
+      applyBlocklist(readStoredBlocklist());
+      if (!activeBlocklistButton) {
+        window.alert([blocklistSaveWarning, blocklistStorageWarning].filter(Boolean).map(key => t(key)).join(' '));
+      }
+      return false;
     }
+    blocklistSaveWarning = undefined;
+    if (fromEditor) blocklistEditorBase = undefined;
     applyBlocklist({ rules, titles });
+    return true;
   }
 
   function renderBlocklist() {
@@ -4314,12 +4366,12 @@
         const oldButtons = $titles.find('li:not([hidden]) > button').get();
         const index = oldButtons.indexOf($item.children('button')[0]);
         const current = readStoredBlocklist();
-        const lines = current.rules.split(/\r?\n/);
         if (!canWriteBlocklist(current)) return;
+        const lines = current.rules.split(/\r?\n/);
         // A formerly automatic rule may have been replaced by a manual rule on another tab.
         if (id || current.titles.has(rule)) {
           const remaining = lines.filter(entry => entry.trim() !== rule);
-          saveBlocklist(current, remaining.length === lines.length ? current.rules : remaining.join('\n'));
+          if (!saveBlocklist(current, remaining.length === lines.length ? current.rules : remaining.join('\n'))) return;
         } else {
           applyBlocklist(current);
         }
@@ -4341,9 +4393,10 @@
     }
     filterBlocklist();
     $titles.scrollTop(scrollTop);
+    const warnings = [blocklistSaveWarning, blocklistStorageWarning].filter(Boolean);
     $blocklistPanel.children('.makeup-blocklist-storage-warning')
-      .prop('hidden', !invalidBlocklistStorage)
-      .text(invalidBlocklistStorage ? t('blocklist.invalidStorage') : '');
+      .prop('hidden', !warnings.length)
+      .text(warnings.map(key => t(key)).join(' '));
     if (!blocklistEditorDirty()) {
       blocklistEditorBase = { rules: blocklist, titles: automaticTitleRules };
       $blocklistEditor.val(blocklist);
@@ -4445,7 +4498,8 @@
   function updateBlocklistFallback() {
     const anchoredHere = activeBlocklistButton?.parentElement === $blocklistFallback[0];
     const hasVisibleTrigger = groups.some(group => group.hasBlocklistTrigger && !group.element.hidden);
-    $blocklistFallback.prop('hidden', !wideList && !anchoredHere && (hasVisibleTrigger || !blocklist));
+    const hasBlocklistState = blocklist || blocklistStorageWarning || blocklistSaveWarning;
+    $blocklistFallback.prop('hidden', !wideList && !anchoredHere && (hasVisibleTrigger || !hasBlocklistState));
   }
 
   function usableCover(cover) {
