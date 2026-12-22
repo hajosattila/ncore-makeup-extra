@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.95.4
+// @version      0.7.95.5
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -4973,32 +4973,42 @@
     $button.prop('disabled', true);
     $feedback.text(t('releases.loading'));
 
-    $.get(location.origin + '/ajax.php', { action: 'other_versions', id: group.imdbId.slice(2), fid: id, details: 1 }, null, 'html')
+    $.ajax({
+      url: location.origin + '/ajax.php',
+      method: 'GET',
+      data: { action: 'other_versions', id: group.imdbId.slice(2), fid: id, details: 1 },
+      dataType: 'html',
+      timeout: 10000,
+    })
       .done((html) => {
+        if (typeof html !== 'string') {
+          $feedback.text(loadError);
+          return;
+        }
         // A template keeps response resources and scripts inert while extracting text and IDs.
         const template = document.createElement('template');
         template.innerHTML = html;
         const response = template.content;
         const rows = response.querySelectorAll('.box_torrent_mini, .box_torrent_mini2');
         const initialLength = group.entries.length;
-        let hasRelease = false;
+        let invalidResponse = false;
         for (const row of rows) {
           const link = row.querySelector('.box_txt_ownfree a[href*="action=details"], .torrent_txt_mini a[href*="action=details"], .torrent_txt_mini2 a[href*="action=details"]')
             || row.querySelector('a[href*="torrents.php?action=details"]:not([href*="peers="])');
           const versionId = torrentId(link);
-          if (!versionId) continue;
-          hasRelease = true;
+          if (!versionId) {
+            invalidResponse = true;
+            continue;
+          }
           if (torrentIds.has(versionId)) continue;
 
           addEntry(group, $entries, createVersion(row, link, versionId), true);
           torrentIds.add(versionId);
         }
 
-        if (!hasRelease && (rows.length || (html.trim() && !response.querySelector('.lista_mini_error, .lista_mini_all')))) {
-          $feedback.text(loadError);
-          return;
+        if (!rows.length && html.trim() && !response.querySelector('.lista_mini_error, .lista_mini_all')) {
+          invalidResponse = true;
         }
-        group.versionsLoaded = true;
         const added = group.entries.length - initialLength;
         if (added) {
           const focused = document.activeElement;
@@ -5012,7 +5022,9 @@
             refreshTorrentList(group);
           }
         }
-        $feedback.text(added ? t('releases.loaded', { count: added }) : t('releases.noneAdded'));
+        // Empty bodies and mini-list containers alone do not prove a successful empty result.
+        group.versionsLoaded = rows.length > 0 && !invalidResponse;
+        $feedback.text(invalidResponse ? loadError : added ? t('releases.loaded', { count: added }) : t('releases.noneAdded'));
       })
       .fail(() => $feedback.text(loadError))
       .always(() => $button.prop('disabled', false));

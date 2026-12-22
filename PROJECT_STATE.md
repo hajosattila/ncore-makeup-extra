@@ -7,7 +7,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.95 |
-| testing | Desktop testing 0.7.95.4, trusted interaction for persistent changes (SEC-001) |
+| testing | Desktop testing 0.7.95.5, related-release AJAX reliability (REL-004) |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -89,16 +89,20 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 ## Public documentation
 - The approved Hungarian and English READMEs share a layout with localized settings screenshots and links to the stable desktop userscript.
 - Development branches maintain their own README and installation channel.
+- Preserve the four 984 × 1494 HU and EN Filters and Interface screenshots from stable docs commit `768b32c` in the next stable release. Keep the 328 px README display width. The commit only changed those PNGs. No documentation sync to testing is needed.
 
 ## Security & Reliability Audit
 - Audited stable 0.7.95 (`b985c24`). The user accepted Phase 1 (REL-001 and REL-002) in testing 0.7.95.2 after all four targeted live checks passed. Preference failures produce localized warnings, failed toggle writes restore the applied value, and blocklist read failures keep the list usable while blocking edits until storage is readable.
 - A failed blocklist write rereads both existing keys. The UI reconciles to the returned state or keeps its last readable snapshot when recovery fails. Manual drafts survive and changed snapshots still require conflict review. No automatic rollback writes over another tab. The two-key storage API remains non-atomic.
 - Routed Chromium fault and shared-storage regressions for Phase 1 passed in both views and languages across all six themes.
 - The user accepted Phase 2 (REL-003) in testing 0.7.95.3 after live verification. IMDb lookups skip malformed entries and resolve even when a cache write fails. The valid year still reaches the blocklist and its search index. Routed Chromium checks passed in both views and languages across all six themes, including subsequent requests after failures.
-- Phase 3 (SEC-001) is in testing 0.7.95.4. Preference and blocklist writes from the UI require trusted activation of their controls. Manual rules save from the trusted Save button activation. Session state can restore a displayed tab without writing the tab preference. Automatic migration, the seen-version marker, and the IMDb cache remain independent.
+- The user accepted Phase 3 (SEC-001) in testing 0.7.95.4 after all six targeted live checks passed. Preference and blocklist writes from the UI require trusted activation of their controls. Manual rules save from the trusted Save button activation. Session state can restore a displayed tab without writing the tab preference. Automatic migration, the seen-version marker, and the IMDb cache remain independent.
 - Routed Chromium checks passed in both languages and views across all six themes. Synthetic and programmatic actions left preferences and blocklist rules unchanged. Real pointer and keyboard input covered labels, checkboxes, settings tabs, hiding, restoring, saving manual rules, and menu focus after reload. The fixture checked keyboard operation and the update toggle's accessible description. Screen readers, other browser engines, and native userscript-manager interaction were outside this verification. Trusted event checks do not isolate the UI from page scripts or prevent page manipulation around a genuine user action.
 
+- Phase 4 (REL-004) is in testing 0.7.95.5. Related-release requests time out after 10 seconds and can be retried by reopening the group. Complete, identifiable results are marked loaded even if every ID is already listed. Partial results retain valid rows and remain retryable without duplicating them. Empty bodies and mini-list containers without rows keep the existing feedback and remain retryable until live evidence confirms the empty-result contract. No verified live samples distinguish an empty result from an expired session.
+- Routed Chromium checks passed in both languages and both views across all six themes. Wide view correctly did not request related releases. Focused SEC-001 and REL-001–003 regressions passed in both views and languages on nDefault.
+
 ## Next steps
-- Verify Phase 3 on live nCore. PERF-004 remains deferred. The feature freeze remains in effect.
+- Verify Phase 4 on live nCore and record the status and response shape for an empty related-release result and an expired session, if observed. PERF-004 remains deferred. The feature freeze remains in effect.
 
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.
