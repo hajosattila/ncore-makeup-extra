@@ -34,7 +34,7 @@ Az **nCore Makeup Extra** egy ingyenes, nyílt forráskódú userscript az nCore
 
 - **IMDb-alapú csoportosítás.** Az azonos IMDb-azonosítóhoz tartozó film- és sorozatkiadások közös borító alatt jelennek meg. A további kiadások közvetlenül a listából betölthetők.
 - **Két elrendezés.** Borítós nézet és széles lista, teljes kiadásnevekkel. A Makeup a támogatott nCore-aloldalakon is szélesebb elrendezést kínál.
-- **Kombinálható kiadásszűrők.** A borítós nézetben évad, epizód, felbontás, forrás, kiadástípus, dinamika és kiadói csoport szerint szűrhetsz.
+- **Kombinálható kiadásszűrők.** A borítós nézetben évad, epizód, felbontás, forrás, kiadástípus, dinamika és Release group szerint szűrhetsz.
 - **Személyre szabható tiltólista.** Tartalmakat kulcsszó vagy IMDb-azonosító alapján rejthetsz el. A tiltólista a borítós nézetben és a széles listában is használható.
 - **Opcionális elrejtés.** Elrejtheted a sporteseményeket, a reklámokat és a felhívásokat. A borítós nézetben a borító nélküli találatokat is kiszűrheted.
 - **Streaming-gyorshivatkozások.** A **Mit nézzek ma?** gombjai az adott szolgáltatóhoz tartozó kiadásokra keresnek az nCore-on.

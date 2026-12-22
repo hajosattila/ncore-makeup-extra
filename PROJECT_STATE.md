@@ -1,13 +1,13 @@
 # Project state
 
 ## Snapshot and continuation
-Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.94. Desktop development continues on `testing`.
+Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.95. Desktop development continues on `testing`.
 Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
 
 | Branch | Purpose / baseline |
 | --- | --- |
-| main | Stable desktop v0.7.94 |
-| testing | Desktop testing 0.7.94.1, aligned with the stable application baseline |
+| main | Stable desktop v0.7.95 |
+| testing | Desktop testing 0.7.95.1, synchronized to the stable application baseline |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -16,6 +16,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
 
 ## Released desktop state
+- Main v0.7.95 ships the seven accepted localization and settings audit fixes. “Release group” is the filter label in both languages.
 - Main v0.7.94 ships the accepted performance audit fixes and restores visual blocklist support for newly hidden releases without IMDb identifiers.
 - Main v0.7.93 adds the HU / EN toggle, bilingual setting hints, and optional direct none.st links. It restyles the four base MAKEUP buttons and centers the Ko-fi cup with a four-second border trail that respects reduced motion.
 - Main v0.7.92 adds synchronized English metadata name and description for Greasy Fork.
@@ -52,6 +53,17 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Stable bilingual release notes begin at v0.7.89. The feature channel retains its test notes. The English interface displays only English entries from the start of localization. The Hungarian interface displays the full Hungarian history.
 - The user approved the tested i18n implementation. The release changelog was verified in routed Chromium fixtures for both languages and all six desktop themes.
 
+## Localization and settings audit status
+- The stable audit covered main 0.7.94 (`3195db0`) with testing 0.7.94.1 (`40a1b8d`) as the comparison baseline. Both dictionaries were complete and the language and view controls passed routed Chromium checks for all six desktop themes.
+- SETTINGS-001 was implemented in testing 0.7.94.2 and accepted after live nCore testing. Automatic add and restore use fresh rule and title data. Manual saves check the editor snapshot and preserve the draft on conflict. Raw rule and automatic title storage formats are unchanged.
+- The [Violentmonkey](https://violentmonkey.github.io/api/gm/#gm_setvalue) and [Tampermonkey](https://www.tampermonkey.net/documentation.php?locale=en&q=GM_values#api:GM_setValue) storage APIs document reads, writes, and change notifications. They do not promise an atomic conditional read-modify-write or a transaction across the two keys. Concurrent writes or delayed propagation can still lose an update or temporarily separate rules from their title metadata. Chromium fixtures passed sequential writes and editor conflicts in both views and languages across all six themes. A 75 ms stagger preserved both writes in the fixture, while same-time writes could still lose one. The fixture models shared storage rather than manager timing.
+- Testing 0.7.94.3 validates blocklist rules, title metadata, and the seen-version marker (SETTINGS-002). Invalid blocklist storage is preserved and writes are blocked with a localized warning. All eight switches accept only boolean values and otherwise use their existing defaults (SETTINGS-003). Routed Chromium fixtures verified stored types, write protection, and valid preferences in both views and languages across all six themes. The SETTINGS-001 two-tab and BUG-001 display checks passed again. The user accepted SETTINGS-002 and SETTINGS-003 after live nCore testing.
+- Testing 0.7.94.4 exposes all eight existing hints as checkbox descriptions while preserving native hover hints and the separate unavailable-state explanations (LOC-001). The direct links and streaming hints describe their actual scope in both languages (LOC-002). Routed Chromium fixtures verified accessible descriptions, keyboard focus, and unchanged menu screenshots across all six themes. The user accepted LOC-001 and LOC-002 after live nCore testing.
+- Testing 0.7.94.5 standardizes Hungarian torrent release terminology (LOC-003), validates settings hint keys in both dictionaries (LOC-004), and adopts the final direct-links hint wording without changing link handling. Chromium fixtures verified both languages across all six themes at 320 and 1280 px. Isolated negative checks rejected typos in all eight indirect hint references and missing keys in either dictionary.
+- The Localization & Settings Audit is complete. All seven confirmed fixes (SETTINGS-001 through SETTINGS-003 and LOC-001 through LOC-004) passed automated checks and live nCore testing. The user accepted testing 0.7.94.6 (`0c4b107`) for stable 0.7.95. The documented concurrent storage limit remains and does not block release.
+- “Release group” is intentionally retained as an established torrent and Scene term in both languages and in the Hungarian stable README.
+- Targeted live checks did not reproduce SETTINGS-004 (streaming menu restore after URL rewrites) or LOC-005 (native text matching for promotions and the thank-you heading). Both investigations are closed without code changes.
+
 ## UI decisions and regression-sensitive areas
 - Wide-list hide action should be a discreet 14–16px eye-off icon inline beside the uploader where stable, with the original Hungarian action as title/aria-label. No extra row or table column, extra wrapping or increased row height.
 - Historical reports: blacklist fallback broke the browser header; eye icons disappeared for some wrapped release names. These are regression targets, not confirmed current failures. Inspect current DOM before assuming a cause or claiming a fix.
@@ -79,4 +91,6 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - Development branches maintain their own README and installation channel.
 
 ## Next steps
+- Next scheduled audit: Security & Reliability Audit. The feature freeze remains in effect.
+
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.
