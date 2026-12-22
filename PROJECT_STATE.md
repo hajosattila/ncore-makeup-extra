@@ -1,13 +1,13 @@
 # Project state
 
 ## Snapshot and continuation
-Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.95. Desktop development continues on `testing`.
+Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.96. Desktop development continues on `testing`.
 Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
 
 | Branch | Purpose / baseline |
 | --- | --- |
-| main | Stable desktop v0.7.95 |
-| testing | Desktop testing 0.7.95.7, single-line IMDb blocklist labels (REL-010) |
+| main | Stable desktop v0.7.96 |
+| testing | Desktop testing 0.7.96.1, synchronized to the stable application baseline |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -16,6 +16,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
 
 ## Released desktop state
+- Main v0.7.96 ships the eight accepted Security & Reliability Audit fixes.
 - Main v0.7.95 ships the seven accepted localization and settings audit fixes. “Release group” is the filter label in both languages.
 - Main v0.7.94 ships the accepted performance audit fixes and restores visual blocklist support for newly hidden releases without IMDb identifiers.
 - Main v0.7.93 adds the HU / EN toggle, bilingual setting hints, and optional direct none.st links. It restyles the four base MAKEUP buttons and centers the Ko-fi cup with a four-second border trail that respects reduced motion.
@@ -89,11 +90,12 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 ## Public documentation
 - The approved Hungarian and English READMEs share a layout with localized settings screenshots and links to the stable desktop userscript.
 - Development branches maintain their own README and installation channel.
-- Preserve the four 984 × 1494 HU and EN Filters and Interface screenshots from stable docs commit `768b32c` in the next stable release. Keep the 328 px README display width. The commit only changed those PNGs. No documentation sync to testing is needed.
+- Stable v0.7.96 preserves the four 984 × 1494 HU and EN Filters and Interface screenshots byte-for-byte from docs commit `768b32c`. Keep the 328 px README display width. The commit only changed those PNGs. No documentation sync to testing is needed.
 
 ## Security & Reliability Audit
-- Audited stable 0.7.95 (`b985c24`). The user accepted Phase 1 (REL-001 and REL-002) in testing 0.7.95.2 after all four targeted live checks passed. Preference failures produce localized warnings, failed toggle writes restore the applied value, and blocklist read failures keep the list usable while blocking edits until storage is readable.
-- A failed blocklist write rereads both existing keys. The UI reconciles to the returned state or keeps its last readable snapshot when recovery fails. Manual drafts survive and changed snapshots still require conflict review. No automatic rollback writes over another tab. The two-key storage API remains non-atomic.
+- The Security & Reliability Audit is closed in stable 0.7.96. The user accepted all eight planned fixes (REL-001–006, REL-010, and SEC-001) in testing through 0.7.95.7 (`3b7102f`). The original audit baseline was stable 0.7.95 (`b985c24`).
+- The user accepted Phase 1 (REL-001 and REL-002) in testing 0.7.95.2 after all four targeted live checks passed. Preference failures produce localized warnings, failed toggle writes restore the applied value, and blocklist read failures keep the list usable while blocking edits until storage is readable.
+- A failed blocklist write rereads both existing keys. The UI reconciles to the returned state or keeps its last readable snapshot when recovery fails. Manual drafts survive and changed snapshots still require conflict review. No automatic rollback writes over another tab. GM storage operations remain non-atomic.
 - Routed Chromium fault and shared-storage regressions for Phase 1 passed in both views and languages across all six themes.
 - The user accepted Phase 2 (REL-003) in testing 0.7.95.3 after live verification. IMDb lookups skip malformed entries and resolve even when a cache write fails. The valid year still reaches the blocklist and its search index. Routed Chromium checks passed in both views and languages across all six themes, including subsequent requests after failures.
 - The user accepted Phase 3 (SEC-001) in testing 0.7.95.4 after all six targeted live checks passed. Preference and blocklist writes from the UI require trusted activation of their controls. Manual rules save from the trusted Save button activation. Session state can restore a displayed tab without writing the tab preference. Automatic migration, the seen-version marker, and the IMDb cache remain independent.
@@ -103,10 +105,10 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - The user accepted Phase 5 (REL-005 and REL-006) in testing 0.7.95.6 after all four targeted live checks passed. Theme detection and the streaming pager skip individual malformed URLs. Direct links rewrite only parseable absolute HTTP(S) destinations, using the original captured destination and retaining existing rel tokens. Routed Chromium checks passed in both languages and views across all six themes, with direct links both enabled and disabled. A separate unsupported-theme check left the page unmodified.
 
 - Phase 6 confirmed that list rebuilding can drop unmapped children (REL-007) and that full container replacement leaves the detail observers on the old nodes (REL-009). Neither trigger was verified on live nCore. Both findings are non-blocking. REL-008 and PERF-004 remain deferred.
-- Phase 7 fixes REL-010, the remaining pre-release data-integrity finding, in testing 0.7.95.7. Whitespace runs containing line separators collapse to one space in automatic IMDb labels. Ordinary single-line spacing, IDs, years, manual rules, non-IMDb rules, and storage formats are preserved. Previously malformed rules receive no automatic repair.
+- The user accepted Phase 7 (REL-010) in testing 0.7.95.7 after all three targeted live checks passed. Whitespace runs containing line separators collapse to one space in automatic IMDb labels. Ordinary single-line spacing, IDs, years, manual rules, non-IMDb rules, and storage formats are preserved. Previously malformed rules receive no automatic repair.
 - Routed Chromium checks passed in both languages and views across all six themes. The fixture covered line separators, empty labels, exact stored rules, reload, visual restoration, manual and non-IMDb rules, and trusted activation.
 
 ## Next steps
-- Verify REL-010 on live nCore with ordinary IMDb hide and restore actions. Record the empty related-release and expired-session response shapes if observed. The feature freeze remains in effect.
+- Next scheduled audit: Code Quality & Technical Debt. The feature freeze remains in effect. Record the empty related-release and expired-session response shapes if observed.
 
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.
