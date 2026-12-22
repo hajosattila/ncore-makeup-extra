@@ -41,27 +41,27 @@
   "releases.filters": "Szűrők",
   "releases.fullDisc": "Teljes lemez",
   "releases.fullSeason": "Teljes évad",
-  "releases.loadError": "A verziók lekérése sikertelen. Próbáld újra.",
+  "releases.loadError": "Nem sikerült betölteni a további kiadásokat. Próbáld újra.",
   "releases.loaded": {
-    "other": "Új verziók betöltve: {count}"
+    "other": "Új kiadások betöltve: {count}"
   },
   "releases.loading": "Betöltés…",
   "releases.matchCount": {
     "other": "{matched} / {count} kiadás"
   },
-  "releases.noneAdded": "Nincs új verzió.",
+  "releases.noneAdded": "Nincs új kiadás.",
   "releases.reset": "Alaphelyzet",
   "releases.resolution": "Felbontás",
   "releases.season": "Évad",
   "releases.showLess": "További kiadások elrejtése",
   "releases.showMore": "További kiadások",
   "releases.source": "Forrás",
-  "releases.team": "Release",
+  "releases.team": "Kiadói csoport",
   "settings.blocklist": "Tiltólista alkalmazása",
   "settings.blocklistHint": "A tiltólistán szereplő tartalmak elrejtése.",
   "settings.categories": "Beállítási kategóriák",
   "settings.directLinks": "Közvetlen linkek",
-  "settings.directLinksHint": "A felismert none.st átirányítások helyett közvetlenül a céloldalt nyitja meg.",
+  "settings.directLinksHint": "Átirányítás helyett közvetlenül a céloldalt nyitja meg.",
   "settings.filtersTab": "Szűrés",
   "settings.heading": "Beállítások",
   "settings.hideAds": "Hirdetések és felhívások elrejtése",

@@ -67,6 +67,21 @@ for (const filename of readdirSync(localeDirectory).filter(name => name.endsWith
 }
 if (!dictionaries.has('hu') || !dictionaries.has('en')) throw new Error('Both hu.json and en.json are required.');
 
+const application = source.replace(marker, '');
+// The settings table stores the hint key as the final string in each row.
+const settingsTable = application.match(/^    const settings = \[\n([\s\S]*?)^    \];/m)?.[1].trim();
+if (!settingsTable) throw new Error('Missing settings hint table in makeup.user.js.');
+for (const row of settingsTable.split(/\r?\n/).filter(line => line.trim())) {
+  const hint = row.match(/,\s*(['"])(settings\.\w+Hint)\1\s*\],\s*$/);
+  if (!hint) throw new Error(`Invalid or missing settings hint key in makeup.user.js: ${row.trim()}`);
+  const key = hint[2];
+  for (const locale of ['hu', 'en']) {
+    if (!Object.hasOwn(dictionaries.get(locale), key)) {
+      throw new Error(`${locale}: unknown settings hint key "${key}" in makeup.user.js.`);
+    }
+  }
+}
+
 const base = dictionaries.get('hu');
 const keys = Object.keys(base).sort();
 const keyPattern = /^[a-z][a-zA-Z0-9]*(?:\.[a-z][a-zA-Z0-9]*)+$/;
@@ -93,7 +108,6 @@ const generatedDictionaries = Object.fromEntries([...dictionaries].map(([locale,
   return [locale, Object.fromEntries(messages)];
 }));
 
-const application = source.replace(marker, '');
 for (const [, quote, key] of application.matchAll(/\bt\s*\(\s*(['"`])((?:\\.|(?!\1)[^\\\r\n])*)\1\s*(?=[,)])/g)) {
   if (quote === '`' && key.includes('${')) continue;
   if (!baseMessages.has(key)) throw new Error(`Unknown translation reference "${key}" in makeup.user.js.`);

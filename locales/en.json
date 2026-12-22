@@ -63,7 +63,7 @@
   "settings.blocklistHint": "Hide content matching the blocklist.",
   "settings.categories": "Settings categories",
   "settings.directLinks": "Direct links",
-  "settings.directLinksHint": "Open the destination directly for recognized none.st redirects.",
+  "settings.directLinksHint": "Opens the destination directly instead of redirecting.",
   "settings.filtersTab": "Filters",
   "settings.heading": "Settings",
   "settings.hideAds": "Hide ads and promotions",
