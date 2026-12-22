@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.95.3
+// @version      0.7.95.4
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -1198,8 +1198,8 @@
       language: t(nextLocale === 'en' ? 'settings.languageEn' : 'settings.languageHu'),
     });
     languageToggle.setAttribute('aria-label', languageToggle.textContent + ' – ' + languageToggle.title);
-    languageToggle.addEventListener('click', () => {
-      if (!writePreference(languageKey, nextLocale)) return;
+    languageToggle.addEventListener('click', event => {
+      if (!event.isTrusted || !writePreference(languageKey, nextLocale)) return;
       reloadWithMenu('language');
     });
     layoutHeading.append(viewHeading, languageToggle);
@@ -1255,8 +1255,8 @@
       choice.setAttribute('aria-pressed', String(currentView === key));
       choice.addEventListener('pointerenter', () => updateSettingAvailability(key));
       choice.addEventListener('focus', () => updateSettingAvailability(key));
-      choice.addEventListener('click', () => {
-        if (currentView === key) return;
+      choice.addEventListener('click', event => {
+        if (!event.isTrusted || currentView === key) return;
         if (!writePreference(viewKey, key)) return;
         reloadWithMenu('view:' + key);
       });
@@ -1303,7 +1303,7 @@
       watchChoices.append(choice);
     }
     watchChoices.addEventListener('click', event => {
-      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+      if (!event.isTrusted || event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
           event.metaKey || event.shiftKey || event.altKey) return;
       const choice = event.target.closest('a');
       if (!choice || choice.href === location.href) return;
@@ -1324,7 +1324,7 @@
     const pages = document.createElement('div');
     pages.className = 'makeup-settings-pages';
     const settingTabs = new Map(), settingPages = new Map();
-    function selectSettingsTab(key, focus = false) {
+    function selectSettingsTab(key, { focus = false, persist = false } = {}) {
       for (const [id, button] of settingTabs) {
         const selected = id === key;
         button.setAttribute('aria-selected', String(selected));
@@ -1333,7 +1333,7 @@
         page.setAttribute('aria-hidden', String(!selected));
         page.inert = !selected;
       }
-      if (key !== savedTab && writePreference(settingsTabKey, key)) savedTab = key;
+      if (persist && key !== savedTab && writePreference(settingsTabKey, key)) savedTab = key;
       if (focus) settingTabs.get(key)?.focus();
     }
     for (const [key, title, symbol] of [
@@ -1348,12 +1348,14 @@
       button.setAttribute('aria-controls', 'makeup-settings-page-' + key);
       button.innerHTML = icon(symbol) + '<span></span>';
       button.lastElementChild.textContent = title;
-      button.addEventListener('click', () => selectSettingsTab(key));
+      button.addEventListener('click', event => {
+        if (event.isTrusted) selectSettingsTab(key, { persist: true });
+      });
       button.addEventListener('keydown', event => {
-        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        if (!event.isTrusted || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
         event.preventDefault();
         selectSettingsTab(event.key === 'Home' ? 'content' : event.key === 'End' ? 'interface' :
-          key === 'content' ? 'interface' : 'content', true);
+          key === 'content' ? 'interface' : 'content', { focus: true, persist: true });
       });
       const page = document.createElement('div');
       page.className = 'makeup-settings-page';
@@ -1384,8 +1386,12 @@
       input.type = 'checkbox';
       let applied = checked;
       input.checked = applied;
-      input.addEventListener('change', () => {
-        if (input.disabled || !capabilities[capability]) return;
+      // Native checkbox activation updates checked before click. Programmatic clicks can still produce change.
+      input.addEventListener('click', event => {
+        if (!event.isTrusted || input.disabled || !capabilities[capability]) {
+          event.preventDefault();
+          return;
+        }
         if (!writePreference(key, input.checked)) {
           input.checked = applied;
           return;
@@ -1434,7 +1440,8 @@
     }
     const restoredTab = settings.find(([, , key]) => restoreControl === 'setting:' + key)?.[4];
     let savedTab = readPreference(settingsTabKey, 'content');
-    selectSettingsTab(restoredTab || (savedTab === 'interface' ? 'interface' : 'content'));
+    // Session state can restore the displayed tab, but must not persist a preference.
+    selectSettingsTab(restoredTab || (savedTab === 'interface' ? 'interface' : 'content'), { persist: !restoredTab });
     function updateSettingAvailability(view) {
       const available = viewCapabilities(view);
       for (const { input, info, tooltip, capability } of settingRows) {
@@ -4112,10 +4119,11 @@
     }).on('input', filterBlocklist);
     $blocklistPanel.find('summary').text(t('blocklist.manualRules'));
     $blocklistPanel.find('label[for="makeup-blocklist-rules"]').text(t('blocklist.ruleHint'));
-    $blocklistPanel.find('button[type="submit"]').text(t('blocklist.save'));
+    const saveButton = $blocklistPanel.find('button[type="submit"]').text(t('blocklist.save'))[0];
     $blocklistConflict.find('label').text(t('blocklist.currentRules'));
-    $blocklistConflict.find('button').text(t('blocklist.keepDraft')).on('click', () => {
-      if (!blocklistConflict) return;
+    const keepDraft = $blocklistConflict.find('button').text(t('blocklist.keepDraft'))[0];
+    keepDraft.addEventListener('click', event => {
+      if (!event.isTrusted || !blocklistConflict) return;
       blocklistEditorBase = blocklistConflict;
       clearBlocklistConflict();
       $blocklistEditor[0].focus();
@@ -4129,8 +4137,11 @@
         applyBlocklist(current);
       }
     });
-    $blocklistPanel.find('form').on('submit', event => {
+    // requestSubmit() can fire a trusted submit event without user activation.
+    saveButton.form.addEventListener('submit', event => event.preventDefault());
+    saveButton.addEventListener('click', event => {
       event.preventDefault();
+      if (!event.isTrusted) return;
       const current = readStoredBlocklist();
       if (!canWriteBlocklist(current)) return;
       const draft = $blocklistEditor.val();
@@ -4362,7 +4373,9 @@
             .prop('hidden', !hidden || Boolean($titles[0].querySelector('li:not([hidden])')));
         }
       });
-      $('<button type="button" class="makeup-button">').text(t('blocklist.restore')).appendTo($item).on('click', () => {
+      const restoreButton = $('<button type="button" class="makeup-button">').text(t('blocklist.restore')).appendTo($item)[0];
+      restoreButton.addEventListener('click', event => {
+        if (!event.isTrusted) return;
         const oldButtons = $titles.find('li:not([hidden]) > button').get();
         const index = oldButtons.indexOf($item.children('button')[0]);
         const current = readStoredBlocklist();
@@ -4670,7 +4683,8 @@
     } else {
       $button.addClass('makeup-button').text(label).appendTo($('<div class="makeup-hide-split">').appendTo($actions));
     }
-    $button.on('click', () => {
+    $button[0].addEventListener('click', event => {
+      if (!event.isTrusted) return;
       const { blocklistTitle: title, blocklistYear: year } = group;
       const label = [title, year && !title.endsWith('(' + year + ')') ? year : ''].filter(Boolean).join(', ');
       const normalizedTitle = group.entries[0].normalizedTitle;
