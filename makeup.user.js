@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.95.6
+// @version      0.7.95.7
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -4679,7 +4679,12 @@
 
   function addGroupBlocklistActions(group, first, catalogTitle, $actions) {
     const release = first.title.match(/^(.+?)[ ._-]+(?:((?:19|20)\d{2})[ ._-]+)?(?:S\d{1,2}(?:E\d{1,3})?|\d{3,4}[pi]|UHD|BluRay|WEB(?:[ ._-]?(?:DL|Rip))?|BDRip|DVDRip)\b/i);
-    group.blocklistTitle = (catalogTitle || release?.[1].replace(/[._]+/g, ' ') || first.title).trim();
+    const blocklistTitle = (catalogTitle || release?.[1].replace(/[._]+/g, ' ') || first.title).trim();
+    // An IMDb label must occupy one stored rule, while ordinary spacing stays intact.
+    group.blocklistTitle = group.imdbId
+      ? blocklistTitle.replace(/[\s\u0085]+/g, whitespace =>
+        /[\r\n\v\f\u0085\u2028\u2029]/.test(whitespace) ? ' ' : whitespace).trim()
+      : blocklistTitle;
     const label = t('blocklist.hide');
     const $button = $('<button type="button">').attr('lang', locale);
     if (wideList) {
