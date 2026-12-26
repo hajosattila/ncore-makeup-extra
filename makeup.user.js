@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (Cinema View feature)
 // @name:en      nCore Makeup Extra (Cinema View feature)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.96.6
+// @version      0.7.96.7
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -4729,7 +4729,9 @@
   }
 
   function cinemaImdbId(value) {
-    const url = typeof value === 'string' && parseUrl(value, location.href);
+    if (typeof value !== 'string') return;
+    const destination = derefererPattern.exec(value)?.[1];
+    const url = destination ? parseUrl(destination) : parseUrl(value, location.href);
     if (!url || !['https:', 'http:'].includes(url.protocol) || url.username || url.password ||
         !['imdb.com', 'www.imdb.com'].includes(url.hostname)) return;
     return url.pathname.match(/^\/title\/(tt\d{7,})(?:\/|$)/i)?.[1].toLowerCase();
