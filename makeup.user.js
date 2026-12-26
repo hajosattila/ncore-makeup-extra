@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (Cinema View feature)
 // @name:en      nCore Makeup Extra (Cinema View feature)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.96.4
+// @version      0.7.96.5
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -4910,6 +4910,12 @@
         outline: 2px solid var(--makeup-cinema-accent);
         outline-offset: 3px;
       }
+      #makeup-cinema .makeup-cinema-dialog :is(.makeup-cinema-close, .makeup-cinema-resolution,
+        .makeup-cinema-release :is(summary, button, a)):focus-visible {
+        outline: 1px solid color-mix(in srgb, var(--makeup-cinema-accent) 72%, var(--makeup-cinema-text));
+        outline-offset: -2px;
+        box-shadow: none;
+      }
       .makeup-cinema-close {
         display: grid;
         place-items: center;
@@ -4927,17 +4933,40 @@
       .makeup-cinema-close svg { width: 18px; height: 18px; }
       .makeup-cinema-dialog-content { --makeup-cinema-gutter: clamp(16px, 3.2vw, 32px); }
       .makeup-cinema-overview {
+        position: relative;
+        isolation: isolate;
+        overflow: clip;
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: clamp(12px, 3vw, 28px);
         align-items: start;
-        padding: clamp(20px, 2.5vw, 24px) var(--makeup-cinema-gutter) clamp(20px, 3vw, 36px);
+        padding: clamp(20px, 2.5vw, 24px) var(--makeup-cinema-gutter) clamp(14px, 2vw, 24px);
         padding-inline-end: max(52px, var(--makeup-cinema-gutter));
         background:
           linear-gradient(to top, var(--makeup-cinema-surface),
             color-mix(in srgb, var(--makeup-cinema-surface) 73%, transparent)),
-          var(--makeup-cinema-hero-art, none) center / cover no-repeat,
           radial-gradient(ellipse at 75% 0%, var(--makeup-cinema-accent), var(--makeup-cinema-surface) 76%);
+      }
+      .makeup-cinema-overview > .makeup-cinema-backdrop {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 35%;
+        filter: blur(24px) brightness(.65) saturate(.85);
+        transform: scale(1.15);
+        pointer-events: none;
+      }
+      .makeup-cinema-overview:has(> .makeup-cinema-backdrop:not([hidden]))::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: linear-gradient(to top, var(--makeup-cinema-surface),
+          color-mix(in srgb, var(--makeup-cinema-surface) 38%, transparent) 80%);
+        pointer-events: none;
       }
       .makeup-cinema-overview:has(> img) { grid-template-columns: min(112px, 26%) minmax(0, 1fr); }
       .makeup-cinema-overview:has(> img):has(.makeup-cinema-description) {
@@ -4962,7 +4991,8 @@
       .makeup-cinema-overview p { margin: 6px 0 0; white-space: pre-line; }
       .makeup-cinema-overview .makeup-cinema-description { margin-top: 12px; max-width: 66ch; }
       .makeup-cinema-original { color: var(--makeup-cinema-muted); font-size: 13px; }
-      .makeup-cinema-dialog .makeup-cinema-meta { gap: 8px; font-size: 13px; }
+      .makeup-cinema-dialog .makeup-cinema-meta { gap: 2px 6px; font-size: 13px; }
+      .makeup-cinema-meta-separator { opacity: .7; }
       .makeup-cinema-score {
         display: inline-flex;
         align-items: center;
@@ -5024,9 +5054,12 @@
       }
       .makeup-cinema-resolution > strong { font-size: 15px; }
       .makeup-cinema-resolution > span { color: var(--makeup-cinema-muted); font-size: 12px; }
-      .makeup-cinema-dialog .makeup-cinema-resolution:hover { background: var(--makeup-cinema-hover); }
+      .makeup-cinema-dialog .makeup-cinema-resolution:enabled:hover { background: var(--makeup-cinema-hover); }
+      .makeup-cinema-dialog .makeup-cinema-resolution:disabled {
+        opacity: .62;
+        cursor: default;
+      }
       .makeup-cinema-dialog .makeup-cinema-resolution[aria-expanded="true"] {
-        border-color: var(--makeup-cinema-accent);
         background: var(--makeup-cinema-hover);
       }
       .makeup-cinema-release-filters button {
@@ -5103,6 +5136,23 @@
         padding: 8px 10px;
         border-radius: 6px;
         background: color-mix(in srgb, var(--makeup-cinema-text) 5%, var(--makeup-cinema-surface));
+      }
+      .makeup-cinema-movie-releases .makeup-cinema-release:has(.makeup-cinema-release-name[open]) {
+        padding: 0;
+        border: 0;
+        border-inline-start: 2px solid color-mix(in srgb, var(--makeup-cinema-accent) 60%, var(--makeup-cinema-border));
+        border-radius: 8px;
+        background: color-mix(in srgb, var(--makeup-cinema-text) 3%, var(--makeup-cinema-surface));
+      }
+      .makeup-cinema-movie-releases .makeup-cinema-release-name[open] > summary {
+        padding: 7px 10px;
+        border-radius: 6px 6px 0 0;
+        background: color-mix(in srgb, var(--makeup-cinema-text) 6%, var(--makeup-cinema-surface));
+      }
+      .makeup-cinema-movie-releases .makeup-cinema-release-name[open] > .makeup-cinema-release-details {
+        margin-top: 0;
+        border-radius: 0;
+        background: transparent;
       }
       .makeup-cinema-release-details > .makeup-cinema-release-full-name { margin-top: 0; }
       .makeup-cinema-release-details > .makeup-cinema-release-bottom { margin-top: 6px; }
@@ -5804,10 +5854,14 @@
       invoker = button;
       const overview = document.createElement('div');
       overview.className = 'makeup-cinema-overview';
-      // A future verified backdrop can supply --makeup-cinema-hero-art.
+      const backdrop = document.createElement('canvas');
+      backdrop.className = 'makeup-cinema-backdrop';
+      backdrop.setAttribute('aria-hidden', 'true');
+      backdrop.hidden = true;
+      overview.append(backdrop);
       let image;
       let posterSource;
-      let failedPoster;
+      const failedPosters = new Set();
       const text = document.createElement('div');
       text.className = 'makeup-cinema-overview-copy';
       const heading = document.createElement('h2');
@@ -5827,21 +5881,33 @@
           heading.append('\u00a0', label);
         }
         renderCinemaMetadata(metadata, { ...data, ...releaseDetails });
-        const source = [data.poster, film.entry.cover].find(url => url !== failedPoster && usableCover(url));
+        const source = [data.poster, film.entry.cover].find(url => !failedPosters.has(url) && usableCover(url));
         if (source !== posterSource) {
           posterSource = source;
+          backdrop.hidden = true;
           image?.remove();
           if (source) {
-            image = createImage(source, '');
-            image.addEventListener('error', event => {
-              event.currentTarget.remove();
-              if (source === posterSource) {
-                failedPoster = source;
-                posterSource = undefined;
+            const nextImage = createImage(source, '');
+            image = nextImage;
+            nextImage.addEventListener('load', () => {
+              if (signal.aborted || image !== nextImage || !nextImage.naturalWidth) return;
+              const context = backdrop.getContext('2d');
+              if (!context) return;
+              // Reuse the decoded poster without a second image request or pixel readback.
+              const scale = Math.min(1, 640 / Math.max(nextImage.naturalWidth, nextImage.naturalHeight));
+              backdrop.width = Math.max(1, Math.round(nextImage.naturalWidth * scale));
+              backdrop.height = Math.max(1, Math.round(nextImage.naturalHeight * scale));
+              context.drawImage(nextImage, 0, 0, backdrop.width, backdrop.height);
+              backdrop.hidden = false;
+            }, { once: true });
+            nextImage.addEventListener('error', () => {
+              nextImage.remove();
+              if (!signal.aborted && image === nextImage) {
+                failedPosters.add(source);
                 dialog.refresh?.(poster);
               }
             }, { once: true });
-            overview.prepend(image);
+            overview.prepend(nextImage);
           }
         }
         refreshCaption();
@@ -5951,6 +6017,13 @@
         line.append(score);
       }
       for (const value of summary) {
+        if (line.childElementCount) {
+          const separator = document.createElement('span');
+          separator.className = 'makeup-cinema-meta-separator';
+          separator.setAttribute('aria-hidden', 'true');
+          separator.textContent = '·';
+          line.append(separator);
+        }
         const part = document.createElement('span');
         part.textContent = value;
         line.append(part);
@@ -6362,7 +6435,8 @@
         const selected = byCategory.get(category);
         if (resolution && !selected?.some(entry => entry.fields.resolution === resolution)) resolution = undefined;
         shown = selected?.filter(entry => !resolution || entry.fields.resolution === resolution) || matching;
-        renderCategories(byCategory);
+        const availableCategories = new Set(entries.map(entry => cinemaResolutionCategory(entry.fields.resolution)));
+        renderCategories(byCategory, availableCategories);
         results.replaceChildren();
         if (selected) {
           if (category === 'Egyéb felbontás') {
@@ -6396,7 +6470,8 @@
         const choices = focused.dataset.category ? categories.children : results.querySelectorAll('button[data-type="resolution"]');
         const replacement = [...choices].find(button => button.dataset.category === focused.dataset.category &&
           button.dataset.value === focused.dataset.value);
-        (replacement || categories.firstElementChild || filters.firstElementChild)?.focus({ preventScroll: true });
+        (replacement && !replacement.disabled ? replacement
+          : categories.querySelector('button:enabled') || filters.firstElementChild)?.focus({ preventScroll: true });
       }
       for (const button of filters.querySelectorAll('button')) {
         const { type, value } = button.dataset;
@@ -6412,14 +6487,15 @@
       return empty;
     }
 
-    function renderCategories(byCategory) {
+    function renderCategories(byCategory, availableCategories) {
       const fragment = document.createDocumentFragment();
       for (const [label, releases] of byCategory) {
-        if (!releases.length) continue;
+        if (!availableCategories.has(label)) continue;
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'makeup-cinema-resolution';
         button.dataset.category = label;
+        button.disabled = releases.length === 0;
         button.setAttribute('aria-controls', results.id);
         button.setAttribute('aria-expanded', String(category === label));
         const name = document.createElement('strong');
@@ -6444,6 +6520,7 @@
       const nextSeries = entries.some(entry => cinemaSeriesGroup(entry.release));
       if (series !== nextSeries) category = resolution = undefined;
       series = nextSeries;
+      section.classList.toggle('makeup-cinema-movie-releases', !series);
       categories.hidden = series;
       if (series) categories.replaceChildren();
       const sizes = [...new Set(entries.map(entry => entry.fields.resolution).filter(Boolean))];
