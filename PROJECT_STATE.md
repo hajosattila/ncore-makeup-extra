@@ -8,7 +8,7 @@ Phase 01 synchronizes the shared desktop baseline from testing 0.7.96.3 (`78ef83
 | --- | --- |
 | main | Stable desktop 0.7.96 (`8ce8643`) |
 | testing | Desktop testing 0.7.96.3 (`78ef836`) with CQ-001 accepted after five live regression checks |
-| feature/cinema-view | Independent desktop feature build 0.7.96.5 |
+| feature/cinema-view | Independent desktop feature build 0.7.96.6 |
 | theme/mobile | Separate mobile userscript |
 | extension | Separate browser extension |
 
@@ -32,7 +32,7 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Experimental Mousy support was removed from active desktop scripts. Earlier work remains in Git history if needed for a future implementation.
 
 ## Cinema View feature branch
-- Independent userscript identity and update URLs. The current feature build is 0.7.96.5. Use the existing feature installation via its README and disable other desktop Makeup scripts during the trial.
+- Independent userscript identity and update URLs. The current feature build is 0.7.96.6. Use the existing feature installation via its README and disable other desktop Makeup scripts during the trial.
 - Native pagination preserves Cinema activation. Infinite scroll reuses validated pager links and search parameters. Cards and modal share metadata by IMDb title ID, otherwise by torrent ID. Later releases and duplicate pages can fill missing fields. Captions prefer localized/catalog titles, original or structured names, parsed release names, then raw names. Catalog years take precedence over bounded release years. Ratings remain modal-only.
 - Phase 1 metadata reads the IMDb-matched native `.inforbar_txt` block, adjacent uploader synopsis, and validated detail poster. Verified detail fields take precedence over list catalog values. Release years remain separate. Updating details refreshes the existing card. Synopsis and non-film runtimes stay scoped to the selected torrent response. Native synopsis recognition is conservative and does not infer a language from the page locale.
 - Phase 2 fills missing captions from visible, IMDb-identified cards using the native detail endpoint. The viewport queue starts up to four concurrent background requests without a fixed delay. Each IMDb title occupies its slot until the request settles, including on cancellation. It stops while the view is closed, the tab is hidden, or a modal takes priority. HTTP/network failures and timeouts suspend background work until the page is reloaded. The 96-title session cache retains verified years for 30 minutes and incomplete results for five. Verified native years also persist across reloads in userscript storage for 30 days, up to 2,000 IMDb IDs. A fresh verified native year takes precedence over a stored year, which takes precedence over list and release years. The existing torrent-context request cache is shared with the modal; related releases and the IMDb fallback remain modal-only.
@@ -54,6 +54,12 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Feature build 0.7.96.5 is based on 0.7.96.4 (`026a663`). The shared modal header draws a clipped, blurred backdrop from its already decoded, validated poster. The current native parser exposes posters only. No additional image or metadata request is made for the backdrop. Failed or missing posters retain the existing themed gradient.
 - Movie resolution cards preserve their unfiltered positions and update their filtered counts. Zero-match cards are disabled, and an empty category closes. The modal uses a single themed keyboard focus outline on the close button, resolution cards, and release actions. Expanded movie rows share one rounded surface with a subdued accent. Compact rows and series grouping are unchanged. Metadata separators appear only between actual values.
 - Routed Chromium fixtures passed all six desktop themes at 1280 and 360 px, covering poster success and fallback, long titles, missing metadata, stable resolution cards, expanded/compact rows, keyboard focus, a series header, and intercepted direct and on-demand downloads. Authenticated nCore and its native theme styles still require live visual acceptance.
+
+## Cinema View — Phase 02.2.2 metadata reliability
+- Phase 02.2 passed live acceptance per the user's report. Phase 02.2.2 uses the same nCore responses to fill missing native fields from validated structured data. It considers the structured fallback for missing, unusable, and ambiguous native panels and requires an unambiguous exact match when the title has a known IMDb ID.
+- Native, structured, and catalogue values retain distinct priorities in the modal and caption cache. Episode and season metadata stay scoped to the current release. Film headers withhold release descriptions pending a reliable synopsis source, while release-specific descriptions are still parsed and verified series or episode contexts may display them. Missing scores and separators remain absent. Poster fallback, endpoints, permissions, request scheduling and deduplication are unchanged.
+- Version 0.7.96.6 passed 30 isolated parser, cache and metadata rendering assertions. Routed Chromium fixtures passed all six themes in HU at 1280 px and EN at 360 px, including filters, film/series headers, poster fallback, and intercepted direct and on-demand downloads. Focused pagination and partial-response retry checks also passed. Authenticated nCore metadata and downloads still require live checks.
+- Next: Phase 02.2.3 — Synopsis Research & Integration. TMDB remains an optional backlog item subject to a separate decision and licence review.
 
 ## UI decisions and regression-sensitive areas
 - Wide-list hide action should be a discreet 14–16px eye-off icon inline beside the uploader where stable, with the original Hungarian action as title/aria-label. No extra row or table column, extra wrapping or increased row height.
@@ -78,7 +84,7 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - images/: screenshots and hero; fonts/creepster/: Spookye font assets.
 
 ## Next steps
-- Live nCore acceptance for 0.7.96.5 is pending. Check streaming discovery and pagination, both list modes, poster and modal layout across desktop themes, series grouping, and authenticated download behavior in collapsed and expanded rows. Check correct torrent IDs and missing-link feedback.
+- Live nCore acceptance for the metadata changes in 0.7.96.6 is pending. Check streaming discovery and pagination, both list modes, poster and modal layout across desktop themes, series grouping, and authenticated download behavior in collapsed and expanded rows. Check correct torrent IDs and missing-link feedback.
 - Continue Cinema work on `feature/cinema-view`. Integration into testing or main requires explicit destination approval.
 - Native backdrop sourcing, Magnet functionality and further series UI redesign remain deferred. Magnet is disabled with the “Hamarosan” tooltip.
 - A download link unavailable in all existing responses is fetched only on actual user activation. Opening a row resolves its link without downloading; clicking its download control resolves the link and starts the native download. Do not introduce bulk download-link prefetching.
