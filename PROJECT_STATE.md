@@ -1,20 +1,21 @@
 # Project state
 
 ## Snapshot and continuation
-Repository: hajosattila/ncore-makeup-extra. Cinema View development branch: `feature/cinema-view`, based on testing `ed938c3`.
-Handoff baseline: feature build 0.7.88.17 at `f7253af`. The working tree was clean before this documentation update. Main and testing refs were verified read-only. Verify remote refs again before continuing.
+Repository: hajosattila/ncore-makeup-extra. Cinema View development continues on `feature/cinema-view`.
+Phase 01 synchronizes the shared desktop baseline from testing 0.7.96.3 (`78ef836`) onto feature 0.7.88.17 (`c1e1912`, application tip `f7253af`). Verify remote refs before continuing.
 
 | Branch | Purpose / baseline |
 | --- | --- |
-| main | Stable desktop v0.7.88, verified tip `c4495ba` |
-| testing | Main v0.7.88 code baseline, testing 0.7.88.3, verified tip `9e91dd1` |
-| feature/cinema-view | Distributed feature 0.7.88.17, application tip `f7253af` |
-| theme/mobile | Separate mobile userscript, last inspected `83985f6` |
-| extension | Separate browser extension, last inspected `dc33987` |
+| main | Stable desktop 0.7.96 (`8ce8643`) |
+| testing | Desktop testing 0.7.96.3 (`78ef836`) with CQ-001 accepted after five live regression checks |
+| feature/cinema-view | Independent desktop feature build 0.7.96.4 |
+| theme/mobile | Separate mobile userscript |
+| extension | Separate browser extension |
 
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
 
 ## Released desktop state
+- Main 0.7.96 includes the Security & Reliability Audit fixes. The Cinema View branch also picks up the testing-only `supercars` keyword and the accepted CQ-001 IMDb cache-read fallback.
 - Main v0.7.88 ships the embedded xMaS menu button artwork.
 - Main v0.7.87 shows up to four releases in collapsed cover groups.
 - Main v0.7.86 expands the local sports filter with Formula, cycling, cup and NASCAR series titles.
@@ -31,7 +32,7 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Experimental Mousy support was removed from active desktop scripts. Earlier work remains in Git history if needed for a future implementation.
 
 ## Cinema View feature branch
-- Independent userscript identity and update URL; feature build 0.7.88.17. Use the existing feature installation via its README and disable other desktop Makeup scripts during the trial.
+- Independent userscript identity and update URLs. The synchronized feature build is 0.7.96.4. Use the existing feature installation via its README and disable other desktop Makeup scripts during the trial.
 - Native pagination preserves Cinema activation. Infinite scroll reuses validated pager links and search parameters. Cards and modal share metadata by IMDb title ID, otherwise by torrent ID. Later releases and duplicate pages can fill missing fields. Captions prefer localized/catalog titles, original or structured names, parsed release names, then raw names. Catalog years take precedence over bounded release years. Ratings remain modal-only.
 - Phase 1 metadata reads the IMDb-matched native `.inforbar_txt` block, adjacent uploader synopsis, and validated detail poster. Verified detail fields take precedence over list catalog values. Release years remain separate. Updating details refreshes the existing card. Synopsis and non-film runtimes stay scoped to the selected torrent response. Native synopsis recognition is conservative and does not infer a language from the page locale.
 - Phase 2 fills missing captions from visible, IMDb-identified cards using the native detail endpoint. The viewport queue starts up to four concurrent background requests without a fixed delay. Each IMDb title occupies its slot until the request settles, including on cancellation. It stops while the view is closed, the tab is hidden, or a modal takes priority. HTTP/network failures and timeouts suspend background work until the page is reloaded. The 96-title session cache retains verified years for 30 minutes and incomplete results for five. Verified native years also persist across reloads in userscript storage for 30 days, up to 2,000 IMDb IDs. A fresh verified native year takes precedence over a stored year, which takes precedence over list and release years. The existing torrent-context request cache is shared with the modal; related releases and the IMDb fallback remain modal-only.
@@ -40,8 +41,14 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - The modal refinement aligns the header poster and title at the top and adds a shared details panel for film and series releases. Collapsed rows expose icon links. Expanded rows show labeled detail and download actions, using the existing validated native download URL when available. Magnet is a disabled placeholder. Authenticated nCore verification is pending.
 - The download fix reads the native signed link from the existing Cinema detail response and attaches it only to the same torrent ID. It also accepts a validated link already present in native inline details. Signed links stay in the current request context. User activation of a collapsed row with no existing link shows a loading status and reuses the bounded detail request cache to fetch only that torrent. The collapsed action group includes a disabled Magnet icon and a download button. Activating that button resolves a missing link before starting the native download, with loading and error feedback. Reopening the row reuses the result. Unclassified release headings read “Egyéb kiadás”.
 - Validation: earlier routed Chromium fixtures covered six theme IDs, grid/list restoration, pagination, retries, deduplication, modal filters, keyboard focus, touch and request abort. The latest icon/download change was tested in default desktop and narrow Xmas fixtures, including an intercepted download, missing links and HTTP errors. These tests are simulated; authenticated nCore acceptance of 0.7.88.17 remains pending.
-- Relevant application milestones: `a53d2a7` modal UI phase 1; `050868a` header and expanded actions; `359a0df` user-triggered download lookup; `f7253af` three compact action icons, loading/error feedback and final heading fallback. All are pushed to this feature branch. There are no unpublished application changes at handoff.
+- Prior application milestones: `a53d2a7` modal UI phase 1; `050868a` header and expanded actions; `359a0df` user-triggered download lookup; `f7253af` three compact action icons, loading/error feedback and final heading fallback. All are pushed to this feature branch.
 - Native DOM evidence came from anonymized nCore HTML/JavaScript exports supplied in chat. Their scripts were not executed. Those attachments and scratch browser tests are not repository fixtures; request fresh evidence if a live DOM problem cannot be reproduced from repository code.
+
+## Cinema View — Phase 01 baseline synchronization
+- Preserved the feature stylesheet, cards, pagination, modal, metadata and caption caches, film/series release controls, and user-initiated download flows. Shared controls and notices now use the existing HU/EN dictionaries. Cinema-specific text retains its earlier language. Full Cinema localization is deferred.
+- Adopted desktop preference and blocklist validation and recovery, trusted input checks, related-release retry and timeout, URL validation, release filter optimizations, and CQ-001. Kept Cinema eligibility separate from collapsed list row limits. Desktop expansion and Cinema share related-release response parsing, and incomplete results remain retryable and are excluded from the shared cache. The live empty-response format remains unverified.
+- Phase 01 validation passed in routed Chromium fixtures across six themes, two views and two languages for Cinema entry, the grid, modal, list restoration, and CQ-001. Focused fixtures also verified automatic pagination, malformed pager links, and partial related-release retries without duplicates. These tests use mock nCore and storage responses. Authenticated downloads and visual acceptance remain open.
+- CQ-002 and CQ-003 remain deferred for broader integration into testing. CQ-004 is deferred to future view work and CQ-005 to relevant settings-table changes. The feature freeze remains in effect outside the authorized synchronization. No stable release is recommended.
 
 ## UI decisions and regression-sensitive areas
 - Wide-list hide action should be a discreet 14–16px eye-off icon inline beside the uploader where stable, with the original Hungarian action as title/aria-label. No extra row or table column, extra wrapping or increased row height.
@@ -66,8 +73,8 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - images/: screenshots and hero; fonts/creepster/: Spookye font assets.
 
 ## Next steps
-- Await the user's live nCore test of feature 0.7.88.17, especially download behavior in collapsed/expanded rows, correct torrent IDs, missing-link feedback, and series releases. No remaining reported defect is confirmed fixed in the authenticated site until that acceptance test.
-- Continue Cinema work on `feature/cinema-view`. Integration into testing or main requires explicit destination approval. Session closure authorizes documentation handoff only. The user explicitly requested no main changes.
+- Live nCore acceptance for 0.7.96.4 is pending. Check streaming discovery and pagination, both list modes, poster and modal layout across desktop themes, series grouping, and authenticated download behavior in collapsed and expanded rows. Check correct torrent IDs and missing-link feedback.
+- Continue Cinema work on `feature/cinema-view`. Integration into testing or main requires explicit destination approval.
 - Backdrop sourcing, Magnet functionality and further series UI redesign remain deferred. Magnet is disabled with the “Hamarosan” tooltip.
 - A download link unavailable in all existing responses is fetched only on actual user activation. Opening a row resolves its link without downloading; clicking its download control resolves the link and starts the native download. Do not introduce bulk download-link prefetching.
 - Any future Mousy implementation is a separate task. Mobile and extension require explicit separate requests.

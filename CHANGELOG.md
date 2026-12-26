@@ -2,6 +2,78 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.96 – Megbízhatóbb mentés és betöltés
+
+### Hibajavítás
+
+- Mentési hiba esetén a kapcsolók visszaállnak az utolsó alkalmazott állapotukra. Ha a tiltólista csak részben menthető, a script jelzi a hibát, és megőrzi a piszkozatot.
+- Az IMDb-évszámok lekérése egy hibás válasz után is folytatódik.
+- A tartós beállítás- és tiltólistamódosításokhoz a felhasználónak kell aktiválnia a megfelelő vezérlőt.
+- Ha a további kiadások betöltése hibát jelez vagy túllépi az időkorlátot, újra lehet próbálni.
+- A témafelismerés és a streaminglapozó átugorja a hibás hivatkozásokat.
+- A Közvetlen linkek beállítás csak érvényes HTTP- vagy HTTPS-célcímre írja át a hivatkozást.
+- Az automatikus IMDb-tiltások több soros cím esetén is egyetlen szabályként mentődnek.
+
+## 0.7.95 – Megbízhatóbb beállítások és érthetőbb súgók
+
+### Finomítás
+
+- A képernyőolvasók felolvassák mind a nyolc kapcsoló súgóját. Pontosabb lett a Közvetlen linkek és a streaminggombok magyarázata.
+- A további torrentkiadások betöltési üzenetei egységesek. A „Release group” szűrő neve mindkét nyelven azonos.
+
+### Hibajavítás
+
+- A tiltólista módosításai a legutóbb beolvasott mentett szabályokra épülnek. Ha kézi szerkesztés közben másik lapon változik a lista, a script jelzi az ütközést és megőrzi a piszkozatot.
+- A kapcsolók és a frissítési értesítő érvénytelen mentett értéknél alapértéket használnak. A hibás formátumú tiltólista-adat megmarad, és a script figyelmeztet, ha emiatt nem menthető módosítás.
+
+## 0.7.94 – Célzott listafrissítés és tiltólista-javítás
+
+### Finomítás
+
+- A kiadásszűrő módosításakor, a csoport nyitásakor vagy zárásakor és további kiadások betöltésekor csak az érintett csoport szűrési feltételei futnak újra. A sorszínezés és az összesítés továbbra is az egész listára érvényes.
+- A technikai címkék csak a kiadásszűrővel rendelkező csoportokhoz készülnek el. A szűrés és a tiltólista újrahasználja a normalizált kiadásnevet.
+- Az IMDb-csoportokat a tiltólista indexből keresi ki. Egy évszám beérkezésekor csak az érintett sor frissül.
+- A script kihagyja a változatlan beállításfül újbóli mentését és a saját címátírása által kiváltott ismételt bejárást a torrent részletoldalán.
+
+### Hibajavítás
+
+- Az újonnan elrejtett, IMDb-azonosító nélküli kiadások megjelennek a vizuális tiltólistában, és onnan visszaállíthatók. Ha csak kézi szabályok vannak mentve, a panel ezt jelzi.
+
+## 0.7.93 – Egyszerűbb MAKEUP vezérlők
+
+### Finomítás
+
+- Az Elrendezés címsorába került HU / EN gomb egy kattintással vált nyelvet. Az első használatkor továbbra is a böngésző nyelve számít, a kézi választást megjegyzi a script.
+- Mind a nyolc kapcsolható beállítás magyar és angol súgószöveget kapott.
+- A Közvetlen linkek beállítás a none.st átirányításokat közvetlen HTTP(S) hivatkozásra cseréli. Alapértelmezetten ki van kapcsolva.
+- Megújult a MAKEUP gomb a BruteCore, nDefault, nCold és nSpring témában. A BruteCore grafitszürke felületet és türkizzöld kontúrt kapott.
+- A Ko-fi csésze rajza középre került. Keretén nyitott menünél négy másodperces, témaszínű fénycsóva fut körbe. A csökkentett mozgás beállítása kikapcsolja az animációt.
+
+## 0.7.92 – Greasy Fork angol lokalizáció
+
+### Hibajavítás
+
+- A userscript metadata fejlécében az angol név és leírás szinkronizálása javítja a Greasy Fork angol nyelvű megjelenítését.
+
+## 0.7.91 – A streamingmenü nyitva marad
+
+### Finomítás
+
+- Szolgáltató választásakor a MAKEUP menü nyitva marad, az azonos lapon megnyíló találatoknál pedig újra megjelenik. Külső kattintással, az oldal görgetésével, az Escape billentyűvel vagy a MAKEUP gombbal bezárható.
+
+## 0.7.90 – Mobilnézet támogatása
+
+### Finomítás
+
+- A Ko-fi kártya címsora és alcíme a mobilnézet fejlesztésének támogatását kéri.
+
+## 0.7.89 – Magyar és angol felület
+
+### Új funkció
+
+- A MAKEUP Felület fülén az Auto, HU és EN vezérlővel választható ki a nyelv. Automatikus módban a böngésző nyelve alapján jelenik meg a magyar vagy az angol felület.
+- A magyar változásnapló teljes marad. Az angol változásnapló ettől a kiadástól érhető el angolul.
+
 ## 0.7.88 – Karácsonyi MAKEUP gomb
 
 ### Finomítás
