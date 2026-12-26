@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.96.2
+// @version      0.7.96.3
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -4431,8 +4431,12 @@
     id = id.toLowerCase();
     if (!/^tt\d{7,}$/.test(id) || typeof GM_xmlhttpRequest !== 'function') return Promise.resolve();
     const cacheKey = 'blocklistImdbYear:' + id;
-    const cached = GM_getValue(cacheKey, null);
-    if (Number.isInteger(cached)) return Promise.resolve(cached);
+    try {
+      const cached = GM_getValue(cacheKey, null);
+      if (Number.isInteger(cached)) return Promise.resolve(cached);
+    } catch {
+      // An unreadable optional cache entry is a cache miss.
+    }
     if (!imdbYearRequests.has(id)) {
       const request = imdbYearQueue.then(() => new Promise(resolve => {
         GM_xmlhttpRequest({

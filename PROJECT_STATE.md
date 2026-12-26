@@ -7,7 +7,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.96 |
-| testing | Desktop testing 0.7.96.2, adds the `supercars` sports keyword |
+| testing | Desktop testing 0.7.96.3, CQ-001 pending user acceptance |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -108,8 +108,15 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - The user accepted Phase 7 (REL-010) in testing 0.7.95.7 after all three targeted live checks passed. Whitespace runs containing line separators collapse to one space in automatic IMDb labels. Ordinary single-line spacing, IDs, years, manual rules, non-IMDb rules, and storage formats are preserved. Previously malformed rules receive no automatic repair.
 - Routed Chromium checks passed in both languages and views across all six themes. The fixture covered line separators, empty labels, exact stored rules, reload, visual restoration, manual and non-IMDb rules, and trusted activation.
 
+## Code Quality & Technical Debt Audit — Phase 04
+- The audit used testing 0.7.96.2 (`a04c8ab`), with stable 0.7.96 (`8ce8643`) as a reference. CQ-001 is implemented in testing 0.7.96.3 and pending user acceptance. A thrown IMDb year cache read previously escaped before the request was queued and could leave the blocklist trigger expanded while its panel stayed hidden. The optional key now falls back to the existing lookup queue. The REL-003 cache-write fallback, storage formats, and queue behavior are unchanged. Routed Chromium fixtures reproduced the original panel-state mismatch and passed the fix across all six themes, both list views, and both languages. Cache read/write failures and IMDb responses were simulated.
+- CQ-002 is deferred to approved Cinema View integration. The experiment consumes `cinemaEntries` and `cinemaFilters`, while the desktop group couples filtering and row visibility. Keep shared release identity and filter results distinct from presentation. A collapsed group's row limit must not exclude releases from the Cinema View data.
+- CQ-003 is deferred to approved Cinema View integration. The experiment's related-release parser drops malformed rows and can return valid rows without indicating that the response was partial. Preserve desktop REL-004 partial-response and retry semantics if sharing parsing. The live empty-response format remains unverified.
+- CQ-004 is deferred to future view work. `currentView` only resolves to `covers` or `list`, so the `originalView` runtime branch is unreachable. Preserve migration of stored `original` values and current header appearance in any cleanup.
+- CQ-005 is deferred until relevant settings-table changes. The i18n checker rejects a valid settings tuple wrapped onto multiple physical lines. Preserve both direct and indirect missing-key checks and keep the validator focused on the existing table.
+
 ## Next steps
 - Testing 0.7.96.2 adds `supercars` to the existing sports filter. The user confirmed 68 sports matches and accepted that *Secrets of the Supercars* may also be filtered.
-- Next scheduled audit: Code Quality & Technical Debt. The feature freeze remains in effect. Record the empty related-release and expired-session response shapes if observed.
+- Review CQ-001 on live nCore before considering a stable release. The feature freeze remains in effect. Record the empty related-release and expired-session response shapes if observed.
 
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.
