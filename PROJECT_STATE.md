@@ -142,7 +142,7 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - Stable and testing share the same executable baseline with channel-specific version and links. The feature freeze and separate development tracks remain in effect.
 
 ## Next steps
-- Greasy Fork stable release checklist: update to 0.7.97 with the full inherited Victoare MIT notice and the absolute stable HU/EN documentation links. Verify the served script, listing and update metadata after authenticated publication. This remains pending until verified.
+- Greasy Fork synchronization completed for 0.7.97. Listing 610270 reports MIT and serves the same userscript body as the GitHub stable release, including the complete inherited Victoare MIT notice. The public Hungarian and English descriptions link to the corresponding stable GitHub documentation. Independent legal and technical questions remain open.
 - Record the empty related-release and expired-session response shapes if observed.
 
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.
