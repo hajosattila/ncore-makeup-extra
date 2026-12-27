@@ -77,6 +77,12 @@
 - Do not fabricate IMDb IDs, ratings, backdrops or other metadata. Gracefully handle missing site data.
 - Main README remains the full user documentation. Testing README stays brief with a green installation badge and main documentation link. Main hero image is images/fokep.png; replace that file when requested, not unrelated screenshots. Do not reintroduce the removed security/privacy section or screenshot-development disclaimer into README.
 
+## Legal, privacy, and licensing
+
+- Preserve native access controls. Do not bypass them, automate torrent downloads, or operate independent content distribution infrastructure.
+- Review privacy, permissions, service terms, and licensing before adding external data sources or dependencies. Preserve applicable copyright and permission notices in distributed copies.
+- Review screenshots for personal information and third-party rights before publishing. Update the scoped desktop documentation when data processing or distribution changes.
+
 ## Localization
 - Use stable semantic keys and `t()` for new desktop userscript UI text, including accessibility labels and asynchronous messages. Provide Hungarian and English entries in `locales/`. Keep existing keys unless their meaning changes.
 - Keep stored values, filter identifiers, sorting and native nCore parsing independent of the selected NME language. Insert translations and interpolated values as text or DOM attributes.

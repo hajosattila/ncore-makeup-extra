@@ -1,43 +1,28 @@
-# Privacy Policy – nCore Makeup Extra
+# Az asztali userscript adatkezelése
 
-Last updated: December 13, 2026
+[English](PRIVACY.en.md) · [Jogi tájékoztató](DISCLAIMER.md)
 
-## Overview
+Utoljára frissítve 2026-12-27. A tájékoztató a `main` ág stabil asztali userscriptjére és a `testing` ág asztali tesztcsatornájára vonatkozik. A [böngészőbővítmény archivált adatkezelési tájékoztatója](docs/archive/BROWSER_EXTENSION_PRIVACY.md) külön fejlesztési ághoz tartozik.
 
-nCore Makeup Extra is an independent, open-source browser extension designed to improve the usability and visual presentation of the nCore website.
+## Mi marad a böngészőben?
 
-## Data processing
+A userscript-kezelő tárolja a nyelvet, a nézetet, a migráció jelzőjét, a beállítások kiválasztott lapját, az utoljára látott verziót és a funkciókapcsolókat. Ugyanitt vannak a kézi és automatikus tiltólistaszabályok, a megjelenített címek és az IMDb-azonosítóhoz rendelt gyorsítótárazott megjelenési évek. A szabályok tartalmazhatnak általad megadott kulcsszavakat. A vizsgált gyorsítótárnak nincs automatikus lejárata. Az oldal sessionStorage tárhelyén az elérési út és a lekérdezési paraméterek alapján ideiglenes menü-visszaállítási jelző szerepel, amelyet a script a visszaállításkor töröl.
 
-The extension processes website content as necessary to provide its interface enhancements, IMDb-based grouping, poster views, release filters and customizable blocklist functionality. The extension does not operate a dedicated data collection server or use analytics or advertising trackers.
+## Kérések és külső szolgáltatások
 
-## Local storage
+| Kiváltó művelet | Cél és adatok |
+| --- | --- |
+| Kapcsolódó kiadások | Az azonos originre küldött nCore GET kérésben a számozott IMDb-azonosító és az nCore torrentazonosító szerepel. A meglévő nCore-munkamenetet a böngésző kezeli. A script nem olvassa ki és nem csatolja kézzel a munkamenetsütit. A natív műveletekre és navigációra az nCore saját ellenőrzései érvényesek. |
+| Hiányzó évszám a tiltólistában | A `v3.sg.media-imdb.com` IMDb-végpont megkapja az ellenőrzött IMDb-címazonosítót. A kérés a kezelő anonim beállítását használja öt másodperces időkorláttal. A script gyorsítótárazza az ellenőrzött évszámot. A kéréshez nem ad tiltólistakulcsszót, címet vagy nCore-fiókmezőt. |
+| Borítók és kategóriaikonok | A böngésző a `nc-img.burst.sh` engedélyezett borító-URL-jeit és az nCore hosztjain lévő témaikonokat tölti be. A script által létrehozott képek no-referrer beállítást kapnak. A borító elérési útja azonosíthatja a megtekintett tartalmat. |
+| Betűtípus és témagrafika | A CSS a Creepster betűtípust és egyes karácsonyi grafikákat a GitHub Raw szolgáltatásból, a használt natív témagrafikákat a `static.ncore.pro` hosztról tölti be. E CSS-kérések hitelesítési adatainak és hivatkozó fejlécének kezelését a böngésző és az oldal szabályai határozzák meg. |
+| Telepítés, függőségek és frissítés | A kezelő a GitHub Raw szolgáltatásból tölti le a userscriptet és ellenőrzi a csatorna frissítési URL-jét, saját beállításai alapján. A rögzített jQuery 4.0.0 a cdnjs szolgáltatásból érkezik. A metaadatok SHA-256 integritásellenőrzési értéket tartalmaznak. Az ellenőrzés a kezelőtől függ. |
+| Opcionális támogatás és külső linkek | Felhasználói művelet no-referrer beállítású Ko-fi keretet nyithat meg, vagy közvetlenül a Ko-fi oldalra vezethet. A repository és a változásnapló linkje a GitHubra visz. Az opcionális Közvetlen linkek funkció a meglévő átirányításokat no-referrer beállítású HTTP(S) célhivatkozásokra írja át. Kattintáskor a céloldal saját szabályai érvényesek. |
 
-User preferences, selected views, feature settings and custom blocklist entries are stored locally using the browser's extension storage API. Users may export and import their configuration as a JSON file.
+Külső kérések során olyan szokásos hálózati információk válhatnak láthatóvá, mint az IP-cím. A vizsgált asztali forrásban nincs projekt által működtetett telemetriagyűjtő vagy a script használatára nCore-jelszót kiolvasó kód. A script a megadott oldalak tartalmát feldolgozza. A kérések fejléceit, sütijeit, átirányításait és a külső szolgáltatások megőrzési gyakorlatát nem ellenőriztük bejelentkezett böngészőmunkamenetben. Az anonim kérés vagy a no-referrer beállítás nem zárja ki minden azonosításra alkalmas adat átadását.
 
-## Optional synchronization
+## Felhasználói beállítások
 
-If synchronization is enabled by the user, selected extension preferences may be synchronized through the browser's built-in storage synchronization service. This functionality is subject to the browser provider's privacy policy.
+A MAKEUP menüben szerkesztheted és törölheted a tiltólistaszabályokat, valamint módosíthatod a funkciókapcsolókat. A frissítési értesítés kapcsolója az oldalon megjelenő jelzést vezérli. A script engedélyezését és az automatikus frissítést a userscript-kezelő szabályozza. A tárolt scriptadatok törléséhez használd a kezelő tárolási beállításait, vagy nézd meg, hogyan kezeli az eltávolítást. A szinkronizálás és a törlés a kezelőtől függ. Az nCore lap sessionStorage tárhelye a böngésző eszközeivel üríthető. A helyi adatok törlése a külső szolgáltatóknál tárolt adatokat nem törli.
 
-## External requests
-
-The extension sends IMDb title identifiers to https://v3.sg.media-imdb.com/ when release-year information is required for the blocklist feature. These HTTPS requests omit authentication credentials. IMDb may receive standard network information, such as the user's IP address, as part of these requests.
-
-## Authentication
-
-The extension requires an existing nCore session to provide its functionality. It does not collect or store nCore account passwords for its own use.
-
-## Data sharing and Limited Use
-
-User data is not sold or used for advertising, profiling, creditworthiness assessment or lending purposes. Data processing and transfers are limited to those necessary to provide the extension's disclosed functionality. The use and transfer of user data adheres to the Chrome Web Store User Data Policy, including the Limited Use requirements.
-
-## Data retention and deletion
-
-Users can remove locally stored extension data by clearing the extension's storage or uninstalling it. Synchronized preferences are managed through the browser's synchronization service. Exported configuration files remain under the user's control.
-
-## Source code and contact
-
-The extension is open source and available under the MIT license.
-
-Source code: https://github.com/hajosattila/ncore-makeup-extra
-
-Privacy-related questions and support: https://github.com/hajosattila/ncore-makeup-extra/issues
+Adatkezelési kérdést a [GitHub Issues](https://github.com/hajosattila/ncore-makeup-extra/issues) felületén jelezhetsz. Érzékeny ügyben rövid, érzékeny adatot nem tartalmazó üzenetben kérj privát kapcsolattartási csatornát. A részleteket a csatorna egyeztetése után oszd meg. Sérülékenység esetén kövesd a [biztonsági tájékoztatót](SECURITY.md).

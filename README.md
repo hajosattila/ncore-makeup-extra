@@ -9,3 +9,5 @@ Az asztali témák közös fejlesztői tesztverziója (`testing`): nDefault, nCo
 A tesztelés jelenlegi fókusza a **Mit nézzek ma?** gyorshivatkozások működése. Szolgáltatóváltáskor a Makeup menü nyitva marad. Ellenőrizd az egymás utáni váltásokat, valamint a bezárást külső kattintással, oldalgörgetéssel, Escape-pel és a Makeup gombbal.
 
 A desktop fejlesztéseket ezen az ágon teszteljük. Jóváhagyás után a stabil kiadás és a változásnapló a `main` ágra kerül. A mobilos felület és a böngészőbővítmény külön fejlesztés.
+
+[English](README.en.md) · [Jogi tájékoztató](DISCLAIMER.md) · [Adatkezelés](PRIVACY.md) · [Biztonság](SECURITY.md#magyar) · [Licencértesítések](THIRD_PARTY_NOTICES.md) · [Fejlesztési átláthatóság](TRANSPARENCY.md)

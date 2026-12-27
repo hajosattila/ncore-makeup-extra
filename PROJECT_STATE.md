@@ -7,7 +7,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.96 |
-| testing | Desktop testing 0.7.96.3, CQ-001 pending user acceptance |
+| testing | Desktop testing 0.7.96.3, CQ-001 accepted after targeted live testing |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -109,14 +109,29 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - Routed Chromium checks passed in both languages and views across all six themes. The fixture covered line separators, empty labels, exact stored rules, reload, visual restoration, manual and non-IMDb rules, and trusted activation.
 
 ## Code Quality & Technical Debt Audit — Phase 04
-- The audit used testing 0.7.96.2 (`a04c8ab`), with stable 0.7.96 (`8ce8643`) as a reference. CQ-001 is implemented in testing 0.7.96.3 and pending user acceptance. A thrown IMDb year cache read previously escaped before the request was queued and could leave the blocklist trigger expanded while its panel stayed hidden. The optional key now falls back to the existing lookup queue. The REL-003 cache-write fallback, storage formats, and queue behavior are unchanged. Routed Chromium fixtures reproduced the original panel-state mismatch and passed the fix across all six themes, both list views, and both languages. Cache read/write failures and IMDb responses were simulated.
+- The audit used testing 0.7.96.2 (`a04c8ab`), with stable 0.7.96 (`8ce8643`) as a reference. The maintainer accepted CQ-001 in testing 0.7.96.3 after all targeted live tests passed. A thrown IMDb year cache read previously escaped before the request was queued and could leave the blocklist trigger expanded while its panel stayed hidden. The optional key now falls back to the existing lookup queue. The REL-003 cache-write fallback, storage formats, and queue behavior are unchanged. Routed Chromium fixtures reproduced the original panel-state mismatch and passed the fix across all six themes, both list views, and both languages. Cache read/write failures and IMDb responses were simulated.
 - CQ-002 is deferred to approved Cinema View integration. The experiment consumes `cinemaEntries` and `cinemaFilters`, while the desktop group couples filtering and row visibility. Keep shared release identity and filter results distinct from presentation. A collapsed group's row limit must not exclude releases from the Cinema View data.
 - CQ-003 is deferred to approved Cinema View integration. The experiment's related-release parser drops malformed rows and can return valid rows without indicating that the response was partial. Preserve desktop REL-004 partial-response and retry semantics if sharing parsing. The live empty-response format remains unverified.
 - CQ-004 is deferred to future view work. `currentView` only resolves to `covers` or `list`, so the `originalView` runtime branch is unreachable. Preserve migration of stored `original` values and current header appearance in any cleanup.
 - CQ-005 is deferred until relevant settings-table changes. The i18n checker rejects a valid settings tuple wrapped onto multiple physical lines. Preserve both direct and indirect missing-key checks and keep the validator focused on the existing table.
 
+## Legal, Privacy & Development Transparency — Phase 04
+- Prepared a bilingual desktop package for review on `testing`. The audited remote baselines are stable 0.7.96 (`8ce8643`) and testing 0.7.96.3 (`78ef836`). No stable publication or feature work is approved. The prior extension privacy text is preserved verbatim as a separately scoped archive. The inherited MIT notice is added outside the userscript metadata as a comment.
+- Source evidence in `78ef836:makeup.user.js`: permissions and updates at lines 11–34, preferences at 73–182, direct links at 252–264, session restoration at 1222–1243, support at 1463–1524, images at 3996–4026, year lookup at 4358–4467, and related releases and native handlers at 4984–5090. The draft distinguishes source findings from manager and browser runtime behavior.
+- Open: applicable nCore terms and authorization, IMDb endpoint usage permissions, GDPR controller roles, artwork/screenshot/trademark provenance, Greasy Fork distribution, the Ko-fi support model and applicable obligations, manager-specific requests and storage, and mandatory liability and product liability rules. Confirm any additional copyright notices with the maintainer. These are review questions and carry no compliance or violation finding.
+
+## Phase 05.1 review follow-up
+- Updated the public drafts for legal purpose and contact, version-independent privacy scope and private contact requests, and development transparency. The Phase 04 audit baselines and open legal questions remain recorded above.
+- Maintainer verification: confirm additional copyright notices without adding a new maintainer notice before explicit approval. Check asset authorship, rights and screenshot redaction. Verify the inherited notice in any future Greasy Fork publication and check notices across distribution channels. Verify manager-specific requests, integrity enforcement, storage and removal behavior.
+
+## Phase 06 documentation publication
+- The maintainer accepted Phase 05.1 and approved publication of the bilingual disclaimer, desktop privacy notice, security guidance, third-party notices, development transparency, README links and permanent guardrails, plus the full inherited Victoare MIT comment outside the userscript metadata. The previous extension policy is preserved verbatim in a scoped archive. Stable and testing retain their respective application versions and behavior. The feature freeze continues. No additional maintainer copyright notice was approved.
+- GitHub reports that private vulnerability reporting is disabled. Public guidance directs users to request a private channel without disclosing sensitive details. No security setting was changed.
+- Greasy Fork listing 610270 serves 0.7.96 with MIT metadata, the same script body as the pre-publication stable GitHub file, and Greasy Fork install and update URLs. Its description credits the upstream project and links to the stable MIT license. The served script lacks the full inherited notice. This publication updates GitHub only. Any Greasy Fork update requires separate approval.
+- Open: nCore terms and authorization, IMDb endpoint permissions, GDPR controller roles, artwork/screenshots/trademarks, Ko-fi obligations, userscript-manager runtime behavior and mandatory liability rules. The Greasy Fork notice remains outstanding.
+
 ## Next steps
 - Testing 0.7.96.2 adds `supercars` to the existing sports filter. The user confirmed 68 sports matches and accepted that *Secrets of the Supercars* may also be filtered.
-- Review CQ-001 on live nCore before considering a stable release. The feature freeze remains in effect. Record the empty related-release and expired-session response shapes if observed.
+- The feature freeze remains in effect. Record the empty related-release and expired-session response shapes if observed.
 
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.
