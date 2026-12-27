@@ -1,5 +1,16 @@
 # nCore Makeup Extra – Changelog
 
+## 0.7.97 – Sports filtering and more reliable IMDb years
+
+### Improvement
+
+- The sports filter now recognizes Supercars releases.
+- Desktop documentation now includes Hungarian and English legal, privacy, security and development information. The standalone userscript includes the full inherited MIT license notice.
+
+### Bug fix
+
+- If a cached IMDb year cannot be read, the blocklist still opens and the script tries to look up the year.
+
 ## 0.7.96 – More reliable saving and loading
 
 ### Bug fix

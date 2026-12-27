@@ -1,13 +1,13 @@
 # Project state
 
 ## Snapshot and continuation
-Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.96. Desktop development continues on `testing`.
+Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.97. Desktop development continues on `testing`.
 Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
 
 | Branch | Purpose / baseline |
 | --- | --- |
-| main | Stable desktop v0.7.96 |
-| testing | Desktop testing 0.7.96.3, CQ-001 accepted after targeted live testing |
+| main | Stable desktop v0.7.97 |
+| testing | Desktop testing 0.7.97.1, synchronized to the stable functional baseline |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -136,8 +136,13 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - The maintainer accepted the completed GitHub documentation and private security reporting work and closed this workstream. Greasy Fork synchronization is explicitly deferred to the next regular stable release. The Phase 06 legal and runtime questions remain unresolved, and the feature freeze continues.
 - Pending tasks for that regular stable release: publish the complete inherited Victoare MIT notice with the Greasy Fork userscript and synchronize the Hungarian and English documentation links to the stable GitHub pages. Verify the served script and listing after synchronization.
 
+## Stable desktop 0.7.97
+- Released the accepted Supercars keyword and CQ-001 cache-read recovery. Live acceptance was recorded on testing before release. The user confirmed the sports matches and accepted that *Secrets of the Supercars* may also be filtered.
+- The Code Quality & Technical Debt audit is closed for this release. CQ-002 through CQ-005 and the deferred PERF and REL findings remain deferred. The accepted Legal & Transparency documentation, inherited MIT notice and private reporting guidance remain in force. Outstanding legal and runtime questions remain open.
+- Stable and testing share the same executable baseline with channel-specific version and links. The feature freeze and separate development tracks remain in effect.
+
 ## Next steps
-- Testing 0.7.96.2 adds `supercars` to the existing sports filter. The user confirmed 68 sports matches and accepted that *Secrets of the Supercars* may also be filtered.
-- The feature freeze remains in effect. Record the empty related-release and expired-session response shapes if observed.
+- Greasy Fork stable release checklist: update to 0.7.97 with the full inherited Victoare MIT notice and the absolute stable HU/EN documentation links. Verify the served script, listing and update metadata after authenticated publication. This remains pending until verified.
+- Record the empty related-release and expired-session response shapes if observed.
 
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.

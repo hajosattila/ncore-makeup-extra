@@ -2,6 +2,17 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.97 – Sportfilter és megbízhatóbb IMDb-évszámok
+
+### Finomítás
+
+- A sportfilter a Supercars kiadásokat is felismeri.
+- A desktop felhasználói dokumentáció magyar és angol jogi, adatkezelési, biztonsági és fejlesztési tájékoztatókkal bővült. Az önálló userscript tartalmazza a teljes örökölt MIT-licencszöveget.
+
+### Hibajavítás
+
+- Ha egy gyorsítótárazott IMDb-évszám nem olvasható, a tiltólista megnyitható marad, és a script megpróbálja lekérni az évszámot.
+
 ## 0.7.96 – Megbízhatóbb mentés és betöltés
 
 ### Hibajavítás
