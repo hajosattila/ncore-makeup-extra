@@ -114,6 +114,11 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - Greasy Fork listing 610270 serves 0.7.96 with MIT metadata, the same script body as the pre-publication stable GitHub file, and Greasy Fork install and update URLs. Its description credits the upstream project and links to the stable MIT license. The served script lacks the full inherited notice. This publication updates GitHub only. Any Greasy Fork update requires separate approval.
 - Open: nCore terms and authorization, IMDb endpoint permissions, GDPR controller roles, artwork/screenshots/trademarks, Ko-fi obligations, userscript-manager runtime behavior and mandatory liability rules. The Greasy Fork notice remains outstanding.
 
+## Phase 06.1 distribution follow-up
+- The GitHub API now reports private vulnerability reporting enabled. The bilingual policy points to the private form and retains the non-sensitive fallback. No repository security settings were changed.
+- Greasy Fork listing 610270 still serves 0.7.96 with platform-specific update URLs. Its executable body matches stable GitHub after removal of the inherited MIT comment from the GitHub copy. A matching Greasy Fork payload with only that comment added was prepared. Publication requires an authenticated maintainer session and remains pending. The platform documents a warning for unchanged versions when code changes. Stop if submission requires a version or metadata change.
+- The documentation workstream remains open pending Greasy Fork synchronization or an explicit deferral. The Phase 06 legal and runtime questions remain open, and the feature freeze continues.
+
 ## Next steps
 - CQ-001 passed targeted live testing on `testing` 0.7.96.3. It remains a testing-only change, along with the Supercars keyword. The feature freeze remains in effect. Record the empty related-release and expired-session response shapes if observed.
 
