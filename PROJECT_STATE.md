@@ -7,7 +7,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.96 |
-| testing | Desktop testing 0.7.96.1, synchronized to the stable application baseline |
+| testing | Desktop testing 0.7.96.3, CQ-001 accepted after targeted live tests |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
@@ -108,7 +108,13 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - The user accepted Phase 7 (REL-010) in testing 0.7.95.7 after all three targeted live checks passed. Whitespace runs containing line separators collapse to one space in automatic IMDb labels. Ordinary single-line spacing, IDs, years, manual rules, non-IMDb rules, and storage formats are preserved. Previously malformed rules receive no automatic repair.
 - Routed Chromium checks passed in both languages and views across all six themes. The fixture covered line separators, empty labels, exact stored rules, reload, visual restoration, manual and non-IMDb rules, and trusted activation.
 
+## Phase 06 documentation publication
+- The maintainer accepted Phase 05.1 and approved publication of the bilingual disclaimer, desktop privacy notice, security guidance, third-party notices, development transparency, README links and permanent guardrails, plus the full inherited Victoare MIT comment outside the userscript metadata. The previous extension policy is preserved verbatim in a scoped archive. Stable and testing retain their respective application versions and behavior. The feature freeze continues. No additional maintainer copyright notice was approved.
+- GitHub reports that private vulnerability reporting is disabled. Public guidance directs users to request a private channel without disclosing sensitive details. No security setting was changed.
+- Greasy Fork listing 610270 serves 0.7.96 with MIT metadata, the same script body as the pre-publication stable GitHub file, and Greasy Fork install and update URLs. Its description credits the upstream project and links to the stable MIT license. The served script lacks the full inherited notice. This publication updates GitHub only. Any Greasy Fork update requires separate approval.
+- Open: nCore terms and authorization, IMDb endpoint permissions, GDPR controller roles, artwork/screenshots/trademarks, Ko-fi obligations, userscript-manager runtime behavior and mandatory liability rules. The Greasy Fork notice remains outstanding.
+
 ## Next steps
-- Next scheduled audit: Code Quality & Technical Debt. The feature freeze remains in effect. Record the empty related-release and expired-session response shapes if observed.
+- CQ-001 passed targeted live testing on `testing` 0.7.96.3. It remains a testing-only change, along with the Supercars keyword. The feature freeze remains in effect. Record the empty related-release and expired-session response shapes if observed.
 
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.

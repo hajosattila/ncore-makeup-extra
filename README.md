@@ -86,3 +86,5 @@ Ha hasznosnak találod az ingyenes projektet, GitHub-csillaggal vagy egy [virtu�
 Az nCore Makeup Extra Victoare ncore-makeup userscriptjének önálló továbbfejlesztése.
 
 [Eredeti projekt](https://github.com/Victoare/ncore-makeup) · [MIT licenc](LICENSE)
+
+[Jogi tájékoztató](DISCLAIMER.md) · [Adatkezelés](PRIVACY.md) · [Biztonság](SECURITY.md#magyar) · [Licencértesítések](THIRD_PARTY_NOTICES.md) · [Fejlesztési átláthatóság](TRANSPARENCY.md)

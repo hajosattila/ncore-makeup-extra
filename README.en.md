@@ -86,3 +86,5 @@ If you find this free project useful, you can support development with a GitHub 
 nCore Makeup Extra is an independent continuation of Victoare’s ncore-makeup userscript.
 
 [Original project](https://github.com/Victoare/ncore-makeup) · [MIT license](LICENSE)
+
+[Legal disclaimer](DISCLAIMER.en.md) · [Privacy](PRIVACY.en.md) · [Security](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Development transparency](TRANSPARENCY.en.md)
