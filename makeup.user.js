@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (testing)
 // @name:en      nCore Makeup Extra (testing)
 // @namespace    https://github.com/hajosattila/ncore-makeup-extra
-// @version      0.7.97.1
+// @version      0.7.97.2
 // @description  A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:en A wider nCore layout with IMDb-based torrent grouping and release filters.
 // @description:hu Userscript az nCore-hoz szélesebb felülettel, IMDb-alapú torrentcsoportosítással és kiadásszűrőkkel.
@@ -3662,7 +3662,7 @@ SOFTWARE.
       margin-inline: 8px 6px;
       gap: 4px;
       min-width: 0;
-      max-width: 100%;
+      width: auto;
       white-space: nowrap;
     }
     .makeup-group-info > .makeup-group-actions {
