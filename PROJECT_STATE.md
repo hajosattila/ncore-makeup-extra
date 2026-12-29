@@ -6,11 +6,11 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 
 | Branch | Purpose / baseline |
 | --- | --- |
-| main | Stable desktop v0.7.97 |
-| testing | Desktop testing 0.7.97.2, BUG-002 pending live acceptance |
+| main | Stable desktop v0.7.97, release `fd7c7c7`, verified documentation tip `d01449b` |
+| testing | Desktop testing 0.7.97.2, BUG-002 pushed in `a8a2b72` and pending live acceptance |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
-| theme/mobile | Separate mobile userscript, last inspected `83985f6` |
+| theme/mobile | Separate mobile userscript, remote `d91b516`, prior inspection `83985f6` |
 | extension | Separate browser extension, last inspected `dc33987` |
 
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
@@ -37,7 +37,9 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 
 ## Experimental desktop work
 - The testing script tracks the stable application baseline. The previous testing tip (`ed938c3`) and experimental Mousy work remain in its history and on `feature/cinema-view`.
-- Cinema View development is paused on `feature/cinema-view`. Migrate its interface to the shared localization API when it is ready for integration. Cinema View integration into `testing` requires explicit approval.
+- Cinema View development is paused on `feature/cinema-view` (remote `2abba56`, application baseline 0.7.96.7 at `964d926`). Migrate its interface to the shared localization API when it is ready for integration. Cinema View integration into `testing` requires explicit approval.
+
+- The local-only Mafab prototype `experiment/mafab-synopsis` ends at `a999446` (0.7.96.7.8). The B+ modal was visually accepted at 0.7.96.7.7 and the final follow-up shortened the Other label and removed the visible HU badge. Keep real fixtures outside Git. Automated Mafab requests, public reuse, publication and integration remain outside the approved scope.
 
 ## Performance audit status
 - The accepted implementation phase is complete in stable 0.7.94. The user confirmed live nCore testing of testing 0.7.93.5. The release includes local group eligibility updates (PERF-001), conditional technical tag processing (PERF-002), indexed IMDb group lookups and row-level search updates (PERF-003), unchanged settings write suppression (PERF-005), and removal of the extra detail title scan (PERF-006).
@@ -77,7 +79,11 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 Mobile userscript, not the browser extension and not a desktop theme cleanup target. User wants optional Poster Grid and Compact List plus an interactive mobile detail screen: compact navigation/search/filter controls, hero/media summary, real IMDb metadata when available, collapsible release groups and compact bookmark actions. Original concept uses a dark Catppuccin-style palette and touch-friendly spacing. Current implementation previously differed visibly from the concept (oversized controls/posters, missing metadata, poster crop used as hero). These remain visual acceptance concerns; inspect the branch and actual UI before further implementation. Rich metadata/backdrops require real data sources. An unintended desktop changelog sync was reverted; keep this track independent.
 
 ### Extension: extension
-Separate browser-extension project; tree includes extension/, src/, package.json and its own documentation. The user explicitly chose to retain it. Do not remove its code or propagate desktop userscript work into it without a request. README is an extension-specific brief development notice and stable-userscript link, without installation CTA. Its completion/packaging/store status was not verified in this handoff.
+Retain the independent extension and its brief README linking to the stable userscript without an installation button. The read-only Phase 01 audit inspected remote `dc33987886f93903dbcfd8960644aacfef7698eb` (MV3 0.7.60.5, generated userscript 0.7.60) against main `d01449b`. The GitHub comparison reported merge base `d1c32c1b0c46927c014f80bcf354433cf7887d15`, with the extension 10 commits ahead and 46 behind. The extension commit was inspected from a pinned archive because the local checkout lacked the ref and object.
+
+- The branch already generates a userscript and Chromium/Firefox packages from shared source using a Python standard-library build. GM APIs, extension storage and messaging, and lifecycle differences are platform boundaries. The popup is Hungarian-only. Blocklist, cache and related-release behavior differ from stable. The original view and settings import/export with optional sync are extension-specific.
+- Preliminary follow-up: the generated userscript references a removed theme-branch asset, and the extension bug report can put entered text into a GitHub URL. Installed runtime, packaging, CI and store status remain unverified. No build was run.
+- Phase 02 requires separate approval. Compare features and runtime behavior with stable 0.7.97, identify regressions to carry forward and document platform boundaries. Architecture selection and implementation are pending. Full security review belongs to Phase 07. Keep Cinema View and mobile out of scope.
 
 ## Important files/components
 - makeup.user.js: userscript metadata; early theme guard; injected CSS; MAKEUP/settings/footer; createUpdateNotice parser/render; refreshTorrentList/addGroup/addEntry; release filters; blacklist actions/read/save/filter/restore; alignDetailPanels and theme-specific forum/utility layout.
@@ -115,38 +121,24 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - CQ-004 is deferred to future view work. `currentView` only resolves to `covers` or `list`, so the `originalView` runtime branch is unreachable. Preserve migration of stored `original` values and current header appearance in any cleanup.
 - CQ-005 is deferred until relevant settings-table changes. The i18n checker rejects a valid settings tuple wrapped onto multiple physical lines. Preserve both direct and indirect missing-key checks and keep the validator focused on the existing table.
 
-## Legal, Privacy & Development Transparency — Phase 04
-- Prepared a bilingual desktop package for review on `testing`. The audited remote baselines are stable 0.7.96 (`8ce8643`) and testing 0.7.96.3 (`78ef836`). No stable publication or feature work is approved. The prior extension privacy text is preserved verbatim as a separately scoped archive. The inherited MIT notice is added outside the userscript metadata as a comment.
-- Source evidence in `78ef836:makeup.user.js`: permissions and updates at lines 11–34, preferences at 73–182, direct links at 252–264, session restoration at 1222–1243, support at 1463–1524, images at 3996–4026, year lookup at 4358–4467, and related releases and native handlers at 4984–5090. The draft distinguishes source findings from manager and browser runtime behavior.
-- Open: applicable nCore terms and authorization, IMDb endpoint usage permissions, GDPR controller roles, artwork/screenshot/trademark provenance, Greasy Fork distribution, the Ko-fi support model and applicable obligations, manager-specific requests and storage, and mandatory liability and product liability rules. Confirm any additional copyright notices with the maintainer. These are review questions and carry no compliance or violation finding.
-
-## Phase 05.1 review follow-up
-- Updated the public drafts for legal purpose and contact, version-independent privacy scope and private contact requests, and development transparency. The Phase 04 audit baselines and open legal questions remain recorded above.
-- Maintainer verification: confirm additional copyright notices without adding a new maintainer notice before explicit approval. Check asset authorship, rights and screenshot redaction. Verify the inherited notice in any future Greasy Fork publication and check notices across distribution channels. Verify manager-specific requests, integrity enforcement, storage and removal behavior.
-
-## Phase 06 documentation publication
-- The maintainer accepted Phase 05.1 and approved publication of the bilingual disclaimer, desktop privacy notice, security guidance, third-party notices, development transparency, README links and permanent guardrails, plus the full inherited Victoare MIT comment outside the userscript metadata. The previous extension policy is preserved verbatim in a scoped archive. Stable and testing retain their respective application versions and behavior. The feature freeze continues. No additional maintainer copyright notice was approved.
-- GitHub reports that private vulnerability reporting is disabled. Public guidance directs users to request a private channel without disclosing sensitive details. No security setting was changed.
-- Greasy Fork listing 610270 serves 0.7.96 with MIT metadata, the same script body as the pre-publication stable GitHub file, and Greasy Fork install and update URLs. Its description credits the upstream project and links to the stable MIT license. The served script lacks the full inherited notice. This publication updates GitHub only. Any Greasy Fork update requires separate approval.
-- Open: nCore terms and authorization, IMDb endpoint permissions, GDPR controller roles, artwork/screenshots/trademarks, Ko-fi obligations, userscript-manager runtime behavior and mandatory liability rules. The Greasy Fork notice remains outstanding.
-
-## Phase 06.1 distribution follow-up
-- The GitHub API now reports private vulnerability reporting enabled. The bilingual policy points to the private form and retains the non-sensitive fallback. No repository security settings were changed.
-- Greasy Fork listing 610270 still serves 0.7.96 with platform-specific update URLs. Its executable body matches stable GitHub after removal of the inherited MIT comment from the GitHub copy. A matching Greasy Fork payload with only that comment added was prepared. Publication requires an authenticated maintainer session and remains pending. The platform documents a warning for unchanged versions when code changes. Stop if submission requires a version or metadata change.
-- The maintainer accepted the completed GitHub documentation and private security reporting work and closed this workstream. Greasy Fork synchronization is explicitly deferred to the next regular stable release. The Phase 06 legal and runtime questions remain unresolved, and the feature freeze continues.
-- Pending tasks for that regular stable release: publish the complete inherited Victoare MIT notice with the Greasy Fork userscript and synchronize the Hungarian and English documentation links to the stable GitHub pages. Verify the served script and listing after synchronization.
+## Legal, Privacy & Development Transparency
+- Closed with maintainer acceptance. The published desktop package includes bilingual legal, privacy, security, attribution and development transparency documentation, plus the full inherited Victoare MIT comment outside the userscript metadata. The previous extension privacy policy remains a separately scoped archive. GitHub private vulnerability reporting was verified enabled and the bilingual policy links to it with a non-sensitive fallback.
+- Greasy Fork listing 610270 was verified at 0.7.97 with MIT metadata, the same script body as GitHub stable including the complete inherited notice, and links from both language descriptions to the stable documentation.
+- Audited desktop baselines were stable 0.7.96 (`8ce8643`) and testing 0.7.96.3 (`78ef836`).
+- Source evidence in `78ef836:makeup.user.js`: permissions and updates at lines 11–34, preferences at 73–182, direct links at 252–264, session restoration at 1222–1243, support at 1463–1524, images at 3996–4026, year lookup at 4358–4467, and related releases and native handlers at 4984–5090. The audit distinguishes source findings from manager and browser runtime behavior.
+- Open review questions: applicable nCore terms and authorization, IMDb endpoint permissions, GDPR controller roles, artwork and screenshot provenance, trademark rights, Ko-fi obligations, userscript-manager requests, integrity enforcement, storage and removal, and mandatory liability and product liability rules. Verify asset authorship and screenshot redaction. No additional maintainer copyright notice was approved. Distribution verification does not resolve these questions.
 
 ## Stable desktop 0.7.97
 - Released the accepted Supercars keyword and CQ-001 cache-read recovery. Live acceptance was recorded on testing before release. The user confirmed the sports matches and accepted that *Secrets of the Supercars* may also be filtered.
 - The Code Quality & Technical Debt audit is closed for this release. CQ-002 through CQ-005 and the deferred PERF and REL findings remain deferred. The accepted Legal & Transparency documentation, inherited MIT notice and private reporting guidance remain in force. Outstanding legal and runtime questions remain open.
-- Stable and testing share the same executable baseline with channel-specific version and links. The feature freeze and separate development tracks remain in effect.
+- Testing was synchronized in `8f73406` with channel-specific metadata. BUG-002 is the subsequent testing-only application change. The feature freeze and separate development tracks remain in effect.
 
 ## BUG-002 — IMDb bar spacing in grouped cover view
 - Testing 0.7.97.2 lets the bar use the grid's automatic width so its margins are included in the allocated column. The earlier ellipsis and non-shrinking rating rules from `dc58ee6` remain in place. The grid alignment was introduced in `8747598` and revised in `4d01837`.
 - A routed Chromium fixture modeled a page-supplied full-width IMDb bar and reproduced an 8 px overlap before the fix. The fix passed 36 combinations of six themes, HU/EN, and 640/1024/1440 px, with unchanged short-title geometry in the comparison. The referenced screenshot was unavailable in the workspace. Keep BUG-002 open until live nCore acceptance.
 
 ## Next steps
-- Greasy Fork synchronization completed for 0.7.97. Listing 610270 reports MIT and serves the same userscript body as the GitHub stable release, including the complete inherited Victoare MIT notice. The public Hungarian and English descriptions link to the corresponding stable GitHub documentation. Independent legal and technical questions remain open.
+- Validate BUG-002 live in testing 0.7.97.2 with the reported long original title in grouped cover view. Check rating visibility and spacing before the action buttons at several widths. Stable publication requires separate approval.
 - Record the empty related-release and expired-session response shapes if observed.
 
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.
