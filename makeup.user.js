@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (Mafab local prototype)
 // @name:en      nCore Makeup Extra (Mafab local prototype)
 // @namespace    urn:ncore-makeup-extra:mafab-local-prototype
-// @version      0.7.96.7.8
+// @version      0.7.96.7.9
 // @description  Local Cinema View prototype with synthetic Mafab synopsis fixtures.
 // @description:en Local Cinema View prototype with synthetic Mafab synopsis fixtures.
 // @description:hu Helyi Cinema View-prototípus szintetikus Mafab-szinopszismintákkal.
@@ -67,7 +67,7 @@
   if (isSpooky && !isTorrents && !isForum && !isRequests && !spookySitePages.includes(location.pathname)) return;
 
   // BEGIN GENERATED LOCALES
-  const translations = {"en":{"blocklist.conflict":"The blocklist changed while you were editing. Your draft is still here. Compare it with the saved rules and merge the changes you want before saving again.","blocklist.currentRules":"Currently saved rules","blocklist.empty":"The blocklist is empty.","blocklist.heading":"Blocklist","blocklist.hide":"Hide title","blocklist.invalidStorage":"Stored blocklist data has an invalid format. Blocklist edits are paused and the original data is preserved.","blocklist.keepDraft":"Keep draft and continue editing","blocklist.manualOnly":"Only manual blocklist rules are saved.","blocklist.manualRules":"Manual rules","blocklist.noResults":"No matching blocklist entries.","blocklist.open":"Blocklist ▾","blocklist.partialWrite":"The blocklist was only partially saved. Check it before retrying.","blocklist.readError":"Could not read the blocklist. Editing is paused until it can be read.","blocklist.restore":"Restore","blocklist.ruleHint":"One keyword or IMDb ID per line","blocklist.save":"Save","blocklist.search":"Search the blocklist","blocklist.searchPlaceholder":"Title, year or IMDb ID","blocklist.unknownTitle":"Unknown title","blocklist.writeError":"Could not save the blocklist.","changelog.back":"Back to what’s new","changelog.change":"Change","changelog.changes":"Changes","changelog.feature":"New feature","changelog.fix":"Bug fix","changelog.full":"Full changelog","changelog.heading":"Changelog","changelog.improvement":"Improvement","changelog.notice":"Makeup changelog","changelog.whatsNew":"What’s new","cinema.credits.cast":"Cast","cinema.credits.country":"Country","cinema.credits.director":"Director","cinema.credits.hideCast":"Hide cast","cinema.credits.showCast":"Show cast","cinema.resolution.other":"Other","cinema.synopsis.importResult":"Mafab fixtures loaded: {loaded} · Rejected: {rejected}","common.close":"Close","details.thanks":"Thanks ({count})","layout.covers":"Cover view","layout.heading":"Layout","layout.wideList":"Wide list","list.cover":"Cover","list.filteredEmpty":"The filters hide all results on this page.","releases.any":"Any","releases.discHint":"Likely a full disc based on the release name.","releases.dynamicRange":"Range","releases.edition":"Edition","releases.episode":"Episode","releases.filters":"Filters","releases.fullDisc":"Full disc","releases.fullSeason":"Full season","releases.loadError":"Couldn’t load more releases. Try again.","releases.loaded":{"one":"{count} new release loaded.","other":"{count} new releases loaded."},"releases.loading":"Loading…","releases.matchCount":{"one":"{matched} / {count} release","other":"{matched} / {count} releases"},"releases.noneAdded":"No new releases.","releases.reset":"Reset","releases.resolution":"Resolution","releases.season":"Season","releases.showLess":"Hide extra releases","releases.showMore":"More releases","releases.source":"Source","releases.team":"Release group","settings.blocklist":"Enable blocklist","settings.blocklistHint":"Hide content matching the blocklist.","settings.categories":"Settings categories","settings.directLinks":"Direct links","settings.directLinksHint":"Opens the destination directly instead of redirecting.","settings.filtersTab":"Filters","settings.heading":"Settings","settings.hideAds":"Hide ads and promotions","settings.hideAdsHint":"Hide advertisements and promotions on the site.","settings.hideCoverless":"Only show results with covers","settings.hideCoverlessHint":"Hide results without cover images.","settings.hideSports":"Hide sports","settings.hideSportsHint":"Filters locally using sports keywords in release names.","settings.info":"About {label}","settings.interfaceTab":"Interface","settings.languageEn":"English","settings.languageHu":"Hungarian","settings.languageSwitch":"Switch language to {language}","settings.readError":"Could not read some Makeup settings. Defaults are in use.","settings.releaseFilters":"Enable release filters","settings.releaseFiltersHint":"Filter releases by technical attributes.","settings.unavailable":"Unavailable in this view. Your setting is saved.","settings.updateNotices":"Update notifications","settings.updateNoticesHint":"Show notifications about new script versions.","settings.watchDiscovery":"Show streaming shortcuts","settings.watchDiscoveryHint":"The buttons open provider-specific nCore searches and rank newer, more active releases higher.","settings.writeError":"Could not save the Makeup setting.","support.action":"Support","support.form":"Ko-fi support form","support.heading":"Support development","support.invitation":"Want a mobile view?","support.mobile":"Support its development!","support.openKofi":"Open on Ko-fi","watch.heading":"What to watch?"},"hu":{"blocklist.conflict":"A tiltólista szerkesztés közben megváltozott. A piszkozatod megmaradt. Vesd össze a közben mentett szabályokkal, és egyesítsd a kívánt változtatásokat, mielőtt újra mented.","blocklist.currentRules":"Közben mentett szabályok","blocklist.empty":"Üres a tiltólista.","blocklist.heading":"Tiltólista","blocklist.hide":"Tartalom elrejtése","blocklist.invalidStorage":"A tárolt tiltólista-adat formátuma érvénytelen. A tiltólista módosításai szünetelnek, az eredeti adat megmaradt.","blocklist.keepDraft":"Piszkozat megtartása és szerkesztés folytatása","blocklist.manualOnly":"Csak kézi tiltószabályok vannak mentve.","blocklist.manualRules":"Kézi szabályok","blocklist.noResults":"Nincs találat a tiltólistában.","blocklist.open":"Tiltólista ▾","blocklist.partialWrite":"A tiltólista csak részben mentődött. Újrapróbálkozás előtt ellenőrizd.","blocklist.readError":"Nem sikerült beolvasni a tiltólistát. Addig nem módosítható.","blocklist.restore":"Visszaállítás","blocklist.ruleHint":"Kulcsszó vagy IMDb-azonosító, soronként egy","blocklist.save":"Mentés","blocklist.search":"Keresés a tiltólistában","blocklist.searchPlaceholder":"Cím, év vagy IMDb-azonosító","blocklist.unknownTitle":"Ismeretlen cím","blocklist.writeError":"Nem sikerült menteni a tiltólistát.","changelog.back":"Vissza az újdonságokhoz","changelog.change":"Változás","changelog.changes":"Változások","changelog.feature":"Új funkció","changelog.fix":"Hibajavítás","changelog.full":"Teljes változásnapló","changelog.heading":"Változásnapló","changelog.improvement":"Finomítás","changelog.notice":"Makeup változásnapló","changelog.whatsNew":"Újdonságok","cinema.credits.cast":"Szereplők","cinema.credits.country":"Ország","cinema.credits.director":"Rendező","cinema.credits.hideCast":"Szereplőlista összecsukása","cinema.credits.showCast":"Teljes szereplőlista","cinema.resolution.other":"Egyéb","cinema.synopsis.importResult":"Betöltött Mafab-fixture-ök: {loaded} · Elutasítva: {rejected}","common.close":"Bezárás","details.thanks":"Megköszönték ({count})","layout.covers":"Borítós nézet","layout.heading":"Elrendezés","layout.wideList":"Széles lista","list.cover":"Borító","list.filteredEmpty":"A szűrők az összes itteni találatot elrejtik.","releases.any":"Mindegy","releases.discHint":"Valószínűleg teljes lemez a kiadás neve alapján.","releases.dynamicRange":"Dinamika","releases.edition":"Kiadás","releases.episode":"Epizód","releases.filters":"Szűrők","releases.fullDisc":"Teljes lemez","releases.fullSeason":"Teljes évad","releases.loadError":"Nem sikerült betölteni a további kiadásokat. Próbáld újra.","releases.loaded":{"other":"Új kiadások betöltve: {count}"},"releases.loading":"Betöltés…","releases.matchCount":{"other":"{matched} / {count} kiadás"},"releases.noneAdded":"Nincs új kiadás.","releases.reset":"Alaphelyzet","releases.resolution":"Felbontás","releases.season":"Évad","releases.showLess":"További kiadások elrejtése","releases.showMore":"További kiadások","releases.source":"Forrás","releases.team":"Release group","settings.blocklist":"Tiltólista alkalmazása","settings.blocklistHint":"A tiltólistán szereplő tartalmak elrejtése.","settings.categories":"Beállítási kategóriák","settings.directLinks":"Közvetlen linkek","settings.directLinksHint":"Átirányítás helyett közvetlenül a céloldalt nyitja meg.","settings.filtersTab":"Szűrés","settings.heading":"Beállítások","settings.hideAds":"Hirdetések és felhívások elrejtése","settings.hideAdsHint":"Az oldalon megjelenő hirdetések és felhívások elrejtése.","settings.hideCoverless":"Csak borítós találatok","settings.hideCoverlessHint":"Borító nélküli találatok elrejtése.","settings.hideSports":"Sporttartalmak elrejtése","settings.hideSportsHint":"Helyi szűrés a kiadás nevében található sportkulcsszavak alapján.","settings.info":"Információ – {label}","settings.interfaceTab":"Felület","settings.languageEn":"Angol","settings.languageHu":"Magyar","settings.languageSwitch":"Váltás erre a nyelvre: {language}","settings.readError":"Néhány Makeup-beállítás nem olvasható. Helyettük az alapértékek érvényesek.","settings.releaseFilters":"Kiadásszűrők használata","settings.releaseFiltersHint":"Kiadások szűrése technikai jellemzőik alapján.","settings.unavailable":"Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.","settings.updateNotices":"Frissítési értesítések","settings.updateNoticesHint":"Értesítés a script új verzióiról.","settings.watchDiscovery":"Streaminggombok megjelenítése","settings.watchDiscoveryHint":"A gombok szolgáltatónként nCore-keresést nyitnak, és az újabb, aktívabb kiadásokat előre sorolják.","settings.writeError":"Nem sikerült menteni a Makeup-beállítást.","support.action":"Támogatás","support.form":"Ko-fi támogatási űrlap","support.heading":"Fejlesztés támogatása","support.invitation":"Szeretnél mobilnézetet?","support.mobile":"Támogasd a fejlesztését!","support.openKofi":"Megnyitás a Ko-fi oldalán","watch.heading":"Mit nézzek ma?"}};
+  const translations = {"en":{"blocklist.conflict":"The blocklist changed while you were editing. Your draft is still here. Compare it with the saved rules and merge the changes you want before saving again.","blocklist.currentRules":"Currently saved rules","blocklist.empty":"The blocklist is empty.","blocklist.heading":"Blocklist","blocklist.hide":"Hide title","blocklist.invalidStorage":"Stored blocklist data has an invalid format. Blocklist edits are paused and the original data is preserved.","blocklist.keepDraft":"Keep draft and continue editing","blocklist.manualOnly":"Only manual blocklist rules are saved.","blocklist.manualRules":"Manual rules","blocklist.noResults":"No matching blocklist entries.","blocklist.open":"Blocklist ▾","blocklist.partialWrite":"The blocklist was only partially saved. Check it before retrying.","blocklist.readError":"Could not read the blocklist. Editing is paused until it can be read.","blocklist.restore":"Restore","blocklist.ruleHint":"One keyword or IMDb ID per line","blocklist.save":"Save","blocklist.search":"Search the blocklist","blocklist.searchPlaceholder":"Title, year or IMDb ID","blocklist.unknownTitle":"Unknown title","blocklist.writeError":"Could not save the blocklist.","changelog.back":"Back to what’s new","changelog.change":"Change","changelog.changes":"Changes","changelog.feature":"New feature","changelog.fix":"Bug fix","changelog.full":"Full changelog","changelog.heading":"Changelog","changelog.improvement":"Improvement","changelog.notice":"Makeup changelog","changelog.whatsNew":"What’s new","cinema.credits.cast":"Cast","cinema.credits.country":"Country","cinema.credits.director":"Director","cinema.credits.hideCast":"Hide cast","cinema.credits.showCast":"Show cast","cinema.resolution.other":"Other","cinema.series.all":"All","cinema.series.complete":"Complete series","cinema.series.count":"{displayed} releases","cinema.series.current":"Releases available in the current results.","cinema.series.details":"Title details","cinema.series.download":"Download","cinema.series.downloadFailed":"Could not load the download link. Try again.","cinema.series.downloadLoading":"Loading the download link…","cinema.series.downloadMissing":"This release has no available download link.","cinema.series.empty":"No releases to display.","cinema.series.episodes":"Episodes","cinema.series.failed":"Could not load related releases. Current results are shown.","cinema.series.filters":"Filter releases","cinema.series.loaded":"Current results and related releases. The list may be incomplete.","cinema.series.loading":"Loading related releases…","cinema.series.multi":"Multi-season packs","cinema.series.oneRelease":"1 release","cinema.series.other":"Unclassified releases","cinema.series.otherRelease":"Other release","cinema.series.otherResolutions":"Filter other resolutions","cinema.series.pack":"Full season","cinema.series.peers":"Leechers","cinema.series.releases":"Available releases","cinema.series.resolutions":"Resolution","cinema.series.season":"Season {season}","cinema.series.seasons":"Seasons and packs","cinema.series.seeders":"Seeders","cinema.series.soon":"Coming soon","cinema.series.specials":"Specials","cinema.series.torrent":"Torrent details","cinema.synopsis.importResult":"Mafab fixtures loaded: {loaded} · Rejected: {rejected}","common.close":"Close","details.thanks":"Thanks ({count})","layout.covers":"Cover view","layout.heading":"Layout","layout.wideList":"Wide list","list.cover":"Cover","list.filteredEmpty":"The filters hide all results on this page.","releases.any":"Any","releases.discHint":"Likely a full disc based on the release name.","releases.dynamicRange":"Range","releases.edition":"Edition","releases.episode":"Episode","releases.filters":"Filters","releases.fullDisc":"Full disc","releases.fullSeason":"Full season","releases.loadError":"Couldn’t load more releases. Try again.","releases.loaded":{"one":"{count} new release loaded.","other":"{count} new releases loaded."},"releases.loading":"Loading…","releases.matchCount":{"one":"{matched} / {count} release","other":"{matched} / {count} releases"},"releases.noneAdded":"No new releases.","releases.reset":"Reset","releases.resolution":"Resolution","releases.season":"Season","releases.showLess":"Hide extra releases","releases.showMore":"More releases","releases.source":"Source","releases.team":"Release group","settings.blocklist":"Enable blocklist","settings.blocklistHint":"Hide content matching the blocklist.","settings.categories":"Settings categories","settings.directLinks":"Direct links","settings.directLinksHint":"Opens the destination directly instead of redirecting.","settings.filtersTab":"Filters","settings.heading":"Settings","settings.hideAds":"Hide ads and promotions","settings.hideAdsHint":"Hide advertisements and promotions on the site.","settings.hideCoverless":"Only show results with covers","settings.hideCoverlessHint":"Hide results without cover images.","settings.hideSports":"Hide sports","settings.hideSportsHint":"Filters locally using sports keywords in release names.","settings.info":"About {label}","settings.interfaceTab":"Interface","settings.languageEn":"English","settings.languageHu":"Hungarian","settings.languageSwitch":"Switch language to {language}","settings.readError":"Could not read some Makeup settings. Defaults are in use.","settings.releaseFilters":"Enable release filters","settings.releaseFiltersHint":"Filter releases by technical attributes.","settings.unavailable":"Unavailable in this view. Your setting is saved.","settings.updateNotices":"Update notifications","settings.updateNoticesHint":"Show notifications about new script versions.","settings.watchDiscovery":"Show streaming shortcuts","settings.watchDiscoveryHint":"The buttons open provider-specific nCore searches and rank newer, more active releases higher.","settings.writeError":"Could not save the Makeup setting.","support.action":"Support","support.form":"Ko-fi support form","support.heading":"Support development","support.invitation":"Want a mobile view?","support.mobile":"Support its development!","support.openKofi":"Open on Ko-fi","watch.heading":"What to watch?"},"hu":{"blocklist.conflict":"A tiltólista szerkesztés közben megváltozott. A piszkozatod megmaradt. Vesd össze a közben mentett szabályokkal, és egyesítsd a kívánt változtatásokat, mielőtt újra mented.","blocklist.currentRules":"Közben mentett szabályok","blocklist.empty":"Üres a tiltólista.","blocklist.heading":"Tiltólista","blocklist.hide":"Tartalom elrejtése","blocklist.invalidStorage":"A tárolt tiltólista-adat formátuma érvénytelen. A tiltólista módosításai szünetelnek, az eredeti adat megmaradt.","blocklist.keepDraft":"Piszkozat megtartása és szerkesztés folytatása","blocklist.manualOnly":"Csak kézi tiltószabályok vannak mentve.","blocklist.manualRules":"Kézi szabályok","blocklist.noResults":"Nincs találat a tiltólistában.","blocklist.open":"Tiltólista ▾","blocklist.partialWrite":"A tiltólista csak részben mentődött. Újrapróbálkozás előtt ellenőrizd.","blocklist.readError":"Nem sikerült beolvasni a tiltólistát. Addig nem módosítható.","blocklist.restore":"Visszaállítás","blocklist.ruleHint":"Kulcsszó vagy IMDb-azonosító, soronként egy","blocklist.save":"Mentés","blocklist.search":"Keresés a tiltólistában","blocklist.searchPlaceholder":"Cím, év vagy IMDb-azonosító","blocklist.unknownTitle":"Ismeretlen cím","blocklist.writeError":"Nem sikerült menteni a tiltólistát.","changelog.back":"Vissza az újdonságokhoz","changelog.change":"Változás","changelog.changes":"Változások","changelog.feature":"Új funkció","changelog.fix":"Hibajavítás","changelog.full":"Teljes változásnapló","changelog.heading":"Változásnapló","changelog.improvement":"Finomítás","changelog.notice":"Makeup változásnapló","changelog.whatsNew":"Újdonságok","cinema.credits.cast":"Szereplők","cinema.credits.country":"Ország","cinema.credits.director":"Rendező","cinema.credits.hideCast":"Szereplőlista összecsukása","cinema.credits.showCast":"Teljes szereplőlista","cinema.resolution.other":"Egyéb","cinema.series.all":"Összes","cinema.series.complete":"Teljes sorozat","cinema.series.count":"{displayed} kiadás","cinema.series.current":"Az aktuális találatokban elérhető kiadások.","cinema.series.details":"Tartalom részletei","cinema.series.download":"Letöltés","cinema.series.downloadFailed":"A letöltési link betöltése sikertelen. Próbáld újra.","cinema.series.downloadLoading":"Letöltési link betöltése…","cinema.series.downloadMissing":"Ehhez a kiadáshoz nincs elérhető letöltési link.","cinema.series.empty":"Nincs megjeleníthető kiadás.","cinema.series.episodes":"Epizódok","cinema.series.failed":"A további kiadások nem tölthetők be. Az aktuális találatok láthatók.","cinema.series.filters":"Kiadások szűrése","cinema.series.loaded":"A találatok és a kapcsolódó kiadások. A lista nem feltétlenül teljes.","cinema.series.loading":"További kiadások betöltése…","cinema.series.multi":"Többévados csomagok","cinema.series.oneRelease":"1 kiadás","cinema.series.other":"Egyéb kiadások","cinema.series.otherRelease":"Egyéb kiadás","cinema.series.otherResolutions":"Egyéb felbontások szűrése","cinema.series.pack":"Teljes évad","cinema.series.peers":"Leecherek","cinema.series.releases":"Elérhető kiadások","cinema.series.resolutions":"Felbontásválasztó","cinema.series.season":"{season}. évad","cinema.series.seasons":"Évadok és csomagok","cinema.series.seeders":"Seederek","cinema.series.soon":"Hamarosan","cinema.series.specials":"Különkiadások","cinema.series.torrent":"Torrent adatlapja","cinema.synopsis.importResult":"Betöltött Mafab-fixture-ök: {loaded} · Elutasítva: {rejected}","common.close":"Bezárás","details.thanks":"Megköszönték ({count})","layout.covers":"Borítós nézet","layout.heading":"Elrendezés","layout.wideList":"Széles lista","list.cover":"Borító","list.filteredEmpty":"A szűrők az összes itteni találatot elrejtik.","releases.any":"Mindegy","releases.discHint":"Valószínűleg teljes lemez a kiadás neve alapján.","releases.dynamicRange":"Dinamika","releases.edition":"Kiadás","releases.episode":"Epizód","releases.filters":"Szűrők","releases.fullDisc":"Teljes lemez","releases.fullSeason":"Teljes évad","releases.loadError":"Nem sikerült betölteni a további kiadásokat. Próbáld újra.","releases.loaded":{"other":"Új kiadások betöltve: {count}"},"releases.loading":"Betöltés…","releases.matchCount":{"other":"{matched} / {count} kiadás"},"releases.noneAdded":"Nincs új kiadás.","releases.reset":"Alaphelyzet","releases.resolution":"Felbontás","releases.season":"Évad","releases.showLess":"További kiadások elrejtése","releases.showMore":"További kiadások","releases.source":"Forrás","releases.team":"Release group","settings.blocklist":"Tiltólista alkalmazása","settings.blocklistHint":"A tiltólistán szereplő tartalmak elrejtése.","settings.categories":"Beállítási kategóriák","settings.directLinks":"Közvetlen linkek","settings.directLinksHint":"Átirányítás helyett közvetlenül a céloldalt nyitja meg.","settings.filtersTab":"Szűrés","settings.heading":"Beállítások","settings.hideAds":"Hirdetések és felhívások elrejtése","settings.hideAdsHint":"Az oldalon megjelenő hirdetések és felhívások elrejtése.","settings.hideCoverless":"Csak borítós találatok","settings.hideCoverlessHint":"Borító nélküli találatok elrejtése.","settings.hideSports":"Sporttartalmak elrejtése","settings.hideSportsHint":"Helyi szűrés a kiadás nevében található sportkulcsszavak alapján.","settings.info":"Információ – {label}","settings.interfaceTab":"Felület","settings.languageEn":"Angol","settings.languageHu":"Magyar","settings.languageSwitch":"Váltás erre a nyelvre: {language}","settings.readError":"Néhány Makeup-beállítás nem olvasható. Helyettük az alapértékek érvényesek.","settings.releaseFilters":"Kiadásszűrők használata","settings.releaseFiltersHint":"Kiadások szűrése technikai jellemzőik alapján.","settings.unavailable":"Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.","settings.updateNotices":"Frissítési értesítések","settings.updateNoticesHint":"Értesítés a script új verzióiról.","settings.watchDiscovery":"Streaminggombok megjelenítése","settings.watchDiscoveryHint":"A gombok szolgáltatónként nCore-keresést nyitnak, és az újabb, aktívabb kiadásokat előre sorolják.","settings.writeError":"Nem sikerült menteni a Makeup-beállítást.","support.action":"Támogatás","support.form":"Ko-fi támogatási űrlap","support.heading":"Fejlesztés támogatása","support.invitation":"Szeretnél mobilnézetet?","support.mobile":"Támogasd a fejlesztését!","support.openKofi":"Megnyitás a Ko-fi oldalán","watch.heading":"Mit nézzek ma?"}};
   // END GENERATED LOCALES
   const languageKey = 'makeupLanguage';
   const languageModes = ['auto', ...Object.keys(translations)];
@@ -5151,35 +5151,43 @@
         padding: 0;
         margin: 8px 0 0;
       }
-      .makeup-cinema-release-group {
-        margin-top: 12px;
-        padding: 8px 10px;
-        border: 1px solid color-mix(in srgb, currentColor 13%, transparent);
-        border-radius: 8px;
+      .makeup-cinema-series-choices {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 8px;
+        overflow-x: auto;
+        scrollbar-width: thin;
+        white-space: nowrap;
       }
-      .makeup-cinema-release-group > summary {
+      .makeup-cinema-series-choices[hidden] { display: none; }
+      #makeup-cinema .makeup-cinema-series-choices > :is(button, span) {
+        flex: none;
+        padding: 3px 4px;
+        font-size: 13px;
+      }
+      #makeup-cinema .makeup-cinema-series-choices > button {
+        border: 0;
+        background: transparent;
         cursor: pointer;
-        color: var(--makeup-cinema-text);
-        font-weight: 600;
       }
-      .makeup-cinema-episodes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-      .makeup-cinema-episode {
-        min-width: 32px;
-        min-height: 30px;
-        padding: 3px 7px;
-        border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
-        border-radius: 6px;
-        background: var(--makeup-cinema-surface);
-        cursor: pointer;
+      #makeup-cinema .makeup-cinema-seasons > :is(button, span) {
+        border-bottom: 2px solid transparent;
       }
-      .makeup-cinema-episode[aria-pressed="true"] { border-color: var(--makeup-cinema-accent); font-weight: 700; }
-      .makeup-cinema-episode-heading { margin: 10px 0 0; font-size: 13px; font-weight: 600; }
-      .makeup-cinema-release-group-count {
-        margin-inline-start: 8px;
-        color: var(--makeup-cinema-muted);
+      #makeup-cinema .makeup-cinema-seasons > :is([aria-selected="true"], span) {
+        border-bottom-color: var(--makeup-cinema-accent);
+        font-weight: 650;
+      }
+      #makeup-cinema .makeup-cinema-series-choices > button:hover { background: var(--makeup-cinema-hover); }
+      #makeup-cinema .makeup-cinema-series-choices > button:focus-visible { outline-offset: -2px; }
+      .makeup-cinema-series-panel { min-width: 0; }
+      .makeup-cinema-episodes { gap: 4px; margin-top: 5px; }
+      #makeup-cinema .makeup-cinema-episodes > :is(button, span) {
+        padding: 2px 6px;
+        border-radius: 4px;
         font-size: 12px;
-        font-weight: 400;
       }
+      #makeup-cinema .makeup-cinema-episodes > [aria-pressed="true"] { background: var(--makeup-cinema-hover); }
       .makeup-cinema-release {
         display: flex;
         align-items: baseline;
@@ -6221,10 +6229,11 @@
       const data = film.metadata;
       let releaseDetails = {};
       let renderedMetadata;
+      let series = false;
       dialog.refresh = poster => {
         if (poster !== invoker) return;
-        const display = releaseDetails.metadata || data;
-        heading.textContent = cinemaDisplayTitle(display) || data.releaseName || data.rawTitle || 'Tartalom részletei';
+        const display = (!series && releaseDetails.metadata) || data;
+        heading.textContent = cinemaDisplayTitle(display) || data.releaseName || data.rawTitle || (series ? t('cinema.series.details') : 'Tartalom részletei');
         const year = display.year || display.releaseYear;
         if (year) {
           const label = document.createElement('span');
@@ -6232,10 +6241,10 @@
           label.textContent = '(' + year + ')';
           heading.append('\u00a0', label);
         }
-        const showReleaseDescription = data.contentType !== 'Movie' && releaseDetails.series;
+        const showReleaseDescription = !series && data.contentType !== 'Movie' && releaseDetails.series;
         const modalDetails = {
           ...display,
-          duration: releaseDetails.duration || display.duration,
+          duration: (!series && releaseDetails.duration) || display.duration,
           description: showReleaseDescription ? releaseDetails.description : undefined,
         };
         const metadataKey = JSON.stringify([
@@ -6281,7 +6290,6 @@
         }
         refreshCaption();
       };
-      dialog.refresh(button);
       text.append(metadata);
       overview.append(text);
       const id = film.entry.cinema.id;
@@ -6297,26 +6305,46 @@
         byId.get(releaseId).download = download;
         return download;
       }
-      const { section: releases, status, setReleases } = createCinemaReleaseList(resolveDownload);
-      status.textContent = 'Az aktuális találatokban elérhető kiadások.';
-      setReleases([...byId.values()]);
+      const { section: releases, status, setReleases } = createCinemaReleaseList(resolveDownload, id, signal);
+      let releaseStatus = 'current';
+      const statusText = {
+        current: ['Az aktuális találatokban elérhető kiadások.', () => t('cinema.series.current')],
+        loading: ['További kiadások betöltése…', () => t('cinema.series.loading')],
+        loaded: ['A találatok és a kapcsolódó kiadások. A lista nem feltétlenül teljes.', () => t('cinema.series.loaded')],
+        failed: ['A további kiadások nem tölthetők be. Az aktuális találatok láthatók.', () => t('cinema.series.failed')],
+      };
+      function updateStatus(next = releaseStatus) {
+        releaseStatus = next;
+        const [movieText, seriesText] = statusText[next];
+        status.textContent = series ? seriesText() : movieText;
+      }
+      function updateReleases() {
+        const type = data.contentType || (releaseDetails.series ? 'TVSeries' : undefined);
+        series = setReleases([...byId.values()], type);
+        close.setAttribute('aria-label', series ? t('common.close') : 'Bezárás');
+        updateStatus();
+        dialog.refresh(button);
+      }
       content.replaceChildren(overview, releases);
       element.showModal();
+      updateReleases();
       element.scrollTop = 0;
       const detailsRequest = loadCinemaDetails(film, signal).then(details => {
         if (signal.aborted || !details) return;
         const { release } = details;
         releaseDetails = release || {};
         const current = byId.get(id);
-        if (current && release?.download && current.download !== release.download) {
+        const needsDownload = current && release?.download && current.download !== release.download;
+        if (needsDownload) {
           byId.set(id, { ...current, download: release.download });
-          setReleases([...byId.values()]);
         }
         applyCinemaDetails(data, details);
         if (imdbId && (details.native?.imdbId === imdbId || details.structured?.imdbId === imdbId || details.catalog?.imdbId === imdbId)) {
           captions.remember(imdbId, details);
         }
-        dialog.refresh(button);
+        const type = data.contentType || (release?.series ? 'TVSeries' : undefined);
+        if (needsDownload || (type && (type === 'TVSeries') !== series)) updateReleases();
+        else dialog.refresh(button);
       }).catch(() => { /* Keep metadata from the current results. */ });
       if (!imdbId) return;
       detailsRequest.then(async () => {
@@ -6330,7 +6358,7 @@
           text.append(renderMafabSynopsis(synopsis));
         }
       });
-      status.textContent = 'További kiadások betöltése…';
+      updateStatus('loading');
       const versionsRequest = cinemaVersions.get(otherVersionsUrl(imdbId, id), '', signal).then(({ versions, invalid }) => {
         if (signal.aborted) return;
         for (const { row, link, id: versionId } of versions) {
@@ -6353,12 +6381,10 @@
             download: existing.download || release.download,
           });
         }
-        dialog.refresh(button);
-        setReleases([...byId.values()]);
-        status.textContent = invalid ? 'A további kiadások nem tölthetők be. Az aktuális találatok láthatók.'
-          : 'A találatok és a kapcsolódó kiadások. A lista nem feltétlenül teljes.';
+        releaseStatus = invalid ? 'failed' : 'loaded';
+        updateReleases();
       }).catch(() => {
-        if (!signal.aborted) status.textContent = 'A további kiadások nem tölthetők be. Az aktuális találatok láthatók.';
+        if (!signal.aborted) updateStatus('failed');
       });
       // Reuse the existing ID-checked year lookup only after both nCore sources are exhausted.
       Promise.all([detailsRequest, versionsRequest]).then(async () => {
@@ -6815,7 +6841,7 @@
     };
   }
 
-  function createCinemaReleaseList(resolveDownload) {
+  function createCinemaReleaseList(resolveDownload, originId, signal) {
     const section = document.createElement('section');
     section.className = 'makeup-cinema-releases';
     const heading = document.createElement('div');
@@ -6838,8 +6864,18 @@
     categories.setAttribute('aria-label', 'Felbontásválasztó');
     const results = document.createElement('div');
     results.id = 'makeup-cinema-release-results';
-    const groupStates = new Map();
+    const seasons = document.createElement('div');
+    seasons.className = 'makeup-cinema-series-choices makeup-cinema-seasons';
+    const episodes = document.createElement('div');
+    episodes.className = 'makeup-cinema-series-choices makeup-cinema-episodes';
+    const panel = document.createElement('div');
+    panel.className = 'makeup-cinema-series-panel';
+    panel.id = 'makeup-cinema-series-panel';
     const selectedEpisodes = new Map();
+    let groups = [];
+    let selectedGroup;
+    let navigationChanged = false;
+    let renderedFilters;
     section.append(heading, status, filters, categories, results);
     let entries = [];
     let series = false;
@@ -6850,6 +6886,137 @@
       ['HDR', ['HDR', 'HDR10', 'HDR10+', 'HLG']],
       ['DV', ['DV']], ['SDR', ['SDR']],
     ];
+
+    function revealSelection(container, selected) {
+      if (!selected) return;
+      const bounds = container.getBoundingClientRect();
+      const item = selected.getBoundingClientRect();
+      // Scroll only the choice strip. Leave the dialog and overview in place.
+      if (item.left < bounds.left) container.scrollLeft += item.left - bounds.left;
+      if (item.right > bounds.right) container.scrollLeft += item.right - bounds.right;
+    }
+
+    const choiceResizeObserver = new ResizeObserver(changes => {
+      for (const { target } of changes) {
+        revealSelection(target, target.querySelector('[aria-selected="true"], [aria-pressed="true"]'));
+      }
+    });
+    signal.addEventListener('abort', () => choiceResizeObserver.disconnect(), { once: true });
+
+    function renderChoices(container, choices, active, isSeason, select) {
+      const interactive = choices.length > 1;
+      const signature = JSON.stringify(choices.map(({ key, label }) => [key, label]));
+      let restoreFocus = false;
+      container.hidden = choices.length === 0;
+      if (container.dataset.choices !== signature) {
+        restoreFocus = container.contains(document.activeElement);
+        container.dataset.choices = signature;
+        container.replaceChildren(...choices.map(({ key, label }, index) => {
+          const choice = document.createElement(interactive ? 'button' : 'span');
+          choice.textContent = label;
+          choice.dataset.key = key;
+          if (!interactive) return choice;
+          choice.type = 'button';
+          if (isSeason) {
+            choice.id = 'makeup-cinema-season-' + index;
+            choice.setAttribute('role', 'tab');
+            choice.setAttribute('aria-controls', panel.id);
+          }
+          choice.addEventListener('keydown', event => {
+            const last = container.children.length - 1;
+            const next = {
+              ArrowLeft: index === 0 ? last : index - 1,
+              ArrowRight: index === last ? 0 : index + 1,
+              Home: 0,
+              End: last,
+            }[event.key];
+            if (next === undefined) return;
+            event.preventDefault();
+            const target = container.children[next];
+            target.focus({ preventScroll: true });
+            target.click();
+          });
+          choice.addEventListener('click', () => select(key));
+          return choice;
+        }));
+        if (interactive) {
+          container.setAttribute('role', isSeason ? 'tablist' : 'toolbar');
+          container.setAttribute('aria-label', isSeason ? t('cinema.series.seasons') : t('cinema.series.episodes'));
+        } else {
+          container.removeAttribute('role');
+          container.removeAttribute('aria-label');
+        }
+      }
+      const selected = [...container.children].find(choice => choice.dataset.key === active);
+      if (interactive) {
+        for (const choice of container.children) {
+          choice.setAttribute(isSeason ? 'aria-selected' : 'aria-pressed', String(choice === selected));
+          choice.tabIndex = choice === selected ? 0 : -1;
+        }
+      }
+      if (isSeason && interactive && selected) {
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', selected.id);
+      } else if (isSeason) {
+        panel.removeAttribute('role');
+        panel.removeAttribute('aria-labelledby');
+      }
+      if (restoreFocus) (interactive ? selected : seasons.querySelector('[aria-selected="true"]') ||
+        filters.firstElementChild)?.focus({ preventScroll: true });
+      revealSelection(container, selected);
+    }
+
+    function selectSeriesReleases() {
+      const group = groups.find(({ key }) => key === selectedGroup) || groups[0];
+      if (!group) return [];
+      selectedGroup = group.key;
+      const selection = group.selections.find(({ key }) => key === selectedEpisodes.get(group.key)) || group.selections[0];
+      renderChoices(seasons, groups, group.key, true, key => {
+        if (selectedGroup === key) return;
+        selectedGroup = key;
+        navigationChanged = true;
+        drawResults();
+      });
+      // A single episode still needs a label. A single pack is identified by its season tab.
+      const showEpisodes = group.selections.some(choice => choice.episodes);
+      renderChoices(episodes, showEpisodes ? group.selections : [], selection.key, false, key => {
+        if (selectedEpisodes.get(selectedGroup) === key) return;
+        selectedEpisodes.set(selectedGroup, key);
+        navigationChanged = true;
+        drawResults();
+      });
+      selectedEpisodes.set(group.key, selection.key);
+      return selection.entries;
+    }
+
+    function availableRanges(scope) {
+      return choices.filter(([, labels]) => scope.some(entry => entry.fields.dynamic.some(label => labels.includes(label))));
+    }
+
+    function renderFilters(ranges) {
+      const signature = JSON.stringify([series, ranges.map(([label]) => label)]);
+      if (renderedFilters === signature) return;
+      renderedFilters = signature;
+      const previousFocus = filters.contains(document.activeElement) ? document.activeElement.dataset : undefined;
+      const fragment = document.createDocumentFragment();
+      const all = makeFilter('all', 'Összes', () => {
+        category = resolution = dynamic = undefined;
+      });
+      if (series) all.textContent = t('cinema.series.all');
+      fragment.append(all);
+      for (const value of ranges) {
+        fragment.append(makeFilter('dynamic', value[0], () => { dynamic = dynamic === value ? undefined : value; }));
+      }
+      filters.hidden = !ranges.length;
+      filters.replaceChildren(fragment);
+      if (previousFocus) {
+        const replacement = [...filters.children].find(button => button.dataset.type === previousFocus.type &&
+          button.dataset.value === previousFocus.value);
+        (filters.hidden ? episodes.querySelector('[aria-pressed="true"]') ||
+          seasons.querySelector('[aria-selected="true"]') || categories.querySelector('button:enabled')
+          : replacement || filters.firstElementChild)?.focus({ preventScroll: true });
+      }
+    }
 
     function makeFilter(type, value, action) {
       const button = document.createElement('button');
@@ -6862,56 +7029,50 @@
     }
 
     function drawResults() {
-      const matching = entries.filter(entry => !dynamic || entry.fields.dynamic.some(label => dynamic[1].includes(label)));
-      let shown;
+      const scope = series ? selectSeriesReleases() : entries;
+      const ranges = availableRanges(scope);
+      if (!ranges.includes(dynamic)) dynamic = undefined;
+      const matching = scope.filter(entry => !dynamic || entry.fields.dynamic.some(label => dynamic[1].includes(label)));
       const focused = document.activeElement;
-      const focusedGroup = results.contains(focused) && focused.closest('.makeup-cinema-release-group');
-      if (series) {
-        shown = matching.filter(entry => !resolution || entry.fields.resolution === resolution);
-        for (const group of results.querySelectorAll('.makeup-cinema-release-group')) {
-          groupStates.set(group.dataset.key, group.open);
-        }
-        results.replaceChildren(shown.length ? groupCinemaReleases(shown, groupStates, selectedEpisodes, resolveDownload) : emptyResult());
-      } else {
-        const byCategory = new Map([
-          ['2160p', []], ['1080p', []], ['720p', []], ['Egyéb felbontás', []],
-        ]);
-        for (const entry of matching) byCategory.get(cinemaResolutionCategory(entry.fields.resolution)).push(entry);
-        if (!byCategory.get(category)?.length) category = resolution = undefined;
-        const selected = byCategory.get(category);
-        if (resolution && !selected?.some(entry => entry.fields.resolution === resolution)) resolution = undefined;
-        shown = selected?.filter(entry => !resolution || entry.fields.resolution === resolution) || matching;
-        const availableCategories = new Set(entries.map(entry => cinemaResolutionCategory(entry.fields.resolution)));
-        renderCategories(byCategory, availableCategories);
-        results.replaceChildren();
-        if (selected) {
-          if (category === 'Egyéb felbontás') {
-            const sizes = [...new Set(selected.map(entry => entry.fields.resolution).filter(Boolean))];
-            if (sizes.length) {
-              const extra = document.createElement('div');
-              extra.className = 'makeup-cinema-release-filters';
-              extra.setAttribute('role', 'group');
-              extra.setAttribute('aria-label', 'Egyéb felbontások szűrése');
-              for (const value of sizes) {
-                const button = makeFilter('resolution', value, () => { resolution = resolution === value ? undefined : value; });
-                button.setAttribute('aria-pressed', String(resolution === value));
-                extra.append(button);
-              }
-              results.append(extra);
-            }
-          }
-          results.append(shown.length ? cinemaReleaseRows(shown, resolveDownload) : emptyResult());
-        } else if (!matching.length) results.append(emptyResult());
+      const byCategory = new Map([
+        ['2160p', []], ['1080p', []], ['720p', []], ['Egyéb felbontás', []],
+      ]);
+      for (const entry of matching) byCategory.get(cinemaResolutionCategory(entry.fields.resolution)).push(entry);
+      if (category && !byCategory.get(category)?.length) {
+        category = series && navigationChanged ? [...byCategory].find(([, releases]) => releases.length)?.[0] : undefined;
+        resolution = undefined;
       }
+      navigationChanged = false;
+      const selected = byCategory.get(category);
+      if (resolution && !selected?.some(entry => entry.fields.resolution === resolution)) resolution = undefined;
+      const shown = selected?.filter(entry => !resolution || entry.fields.resolution === resolution) || matching;
+      const availableCategories = new Set(scope.map(entry => cinemaResolutionCategory(entry.fields.resolution)));
+      renderCategories(byCategory, availableCategories);
+      renderFilters(ranges);
+      results.replaceChildren();
+      if (selected) {
+        if (category === 'Egyéb felbontás') {
+          const sizes = [...new Set(selected.map(entry => entry.fields.resolution).filter(Boolean))];
+          if (sizes.length) {
+            const extra = document.createElement('div');
+            extra.className = 'makeup-cinema-release-filters';
+            extra.setAttribute('role', 'group');
+            extra.setAttribute('aria-label', series ? t('cinema.series.otherResolutions') : 'Egyéb felbontások szűrése');
+            for (const value of sizes) {
+              const button = makeFilter('resolution', value, () => { resolution = resolution === value ? undefined : value; });
+              button.setAttribute('aria-pressed', String(resolution === value));
+              extra.append(button);
+            }
+            results.append(extra);
+          }
+        }
+        results.append(shown.length ? cinemaReleaseRows(shown, resolveDownload, series) : emptyResult());
+      } else if (!matching.length) results.append(emptyResult());
 
-      count.textContent = shown.length === entries.length ? entries.length + ' kiadás' :
-        shown.length + ' / ' + entries.length + ' kiadás';
-      if (focusedGroup) {
-        const replacement = [...results.children].find(group => group.dataset.key === focusedGroup.dataset.key);
-        const episode = [...(replacement?.querySelectorAll('.makeup-cinema-episode') || [])]
-          .find(button => button.textContent === focused.textContent);
-        (episode || replacement?.querySelector('summary') || filters.firstElementChild)?.focus({ preventScroll: true });
-      } else if (focused?.matches('button[data-category], button[data-type="resolution"]') &&
+      const displayedCount = shown.length === scope.length ? scope.length : shown.length + ' / ' + scope.length;
+      count.textContent = series ? seriesCount(scope.length, displayedCount) :
+        displayedCount + ' kiadás';
+      if (focused?.matches('button[data-category], button[data-type="resolution"]') &&
           !focused.isConnected) {
         const choices = focused.dataset.category ? categories.children : results.querySelectorAll('button[data-type="resolution"]');
         const replacement = [...choices].find(button => button.dataset.category === focused.dataset.category &&
@@ -6926,10 +7087,14 @@
       }
     }
 
+    function seriesCount(total, displayed = total) {
+      return total === 1 && displayed === 1 ? t('cinema.series.oneRelease') : t('cinema.series.count', { displayed });
+    }
+
     function emptyResult() {
       const empty = document.createElement('p');
       empty.className = 'makeup-cinema-release-status';
-      empty.textContent = 'Nincs megjeleníthető kiadás.';
+      empty.textContent = series ? t('cinema.series.empty') : 'Nincs megjeleníthető kiadás.';
       return empty;
     }
 
@@ -6947,7 +7112,8 @@
         const name = document.createElement('strong');
         name.textContent = label === 'Egyéb felbontás' ? t('cinema.resolution.other') : label;
         const total = document.createElement('span');
-        total.textContent = releases.length + ' kiadás';
+        total.textContent = series ? seriesCount(releases.length) :
+          releases.length + ' kiadás';
         button.append(name, total);
         button.addEventListener('click', () => {
           category = category === label ? undefined : label;
@@ -6960,129 +7126,119 @@
       categories.hidden = !categories.childElementCount;
     }
 
-    function setReleases(releases) {
-      entries = releases.map(release => ({ release, fields: cinemaReleaseFields(release) }))
+    function setReleases(releases, contentType) {
+      entries = releases.map(release => ({ release, fields: cinemaReleaseFields(release),
+        placement: contentType !== 'Movie' ? cinemaSeriesPlacement(release.title) : undefined }))
         .sort((a, b) => b.fields.rank - a.fields.rank);
-      const nextSeries = entries.some(entry => cinemaSeriesGroup(entry.release));
+      const nextSeries = contentType === 'TVSeries' || entries.some(entry => entry.placement);
       if (series !== nextSeries) category = resolution = undefined;
       series = nextSeries;
-      section.classList.toggle('makeup-cinema-movie-releases', !series);
-      categories.hidden = series;
-      if (series) categories.replaceChildren();
-      const sizes = [...new Set(entries.map(entry => entry.fields.resolution).filter(Boolean))];
-      const ranges = choices.filter(([, labels]) => entries.some(entry => entry.fields.dynamic.some(label => labels.includes(label))));
-      if (!sizes.includes(resolution)) resolution = undefined;
-      if (!ranges.includes(dynamic)) dynamic = undefined;
-      const previousFocus = filters.contains(document.activeElement) ? document.activeElement.dataset : undefined;
-      const fragment = document.createDocumentFragment();
-      fragment.append(makeFilter('all', 'Összes', () => {
-        category = resolution = dynamic = undefined;
-      }));
+      // Use the same release cards, row layout and expansion styling for both content types.
+      section.classList.add('makeup-cinema-movie-releases');
       if (series) {
-        for (const value of sizes) {
-          fragment.append(makeFilter('resolution', value, () => { resolution = resolution === value ? undefined : value; }));
+        if (panel.parentElement !== section) {
+          section.append(seasons, panel);
+          panel.append(episodes, filters, categories, results);
+          choiceResizeObserver.observe(seasons);
+          choiceResizeObserver.observe(episodes);
         }
+        groups = buildCinemaSeries(entries);
+        if (!selectedGroup) {
+          const origin = entries.find(entry => entry.release.id === originId)?.placement;
+          if (origin && origin.key !== 'other') {
+            selectedGroup = origin.key;
+            if (origin.selection) selectedEpisodes.set(origin.key, origin.selection);
+          }
+        }
+      } else if (panel.parentElement === section) {
+        section.append(filters, categories, results);
+        seasons.remove();
+        panel.remove();
+        choiceResizeObserver.disconnect();
+        selectedGroup = undefined;
+        selectedEpisodes.clear();
       }
-      for (const value of ranges) {
-        fragment.append(makeFilter('dynamic', value[0], () => { dynamic = dynamic === value ? undefined : value; }));
-      }
-      filters.hidden = (!series || !sizes.length) && !ranges.length;
-      filters.replaceChildren(fragment);
+      if (series) section.lang = locale;
+      else section.removeAttribute('lang');
+      title.textContent = series ? t('cinema.series.releases') : 'Elérhető kiadások';
+      filters.setAttribute('aria-label', series ? t('cinema.series.filters') : 'Kiadások szűrése');
+      categories.setAttribute('aria-label', series ? t('cinema.series.resolutions') : 'Felbontásválasztó');
       drawResults();
-      if (previousFocus && !filters.hidden) {
-        ([...filters.children].find(button => button.dataset.type === previousFocus.type && button.dataset.value === previousFocus.value) ||
-          filters.firstElementChild)?.focus({ preventScroll: true });
-      }
+      return series;
     }
     return { section, status, setReleases };
   }
 
-  function cinemaSeriesGroup({ title, tags }) {
-    if (/\b(?:complete[ ._-]+series|series[ ._-]+complete|teljes[ ._-]+sorozat)\b/i.test(title)) {
-      return { key: 'series', label: 'Teljes sorozatcsomagok', season: -1, episode: -1 };
+  function cinemaSeriesPlacement(title) {
+    // Filename tokens describe a release, not verified episode or season coverage.
+    const words = normalizeTitle(title);
+    const completeSeries = /\b(?:complete series|series complete|full series|teljes sorozat)\b/.test(words);
+    const completeSeason = /\b(?:complete season|full season|season pack|teljes (?:\d{1,2} )?evad|evadcsomag|season \d{1,2} complete)\b/.test(words) ||
+      /\bs\d{1,2} (?:complete|pack)\b|\b(?:complete|pack) s\d{1,2}\b/.test(words);
+    const specials = /\b(?:specials|kulonkiadasok?)\b/.test(words);
+    const range = title.match(/(?<![\p{L}\p{N}])S(\d{1,2})[ ._]*[-–][ ._]*S(\d{1,2})(?![\p{L}\p{N}])/iu);
+    const episodeTitle = title.replace(/(?<![\p{L}\p{N}])(S(\d{1,2})E\d{1,3})([ ._]*[-–][ ._]*)S\2(?=E\d)/giu, '$1$3');
+    const markers = [...episodeTitle.matchAll(/(?<![\p{L}\p{N}])(?:S(\d{1,2})((?:[ ._+]*E\d{1,3})*)(?:[ ._]*[-–][ ._]*E?(\d{1,3}))?|(\d{1,2})x(\d{1,3})(?:[ ._]*[-–][ ._]*(?:\4x)?(\d{1,3}))?)(?![\p{L}\p{N}])/giu)];
+    const seasons = [...new Set(markers.map(marker => Number(marker[1] ?? marker[4])))];
+    const namedSeason = words.match(/\b(?:season (\d{1,2})|(\d{1,2}) evad)\b/);
+    if (!seasons.length && completeSeason && namedSeason) seasons.push(Number(namedSeason[1] ?? namedSeason[2]));
+    const withEpisodes = markers.filter(marker => marker[2] || marker[3] || marker[5]);
+    const uncertain = { key: 'other', label: t('cinema.series.other'), order: 103 };
+    if (!withEpisodes.length && completeSeries && !completeSeason && (!seasons.length || seasons.length > 1)) {
+      return { key: 'complete', label: t('cinema.series.complete'), order: 101 };
     }
-    const range = title.match(/(?:^|[ ._-])S(\d{1,2})[ ._]*[-–][ ._]*S(\d{1,2})(?=$|[ ._-])/i);
-    if (range && Number(range[1]) < Number(range[2])) {
-      const first = Number(range[1]), last = Number(range[2]);
-      return { key: 'range:' + first + ':' + last, label: first + '–' + last + '. évad · Évadcsomagok', season: first, episode: -1 };
+    if (!withEpisodes.length && !completeSeries && seasons.length > 1 &&
+        (!range || (markers.length === 2 && Number(range[1]) < Number(range[2])))) {
+      return { key: 'multi', label: t('cinema.series.multi'), order: 102 };
     }
-    const number = tags.season[0];
-    if (number === undefined) return;
-    const season = Number(number);
-    const episodes = [...new Set(tags.episode.map(Number).filter(Number.isInteger))].sort((a, b) => a - b);
-    return { key: 'season:' + season, label: season + '. évad', season, episode: 0, episodes };
+    if (completeSeries || markers.length > 1 || (withEpisodes.length && completeSeason)) return uncertain;
+    const season = seasons[0] ?? (specials ? 0 : undefined);
+    if (season === undefined) return;
+    const label = season === 0 ? t('cinema.series.specials') : t('cinema.series.season', { season });
+    const placement = { key: 'season:' + season, label, order: season || 100 };
+    if (!withEpisodes.length) {
+      if (completeSeason) return { ...placement, selection: 'pack', selectionLabel: t('cinema.series.pack') };
+      if (season === 0) return { ...placement, selection: 'specials', selectionLabel: t('cinema.series.specials') };
+      return uncertain;
+    }
+    const [, , chain, end, , alternate, alternateEnd] = withEpisodes[0];
+    const episodes = alternate ? [Number(alternate)] : [...chain.matchAll(/E(\d+)/gi)].map(match => Number(match[1]));
+    const last = end ?? alternateEnd;
+    if (!episodes.length || episodes.some((number, index) => index > 0 && number <= episodes[index - 1]) ||
+        (last !== undefined && Number(last) <= episodes.at(-1))) return uncertain;
+    if (last !== undefined) {
+      for (let next = episodes.at(-1) + 1; next <= Number(last); next++) episodes.push(next);
+    }
+    const format = number => 'E' + String(number).padStart(2, '0');
+    // Keep multi-episode releases in one selection, including noncontiguous episode sets.
+    const spans = [];
+    let first = episodes[0];
+    for (const [index, number] of episodes.entries()) {
+      if (episodes[index + 1] === number + 1) continue;
+      spans.push(first === number ? format(number) : format(first) + '–' + format(number));
+      first = episodes[index + 1];
+    }
+    return {
+      ...placement, selection: episodes.join(','), selectionLabel: spans.join(' + '), episodes,
+    };
   }
 
-  function groupCinemaReleases(entries, states, selectedEpisodes, resolveDownload) {
+  function buildCinemaSeries(entries) {
     const groups = new Map();
     for (const entry of entries) {
-      const group = cinemaSeriesGroup(entry.release) ||
-        { key: 'other', label: 'Egyéb kiadások', season: Infinity, episode: Infinity };
-      if (!groups.has(group.key)) groups.set(group.key, { ...group, entries: [], byEpisode: new Map(), packs: [] });
-      const collection = groups.get(group.key);
-      collection.entries.push(entry);
-      if (!group.episodes?.length) collection.packs.push(entry);
-      for (const episode of group.episodes || []) {
-        if (!collection.byEpisode.has(episode)) collection.byEpisode.set(episode, []);
-        collection.byEpisode.get(episode).push(entry);
-      }
+      const placement = entry.placement || { key: 'other', label: t('cinema.series.other'), order: 103 };
+      const { key, label, order, selection = '', selectionLabel, episodes } = placement;
+      if (!groups.has(key)) groups.set(key, { key, label, order, selections: new Map() });
+      const { selections } = groups.get(key);
+      if (!selections.has(selection)) selections.set(selection, { key: selection, label: selectionLabel, episodes, entries: [] });
+      selections.get(selection).entries.push(entry);
     }
-    if (groups.size === 1 && groups.has('other')) return cinemaResolutionGroups(entries, resolveDownload);
-    const fragment = document.createDocumentFragment();
-    const sorted = [...groups.values()].sort((a, b) => (a.season - b.season) || (a.episode - b.episode));
-    for (const [index, group] of sorted.entries()) {
-      const details = document.createElement('details');
-      details.className = 'makeup-cinema-release-group';
-      details.dataset.key = group.key;
-      details.open = states.get(group.key) ?? (index === 0 || sorted.length === 1);
-      const summary = document.createElement('summary');
-      summary.append(group.label);
-      const count = document.createElement('span');
-      count.className = 'makeup-cinema-release-group-count';
-      count.textContent = group.entries.length + ' kiadás';
-      summary.append(count);
-      details.append(summary);
-      if (group.packs.length) {
-        if (group.episodes) {
-          const label = document.createElement('p');
-          label.className = 'makeup-cinema-episode-heading';
-          label.textContent = 'Évadcsomagok';
-          details.append(label);
-        }
-        details.append(cinemaResolutionGroups(group.packs, resolveDownload));
-      }
-      if (group.byEpisode.size) {
-        const episodes = [...group.byEpisode.keys()].sort((a, b) => a - b);
-        const controls = document.createElement('div');
-        controls.className = 'makeup-cinema-episodes';
-        controls.setAttribute('role', 'group');
-        controls.setAttribute('aria-label', group.label + ' epizódjai');
-        const releases = document.createElement('div');
-        const buttons = new Map();
-        function show(episode) {
-          for (const [number, button] of buttons) button.setAttribute('aria-pressed', String(episode === number));
-          releases.replaceChildren(cinemaResolutionGroups(group.byEpisode.get(episode), resolveDownload));
-        }
-        for (const episode of episodes) {
-          const button = document.createElement('button');
-          button.type = 'button';
-          button.className = 'makeup-cinema-episode';
-          button.textContent = episode;
-          button.setAttribute('aria-label', episode + '. epizód');
-          button.addEventListener('click', () => {
-            selectedEpisodes.set(group.key, episode);
-            show(episode);
-          });
-          buttons.set(episode, button);
-          controls.append(button);
-        }
-        const selected = selectedEpisodes.get(group.key);
-        show(buttons.has(selected) ? selected : episodes[0]);
-        details.append(controls, releases);
-      }
-      fragment.append(details);
-    }
-    return fragment;
+    return [...groups.values()].sort((a, b) => a.order - b.order).map(group => ({
+      ...group,
+      selections: [...group.selections.values()].sort((a, b) =>
+        (a.episodes?.[0] ?? -1) - (b.episodes?.[0] ?? -1) ||
+        (a.episodes?.length ?? 0) - (b.episodes?.length ?? 0) || a.key.localeCompare(b.key)),
+    }));
   }
 
   function cinemaResolutionCategory(resolution) {
@@ -7090,25 +7246,7 @@
     return ['2160p', '1080p', '720p'].includes(resolution) ? resolution : 'Egyéb felbontás';
   }
 
-  function cinemaResolutionGroups(entries, resolveDownload) {
-    const groups = new Map([
-      ['2160p', []], ['1080p', []], ['720p', []], ['Egyéb felbontás', []],
-    ]);
-    for (const entry of entries) {
-      groups.get(cinemaResolutionCategory(entry.fields.resolution)).push(entry);
-    }
-    const fragment = document.createDocumentFragment();
-    for (const [label, releases] of groups) {
-      if (!releases.length) continue;
-      const heading = document.createElement('p');
-      heading.className = 'makeup-cinema-episode-heading';
-      heading.textContent = label;
-      fragment.append(heading, cinemaReleaseRows(releases, resolveDownload));
-    }
-    return fragment;
-  }
-
-  function cinemaReleaseRows(entries, resolveDownload) {
+  function cinemaReleaseRows(entries, resolveDownload, series) {
     const list = document.createElement('ul');
     for (const { release, fields } of entries) {
       const { id, title, size, seeders, leechers, download } = release;
@@ -7119,7 +7257,7 @@
       const name = document.createElement('details');
       name.className = 'makeup-cinema-release-name';
       const label = document.createElement('summary');
-      label.textContent = fields.heading;
+      label.textContent = series && fields.heading === 'Egyéb kiadás' ? t('cinema.series.otherRelease') : fields.heading;
       label.title = title;
       if (fields.team) {
         const team = document.createElement('span');
@@ -7158,8 +7296,8 @@
       actions.className = 'makeup-cinema-release-actions';
       if (size) actions.append(size);
       for (const [direction, quantity, label, path] of [
-        ['seeders', seeders, 'Seederek', 'M12 19V5m-6 6 6-6 6 6'],
-        ['leechers', leechers, 'Leecherek', 'M12 5v14m-6-6 6 6 6-6'],
+        ['seeders', seeders, series ? t('cinema.series.seeders') : 'Seederek', 'M12 19V5m-6 6 6-6 6 6'],
+        ['leechers', leechers, series ? t('cinema.series.peers') : 'Leecherek', 'M12 5v14m-6-6 6 6 6-6'],
       ]) {
         if (quantity == null) continue;
         const peers = document.createElement('span');
@@ -7188,12 +7326,12 @@
       function createMagnet(withText) {
         const tooltip = document.createElement('span');
         tooltip.className = 'makeup-cinema-magnet-tooltip';
-        tooltip.title = 'Hamarosan';
+        tooltip.title = series ? t('cinema.series.soon') : 'Hamarosan';
         const magnet = document.createElement('button');
         magnet.type = 'button';
         magnet.className = 'makeup-cinema-magnet';
         magnet.disabled = true;
-        magnet.title = 'Hamarosan';
+        magnet.title = series ? t('cinema.series.soon') : 'Hamarosan';
         magnet.setAttribute('aria-label', 'Magnet');
         magnet.innerHTML = icon('<path d="M4 13V6h5v7a3 3 0 0 0 6 0V6h5v7a8 8 0 0 1-16 0ZM4 9h5m6 0h5"/>');
         if (withText) magnet.append('Magnet');
@@ -7209,13 +7347,13 @@
 
       const icons = document.createElement('span');
       icons.className = 'makeup-cinema-release-icons';
-      icons.append(actionLink(detailUrl, 'Torrent adatlapja', detailIcon), createMagnet(false));
+      icons.append(actionLink(detailUrl, series ? t('cinema.series.torrent') : 'Torrent adatlapja', detailIcon), createMagnet(false));
       const closedStatus = createDownloadStatus();
       actions.append(icons, closedStatus);
 
       const detailActions = document.createElement('div');
       detailActions.className = 'makeup-cinema-release-detail-actions';
-      detailActions.append(actionLink(detailUrl, 'Torrent adatlapja', detailIcon, true));
+      detailActions.append(actionLink(detailUrl, series ? t('cinema.series.torrent') : 'Torrent adatlapja', detailIcon, true));
       const downloads = document.createElement('div');
       downloads.className = 'makeup-cinema-release-downloads';
       const openStatus = createDownloadStatus();
@@ -7223,13 +7361,13 @@
 
       let downloadButton;
       function addDownload(url) {
-        const direct = actionLink(url, 'Letöltés', downloadIcon);
+        const direct = actionLink(url, series ? t('cinema.series.download') : 'Letöltés', downloadIcon);
         if (downloadButton) {
           const focused = document.activeElement === downloadButton;
           downloadButton.replaceWith(direct);
           if (focused && !name.open) direct.focus({ preventScroll: true });
         } else icons.append(direct);
-        const link = actionLink(url, 'Letöltés', downloadIcon, true);
+        const link = actionLink(url, series ? t('cinema.series.download') : 'Letöltés', downloadIcon, true);
         link.className = 'makeup-cinema-download';
         downloads.append(link);
       }
@@ -7238,8 +7376,8 @@
         downloadButton = document.createElement('button');
         downloadButton.type = 'button';
         downloadButton.className = 'makeup-cinema-download-icon';
-        downloadButton.title = 'Letöltés';
-        downloadButton.setAttribute('aria-label', 'Letöltés');
+        downloadButton.title = series ? t('cinema.series.download') : 'Letöltés';
+        downloadButton.setAttribute('aria-label', series ? t('cinema.series.download') : 'Letöltés');
         downloadButton.innerHTML = icon('<path d="' + downloadIcon + '"/>');
         icons.append(downloadButton);
 
@@ -7253,11 +7391,11 @@
           pending = true;
           downloadButton.setAttribute('aria-busy', 'true');
           downloadButton.setAttribute('aria-disabled', 'true');
-          report('Letöltési link betöltése…');
+          report(series ? t('cinema.series.downloadLoading') : 'Letöltési link betöltése…');
           try {
             const url = await resolveDownload(id);
             if (!url) {
-              report('Ehhez a kiadáshoz nincs elérhető letöltési link.');
+              report(series ? t('cinema.series.downloadMissing') : 'Ehhez a kiadáshoz nincs elérhető letöltési link.');
               return;
             }
             resolved = true;
@@ -7265,7 +7403,7 @@
             if (name.isConnected) addDownload(url);
             if (startDownload) location.assign(url);
           } catch {
-            report('A letöltési link betöltése sikertelen. Próbáld újra.');
+            report(series ? t('cinema.series.downloadFailed') : 'A letöltési link betöltése sikertelen. Próbáld újra.');
           } finally {
             downloadButton.removeAttribute('aria-busy');
             downloadButton.removeAttribute('aria-disabled');

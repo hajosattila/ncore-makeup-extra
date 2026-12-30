@@ -1,13 +1,10 @@
 # Project state
 
-## Workflow 1.2.1 continuation checkpoint
+## Phase 03 checkpoint and continuation
 
-- Repository: `hajosattila/ncore-makeup-extra`; state branch: `experiment/mafab-synopsis`; remote ref: `refs/heads/experiment/mafab-synopsis`.
-- Verified pre-state-update checkpoint: `1f71710cd33b9047fdd500ce21db724a94e3003c`. The subsequent state-only commit extends this checkpoint; verify the live remote ref and ancestry on ENTRY. Do not treat the latest tip alone as proof of a prior EXIT checkpoint.
-- This is a documentation migration, not a new implementation task or acceptance decision. Existing branch-specific status and pending work below remain authoritative. Resume an explicit EXIT handoff on its recorded branch; defaults apply only to fresh tasks.
-
-
-The browser extension project is permanently **DISCONTINUED**. The project remains userscript-only.
+- Repository: `hajosattila/ncore-makeup-extra`. Continue on `experiment/mafab-synopsis`, tracking `refs/heads/experiment/mafab-synopsis` on origin.
+- Series Modal E+ 0.7.96.7.9 is implemented and awaiting the maintainer's live visual validation (WIP). Phase 00 is complete at recovery checkpoint `b883bcc006805569f39986da3c9e2820fb62741a`. Movie Modal B+ is accepted and feature-frozen. BUG-002 is closed per the maintainer's prior live validation.
+- Review next: compare Season and Episode navigation, shared overview and resolution cards against Movie Modal B+ on live nCore, then report any atypical release naming to refine the fallback. Mafab live integration is on hold, Magnet is backlog, and the browser extension is discontinued.
 
 ## Snapshot and continuation
 Repository: hajosattila/ncore-makeup-extra. This branch continues the Mafab synopsis recovery on `experiment/mafab-synopsis`; `feature/cinema-view` is an independent baseline track.
@@ -18,6 +15,7 @@ Phase 01 synchronized desktop testing 0.7.96.3 onto Cinema View (`026a663`). Ver
 | main | Stable desktop 0.7.96 (`8ce8643`) |
 | testing | Desktop testing 0.7.96.3 (`78ef836`) with CQ-001 accepted after five live regression checks |
 | feature/cinema-view | Independent desktop feature build 0.7.96.7, application commit `964d926` |
+| experiment/mafab-synopsis | Series Modal E+ 0.7.96.7.9, awaiting visual validation |
 | theme/mobile | Separate mobile userscript |
 
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
@@ -50,7 +48,15 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Recovery checkpoint for `experiment/mafab-synopsis`, version 0.7.96.7.8. The archive export has SHA-256 `9828a7d86aae4385f2b8c221b2aeeae7a7cf97e6736a56d2a884cddb9a3d506f`. The original local commit `a999446` was unavailable. The recovery uses the verified `feature/cinema-view` checkpoint `8b33270c4e5f02ef447f9b0be97532c38c10f9ec`, whose application bytes match the 0.7.96.7 baseline `964d9263228c330532cfacd0ff5a63d0171409e3`. The recovery commit does not recover the original Git history.
 - The userscript is preserved byte for byte. The HU/EN dictionaries were synchronized from its embedded translations. The B+ modal was visually accepted at 0.7.96.7.7. The final export shows the complete synopsis without its preview controls, uses the localized Other category, and displays the Mafab.hu source link inside the Hungarian-language synopsis paragraph.
 - Syntax, locale and changelog consistency checks passed. Chromium fixtures passed 24 cases across six themes, HU/EN and 640/1280 px for Cinema entry, the Movie Modal, complete synopsis, localized resolution, and return to the grid. Seven parser and adapter checks passed for synthetic lookup, year and ID mismatch, series rejection, ambiguity, timeout and foreign-host rejection. No Mafab requests were observed. Live nCore acceptance and importing real local files were outside this verification.
-- The checkpoint contains synthetic examples only. Keep real Mafab fixtures and synopsis content outside Git. Live integration, release and automated Mafab access remain out of scope. The recovered Movie Modal baseline is available for Phase 03 entry review. Series Modal implementation has not started.
+- The checkpoint contains synthetic examples only. Keep real Mafab fixtures and synopsis content outside Git. Live integration, release and automated Mafab access remain out of scope. The recovered Movie Modal is the accepted baseline for Phase 03.
+
+## Phase 03 — Series Modal E+ audit and implementation
+
+- **Identity and metadata.** Cinema groups catalogue rows by validated IMDb title ID and uses the torrent ID when the IMDb ID is absent. Related releases are requested for that IMDb ID. Rows with a conflicting parsed catalogue ID are rejected. Rows without a catalogue ID rely on inclusion in the native related-release response. Torrent IDs collapse duplicate rows. ID-matched native and structured metadata use the existing precedence and scope rules. Release-specific episode metadata stays out of the series overview. The modal displays available release counts only.
+- **Filename inference.** The desktop list's shared parser recognizes a first season and episode pattern and uses a legacy implicit full-season tag. E+ has a separate conservative classifier. It recognizes explicit complete-series and full-season labels, multi-season markers, single episodes, contiguous or listed episode bundles, and specials (including S00). Technical badges and resolution still come from the existing release parser. Conflicting, unsupported, or incomplete markers stay in Unclassified releases. Filenames cannot verify pack completeness or official episode totals.
+- **Presentation and state.** A title groups into seasons and explicit pack/fallback categories. Each torrent occupies one selection, including a single labeled selection for each multi-episode range or set. The originating release selects its season and episode when identified. Mixed seasons otherwise start on the pack, with the first available episode as the episode-only default. The shared resolution cards start collapsed. Navigation retains a compatible dynamic-range filter and open resolution, with the first matching card as the fallback for an unavailable open resolution. Scope and filtered counts update together. Selection updates the release section without changing the overview or initiating a request.
+- **Verification.** Syntax, changelog, localization and diff checks passed, along with 24 filename classification cases. Routed Chromium fixtures passed 36 Series Modal cases and 36 Movie Modal B+ geometry and DOM comparisons against 0.7.96.7.8 across six theme branches, HU/EN and 640/1024/1280 px viewports. Targeted runs covered one and 24 seasons, long episode strips, late related releases, selection and focus restoration, intercepted downloads and the synthetic B+ synopsis. The fixtures used synthetic rows and theme detection. Live nCore styling and authenticated flows await maintainer validation.
+- **Trial channel.** Install the experiment userscript locally from this branch. Its metadata has no update or download URL. This branch has no release workflow. The feature, shared testing, and stable tracks remain independent.
 
 ## Cinema View — Phase 01 baseline synchronization
 - Preserved the feature stylesheet, cards, pagination, modal, metadata and caption caches, film/series release controls, and user-initiated download flows. Shared controls and notices now use the existing HU/EN dictionaries. Cinema-specific text retains its earlier language. Full Cinema localization is deferred.
@@ -96,8 +102,8 @@ The mobile userscript is an independent development track. User wants optional P
 - images/: screenshots and hero; fonts/creepster/: Spookye font assets.
 
 ## Next steps
-- Live nCore acceptance of 0.7.96.7 is pending. Reopen the affected Cliff Booth movie in Cinema View and verify that matching releases share a card and that the previously available header metadata returns. Check streaming discovery and pagination, both list modes, poster and modal layout across desktop themes, series grouping, and authenticated download behavior in collapsed and expanded rows. Check correct torrent IDs and missing-link feedback.
-- Phase 00 recovery is complete; next is Phase 03 Series Modal entry review on `experiment/mafab-synopsis` (version 0.7.96.7.8). Series Modal implementation has not started. Preserve the separate Cinema View track and obtain required product approval before implementation. The feature freeze and explicit approval requirement for testing or main integration remain in effect.
-- Native backdrop sourcing, Magnet functionality and further series UI redesign remain deferred. Magnet is disabled with the “Hamarosan” tooltip.
+- Review Series Modal E+ in the locally installed 0.7.96.7.9 experiment with pack-only, mixed, episode-only, and long season lists. Compare the overview, resolution cards, expanded rows, and user-initiated downloads against Movie Modal B+.
+- On the independent `feature/cinema-view` track, live nCore acceptance of 0.7.96.7 is pending. Reopen the affected Cliff Booth movie in Cinema View and verify that matching releases share a card and that the previously available header metadata returns. Check streaming discovery and pagination, both list modes, poster and modal layout across desktop themes, series grouping, and authenticated download behavior in collapsed and expanded rows. Check correct torrent IDs and missing-link feedback.
+- Native backdrop sourcing and Magnet functionality remain deferred. Magnet is disabled with the “Hamarosan” tooltip.
 - A download link unavailable in all existing responses is fetched only on actual user activation. Opening a row resolves its link without downloading; clicking its download control resolves the link and starts the native download. Do not introduce bulk download-link prefetching.
 - Any future Mousy implementation is a separate task. Mobile work requires an explicit request.
