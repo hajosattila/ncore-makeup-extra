@@ -95,5 +95,12 @@
   "support.invitation": "Want a mobile view?",
   "support.mobile": "Support its development!",
   "support.openKofi": "Open on Ko-fi",
-  "watch.heading": "What to watch?"
+  "watch.heading": "What to watch?",
+  "cinema.credits.cast": "Cast",
+  "cinema.credits.country": "Country",
+  "cinema.credits.director": "Director",
+  "cinema.credits.hideCast": "Hide cast",
+  "cinema.credits.showCast": "Show cast",
+  "cinema.resolution.other": "Other",
+  "cinema.synopsis.importResult": "Mafab fixtures loaded: {loaded} · Rejected: {rejected}"
 }

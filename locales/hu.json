@@ -93,5 +93,12 @@
   "support.invitation": "Szeretnél mobilnézetet?",
   "support.mobile": "Támogasd a fejlesztését!",
   "support.openKofi": "Megnyitás a Ko-fi oldalán",
-  "watch.heading": "Mit nézzek ma?"
+  "watch.heading": "Mit nézzek ma?",
+  "cinema.credits.cast": "Szereplők",
+  "cinema.credits.country": "Ország",
+  "cinema.credits.director": "Rendező",
+  "cinema.credits.hideCast": "Szereplőlista összecsukása",
+  "cinema.credits.showCast": "Teljes szereplőlista",
+  "cinema.resolution.other": "Egyéb",
+  "cinema.synopsis.importResult": "Betöltött Mafab-fixture-ök: {loaded} · Elutasítva: {rejected}"
 }
