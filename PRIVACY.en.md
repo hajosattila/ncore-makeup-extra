@@ -2,7 +2,7 @@
 
 [Magyar](PRIVACY.md) · [Legal disclaimer](DISCLAIMER.en.md)
 
-Last updated 2026-12-27. This notice covers the stable desktop userscript on `main` and the desktop test channel on `testing`. The [archived browser-extension notice](docs/archive/BROWSER_EXTENSION_PRIVACY.md) belongs to a separate project track.
+Last updated 2026-12-27. This notice covers the stable desktop userscript on `main` and the desktop test channel on `testing`.
 
 ## What stays in the browser
 

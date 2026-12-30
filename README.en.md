@@ -8,6 +8,6 @@ Shared desktop development channel (`testing`) for nDefault, nCold, nSpring, Bru
 
 The current testing focus is the **What to watch?** shortcuts. The Makeup menu stays open when switching providers. Check consecutive switches and closing the menu via an outside click, page scroll, Escape and the Makeup button.
 
-Desktop changes are tested on this branch. After approval, the stable release and changelog go to `main`. Mobile and the browser extension are separate development tracks.
+Desktop changes are tested on this branch. After approval, the stable release and changelog go to `main`. The mobile userscript is a separate development track.
 
 [Magyar](README.md) · [Legal disclaimer](DISCLAIMER.en.md) · [Privacy](PRIVACY.en.md) · [Security](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Development transparency](TRANSPARENCY.en.md)

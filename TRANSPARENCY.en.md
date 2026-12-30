@@ -4,7 +4,7 @@
 
 The project uses AI assistance for development and documentation. The [development rules](AGENTS.md) call for targeted review and checks suited to each change. The [project state](PROJECT_STATE.md) documents test results and their scope, including browser fixtures and live checks where performed. Changes can be inspected in the [public source history](https://github.com/hajosattila/ncore-makeup-extra/commits/main/).
 
-Desktop changes are tested on `testing`. Publishing an application release on `main` requires explicit approval. Mobile, browser extension and experimental development remain separate tracks.
+Desktop changes are tested on `testing`. Publishing an application release on `main` requires explicit approval. Mobile and experimental development remain separate tracks.
 
 The userscript manager controls optional automatic updates through the selected channel. The MAKEUP update-notice toggle controls the in-page notice. See [desktop privacy](PRIVACY.en.md) and [security reporting](SECURITY.md).
 

@@ -1,5 +1,7 @@
 # Project state
 
+The browser extension project is permanently **DISCONTINUED**. The project remains userscript-only.
+
 ## Snapshot and continuation
 Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.97. Desktop development continues on `testing`.
 Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
@@ -11,7 +13,6 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, remote `d91b516`, prior inspection `83985f6` |
-| extension | Separate browser extension, last inspected `dc33987` |
 
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
 
@@ -72,18 +73,11 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Historical reports: blacklist fallback broke the browser header; eye icons disappeared for some wrapped release names. These are regression targets, not confirmed current failures. Inspect current DOM before assuming a cause or claiming a fix.
 - Blacklist dropdown is an overlay constrained to viewport; retain storage, matching, filtering and restore behavior.
 - Grouping relies on available media identifiers. A missing IMDb link/identifier can prevent grouping; never group unrelated items solely by shared artwork. The historical Deep Water Secrets report was not conclusively diagnosed.
-- Main README hero remains images/fokep.png. Main README introduction was supplied by the user; security/privacy prose and the ongoing-development screenshot disclaimer were removed. Test README is deliberately short. Extension README has no installation button.
+- Main README hero remains images/fokep.png. Main README introduction was supplied by the user; security/privacy prose and the ongoing-development screenshot disclaimer were removed. Test README is deliberately short.
 
 ## Independent tracks (do not synchronize automatically)
 ### Mobile: theme/mobile
-Mobile userscript, not the browser extension and not a desktop theme cleanup target. User wants optional Poster Grid and Compact List plus an interactive mobile detail screen: compact navigation/search/filter controls, hero/media summary, real IMDb metadata when available, collapsible release groups and compact bookmark actions. Original concept uses a dark Catppuccin-style palette and touch-friendly spacing. Current implementation previously differed visibly from the concept (oversized controls/posters, missing metadata, poster crop used as hero). These remain visual acceptance concerns; inspect the branch and actual UI before further implementation. Rich metadata/backdrops require real data sources. An unintended desktop changelog sync was reverted; keep this track independent.
-
-### Extension: extension
-Retain the independent extension and its brief README linking to the stable userscript without an installation button. The read-only Phase 01 audit inspected remote `dc33987886f93903dbcfd8960644aacfef7698eb` (MV3 0.7.60.5, generated userscript 0.7.60) against main `d01449b`. The GitHub comparison reported merge base `d1c32c1b0c46927c014f80bcf354433cf7887d15`, with the extension 10 commits ahead and 46 behind. The extension commit was inspected from a pinned archive because the local checkout lacked the ref and object.
-
-- The branch already generates a userscript and Chromium/Firefox packages from shared source using a Python standard-library build. GM APIs, extension storage and messaging, and lifecycle differences are platform boundaries. The popup is Hungarian-only. Blocklist, cache and related-release behavior differ from stable. The original view and settings import/export with optional sync are extension-specific.
-- Preliminary follow-up: the generated userscript references a removed theme-branch asset, and the extension bug report can put entered text into a GitHub URL. Installed runtime, packaging, CI and store status remain unverified. No build was run.
-- Phase 02 requires separate approval. Compare features and runtime behavior with stable 0.7.97, identify regressions to carry forward and document platform boundaries. Architecture selection and implementation are pending. Full security review belongs to Phase 07. Keep Cinema View and mobile out of scope.
+The mobile userscript is an independent development track. User wants optional Poster Grid and Compact List plus an interactive mobile detail screen: compact navigation/search/filter controls, hero/media summary, real IMDb metadata when available, collapsible release groups and compact bookmark actions. Original concept uses a dark Catppuccin-style palette and touch-friendly spacing. Current implementation previously differed visibly from the concept (oversized controls/posters, missing metadata, poster crop used as hero). These remain visual acceptance concerns; inspect the branch and actual UI before further implementation. Rich metadata/backdrops require real data sources. An unintended desktop changelog sync was reverted; keep this track independent.
 
 ## Important files/components
 - makeup.user.js: userscript metadata; early theme guard; injected CSS; MAKEUP/settings/footer; createUpdateNotice parser/render; refreshTorrentList/addGroup/addEntry; release filters; blacklist actions/read/save/filter/restore; alignDetailPanels and theme-specific forum/utility layout.
@@ -122,7 +116,7 @@ Retain the independent extension and its brief README linking to the stable user
 - CQ-005 is deferred until relevant settings-table changes. The i18n checker rejects a valid settings tuple wrapped onto multiple physical lines. Preserve both direct and indirect missing-key checks and keep the validator focused on the existing table.
 
 ## Legal, Privacy & Development Transparency
-- Closed with maintainer acceptance. The published desktop package includes bilingual legal, privacy, security, attribution and development transparency documentation, plus the full inherited Victoare MIT comment outside the userscript metadata. The previous extension privacy policy remains a separately scoped archive. GitHub private vulnerability reporting was verified enabled and the bilingual policy links to it with a non-sensitive fallback.
+- Closed with maintainer acceptance. The published desktop package includes bilingual legal, privacy, security, attribution and development transparency documentation, plus the full inherited Victoare MIT comment outside the userscript metadata. GitHub private vulnerability reporting was verified enabled and the bilingual policy links to it with a non-sensitive fallback.
 - Greasy Fork listing 610270 was verified at 0.7.97 with MIT metadata, the same script body as GitHub stable including the complete inherited notice, and links from both language descriptions to the stable documentation.
 - Audited desktop baselines were stable 0.7.96 (`8ce8643`) and testing 0.7.96.3 (`78ef836`).
 - Source evidence in `78ef836:makeup.user.js`: permissions and updates at lines 11–34, preferences at 73–182, direct links at 252–264, session restoration at 1222–1243, support at 1463–1524, images at 3996–4026, year lookup at 4358–4467, and related releases and native handlers at 4984–5090. The audit distinguishes source findings from manager and browser runtime behavior.
@@ -141,4 +135,4 @@ Retain the independent extension and its brief README linking to the stable user
 - Validate BUG-002 live in testing 0.7.97.2 with the reported long original title in grouped cover view. Check rating visibility and spacing before the action buttons at several widths. Stable publication requires separate approval.
 - Record the empty related-release and expired-session response shapes if observed.
 
-Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.
+Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile work requires an explicit request.

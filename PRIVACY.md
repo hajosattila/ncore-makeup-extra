@@ -2,7 +2,7 @@
 
 [English](PRIVACY.en.md) · [Jogi tájékoztató](DISCLAIMER.md)
 
-Utoljára frissítve 2026-12-27. A tájékoztató a `main` ág stabil asztali userscriptjére és a `testing` ág asztali tesztcsatornájára vonatkozik. A [böngészőbővítmény archivált adatkezelési tájékoztatója](docs/archive/BROWSER_EXTENSION_PRIVACY.md) külön fejlesztési ághoz tartozik.
+Utoljára frissítve 2026-12-27. A tájékoztató a `main` ág stabil asztali userscriptjére és a `testing` ág asztali tesztcsatornájára vonatkozik.
 
 ## Mi marad a böngészőben?
 
