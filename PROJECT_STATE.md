@@ -9,7 +9,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.97, release `fd7c7c7`, verified documentation tip `d01449b` |
-| testing | Desktop testing 0.7.97.3, BUG-002 open pending live acceptance |
+| testing | Desktop testing 0.7.97.4, BUG-002 open pending live acceptance |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, remote `d91b516`, prior inspection `83985f6` |
@@ -133,8 +133,10 @@ The mobile userscript is an independent development track. User wants optional P
 
 - The maintainer reported that the gap remained too small on live nCore. Testing 0.7.97.3 (`bfef134`) adds an 8 px grid column gap only when the IMDb bar and action buttons are present. A Chromium layout fixture measured 6 px before and 14 px after, with intact ratings and unchanged short-title geometry in 12 cases at 480–1440 px of row width. A full-userscript Chromium fixture passed all 36 combinations of six theme branches, HU/EN and 640/1024/1440 px, using synthetic native rows and a full-width IMDb rule. At a 320 px row width in the isolated layout fixture, existing controls can exhaust the available space. Live nCore verification is pending.
 
+- Live acceptance of 0.7.97.3 failed because long titles still filled the available track. Testing 0.7.97.4 (`c08ed63`) sizes the bar to its content with an initial 80% track cap on wider rows. The cap relaxes on narrow tracks and includes both margins. The rating keeps its intrinsic width and the actions retain their grid placement. A full-userscript Chromium fixture passed 36 combinations of six theme branches, HU/EN, and 640/1024/1440 px, checking the width cap, rating, ellipsis, action position, and short-title geometry. BUG-002 remains open pending live acceptance.
+
 ## Next steps
-- Validate BUG-002 live in testing 0.7.97.3 with the reported long original title in grouped cover view. Check rating visibility and spacing before the action buttons at several widths. Stable publication requires separate approval.
+- Validate BUG-002 live in testing 0.7.97.4 with the reported long original title in grouped cover view. Check title truncation, rating visibility, and the space between the capped bar and action buttons at several widths. Stable publication requires separate approval.
 - Record the empty related-release and expired-session response shapes if observed.
 
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile work requires an explicit request.
