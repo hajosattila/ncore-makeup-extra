@@ -3,8 +3,14 @@
 ## Phase 03 checkpoint and continuation
 
 - Repository: `hajosattila/ncore-makeup-extra`. Continue on `experiment/mafab-synopsis`, tracking `refs/heads/experiment/mafab-synopsis` on origin.
-- Series Modal E+ 0.7.96.7.9 is implemented and awaiting the maintainer's live visual validation (WIP). Phase 00 is complete at recovery checkpoint `b883bcc006805569f39986da3c9e2820fb62741a`. Movie Modal B+ is accepted and feature-frozen. BUG-002 is closed per the maintainer's prior live validation.
-- Review next: compare Season and Episode navigation, shared overview and resolution cards against Movie Modal B+ on live nCore, then report any atypical release naming to refine the fallback. Mafab live integration is on hold, Magnet is backlog, and the browser extension is discontinued.
+- Phase 03.5.1 local Mafab Movie and TVSeries support is implemented in 0.7.96.7.10 and awaiting maintainer validation (WIP). Phase 03 Series Modal E+ also awaits live visual acceptance. Phase 00 is complete at recovery checkpoint `b883bcc006805569f39986da3c9e2820fb62741a`. Movie Modal B+ is accepted and feature-frozen. BUG-002 is closed per the maintainer's prior live validation.
+- Review next: import `tt11691774.html` privately and confirm the Hungarian series synopsis and stable season/episode switching, then continue the live Series Modal E+ review. Mafab live integration is on hold, Magnet is backlog, and the browser extension is discontinued.
+
+## Phase 03.5.1 — Local Mafab series synopsis
+
+- Local fixtures support schema.org Movie and TVSeries. Display requires matching type, IMDb ID, canonical entity URL, title and year. The loader keeps same-ID conflicts ambiguous even when one candidate has the wrong type. The existing local file limits and inert HTML sanitization apply.
+- Series matching uses the top-level premiere `startDate`, falling back to top-level `datePublished` when absent. On the Cinema side it uses IMDb-matched series-level catalog or structured data and rejects conflicting years. Episode/season descriptions and dates are outside the series synopsis. The existing Movie B+ component renders the full Hungarian synopsis with its inline source link and stays mounted while release selections change.
+- Chromium verification covered 11 synthetic local import cases, HU/EN navigation regressions, Movie Modal B+ synopsis and geometry comparisons, and 10 typed parser, identity, premiere, concurrency and ambiguity assertions. The requested real HTML was unavailable in the workspace, so its import and rendering remain pending. Keep the fixture and its content private.
 
 ## Snapshot and continuation
 Repository: hajosattila/ncore-makeup-extra. This branch continues the Mafab synopsis recovery on `experiment/mafab-synopsis`; `feature/cinema-view` is an independent baseline track.

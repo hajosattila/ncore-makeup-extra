@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (Mafab local prototype)
 // @name:en      nCore Makeup Extra (Mafab local prototype)
 // @namespace    urn:ncore-makeup-extra:mafab-local-prototype
-// @version      0.7.96.7.9
+// @version      0.7.96.7.10
 // @description  Local Cinema View prototype with synthetic Mafab synopsis fixtures.
 // @description:en Local Cinema View prototype with synthetic Mafab synopsis fixtures.
 // @description:hu Helyi Cinema View-prototípus szintetikus Mafab-szinopszismintákkal.
@@ -5906,7 +5906,7 @@
     };
   }
 
-  function mafabMovieUrl(value) {
+  function mafabTitleUrl(value) {
     const url = parseUrl(value, 'https://www.mafab.hu/');
     if (url?.origin === 'https://www.mafab.hu' && !url.username && !url.password &&
         !url.search && !url.hash && /^\/movies\/[a-z\d-]+-\d+\.html$/.test(url.pathname)) return url;
@@ -5922,7 +5922,7 @@
   function mafabCandidates(html) {
     const urls = new Set();
     for (const link of mafabMarkup(html).querySelectorAll('a[href]')) {
-      const url = mafabMovieUrl(link.getAttribute('href'));
+      const url = mafabTitleUrl(link.getAttribute('href'));
       if (url) urls.add(url.href);
     }
     return [...urls];
@@ -5935,31 +5935,37 @@
     if (typeof href === 'string' && /^https:\/\/www\.mafab\.hu\/movies\/[a-z\d-]+-\d+\.html$/.test(href)) return href;
   }
 
-  function mafabMovieFields(root, url, imdbId) {
+  function mafabTitleFields(root, url, imdbId) {
     const entityTypes = '[itemtype="https://schema.org/Movie"], [itemtype="https://schema.org/TVSeries"]';
     const entities = [...root.querySelectorAll(entityTypes)]
-      .filter(entity => mafabMovieUrl(entity.getAttribute('itemid'))?.href === url);
-    if (entities.length !== 1 || entities[0].getAttribute('itemtype') !== 'https://schema.org/Movie') return;
+      .filter(entity => mafabTitleUrl(entity.getAttribute('itemid'))?.href === url);
+    if (entities.length !== 1) return;
     const [entity] = entities;
     const fields = property => [...entity.querySelectorAll('[itemprop="' + property + '"]')]
       .filter(node => node.closest('[itemscope]') === entity);
     const ids = new Set(fields('sameAs').map(node => node.getAttribute('href'))
       .filter(href => /imdb\.com/i.test(href))
       .map(href => /^https:\/\/(?:www\.)?imdb\.com\/title\/(tt\d{7,})\/?$/.exec(href)?.[1]));
-    if (ids.size === 1 && ids.has(imdbId)) return fields;
+    if (ids.size === 1 && ids.has(imdbId)) {
+      return { fields, type: entity.getAttribute('itemtype').split('/').at(-1) };
+    }
   }
 
-  function mafabMovie(html, url, film) {
+  function readMafabTitle(html, url, film) {
     const root = mafabMarkup(html);
     if (mafabCanonicalUrl(root) !== url) return;
-    const fields = mafabMovieFields(root, url, film.imdbId);
-    if (!fields) return;
+    const match = mafabTitleFields(root, url, film.imdbId);
+    if (!match) return;
+    const { fields, type } = match;
     const titleKey = value => String(value || '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
     const titles = [...fields('name'), ...fields('alternateName')]
       .map(node => titleKey(node.getAttribute('content') || node.textContent)).filter(Boolean);
-    const years = new Set(fields('datePublished')
-      .map(node => cinemaYear(node.getAttribute('content') || node.getAttribute('datetime'))).filter(Boolean));
-    const eligible = film.titles.some(title => titles.includes(titleKey(title))) &&
+    // A series start date describes the premiere. Nested season/episode dates are excluded by fields().
+    const premiere = type === 'TVSeries' ? fields('startDate') : [];
+    const years = new Set((premiere.length ? premiere : fields('datePublished'))
+      .map(node => cinemaYear(node.getAttribute('content') || node.getAttribute('datetime')))
+      .filter(year => type === 'TVSeries' || year));
+    const eligible = type === film.type && film.titles.some(title => titles.includes(titleKey(title))) &&
       years.size === 1 && years.has(film.year);
     // Keep an exact ID match in the result even if the body is unusable, so duplicates remain ambiguous.
     return { text: eligible ? mafabSynopsis(root, url.match(/-(\d+)\.html$/)[1]) : undefined };
@@ -6031,7 +6037,7 @@
               if (current !== selection) return;
               const root = mafabMarkup(html);
               const url = mafabCanonicalUrl(root);
-              if (!url || !mafabMovieFields(root, url, imdbId) ||
+              if (!url || !mafabTitleFields(root, url, imdbId) ||
                   !mafabSynopsis(root, url.match(/-(\d+)\.html$/)[1])) continue;
               fixtures.push({ imdbId, url, html });
               urlCounts.set(url, (urlCounts.get(url) || 0) + 1);
@@ -6062,7 +6068,7 @@
       async page(url) {
         if (localPages.has(url)) return localPages.get(url);
         if (selection) return;
-        const record = records.find(([, id]) => mafabMovieUrl(path(id)).href === url);
+        const record = records.find(([, id]) => mafabTitleUrl(path(id)).href === url);
         if (!record) return;
         const [imdbId, id, localized, original, year, synopsis] = record;
         return '<link rel="canonical" href="' + url + '">' +
@@ -6079,7 +6085,7 @@
   function createMafabSynopsisLoader(adapter, timeout = 4000) {
     const pending = new Map();
     return film => {
-      const key = JSON.stringify([film.imdbId, film.year, [...new Set(film.titles)].sort()]);
+      const key = JSON.stringify([film.imdbId, film.type, film.year, [...new Set(film.titles)].sort()]);
       if (pending.has(key)) return pending.get(key);
       const controller = new AbortController();
       let timer;
@@ -6098,8 +6104,8 @@
         for (const url of candidates) {
           const page = await adapter.page(url, controller.signal);
           if (!page || controller.signal.aborted) return;
-          const movie = mafabMovie(page, url, film);
-          if (movie) matches.push({ ...movie, url });
+          const match = readMafabTitle(page, url, film);
+          if (match) matches.push({ ...match, url });
         }
         if (matches.length === 1 && matches[0].text) return matches[0];
       });
@@ -6241,6 +6247,7 @@
           label.textContent = '(' + year + ')';
           heading.append('\u00a0', label);
         }
+        // Keep release-specific uploader descriptions out of the series overview.
         const showReleaseDescription = !series && data.contentType !== 'Movie' && releaseDetails.series;
         const modalDetails = {
           ...display,
@@ -6345,15 +6352,24 @@
         const type = data.contentType || (release?.series ? 'TVSeries' : undefined);
         if (needsDownload || (type && (type === 'TVSeries') !== series)) updateReleases();
         else dialog.refresh(button);
+        return details;
       }).catch(() => { /* Keep metadata from the current results. */ });
       if (!imdbId) return;
-      detailsRequest.then(async () => {
-        if (signal.aborted || !element.open || data.contentType !== 'Movie' || releaseDetails.series) return;
-        const year = cinemaYear(data.year);
-        const titles = [data.originalTitle, data.hungarianTitle, data.detailTitle, data.title, data.name].filter(Boolean);
-        if (!year || !titles.length) return;
+      detailsRequest.then(async details => {
+        if (signal.aborted || !element.open) return;
+        const isMovie = data.contentType === 'Movie' && !releaseDetails.series;
+        const isSeries = details?.seriesTitle && data.contentType !== 'Movie';
+        if (!isMovie && !isSeries) return;
+        const type = isMovie ? 'Movie' : 'TVSeries';
+        // For a series, use series-level structured or catalog data even when the origin is an episode.
+        const sources = isMovie ? [data] : [details.structured, details.catalog,
+          ...film.entries.map(entry => entry.cinema.metadata)].filter(source => source?.imdbId === imdbId);
+        const years = new Set(sources.map(source => cinemaYear(source.year)).filter(Boolean));
+        const titles = sources.flatMap(source =>
+          [source.originalTitle, source.hungarianTitle, source.detailTitle, source.title, source.name]).filter(Boolean);
+        if (years.size !== 1 || !titles.length) return;
         const loader = loadSynopsis;
-        const synopsis = await loader({ imdbId, titles, year });
+        const synopsis = await loader({ imdbId, type, titles, year: [...years][0] });
         if (synopsis && loader === loadSynopsis && !signal.aborted && element.open && overview.isConnected) {
           text.append(renderMafabSynopsis(synopsis));
         }
@@ -6528,9 +6544,10 @@
 
     const panels = [...root.querySelectorAll('.torrent_leiras .inforbar_txt:not(.proba42 *)')];
     const pageTitle = root.querySelector('.torrent_reszletek_cim')?.textContent.trim();
-    const isSeries = Boolean(root.querySelector('a[href*="csoport_listazas=osszes_sorozat"]') ||
-      seriesTags(pageTitle || '').season.length);
-    const isMovie = !isSeries && Boolean(root.querySelector('a[href*="csoport_listazas=osszes_film"]'));
+    const seriesCategory = Boolean(root.querySelector('a[href*="csoport_listazas=osszes_sorozat"]'));
+    const isSeries = seriesCategory || seriesTags(pageTitle || '').season.length > 0;
+    const filmCategory = Boolean(root.querySelector('a[href*="csoport_listazas=osszes_film"]'));
+    const isMovie = !isSeries && filmCategory;
     const candidates = panels.map(panel => ({
       panel,
       ids: new Set([...panel.querySelectorAll('a[href*="imdb.com/title/"]')].map(link => cinemaImdbId(link.getAttribute('href')))),
@@ -6561,6 +6578,7 @@
       catalog: scoped ? undefined : fallback?.catalog,
       structured: scoped ? undefined : structured,
       contentType: scoped ? undefined : contentType,
+      seriesTitle: !filmCategory && (seriesCategory || fallback?.type === 'TVSeries'),
       release,
     };
   }
@@ -6718,7 +6736,7 @@
       hungarianTitle: cinemaTitle(string(localized(match.name))),
       name: cinemaTitle(string(match.name)),
       originalTitle: cinemaTitle(string(match.originalTitle)),
-      year: cinemaYear(match.datePublished),
+      year: cinemaYear(type === 'TVSeries' ? match.startDate ?? match.datePublished : match.datePublished),
       rating: imdbRating ? validCinemaRating(aggregate.ratingValue) : undefined,
       genre: names(match.genre),
       duration: minutes ? minutes + ' perc' : undefined,
