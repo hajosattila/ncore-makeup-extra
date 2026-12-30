@@ -1,5 +1,7 @@
 # Project state
 
+The browser extension project is permanently **DISCONTINUED**. The project remains userscript-only.
+
 ## Snapshot and continuation
 Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.97. Desktop development continues on `testing`.
 Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
@@ -11,7 +13,6 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |
-| extension | Separate browser extension, last inspected `dc33987` |
 
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
 
@@ -70,14 +71,11 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Historical reports: blacklist fallback broke the browser header; eye icons disappeared for some wrapped release names. These are regression targets, not confirmed current failures. Inspect current DOM before assuming a cause or claiming a fix.
 - Blacklist dropdown is an overlay constrained to viewport; retain storage, matching, filtering and restore behavior.
 - Grouping relies on available media identifiers. A missing IMDb link/identifier can prevent grouping; never group unrelated items solely by shared artwork. The historical Deep Water Secrets report was not conclusively diagnosed.
-- Main README hero remains images/fokep.png. Main README introduction was supplied by the user; security/privacy prose and the ongoing-development screenshot disclaimer were removed. Test README is deliberately short. Extension README has no installation button.
+- Main README hero remains images/fokep.png. Main README introduction was supplied by the user; security/privacy prose and the ongoing-development screenshot disclaimer were removed. Test README is deliberately short.
 
 ## Independent tracks (do not synchronize automatically)
 ### Mobile: theme/mobile
-Mobile userscript, not the browser extension and not a desktop theme cleanup target. User wants optional Poster Grid and Compact List plus an interactive mobile detail screen: compact navigation/search/filter controls, hero/media summary, real IMDb metadata when available, collapsible release groups and compact bookmark actions. Original concept uses a dark Catppuccin-style palette and touch-friendly spacing. Current implementation previously differed visibly from the concept (oversized controls/posters, missing metadata, poster crop used as hero). These remain visual acceptance concerns; inspect the branch and actual UI before further implementation. Rich metadata/backdrops require real data sources. An unintended desktop changelog sync was reverted; keep this track independent.
-
-### Extension: extension
-Separate browser-extension project; tree includes extension/, src/, package.json and its own documentation. The user explicitly chose to retain it. Do not remove its code or propagate desktop userscript work into it without a request. README is an extension-specific brief development notice and stable-userscript link, without installation CTA. Its completion/packaging/store status was not verified in this handoff.
+The mobile userscript is an independent development track. User wants optional Poster Grid and Compact List plus an interactive mobile detail screen: compact navigation/search/filter controls, hero/media summary, real IMDb metadata when available, collapsible release groups and compact bookmark actions. Original concept uses a dark Catppuccin-style palette and touch-friendly spacing. Current implementation previously differed visibly from the concept (oversized controls/posters, missing metadata, poster crop used as hero). These remain visual acceptance concerns; inspect the branch and actual UI before further implementation. Rich metadata/backdrops require real data sources. An unintended desktop changelog sync was reverted; keep this track independent.
 
 ## Important files/components
 - makeup.user.js: userscript metadata; early theme guard; injected CSS; MAKEUP/settings/footer; createUpdateNotice parser/render; refreshTorrentList/addGroup/addEntry; release filters; blacklist actions/read/save/filter/restore; alignDetailPanels and theme-specific forum/utility layout.
@@ -116,7 +114,7 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - CQ-005 is deferred until relevant settings-table changes. The i18n checker rejects a valid settings tuple wrapped onto multiple physical lines. Preserve both direct and indirect missing-key checks and keep the validator focused on the existing table.
 
 ## Phase 06 documentation publication
-- The maintainer accepted Phase 05.1 and approved publication of the bilingual disclaimer, desktop privacy notice, security guidance, third-party notices, development transparency, README links and permanent guardrails, plus the full inherited Victoare MIT comment outside the userscript metadata. The previous extension policy is preserved verbatim in a scoped archive. Stable and testing retain their respective application versions and behavior. The feature freeze continues. No additional maintainer copyright notice was approved.
+- The maintainer accepted Phase 05.1 and approved publication of the bilingual disclaimer, desktop privacy notice, security guidance, third-party notices, development transparency, README links and permanent guardrails, plus the full inherited Victoare MIT comment outside the userscript metadata. Stable and testing retain their respective application versions and behavior. The feature freeze continues. No additional maintainer copyright notice was approved.
 - GitHub reports that private vulnerability reporting is disabled. Public guidance directs users to request a private channel without disclosing sensitive details. No security setting was changed.
 - Greasy Fork listing 610270 serves 0.7.96 with MIT metadata, the same script body as the pre-publication stable GitHub file, and Greasy Fork install and update URLs. Its description credits the upstream project and links to the stable MIT license. The served script lacks the full inherited notice. This publication updates GitHub only. Any Greasy Fork update requires separate approval.
 - Open: nCore terms and authorization, IMDb endpoint permissions, GDPR controller roles, artwork/screenshots/trademarks, Ko-fi obligations, userscript-manager runtime behavior and mandatory liability rules. The Greasy Fork notice remains outstanding.
@@ -136,4 +134,4 @@ Separate browser-extension project; tree includes extension/, src/, package.json
 - Greasy Fork synchronization completed for 0.7.97. Listing 610270 reports MIT and serves the same userscript body as the GitHub stable release, including the complete inherited Victoare MIT notice. The public Hungarian and English descriptions link to the corresponding stable GitHub documentation. Independent legal and technical questions remain open.
 - Record the empty related-release and expired-session response shapes if observed.
 
-Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile and extension require explicit separate requests.
+Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile work requires an explicit request.

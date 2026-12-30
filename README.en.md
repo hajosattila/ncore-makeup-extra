@@ -73,7 +73,6 @@ If automatic userscript updates are enabled in your extension, the stable instal
 | Hungarian and English localization | Complete and available in the stable release |
 | Cinema View | Separate experiment, currently paused |
 | Mobile userscript | Independent development track |
-| Browser extension | Separate experimental project |
 
 ## Feedback and support
 

@@ -73,7 +73,6 @@ Ha a bővítményben engedélyezve vannak az automatikus userscript-frissítése
 | Magyar és angol lokalizáció | Elkészült, a stabil kiadás része |
 | Cinema View | Elkülönített, jelenleg szüneteltetett kísérlet |
 | Mobilos userscript | Önálló fejlesztési irány |
-| Böngészőbővítmény | Különálló, kísérleti projekt |
 
 ## Visszajelzések és támogatás
 
