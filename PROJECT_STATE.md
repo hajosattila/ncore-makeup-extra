@@ -1,5 +1,12 @@
 # Project state
 
+## Workflow 1.2.1 continuation checkpoint
+
+- Repository: `hajosattila/ncore-makeup-extra`; state branch: `testing`; remote ref: `refs/heads/testing`.
+- Verified pre-state-update checkpoint: `1e227863e8b079b0f1d2c208175a1cf3edfff488`. The subsequent state-only commit extends this checkpoint; verify the live remote ref and ancestry on ENTRY. Do not treat the latest tip alone as proof of a prior EXIT checkpoint.
+- This is a documentation migration, not a new implementation task or acceptance decision. Existing branch-specific status and pending work below remain authoritative. Resume an explicit EXIT handoff on its recorded branch; defaults apply only to fresh tasks.
+
+
 The browser extension project is permanently **DISCONTINUED**. The project remains userscript-only.
 
 ## Snapshot and continuation
