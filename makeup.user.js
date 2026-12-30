@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (Mafab local prototype)
 // @name:en      nCore Makeup Extra (Mafab local prototype)
 // @namespace    urn:ncore-makeup-extra:mafab-local-prototype
-// @version      0.7.96.7.11
+// @version      0.7.96.7.12
 // @description  Local Cinema View prototype with synthetic Mafab synopsis fixtures.
 // @description:en Local Cinema View prototype with synthetic Mafab synopsis fixtures.
 // @description:hu Helyi Cinema View-prototípus szintetikus Mafab-szinopszismintákkal.
@@ -5144,6 +5144,12 @@
       .makeup-cinema-release-filters button:is(:hover, [aria-pressed="true"]) {
         background: color-mix(in srgb, currentColor 17%, transparent);
       }
+      .makeup-cinema-dialog .makeup-cinema-release-filters
+        > button:is([data-type="all"], [data-type="dynamic"])[aria-pressed="true"] {
+        border-color: color-mix(in srgb, var(--makeup-cinema-accent) 76%, var(--makeup-cinema-border));
+        background: color-mix(in srgb, var(--makeup-cinema-accent) 23%, var(--makeup-cinema-surface));
+        color: color-mix(in srgb, var(--makeup-cinema-accent) 68%, var(--makeup-cinema-text));
+      }
       .makeup-cinema-releases ul {
         display: grid;
         gap: 0;
@@ -5153,9 +5159,7 @@
       }
       .makeup-cinema-series-choices {
         display: flex;
-        align-items: center;
-        gap: 12px;
-        margin-top: 8px;
+        align-items: flex-start;
         overflow-x: auto;
         scrollbar-width: thin;
         white-space: nowrap;
@@ -5163,22 +5167,41 @@
       .makeup-cinema-series-choices[hidden] { display: none; }
       #makeup-cinema .makeup-cinema-series-choices > :is(button, span) {
         flex: none;
-        padding: 3px 4px;
-        font-size: 13px;
+        color: var(--makeup-cinema-muted);
       }
       #makeup-cinema .makeup-cinema-series-choices > button {
         border: 0;
         background: transparent;
         cursor: pointer;
       }
+      #makeup-cinema .makeup-cinema-series-choices > button:hover { background: var(--makeup-cinema-hover); }
+      .makeup-cinema-seasons {
+        gap: 20px;
+        margin: 8px 0 14px;
+        /* Paint the divider behind the tab underline, above any horizontal scrollbar. */
+        background: linear-gradient(var(--makeup-cinema-border), var(--makeup-cinema-border))
+          left 40px / 100% 1px no-repeat;
+      }
       #makeup-cinema .makeup-cinema-seasons > :is(button, span) {
+        display: grid;
+        padding: 8px 2px 11px;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 20px;
         border-bottom: 2px solid transparent;
       }
       #makeup-cinema .makeup-cinema-seasons > :is([aria-selected="true"], span) {
         border-bottom-color: var(--makeup-cinema-accent);
-        font-weight: 650;
+        color: var(--makeup-cinema-accent);
+        font-weight: 600;
       }
-      #makeup-cinema .makeup-cinema-series-choices > button:hover { background: var(--makeup-cinema-hover); }
+      /* Reserve the active label width so adjacent tabs stay put. */
+      .makeup-cinema-seasons > button::after {
+        content: attr(data-label);
+        visibility: hidden;
+        font-weight: 600;
+      }
+      .makeup-cinema-seasons > button > span, .makeup-cinema-seasons > button::after { grid-area: 1 / 1; }
       #makeup-cinema .makeup-cinema-series-choices > button:focus-visible { outline-offset: -2px; }
       #makeup-cinema .makeup-cinema-dialog :is(.makeup-cinema-series-choices > button,
         .makeup-cinema-release-name > summary):focus:is([data-cinema-pointer-focus], :not(:focus-visible)) {
@@ -5186,13 +5209,25 @@
         box-shadow: none;
       }
       .makeup-cinema-series-panel { min-width: 0; }
-      .makeup-cinema-episodes { gap: 4px; margin-top: 5px; }
+      .makeup-cinema-series-panel > .makeup-cinema-release-filters { margin-top: 0; }
+      .makeup-cinema-episodes { gap: 6px; margin: 0 0 12px; }
       #makeup-cinema .makeup-cinema-episodes > :is(button, span) {
-        padding: 2px 6px;
+        box-sizing: border-box;
+        min-height: 28px;
+        padding: 5px 9px;
+        border: 1px solid transparent;
         border-radius: 4px;
         font-size: 12px;
+        line-height: 16px;
       }
-      #makeup-cinema .makeup-cinema-episodes > [aria-pressed="true"] { background: var(--makeup-cinema-hover); }
+      #makeup-cinema .makeup-cinema-episodes > [data-key="pack"] { border-color: var(--makeup-cinema-border); }
+      #makeup-cinema .makeup-cinema-episodes > [data-key="pack"][aria-pressed="true"] {
+        border-color: color-mix(in srgb, var(--makeup-cinema-accent) 72%, var(--makeup-cinema-border));
+      }
+      #makeup-cinema .makeup-cinema-episodes > :is([aria-pressed="true"], span) {
+        background: color-mix(in srgb, var(--makeup-cinema-accent) 15%, var(--makeup-cinema-surface));
+        color: color-mix(in srgb, var(--makeup-cinema-accent) 78%, var(--makeup-cinema-text));
+      }
       .makeup-cinema-release {
         display: flex;
         align-items: baseline;
@@ -6988,6 +7023,10 @@
           if (!interactive) return choice;
           choice.type = 'button';
           if (isSeason) {
+            const text = document.createElement('span');
+            text.textContent = label;
+            choice.replaceChildren(text);
+            choice.dataset.label = label;
             choice.id = 'makeup-cinema-season-' + index;
             choice.setAttribute('role', 'tab');
             choice.setAttribute('aria-controls', panel.id);
@@ -7152,7 +7191,7 @@
       }
       for (const button of filters.querySelectorAll('button')) {
         const { type, value } = button.dataset;
-        button.setAttribute('aria-pressed', String(type === 'all' ? !category && !resolution && !dynamic :
+        button.setAttribute('aria-pressed', String(type === 'all' ? !dynamic :
           type === 'resolution' ? resolution === value : dynamic?.[0] === value));
       }
     }

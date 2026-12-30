@@ -3,8 +3,15 @@
 ## Phase 03 checkpoint and continuation
 
 - Repository: `hajosattila/ncore-makeup-extra`. Continue on `experiment/mafab-synopsis`, tracking `refs/heads/experiment/mafab-synopsis` on origin.
-- Phase 03.5.2 live Series Modal corrections are implemented in 0.7.96.7.11 and awaiting maintainer validation (WIP). Phase 00 is complete at recovery checkpoint `b883bcc006805569f39986da3c9e2820fb62741a`. Movie Modal B+ is accepted and feature-frozen. BUG-002 is closed per the maintainer's prior live validation.
-- Review next: reopen the original Series Modal on live nCore, verify the season groups and keyboard-only focus ring, then import the local Mafab HTML before opening and again while the modal is open. Mafab live integration is on hold, Magnet is backlog, and the browser extension is discontinued.
+- Phase 03.5.3 Compact Tabs E+ visual polish is implemented in 0.7.96.7.12 and awaiting maintainer visual validation (WIP). Phase 00 is complete at recovery checkpoint `b883bcc006805569f39986da3c9e2820fb62741a`. Movie Modal B+ remains the accepted overview reference. BUG-002 is closed per the maintainer's prior live validation.
+- Review next: compare live Series Modal E+ navigation against the Compact Tabs reference and check dynamic range selection in both modals. Mafab live integration is on hold, Magnet is backlog, and the browser extension is discontinued.
+
+## Phase 03.5.3 — Compact Tabs E+ visual polish
+
+- The season strip uses a full-width theme divider behind the active underline. Reserved text width keeps adjacent tabs in place when active weight changes. The compact episode strip stays on one scrollable line, with 14 px after the season divider and 12 px before visible filters. Available season packs have a subtle border.
+- Both modals use the theme accent for the selected dynamic range filter. All is shown as selected whenever no specific dynamic range is active, including with an open resolution. Reset and filter actions retain their prior behavior.
+
+- Chromium passed 36 Series Modal scenarios and 36 Movie Modal baseline comparisons at 640/1024/1280 px across all six themes in HU/EN. Computed styles and actual geometry confirmed the divider, selected states, spacing, stable tabs and adaptive scrolling. Pack-only, episode-only, long strips, pointer and keyboard focus, and private synopsis loading passed. The Spookye fixture's existing page-level width at 640 px matched the baseline. The modal stays within its horizontal viewport.
 
 ## Phase 03.5.2 — Live Series Modal corrections
 
@@ -30,7 +37,7 @@ Phase 01 synchronized desktop testing 0.7.96.3 onto Cinema View (`026a663`). Ver
 | main | Stable desktop 0.7.96 (`8ce8643`) |
 | testing | Desktop testing 0.7.96.3 (`78ef836`) with CQ-001 accepted after five live regression checks |
 | feature/cinema-view | Independent desktop feature build 0.7.96.7, application commit `964d926` |
-| experiment/mafab-synopsis | Series Modal E+ 0.7.96.7.11, awaiting live validation |
+| experiment/mafab-synopsis | Series Modal E+ 0.7.96.7.12, awaiting live visual validation |
 | theme/mobile | Separate mobile userscript |
 
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
