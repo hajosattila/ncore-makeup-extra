@@ -1,9 +1,16 @@
 # Project state
 
+## Workflow 1.2.1 continuation checkpoint
+
+- Repository: `hajosattila/ncore-makeup-extra`; state branch: `experiment/mafab-synopsis`; remote ref: `refs/heads/experiment/mafab-synopsis`.
+- Verified pre-state-update checkpoint: `1f71710cd33b9047fdd500ce21db724a94e3003c`. The subsequent state-only commit extends this checkpoint; verify the live remote ref and ancestry on ENTRY. Do not treat the latest tip alone as proof of a prior EXIT checkpoint.
+- This is a documentation migration, not a new implementation task or acceptance decision. Existing branch-specific status and pending work below remain authoritative. Resume an explicit EXIT handoff on its recorded branch; defaults apply only to fresh tasks.
+
+
 The browser extension project is permanently **DISCONTINUED**. The project remains userscript-only.
 
 ## Snapshot and continuation
-Repository: hajosattila/ncore-makeup-extra. Cinema View development continues on `feature/cinema-view`.
+Repository: hajosattila/ncore-makeup-extra. This branch continues the Mafab synopsis recovery on `experiment/mafab-synopsis`; `feature/cinema-view` is an independent baseline track.
 Phase 01 synchronized desktop testing 0.7.96.3 onto Cinema View (`026a663`). Verify remote refs before continuing.
 
 | Branch | Purpose / baseline |
@@ -90,7 +97,7 @@ The mobile userscript is an independent development track. User wants optional P
 
 ## Next steps
 - Live nCore acceptance of 0.7.96.7 is pending. Reopen the affected Cliff Booth movie in Cinema View and verify that matching releases share a card and that the previously available header metadata returns. Check streaming discovery and pagination, both list modes, poster and modal layout across desktop themes, series grouping, and authenticated download behavior in collapsed and expanded rows. Check correct torrent IDs and missing-link feedback.
-- Continue Cinema work on `feature/cinema-view`. Confirm live hotfix acceptance and obtain a separate product decision before implementing any synopsis-related feature. The feature freeze and explicit approval requirement for testing or main integration remain in effect.
+- Phase 00 recovery is complete; next is Phase 03 Series Modal entry review on `experiment/mafab-synopsis` (version 0.7.96.7.8). Series Modal implementation has not started. Preserve the separate Cinema View track and obtain required product approval before implementation. The feature freeze and explicit approval requirement for testing or main integration remain in effect.
 - Native backdrop sourcing, Magnet functionality and further series UI redesign remain deferred. Magnet is disabled with the “Hamarosan” tooltip.
 - A download link unavailable in all existing responses is fetched only on actual user activation. Opening a row resolves its link without downloading; clicking its download control resolves the link and starts the native download. Do not introduce bulk download-link prefetching.
 - Any future Mousy implementation is a separate task. Mobile work requires an explicit request.
