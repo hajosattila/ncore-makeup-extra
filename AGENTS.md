@@ -53,13 +53,13 @@
 - Communicate with the user in Hungarian. Write source comments, developer documentation and commit messages in English; retain Hungarian product labels.
 - Preserve unrelated working-tree changes.
 - Keep changes targeted. Avoid unrelated refactors, dependencies and speculative features. Use existing theme tokens/currentColor for new UI rather than fixed theme colors.
-- Treat desktop userscript, mobile userscript and browser extension as separate development tracks. Work on mobile or extension only when explicitly requested, including documentation/changelog synchronization. Do not delete extension code.
+- Treat the desktop and mobile userscripts as separate development tracks. Work on mobile only when explicitly requested, including documentation and changelog synchronization.
 
 ## Git workflow
 - Repository: https://github.com/hajosattila/ncore-makeup-extra.
 - `main`: stable desktop userscript and official release documentation.
 - `testing`: the single shared desktop development/test branch for all desktop themes. Theme-specific fixes belong here and must be scoped by theme in code.
-- `theme/mobile`: independent mobile work. `extension`: independent browser-extension work.
+- `theme/mobile`: independent mobile work.
 - Do not recreate permanent per-theme test branches. Temporary feature branches are appropriate only for a separately agreed larger task.
 - Implement and validate desktop changes on `testing` or the explicitly designated feature branch. Release to `main` after the user's approval. Do not interpret approval to test as approval to release.
 - Before pushing a desktop userscript change for user testing, increment `makeup.user.js` `@version` above the last distributed testing version using the existing testing version convention. Verify the testing update/download URLs and report the new version. This is not a stable release; documentation-only changes leave the version untouched.
