@@ -3,8 +3,17 @@
 ## Phase 03 checkpoint and continuation
 
 - Repository: `hajosattila/ncore-makeup-extra`. Continue on `experiment/mafab-synopsis`, tracking `refs/heads/experiment/mafab-synopsis` on origin.
-- Phase 03.5.1 local Mafab Movie and TVSeries support is implemented in 0.7.96.7.10 and awaiting maintainer validation (WIP). Phase 03 Series Modal E+ also awaits live visual acceptance. Phase 00 is complete at recovery checkpoint `b883bcc006805569f39986da3c9e2820fb62741a`. Movie Modal B+ is accepted and feature-frozen. BUG-002 is closed per the maintainer's prior live validation.
-- Review next: import `tt11691774.html` privately and confirm the Hungarian series synopsis and stable season/episode switching, then continue the live Series Modal E+ review. Mafab live integration is on hold, Magnet is backlog, and the browser extension is discontinued.
+- Phase 03.5.2 live Series Modal corrections are implemented in 0.7.96.7.11 and awaiting maintainer validation (WIP). Phase 00 is complete at recovery checkpoint `b883bcc006805569f39986da3c9e2820fb62741a`. Movie Modal B+ is accepted and feature-frozen. BUG-002 is closed per the maintainer's prior live validation.
+- Review next: reopen the original Series Modal on live nCore, verify the season groups and keyboard-only focus ring, then import the local Mafab HTML before opening and again while the modal is open. Mafab live integration is on hold, Magnet is backlog, and the browser extension is discontinued.
+
+## Phase 03.5.2 — Live Series Modal corrections
+
+- A valid standalone season marker now creates a neutral season-level group. Explicit packs keep their own selection and coverage label. The shared desktop `seriesTags()` parser retains its existing behavior. The screenshots show the fallback tab and compact release rows, whose raw names are hidden; classification was reproduced using the supplied release-name patterns.
+- Import completion swaps the in-memory fixture batch and refreshes the open modal's synopsis only. Previous loaders and closed modal requests cannot replace the active synopsis. The overview, release controls and scroll position stay in place during import.
+- IMDb, canonical URL, content type and normalized title remain strict match requirements. A matching typed nCore series premiere is checked against the local fixture. If only season or episode catalog years are available, the fixture's single validated premiere date supplies the series date for matching. Contradictory verified premieres reject the synopsis. Crew names on the supplied Mafab page appear outside nested item scopes, so series matching uses the primary name and declared aliases.
+- Pointer activation suppresses the focus ring on season/episode controls and release summaries, including a theme-style focus shadow reproduced in Chromium. Keyboard navigation retains the visible focus indicator.
+
+- Verification passed in 36 Series Modal scenarios and 36 Movie Modal B+ baseline comparisons across six themes, HU/EN and 640/1024/1280 px. The targeted checks covered pointer and keyboard focus on six themes, title/type/IMDb and verified premiere rejection, and the original private HTML imported before opening and while the modal was open. The latter runs used routed nCore fixtures with conflicting release years. The original HTML rendered without publishing its contents. Run `node --test scripts/check-cinema-series-placement.mjs` for the committed season-classification regression.
 
 ## Phase 03.5.1 — Local Mafab series synopsis
 
@@ -21,7 +30,7 @@ Phase 01 synchronized desktop testing 0.7.96.3 onto Cinema View (`026a663`). Ver
 | main | Stable desktop 0.7.96 (`8ce8643`) |
 | testing | Desktop testing 0.7.96.3 (`78ef836`) with CQ-001 accepted after five live regression checks |
 | feature/cinema-view | Independent desktop feature build 0.7.96.7, application commit `964d926` |
-| experiment/mafab-synopsis | Series Modal E+ 0.7.96.7.9, awaiting visual validation |
+| experiment/mafab-synopsis | Series Modal E+ 0.7.96.7.11, awaiting live validation |
 | theme/mobile | Separate mobile userscript |
 
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.

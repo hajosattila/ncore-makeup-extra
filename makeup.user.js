@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (Mafab local prototype)
 // @name:en      nCore Makeup Extra (Mafab local prototype)
 // @namespace    urn:ncore-makeup-extra:mafab-local-prototype
-// @version      0.7.96.7.10
+// @version      0.7.96.7.11
 // @description  Local Cinema View prototype with synthetic Mafab synopsis fixtures.
 // @description:en Local Cinema View prototype with synthetic Mafab synopsis fixtures.
 // @description:hu Helyi Cinema View-prototípus szintetikus Mafab-szinopszismintákkal.
@@ -67,7 +67,7 @@
   if (isSpooky && !isTorrents && !isForum && !isRequests && !spookySitePages.includes(location.pathname)) return;
 
   // BEGIN GENERATED LOCALES
-  const translations = {"en":{"blocklist.conflict":"The blocklist changed while you were editing. Your draft is still here. Compare it with the saved rules and merge the changes you want before saving again.","blocklist.currentRules":"Currently saved rules","blocklist.empty":"The blocklist is empty.","blocklist.heading":"Blocklist","blocklist.hide":"Hide title","blocklist.invalidStorage":"Stored blocklist data has an invalid format. Blocklist edits are paused and the original data is preserved.","blocklist.keepDraft":"Keep draft and continue editing","blocklist.manualOnly":"Only manual blocklist rules are saved.","blocklist.manualRules":"Manual rules","blocklist.noResults":"No matching blocklist entries.","blocklist.open":"Blocklist ▾","blocklist.partialWrite":"The blocklist was only partially saved. Check it before retrying.","blocklist.readError":"Could not read the blocklist. Editing is paused until it can be read.","blocklist.restore":"Restore","blocklist.ruleHint":"One keyword or IMDb ID per line","blocklist.save":"Save","blocklist.search":"Search the blocklist","blocklist.searchPlaceholder":"Title, year or IMDb ID","blocklist.unknownTitle":"Unknown title","blocklist.writeError":"Could not save the blocklist.","changelog.back":"Back to what’s new","changelog.change":"Change","changelog.changes":"Changes","changelog.feature":"New feature","changelog.fix":"Bug fix","changelog.full":"Full changelog","changelog.heading":"Changelog","changelog.improvement":"Improvement","changelog.notice":"Makeup changelog","changelog.whatsNew":"What’s new","cinema.credits.cast":"Cast","cinema.credits.country":"Country","cinema.credits.director":"Director","cinema.credits.hideCast":"Hide cast","cinema.credits.showCast":"Show cast","cinema.resolution.other":"Other","cinema.series.all":"All","cinema.series.complete":"Complete series","cinema.series.count":"{displayed} releases","cinema.series.current":"Releases available in the current results.","cinema.series.details":"Title details","cinema.series.download":"Download","cinema.series.downloadFailed":"Could not load the download link. Try again.","cinema.series.downloadLoading":"Loading the download link…","cinema.series.downloadMissing":"This release has no available download link.","cinema.series.empty":"No releases to display.","cinema.series.episodes":"Episodes","cinema.series.failed":"Could not load related releases. Current results are shown.","cinema.series.filters":"Filter releases","cinema.series.loaded":"Current results and related releases. The list may be incomplete.","cinema.series.loading":"Loading related releases…","cinema.series.multi":"Multi-season packs","cinema.series.oneRelease":"1 release","cinema.series.other":"Unclassified releases","cinema.series.otherRelease":"Other release","cinema.series.otherResolutions":"Filter other resolutions","cinema.series.pack":"Full season","cinema.series.peers":"Leechers","cinema.series.releases":"Available releases","cinema.series.resolutions":"Resolution","cinema.series.season":"Season {season}","cinema.series.seasons":"Seasons and packs","cinema.series.seeders":"Seeders","cinema.series.soon":"Coming soon","cinema.series.specials":"Specials","cinema.series.torrent":"Torrent details","cinema.synopsis.importResult":"Mafab fixtures loaded: {loaded} · Rejected: {rejected}","common.close":"Close","details.thanks":"Thanks ({count})","layout.covers":"Cover view","layout.heading":"Layout","layout.wideList":"Wide list","list.cover":"Cover","list.filteredEmpty":"The filters hide all results on this page.","releases.any":"Any","releases.discHint":"Likely a full disc based on the release name.","releases.dynamicRange":"Range","releases.edition":"Edition","releases.episode":"Episode","releases.filters":"Filters","releases.fullDisc":"Full disc","releases.fullSeason":"Full season","releases.loadError":"Couldn’t load more releases. Try again.","releases.loaded":{"one":"{count} new release loaded.","other":"{count} new releases loaded."},"releases.loading":"Loading…","releases.matchCount":{"one":"{matched} / {count} release","other":"{matched} / {count} releases"},"releases.noneAdded":"No new releases.","releases.reset":"Reset","releases.resolution":"Resolution","releases.season":"Season","releases.showLess":"Hide extra releases","releases.showMore":"More releases","releases.source":"Source","releases.team":"Release group","settings.blocklist":"Enable blocklist","settings.blocklistHint":"Hide content matching the blocklist.","settings.categories":"Settings categories","settings.directLinks":"Direct links","settings.directLinksHint":"Opens the destination directly instead of redirecting.","settings.filtersTab":"Filters","settings.heading":"Settings","settings.hideAds":"Hide ads and promotions","settings.hideAdsHint":"Hide advertisements and promotions on the site.","settings.hideCoverless":"Only show results with covers","settings.hideCoverlessHint":"Hide results without cover images.","settings.hideSports":"Hide sports","settings.hideSportsHint":"Filters locally using sports keywords in release names.","settings.info":"About {label}","settings.interfaceTab":"Interface","settings.languageEn":"English","settings.languageHu":"Hungarian","settings.languageSwitch":"Switch language to {language}","settings.readError":"Could not read some Makeup settings. Defaults are in use.","settings.releaseFilters":"Enable release filters","settings.releaseFiltersHint":"Filter releases by technical attributes.","settings.unavailable":"Unavailable in this view. Your setting is saved.","settings.updateNotices":"Update notifications","settings.updateNoticesHint":"Show notifications about new script versions.","settings.watchDiscovery":"Show streaming shortcuts","settings.watchDiscoveryHint":"The buttons open provider-specific nCore searches and rank newer, more active releases higher.","settings.writeError":"Could not save the Makeup setting.","support.action":"Support","support.form":"Ko-fi support form","support.heading":"Support development","support.invitation":"Want a mobile view?","support.mobile":"Support its development!","support.openKofi":"Open on Ko-fi","watch.heading":"What to watch?"},"hu":{"blocklist.conflict":"A tiltólista szerkesztés közben megváltozott. A piszkozatod megmaradt. Vesd össze a közben mentett szabályokkal, és egyesítsd a kívánt változtatásokat, mielőtt újra mented.","blocklist.currentRules":"Közben mentett szabályok","blocklist.empty":"Üres a tiltólista.","blocklist.heading":"Tiltólista","blocklist.hide":"Tartalom elrejtése","blocklist.invalidStorage":"A tárolt tiltólista-adat formátuma érvénytelen. A tiltólista módosításai szünetelnek, az eredeti adat megmaradt.","blocklist.keepDraft":"Piszkozat megtartása és szerkesztés folytatása","blocklist.manualOnly":"Csak kézi tiltószabályok vannak mentve.","blocklist.manualRules":"Kézi szabályok","blocklist.noResults":"Nincs találat a tiltólistában.","blocklist.open":"Tiltólista ▾","blocklist.partialWrite":"A tiltólista csak részben mentődött. Újrapróbálkozás előtt ellenőrizd.","blocklist.readError":"Nem sikerült beolvasni a tiltólistát. Addig nem módosítható.","blocklist.restore":"Visszaállítás","blocklist.ruleHint":"Kulcsszó vagy IMDb-azonosító, soronként egy","blocklist.save":"Mentés","blocklist.search":"Keresés a tiltólistában","blocklist.searchPlaceholder":"Cím, év vagy IMDb-azonosító","blocklist.unknownTitle":"Ismeretlen cím","blocklist.writeError":"Nem sikerült menteni a tiltólistát.","changelog.back":"Vissza az újdonságokhoz","changelog.change":"Változás","changelog.changes":"Változások","changelog.feature":"Új funkció","changelog.fix":"Hibajavítás","changelog.full":"Teljes változásnapló","changelog.heading":"Változásnapló","changelog.improvement":"Finomítás","changelog.notice":"Makeup változásnapló","changelog.whatsNew":"Újdonságok","cinema.credits.cast":"Szereplők","cinema.credits.country":"Ország","cinema.credits.director":"Rendező","cinema.credits.hideCast":"Szereplőlista összecsukása","cinema.credits.showCast":"Teljes szereplőlista","cinema.resolution.other":"Egyéb","cinema.series.all":"Összes","cinema.series.complete":"Teljes sorozat","cinema.series.count":"{displayed} kiadás","cinema.series.current":"Az aktuális találatokban elérhető kiadások.","cinema.series.details":"Tartalom részletei","cinema.series.download":"Letöltés","cinema.series.downloadFailed":"A letöltési link betöltése sikertelen. Próbáld újra.","cinema.series.downloadLoading":"Letöltési link betöltése…","cinema.series.downloadMissing":"Ehhez a kiadáshoz nincs elérhető letöltési link.","cinema.series.empty":"Nincs megjeleníthető kiadás.","cinema.series.episodes":"Epizódok","cinema.series.failed":"A további kiadások nem tölthetők be. Az aktuális találatok láthatók.","cinema.series.filters":"Kiadások szűrése","cinema.series.loaded":"A találatok és a kapcsolódó kiadások. A lista nem feltétlenül teljes.","cinema.series.loading":"További kiadások betöltése…","cinema.series.multi":"Többévados csomagok","cinema.series.oneRelease":"1 kiadás","cinema.series.other":"Egyéb kiadások","cinema.series.otherRelease":"Egyéb kiadás","cinema.series.otherResolutions":"Egyéb felbontások szűrése","cinema.series.pack":"Teljes évad","cinema.series.peers":"Leecherek","cinema.series.releases":"Elérhető kiadások","cinema.series.resolutions":"Felbontásválasztó","cinema.series.season":"{season}. évad","cinema.series.seasons":"Évadok és csomagok","cinema.series.seeders":"Seederek","cinema.series.soon":"Hamarosan","cinema.series.specials":"Különkiadások","cinema.series.torrent":"Torrent adatlapja","cinema.synopsis.importResult":"Betöltött Mafab-fixture-ök: {loaded} · Elutasítva: {rejected}","common.close":"Bezárás","details.thanks":"Megköszönték ({count})","layout.covers":"Borítós nézet","layout.heading":"Elrendezés","layout.wideList":"Széles lista","list.cover":"Borító","list.filteredEmpty":"A szűrők az összes itteni találatot elrejtik.","releases.any":"Mindegy","releases.discHint":"Valószínűleg teljes lemez a kiadás neve alapján.","releases.dynamicRange":"Dinamika","releases.edition":"Kiadás","releases.episode":"Epizód","releases.filters":"Szűrők","releases.fullDisc":"Teljes lemez","releases.fullSeason":"Teljes évad","releases.loadError":"Nem sikerült betölteni a további kiadásokat. Próbáld újra.","releases.loaded":{"other":"Új kiadások betöltve: {count}"},"releases.loading":"Betöltés…","releases.matchCount":{"other":"{matched} / {count} kiadás"},"releases.noneAdded":"Nincs új kiadás.","releases.reset":"Alaphelyzet","releases.resolution":"Felbontás","releases.season":"Évad","releases.showLess":"További kiadások elrejtése","releases.showMore":"További kiadások","releases.source":"Forrás","releases.team":"Release group","settings.blocklist":"Tiltólista alkalmazása","settings.blocklistHint":"A tiltólistán szereplő tartalmak elrejtése.","settings.categories":"Beállítási kategóriák","settings.directLinks":"Közvetlen linkek","settings.directLinksHint":"Átirányítás helyett közvetlenül a céloldalt nyitja meg.","settings.filtersTab":"Szűrés","settings.heading":"Beállítások","settings.hideAds":"Hirdetések és felhívások elrejtése","settings.hideAdsHint":"Az oldalon megjelenő hirdetések és felhívások elrejtése.","settings.hideCoverless":"Csak borítós találatok","settings.hideCoverlessHint":"Borító nélküli találatok elrejtése.","settings.hideSports":"Sporttartalmak elrejtése","settings.hideSportsHint":"Helyi szűrés a kiadás nevében található sportkulcsszavak alapján.","settings.info":"Információ – {label}","settings.interfaceTab":"Felület","settings.languageEn":"Angol","settings.languageHu":"Magyar","settings.languageSwitch":"Váltás erre a nyelvre: {language}","settings.readError":"Néhány Makeup-beállítás nem olvasható. Helyettük az alapértékek érvényesek.","settings.releaseFilters":"Kiadásszűrők használata","settings.releaseFiltersHint":"Kiadások szűrése technikai jellemzőik alapján.","settings.unavailable":"Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.","settings.updateNotices":"Frissítési értesítések","settings.updateNoticesHint":"Értesítés a script új verzióiról.","settings.watchDiscovery":"Streaminggombok megjelenítése","settings.watchDiscoveryHint":"A gombok szolgáltatónként nCore-keresést nyitnak, és az újabb, aktívabb kiadásokat előre sorolják.","settings.writeError":"Nem sikerült menteni a Makeup-beállítást.","support.action":"Támogatás","support.form":"Ko-fi támogatási űrlap","support.heading":"Fejlesztés támogatása","support.invitation":"Szeretnél mobilnézetet?","support.mobile":"Támogasd a fejlesztését!","support.openKofi":"Megnyitás a Ko-fi oldalán","watch.heading":"Mit nézzek ma?"}};
+  const translations = {"en":{"blocklist.conflict":"The blocklist changed while you were editing. Your draft is still here. Compare it with the saved rules and merge the changes you want before saving again.","blocklist.currentRules":"Currently saved rules","blocklist.empty":"The blocklist is empty.","blocklist.heading":"Blocklist","blocklist.hide":"Hide title","blocklist.invalidStorage":"Stored blocklist data has an invalid format. Blocklist edits are paused and the original data is preserved.","blocklist.keepDraft":"Keep draft and continue editing","blocklist.manualOnly":"Only manual blocklist rules are saved.","blocklist.manualRules":"Manual rules","blocklist.noResults":"No matching blocklist entries.","blocklist.open":"Blocklist ▾","blocklist.partialWrite":"The blocklist was only partially saved. Check it before retrying.","blocklist.readError":"Could not read the blocklist. Editing is paused until it can be read.","blocklist.restore":"Restore","blocklist.ruleHint":"One keyword or IMDb ID per line","blocklist.save":"Save","blocklist.search":"Search the blocklist","blocklist.searchPlaceholder":"Title, year or IMDb ID","blocklist.unknownTitle":"Unknown title","blocklist.writeError":"Could not save the blocklist.","changelog.back":"Back to what’s new","changelog.change":"Change","changelog.changes":"Changes","changelog.feature":"New feature","changelog.fix":"Bug fix","changelog.full":"Full changelog","changelog.heading":"Changelog","changelog.improvement":"Improvement","changelog.notice":"Makeup changelog","changelog.whatsNew":"What’s new","cinema.credits.cast":"Cast","cinema.credits.country":"Country","cinema.credits.director":"Director","cinema.credits.hideCast":"Hide cast","cinema.credits.showCast":"Show cast","cinema.resolution.other":"Other","cinema.series.all":"All","cinema.series.complete":"Complete series","cinema.series.count":"{displayed} releases","cinema.series.current":"Releases available in the current results.","cinema.series.details":"Title details","cinema.series.download":"Download","cinema.series.downloadFailed":"Could not load the download link. Try again.","cinema.series.downloadLoading":"Loading the download link…","cinema.series.downloadMissing":"This release has no available download link.","cinema.series.empty":"No releases to display.","cinema.series.episodes":"Episodes","cinema.series.failed":"Could not load related releases. Current results are shown.","cinema.series.filters":"Filter releases","cinema.series.loaded":"Current results and related releases. The list may be incomplete.","cinema.series.loading":"Loading related releases…","cinema.series.multi":"Multi-season packs","cinema.series.oneRelease":"1 release","cinema.series.other":"Unclassified releases","cinema.series.otherRelease":"Other release","cinema.series.otherResolutions":"Filter other resolutions","cinema.series.pack":"Full season","cinema.series.peers":"Leechers","cinema.series.releases":"Available releases","cinema.series.resolutions":"Resolution","cinema.series.season":"Season {season}","cinema.series.seasonReleases":"Season releases","cinema.series.seasons":"Seasons and packs","cinema.series.seeders":"Seeders","cinema.series.soon":"Coming soon","cinema.series.specials":"Specials","cinema.series.torrent":"Torrent details","cinema.synopsis.importResult":"Mafab fixtures loaded: {loaded} · Rejected: {rejected}","common.close":"Close","details.thanks":"Thanks ({count})","layout.covers":"Cover view","layout.heading":"Layout","layout.wideList":"Wide list","list.cover":"Cover","list.filteredEmpty":"The filters hide all results on this page.","releases.any":"Any","releases.discHint":"Likely a full disc based on the release name.","releases.dynamicRange":"Range","releases.edition":"Edition","releases.episode":"Episode","releases.filters":"Filters","releases.fullDisc":"Full disc","releases.fullSeason":"Full season","releases.loadError":"Couldn’t load more releases. Try again.","releases.loaded":{"one":"{count} new release loaded.","other":"{count} new releases loaded."},"releases.loading":"Loading…","releases.matchCount":{"one":"{matched} / {count} release","other":"{matched} / {count} releases"},"releases.noneAdded":"No new releases.","releases.reset":"Reset","releases.resolution":"Resolution","releases.season":"Season","releases.showLess":"Hide extra releases","releases.showMore":"More releases","releases.source":"Source","releases.team":"Release group","settings.blocklist":"Enable blocklist","settings.blocklistHint":"Hide content matching the blocklist.","settings.categories":"Settings categories","settings.directLinks":"Direct links","settings.directLinksHint":"Opens the destination directly instead of redirecting.","settings.filtersTab":"Filters","settings.heading":"Settings","settings.hideAds":"Hide ads and promotions","settings.hideAdsHint":"Hide advertisements and promotions on the site.","settings.hideCoverless":"Only show results with covers","settings.hideCoverlessHint":"Hide results without cover images.","settings.hideSports":"Hide sports","settings.hideSportsHint":"Filters locally using sports keywords in release names.","settings.info":"About {label}","settings.interfaceTab":"Interface","settings.languageEn":"English","settings.languageHu":"Hungarian","settings.languageSwitch":"Switch language to {language}","settings.readError":"Could not read some Makeup settings. Defaults are in use.","settings.releaseFilters":"Enable release filters","settings.releaseFiltersHint":"Filter releases by technical attributes.","settings.unavailable":"Unavailable in this view. Your setting is saved.","settings.updateNotices":"Update notifications","settings.updateNoticesHint":"Show notifications about new script versions.","settings.watchDiscovery":"Show streaming shortcuts","settings.watchDiscoveryHint":"The buttons open provider-specific nCore searches and rank newer, more active releases higher.","settings.writeError":"Could not save the Makeup setting.","support.action":"Support","support.form":"Ko-fi support form","support.heading":"Support development","support.invitation":"Want a mobile view?","support.mobile":"Support its development!","support.openKofi":"Open on Ko-fi","watch.heading":"What to watch?"},"hu":{"blocklist.conflict":"A tiltólista szerkesztés közben megváltozott. A piszkozatod megmaradt. Vesd össze a közben mentett szabályokkal, és egyesítsd a kívánt változtatásokat, mielőtt újra mented.","blocklist.currentRules":"Közben mentett szabályok","blocklist.empty":"Üres a tiltólista.","blocklist.heading":"Tiltólista","blocklist.hide":"Tartalom elrejtése","blocklist.invalidStorage":"A tárolt tiltólista-adat formátuma érvénytelen. A tiltólista módosításai szünetelnek, az eredeti adat megmaradt.","blocklist.keepDraft":"Piszkozat megtartása és szerkesztés folytatása","blocklist.manualOnly":"Csak kézi tiltószabályok vannak mentve.","blocklist.manualRules":"Kézi szabályok","blocklist.noResults":"Nincs találat a tiltólistában.","blocklist.open":"Tiltólista ▾","blocklist.partialWrite":"A tiltólista csak részben mentődött. Újrapróbálkozás előtt ellenőrizd.","blocklist.readError":"Nem sikerült beolvasni a tiltólistát. Addig nem módosítható.","blocklist.restore":"Visszaállítás","blocklist.ruleHint":"Kulcsszó vagy IMDb-azonosító, soronként egy","blocklist.save":"Mentés","blocklist.search":"Keresés a tiltólistában","blocklist.searchPlaceholder":"Cím, év vagy IMDb-azonosító","blocklist.unknownTitle":"Ismeretlen cím","blocklist.writeError":"Nem sikerült menteni a tiltólistát.","changelog.back":"Vissza az újdonságokhoz","changelog.change":"Változás","changelog.changes":"Változások","changelog.feature":"Új funkció","changelog.fix":"Hibajavítás","changelog.full":"Teljes változásnapló","changelog.heading":"Változásnapló","changelog.improvement":"Finomítás","changelog.notice":"Makeup változásnapló","changelog.whatsNew":"Újdonságok","cinema.credits.cast":"Szereplők","cinema.credits.country":"Ország","cinema.credits.director":"Rendező","cinema.credits.hideCast":"Szereplőlista összecsukása","cinema.credits.showCast":"Teljes szereplőlista","cinema.resolution.other":"Egyéb","cinema.series.all":"Összes","cinema.series.complete":"Teljes sorozat","cinema.series.count":"{displayed} kiadás","cinema.series.current":"Az aktuális találatokban elérhető kiadások.","cinema.series.details":"Tartalom részletei","cinema.series.download":"Letöltés","cinema.series.downloadFailed":"A letöltési link betöltése sikertelen. Próbáld újra.","cinema.series.downloadLoading":"Letöltési link betöltése…","cinema.series.downloadMissing":"Ehhez a kiadáshoz nincs elérhető letöltési link.","cinema.series.empty":"Nincs megjeleníthető kiadás.","cinema.series.episodes":"Epizódok","cinema.series.failed":"A további kiadások nem tölthetők be. Az aktuális találatok láthatók.","cinema.series.filters":"Kiadások szűrése","cinema.series.loaded":"A találatok és a kapcsolódó kiadások. A lista nem feltétlenül teljes.","cinema.series.loading":"További kiadások betöltése…","cinema.series.multi":"Többévados csomagok","cinema.series.oneRelease":"1 kiadás","cinema.series.other":"Egyéb kiadások","cinema.series.otherRelease":"Egyéb kiadás","cinema.series.otherResolutions":"Egyéb felbontások szűrése","cinema.series.pack":"Teljes évad","cinema.series.peers":"Leecherek","cinema.series.releases":"Elérhető kiadások","cinema.series.resolutions":"Felbontásválasztó","cinema.series.season":"{season}. évad","cinema.series.seasonReleases":"Évadszintű kiadások","cinema.series.seasons":"Évadok és csomagok","cinema.series.seeders":"Seederek","cinema.series.soon":"Hamarosan","cinema.series.specials":"Különkiadások","cinema.series.torrent":"Torrent adatlapja","cinema.synopsis.importResult":"Betöltött Mafab-fixture-ök: {loaded} · Elutasítva: {rejected}","common.close":"Bezárás","details.thanks":"Megköszönték ({count})","layout.covers":"Borítós nézet","layout.heading":"Elrendezés","layout.wideList":"Széles lista","list.cover":"Borító","list.filteredEmpty":"A szűrők az összes itteni találatot elrejtik.","releases.any":"Mindegy","releases.discHint":"Valószínűleg teljes lemez a kiadás neve alapján.","releases.dynamicRange":"Dinamika","releases.edition":"Kiadás","releases.episode":"Epizód","releases.filters":"Szűrők","releases.fullDisc":"Teljes lemez","releases.fullSeason":"Teljes évad","releases.loadError":"Nem sikerült betölteni a további kiadásokat. Próbáld újra.","releases.loaded":{"other":"Új kiadások betöltve: {count}"},"releases.loading":"Betöltés…","releases.matchCount":{"other":"{matched} / {count} kiadás"},"releases.noneAdded":"Nincs új kiadás.","releases.reset":"Alaphelyzet","releases.resolution":"Felbontás","releases.season":"Évad","releases.showLess":"További kiadások elrejtése","releases.showMore":"További kiadások","releases.source":"Forrás","releases.team":"Release group","settings.blocklist":"Tiltólista alkalmazása","settings.blocklistHint":"A tiltólistán szereplő tartalmak elrejtése.","settings.categories":"Beállítási kategóriák","settings.directLinks":"Közvetlen linkek","settings.directLinksHint":"Átirányítás helyett közvetlenül a céloldalt nyitja meg.","settings.filtersTab":"Szűrés","settings.heading":"Beállítások","settings.hideAds":"Hirdetések és felhívások elrejtése","settings.hideAdsHint":"Az oldalon megjelenő hirdetések és felhívások elrejtése.","settings.hideCoverless":"Csak borítós találatok","settings.hideCoverlessHint":"Borító nélküli találatok elrejtése.","settings.hideSports":"Sporttartalmak elrejtése","settings.hideSportsHint":"Helyi szűrés a kiadás nevében található sportkulcsszavak alapján.","settings.info":"Információ – {label}","settings.interfaceTab":"Felület","settings.languageEn":"Angol","settings.languageHu":"Magyar","settings.languageSwitch":"Váltás erre a nyelvre: {language}","settings.readError":"Néhány Makeup-beállítás nem olvasható. Helyettük az alapértékek érvényesek.","settings.releaseFilters":"Kiadásszűrők használata","settings.releaseFiltersHint":"Kiadások szűrése technikai jellemzőik alapján.","settings.unavailable":"Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.","settings.updateNotices":"Frissítési értesítések","settings.updateNoticesHint":"Értesítés a script új verzióiról.","settings.watchDiscovery":"Streaminggombok megjelenítése","settings.watchDiscoveryHint":"A gombok szolgáltatónként nCore-keresést nyitnak, és az újabb, aktívabb kiadásokat előre sorolják.","settings.writeError":"Nem sikerült menteni a Makeup-beállítást.","support.action":"Támogatás","support.form":"Ko-fi támogatási űrlap","support.heading":"Fejlesztés támogatása","support.invitation":"Szeretnél mobilnézetet?","support.mobile":"Támogasd a fejlesztését!","support.openKofi":"Megnyitás a Ko-fi oldalán","watch.heading":"Mit nézzek ma?"}};
   // END GENERATED LOCALES
   const languageKey = 'makeupLanguage';
   const languageModes = ['auto', ...Object.keys(translations)];
@@ -5180,6 +5180,11 @@
       }
       #makeup-cinema .makeup-cinema-series-choices > button:hover { background: var(--makeup-cinema-hover); }
       #makeup-cinema .makeup-cinema-series-choices > button:focus-visible { outline-offset: -2px; }
+      #makeup-cinema .makeup-cinema-dialog :is(.makeup-cinema-series-choices > button,
+        .makeup-cinema-release-name > summary):focus:is([data-cinema-pointer-focus], :not(:focus-visible)) {
+        outline: none;
+        box-shadow: none;
+      }
       .makeup-cinema-series-panel { min-width: 0; }
       .makeup-cinema-episodes { gap: 4px; margin-top: 5px; }
       #makeup-cinema .makeup-cinema-episodes > :is(button, span) {
@@ -5957,16 +5962,22 @@
     const match = mafabTitleFields(root, url, film.imdbId);
     if (!match) return;
     const { fields, type } = match;
-    const titleKey = value => String(value || '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
-    const titles = [...fields('name'), ...fields('alternateName')]
+    const titleKey = value => type === 'TVSeries' ? normalizeTitle(value || '') :
+      String(value || '').normalize('NFC').trim().replace(/\s+/g, ' ').toLowerCase();
+    // Some series pages emit crew names outside nested item scopes after the primary title.
+    const names = fields('name');
+    const titles = [...(type === 'TVSeries' ? names.slice(0, 1) : names), ...fields('alternateName')]
       .map(node => titleKey(node.getAttribute('content') || node.textContent)).filter(Boolean);
     // A series start date describes the premiere. Nested season/episode dates are excluded by fields().
     const premiere = type === 'TVSeries' ? fields('startDate') : [];
     const years = new Set((premiere.length ? premiere : fields('datePublished'))
       .map(node => cinemaYear(node.getAttribute('content') || node.getAttribute('datetime')))
       .filter(year => type === 'TVSeries' || year));
-    const eligible = type === film.type && film.titles.some(title => titles.includes(titleKey(title))) &&
-      years.size === 1 && years.has(film.year);
+    // Episode catalog dates cannot corroborate a premiere. Use the validated local date
+    // when an independently IMDb-matched series premiere is unavailable.
+    const validYear = years.size === 1 && !years.has(undefined) &&
+      (film.year ? years.has(film.year) : type === 'TVSeries');
+    const eligible = type === film.type && film.titles.some(title => titles.includes(titleKey(title))) && validYear;
     // Keep an exact ID match in the result even if the body is unusable, so duplicates remain ambiguous.
     return { text: eligible ? mafabSynopsis(root, url.match(/-(\d+)\.html$/)[1]) : undefined };
   }
@@ -6002,7 +6013,7 @@
   }
 
   // The adapter reads local files in memory and has no network transport.
-  function createMafabFixtureAdapter(onSelection = () => {}) {
+  function createMafabFixtureAdapter(onImport = () => {}) {
     const records = [
       ['tt999999990001', '101', 'A köd térképe', 'Map of the Fog', '2024',
         'Egy parti térképész különös jelzéseket fedez fel egy régi hajónaplóban. Amikor sűrű köd zárja el a kikötőt, egy fiatal révész segítségével indul el megkeresni a szigetet, amely a hivatalos térképekről hiányzik. Útközben rájönnek, hogy a jelzéseket valaki a mai napig karbantartja, és a következő dagály előtt dönteniük kell, melyik útvonalban bíznak.'],
@@ -6012,6 +6023,7 @@
     let localUrls = new Map();
     let localPages = new Map();
     let selection = 0;
+    let imported = false;
     if (typeof GM_registerMenuCommand === 'function') {
       GM_registerMenuCommand('Load local Mafab HTML fixtures', () => {
         const input = document.createElement('input');
@@ -6022,9 +6034,6 @@
           const files = [...input.files];
           if (!files.length) return;
           const current = ++selection;
-          onSelection();
-          localUrls = new Map();
-          localPages = new Map();
           const nameCounts = new Map();
           for (const { name } of files) nameCounts.set(name, (nameCounts.get(name) || 0) + 1);
           const fixtures = [];
@@ -6044,11 +6053,15 @@
             } catch { /* Count unreadable files as rejected. */ }
           }
           if (current !== selection) return;
+          localUrls = new Map();
+          localPages = new Map();
+          imported = true;
           for (const { imdbId, url, html } of fixtures) {
             if (urlCounts.get(url) !== 1) continue;
             localUrls.set(imdbId, url);
             localPages.set(url, html);
           }
+          onImport();
           window.alert(t('cinema.synopsis.importResult', {
             loaded: localUrls.size, rejected: files.length - localUrls.size,
           }));
@@ -6061,13 +6074,13 @@
       async search(film) {
         const url = localUrls.get(film.imdbId);
         if (localPages.has(url)) return '<a href="' + url + '"></a>';
-        if (!selection && records.some(([id]) => id === film.imdbId)) {
+        if (!imported && records.some(([id]) => id === film.imdbId)) {
           return records.map(([, id, title]) => '<a href="' + path(id) + '">' + title + '</a>').join('');
         }
       },
       async page(url) {
         if (localPages.has(url)) return localPages.get(url);
-        if (selection) return;
+        if (imported) return;
         const record = records.find(([, id]) => mafabTitleUrl(path(id)).href === url);
         if (!record) return;
         const [imdbId, id, localized, original, year, synopsis] = record;
@@ -6192,10 +6205,25 @@
         toggle.hidden = fits;
       }
     });
+    let refreshOpenSynopsis;
     const fixtureAdapter = createMafabFixtureAdapter(() => {
-      content.querySelector('.makeup-cinema-synopsis')?.remove();
       loadSynopsis = createMafabSynopsisLoader(fixtureAdapter);
+      refreshOpenSynopsis?.();
     });
+    let pointerFocus;
+    function clearPointerFocus() {
+      pointerFocus?.removeAttribute('data-cinema-pointer-focus');
+      pointerFocus = undefined;
+    }
+    element.addEventListener('pointerdown', event => {
+      if (!event.isTrusted) return;
+      clearPointerFocus();
+      pointerFocus = event.target.closest('.makeup-cinema-series-choices > button, .makeup-cinema-release-name > summary');
+      pointerFocus?.setAttribute('data-cinema-pointer-focus', '');
+    }, true);
+    element.addEventListener('keydown', event => {
+      if (event.isTrusted && !['Alt', 'Control', 'Meta', 'Shift'].includes(event.key)) clearPointerFocus();
+    }, true);
     let loadSynopsis = createMafabSynopsisLoader(fixtureAdapter);
     element.append(toolbar, content);
     let invoker;
@@ -6204,6 +6232,8 @@
       if (element.open) return;
       previewObserver.disconnect();
       request?.abort();
+      clearPointerFocus();
+      refreshOpenSynopsis = undefined;
       (invoker?.isConnected ? invoker : cinemaToggle)?.focus({ preventScroll: true });
       invoker = undefined;
       dialog.refresh = undefined;
@@ -6213,6 +6243,8 @@
       captions.pause(film);
       previewObserver.disconnect();
       request?.abort();
+      clearPointerFocus();
+      refreshOpenSynopsis = undefined;
       request = new AbortController();
       const { signal } = request;
       invoker = button;
@@ -6355,25 +6387,7 @@
         return details;
       }).catch(() => { /* Keep metadata from the current results. */ });
       if (!imdbId) return;
-      detailsRequest.then(async details => {
-        if (signal.aborted || !element.open) return;
-        const isMovie = data.contentType === 'Movie' && !releaseDetails.series;
-        const isSeries = details?.seriesTitle && data.contentType !== 'Movie';
-        if (!isMovie && !isSeries) return;
-        const type = isMovie ? 'Movie' : 'TVSeries';
-        // For a series, use series-level structured or catalog data even when the origin is an episode.
-        const sources = isMovie ? [data] : [details.structured, details.catalog,
-          ...film.entries.map(entry => entry.cinema.metadata)].filter(source => source?.imdbId === imdbId);
-        const years = new Set(sources.map(source => cinemaYear(source.year)).filter(Boolean));
-        const titles = sources.flatMap(source =>
-          [source.originalTitle, source.hungarianTitle, source.detailTitle, source.title, source.name]).filter(Boolean);
-        if (years.size !== 1 || !titles.length) return;
-        const loader = loadSynopsis;
-        const synopsis = await loader({ imdbId, type, titles, year: [...years][0] });
-        if (synopsis && loader === loadSynopsis && !signal.aborted && element.open && overview.isConnected) {
-          text.append(renderMafabSynopsis(synopsis));
-        }
-      });
+      const relatedCatalog = [];
       updateStatus('loading');
       const versionsRequest = cinemaVersions.get(otherVersionsUrl(imdbId, id), '', signal).then(({ versions, invalid }) => {
         if (signal.aborted) return;
@@ -6384,7 +6398,10 @@
           if (!matchesReleaseFilters({ tags }, film.filters)) continue;
           const catalog = readCinemaMetadata(row);
           if (catalog.imdbId && catalog.imdbId !== imdbId) continue;
-          if (catalog.imdbId === imdbId) mergeCinemaMetadata(data, catalog, cinemaSources.catalog);
+          if (catalog.imdbId === imdbId) {
+            relatedCatalog.push(catalog);
+            mergeCinemaMetadata(data, catalog, cinemaSources.catalog);
+          }
           mergeCinemaMetadata(data, cinemaReleaseMetadata(title));
           const release = readCinemaRelease(row, versionId, title, tags);
           const existing = byId.get(versionId);
@@ -6402,6 +6419,37 @@
       }).catch(() => {
         if (!signal.aborted) updateStatus('failed');
       });
+      refreshOpenSynopsis = async () => {
+        const loader = loadSynopsis;
+        const details = await detailsRequest;
+        if (signal.aborted || loader !== loadSynopsis) return;
+        const isMovie = data.contentType === 'Movie' && !releaseDetails.series;
+        const isSeries = details?.seriesTitle && data.contentType !== 'Movie';
+        if (!isMovie && !isSeries) return;
+        if (isSeries) await versionsRequest;
+        if (signal.aborted || loader !== loadSynopsis) return;
+        const type = isMovie ? 'Movie' : 'TVSeries';
+        const structured = details?.structured?.imdbId === imdbId ? details.structured : undefined;
+        const sources = isMovie ? [data] : [structured, details.native, details.catalog,
+          ...film.entries.map(entry => entry.cinema.metadata), ...relatedCatalog]
+          .filter(source => source?.imdbId === imdbId);
+        const titles = sources.flatMap(source =>
+          [source.originalTitle, source.hungarianTitle, source.detailTitle, source.title, source.name]).filter(Boolean);
+        // Only a typed series record can distinguish a premiere from a catalog season or release year.
+        const year = isMovie ? cinemaYear(data.year) : details.seriesPremiere;
+        const synopsis = titles.length && (!isMovie || year) ? await loader({ imdbId, type, titles, year }) : undefined;
+        if (loader !== loadSynopsis || signal.aborted || !element.open) return;
+        const previous = text.querySelector('.makeup-cinema-synopsis');
+        if (!synopsis && !previous) return;
+        const scroll = element.scrollTop;
+        if (synopsis) {
+          const next = renderMafabSynopsis(synopsis);
+          if (previous) previous.replaceWith(next);
+          else text.append(next);
+        } else previous?.remove();
+        element.scrollTop = scroll;
+      };
+      refreshOpenSynopsis();
       // Reuse the existing ID-checked year lookup only after both nCore sources are exhausted.
       Promise.all([detailsRequest, versionsRequest]).then(async () => {
         if (signal.aborted || data.year || data.releaseYear) return;
@@ -6570,7 +6618,8 @@
     if (scoped) release.metadata = structured || {};
     if (duration && (scoped || !native?.duration)) release.duration ||= duration;
     if (description) release.description ||= description;
-    if (!native && !structured && !fallback?.catalog && !Object.keys(release).length) return;
+    const seriesTitle = fallback?.type === 'TVSeries' || (seriesCategory && !filmCategory);
+    if (!seriesTitle && !native && !structured && !fallback?.catalog && !Object.keys(release).length) return;
     if (isSeries || scoped || fallback?.type === 'TVSeries') release.series = true;
     const contentType = isMovie ? 'Movie' : isSeries ? 'TVSeries' : fallback?.type;
     return {
@@ -6578,7 +6627,8 @@
       catalog: scoped ? undefined : fallback?.catalog,
       structured: scoped ? undefined : structured,
       contentType: scoped ? undefined : contentType,
-      seriesTitle: !filmCategory && (seriesCategory || fallback?.type === 'TVSeries'),
+      seriesTitle,
+      seriesPremiere: fallback?.type === 'TVSeries' ? fallback.seriesPremiere : undefined,
       release,
     };
   }
@@ -6731,12 +6781,13 @@
     const imdbRating = ratingSource && ![...ids(aggregate || {})].some(id => !id || (imdbId && id !== imdbId)) &&
       (aggregate?.bestRating === undefined || Number(aggregate.bestRating) === 10) &&
       /\bIMDb\b/i.test([aggregate?.name, aggregate?.publisher?.name, aggregate?.url, aggregate?.['@id']].filter(Boolean).join(' '));
+    const publishedYear = cinemaYear(type === 'TVSeries' ? match.startDate ?? match.datePublished : match.datePublished);
     mergeCinemaMetadata(fields, {
       imdbId,
       hungarianTitle: cinemaTitle(string(localized(match.name))),
       name: cinemaTitle(string(match.name)),
       originalTitle: cinemaTitle(string(match.originalTitle)),
-      year: cinemaYear(type === 'TVSeries' ? match.startDate ?? match.datePublished : match.datePublished),
+      year: publishedYear,
       rating: imdbRating ? validCinemaRating(aggregate.ratingValue) : undefined,
       genre: names(match.genre),
       duration: minutes ? minutes + ' perc' : undefined,
@@ -6745,7 +6796,8 @@
       actors: names(match.actor),
       trailer: cinemaTrailer(match.trailer?.url || match.trailer?.embedUrl),
     });
-    return { fields, type, catalog: matchingCatalog };
+    return { fields, type, catalog: matchingCatalog,
+      seriesPremiere: type === 'TVSeries' ? publishedYear : undefined };
   }
 
   function createCinemaResource(ttl, limit, parse, timeout, cacheable = () => true) {
@@ -6995,8 +7047,8 @@
         navigationChanged = true;
         drawResults();
       });
-      // A single episode still needs a label. A single pack is identified by its season tab.
-      const showEpisodes = group.selections.some(choice => choice.episodes);
+      // A single episode needs a label. A single season-level bucket is identified by its season tab.
+      const showEpisodes = group.selections.length > 1 || selection.episodes;
       renderChoices(episodes, showEpisodes ? group.selections : [], selection.key, false, key => {
         if (selectedEpisodes.get(selectedGroup) === key) return;
         selectedEpisodes.set(selectedGroup, key);
@@ -7217,7 +7269,7 @@
     if (!withEpisodes.length) {
       if (completeSeason) return { ...placement, selection: 'pack', selectionLabel: t('cinema.series.pack') };
       if (season === 0) return { ...placement, selection: 'specials', selectionLabel: t('cinema.series.specials') };
-      return uncertain;
+      return { ...placement, selection: 'season', selectionLabel: t('cinema.series.seasonReleases') };
     }
     const [, , chain, end, , alternate, alternateEnd] = withEpisodes[0];
     const episodes = alternate ? [Number(alternate)] : [...chain.matchAll(/E(\d+)/gi)].map(match => Number(match[1]));
