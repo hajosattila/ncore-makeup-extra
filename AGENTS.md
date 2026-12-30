@@ -1,4 +1,4 @@
-<!-- AI workflow template: 1.1.2 -->
+<!-- AI workflow template: 1.2.0 -->
 
 # Development rules
 
@@ -7,6 +7,9 @@
 - Read PROJECT_STATE.md at session start; use the repository as the source of truth, not assumed conversation history.
 - Verify the active Git branch and working tree before changes; follow branch-specific rules.
 - Report discrepancies between documentation and implementation instead of silently resolving them.
+- Treat disposable or cloud workspaces, local Git commits, stashes, generated packages and conversation handoffs as temporary, not durable source backups.
+- Identify the intended repository, existing remote branch and expected checkpoint SHA from the handoff or PROJECT_STATE.md. Query the actual remote ref (for example, `git ls-remote --heads origin refs/heads/<branch>`), fetch that exact branch even when the default fetch refspec excludes it, and verify HEAD, upstream, working tree (including relevant untracked files), and ahead/behind/divergence. A stale local tracking ref or branch name is not proof of continuity.
+- Confirm the expected checkpoint exists locally after fetching and is an ancestor of the intended remote tip and checked-out HEAD. A newer remote tip is acceptable only if the expected checkpoint is retained and the checkout can be safely synchronized. If an expected checkpoint is missing, the branch is wrong, or local work might be lost, stop before changes; report the discrepancy and request recovery or clarification. Never silently restart from an older baseline or reset/clean work.
 
 ## Execution Efficiency
 
@@ -26,6 +29,14 @@
 - At task completion, briefly report status, changed files, validation, limitations, and model/reasoning advice if useful.
 - CONTINUE, NEW SESSION, and CLOSE are advisory status labels, not commands or approval requests. Do not require the user to repeat them. Recommend a fresh session for unrelated objectives or unreliable context, not length alone.
 - Preserve necessary handoff state. Session closure never authorizes release.
+
+## Durable Checkpoints and Handoff
+
+- Checkpoint substantial authorized work at each meaningful milestone, before handing over a test build, and before changing sessions, models or workspaces. Commit only task-owned files, including necessary source, builder, tests and reproducible assets; do not rely on uncommitted changes, local-only commits, stashes or artifacts. Record unaccepted work as WIP, not as accepted or released.
+- Push checkpoints only to an existing, explicitly designated and authorized remote branch. A remote Git checkpoint is not a merge, stable release, tag, or store publication. Check whether a push, version change, CI trigger or update URL would distribute code; do not bypass approval, testing-version rules or main/production protections. If unaccepted work cannot safely be pushed to the existing branch, request an approved non-distribution checkpoint target; never create a remote branch or push unapproved changes automatically.
+- Before a checkpoint push, verify the live remote tip, destination, upstream and complete outgoing commit range/diff; preserve unrelated staged, unstaged and untracked work. Do not push secrets, private fixtures or unrelated/unapproved changes. Use an explicit destination and a normal fast-forward push; no force push, reset, history rewrite or silent branch switching.
+- On EXIT, reconcile all task-owned changes and commits, update PROJECT_STATE.md with the checkpoint branch, relevant implementation commit SHAs, acceptance status, pending work and verification limits, and commit the necessary handoff documentation. Verify the final full checkpoint SHA directly against the remote ref after pushing (not just the local tracking ref); report the remote branch and full SHA. If no changes are needed, verify the existing remote checkpoint without creating an empty commit.
+- EXIT/CLOSE succeeds only when all necessary authorized work and handoff documentation are covered by the verified remote checkpoint. If the checkpoint cannot be made safely, remote access fails, required source is missing, or task-owned changes/commits remain local-only, report HANDOFF BLOCKED and the exact missing work; do not claim closure. Preserve existing work and request a safe checkpoint destination or a separately approved durable recovery export rather than relying on workspace retention.
 
 ## Documentation Maintenance
 
