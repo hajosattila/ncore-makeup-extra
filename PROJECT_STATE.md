@@ -1,5 +1,11 @@
 # Project state
 
+## Workflow 1.2.2 checkpoint
+
+- Repository: `hajosattila/ncore-makeup-extra`; state branch: `experiment/mafab-synopsis`; remote ref: `refs/heads/experiment/mafab-synopsis`.
+- Verified pre-migration remote tip: `afd887b4c0b26620ed1ae86494eb2026868e01ec`. This documentation-only commit extends that tip. Explicit EXIT checkpoints remain authoritative for RESUME; verify the live ref and ancestry.
+- Implementation, versions, acceptance and pending work are unchanged. Only documentation and remote metadata are verified by this migration.
+
 ## Phase 03 checkpoint and continuation
 
 - Repository: `hajosattila/ncore-makeup-extra`. Continue on `experiment/mafab-synopsis`, tracking `refs/heads/experiment/mafab-synopsis` on origin.
