@@ -1,17 +1,12 @@
 # Project state
 
-## Workflow 1.2.2 checkpoint
-
-- Repository: `hajosattila/ncore-makeup-extra`; state branch: `testing`; remote ref: `refs/heads/testing`.
-- Verified pre-migration remote tip: `8f42ffead72c0aa917168f307070e3880594737a`. This documentation-only commit extends that tip. Explicit EXIT checkpoints remain authoritative for RESUME; verify the live ref and ancestry.
-- Implementation, versions, acceptance and pending work are unchanged. Only documentation and remote metadata are verified by this migration.
-
 ## Active handoff — desktop testing
 
-- Repository: `hajosattila/ncore-makeup-extra`. Continue on `testing`, tracking `refs/heads/testing` on origin. Testing 0.7.99.1 follows GitHub stable 0.7.99 (`a98437de4ebb33f9a5fa92d2e27aafbb7484677f`). Prior verified testing checkpoint: `9caa3019c8d75b66202650fe970087b310a89299`.
+- Repository: `hajosattila/ncore-makeup-extra`. Continue on `testing`, tracking `refs/heads/testing` on origin. Testing 0.7.99.1 follows GitHub stable 0.7.99 (`a98437de4ebb33f9a5fa92d2e27aafbb7484677f`). Testing was synchronized in `2c9fb2b9136bdc80644a16c37ec3d9914e1efca3`. The verified pre-EXIT documentation checkpoint is `c6cf74b05bec14033ac42946deff846ec5fef5c4`.
 - Accepted and published on GitHub: New Year 2027 greeting, implemented in testing at `dc96e3fb637094027daef68e35bf180af8ef7ba9` and released as stable 0.7.98 at `4e9cbf1b71acc29d5ccb4148fda47938c023d781`.
 - The greeting runs on authenticated pages from December 31, 2026 at 00:00 until January 4, 2027 at 00:00 in the browser's local time. Its storage marker is independent of the application version, and the automatic changelog waits for the greeting to close. Routed Chromium verified all 48 combinations of six themes, HU/EN, both list views and 1280/360 px viewports. Targeted checks covered boundaries, authentication, dismissal, reloads and updates, keyboard focus, reduced motion, expiration and changelog order using synthetic fixtures.
-- Released in stable 0.7.99: the standalone grouped-cover IMDb width fix at `c08ed63cfcd730e6fcc1cda344d546b136ea810c` is present in 0.7.98.1 and has been accepted by the maintainer. See BUG-002 below. The feature freeze remains in effect.
+- Released in stable 0.7.99: the standalone grouped-cover IMDb width fix at `c08ed63cfcd730e6fcc1cda344d546b136ea810c` was accepted on testing 0.7.98.1 and is included in testing 0.7.99.1. See BUG-002 below. The feature freeze remains in effect.
+- The GitHub-only release completion rule was aligned and verified across all six active branches. This EXIT verifies documentation scope and Git refs; no new application or live-site tests were run. There is no pending release or authorized implementation task.
 
 The browser extension is permanently discontinued. The project remains userscript-only. Historical per-theme desktop branches remain consolidated in testing.
 
@@ -123,7 +118,7 @@ The mobile userscript is an independent development track. User wants optional P
 ## Stable desktop 0.7.97
 - Released the accepted Supercars keyword and CQ-001 cache-read recovery. Live acceptance was recorded on testing before release. The user confirmed the sports matches and accepted that *Secrets of the Supercars* may also be filtered.
 - The Code Quality & Technical Debt audit is closed for this release. CQ-002 through CQ-005 and the deferred PERF and REL findings remain deferred. The accepted Legal & Transparency documentation, inherited MIT notice and private reporting guidance remain in force. Outstanding legal and runtime questions remain open.
-- Testing was synchronized in `8f73406` with channel-specific metadata. BUG-002 is the subsequent testing-only application change. The feature freeze and separate development tracks remain in effect.
+- Testing was synchronized in `8f73406` with channel-specific metadata. BUG-002 was subsequently tested and released in stable 0.7.99. The feature freeze and separate development tracks remain in effect.
 
 ## BUG-002 — standalone grouped-cover IMDb bar width
 
