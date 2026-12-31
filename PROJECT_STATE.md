@@ -1,27 +1,13 @@
 # Project state
 
-## Testing continuation
+## Active handoff — desktop testing
 
-- Repository: `hajosattila/ncore-makeup-extra`. Continue on `testing`, tracking `refs/heads/testing` on origin. Testing 0.7.98.1 incorporates the published New Year 2027 release notes and retains the independent IMDb width work.
-- The seasonal greeting runs on pages with native signed-in navigation from December 31, 2026 at 00:00 until January 4, 2027 at 00:00 in the browser's local time. A dedicated storage key records first display and dismissal independently of the userscript version. The changelog's automatic notice runs after the modal closes. The greeting uses theme tokens, system fonts and CSS decoration.
-- Routed Chromium verified 48 combinations of six themes, HU/EN, both list layouts and 1280/360 px viewports. Targeted checks passed for date boundaries, signed-out navigation, primary button, close button, Escape, keyboard focus, reload, version changes, automatic expiry, reduced motion and changelog sequencing. The review images use synthetic page fixtures.
-- The maintainer approved the greeting for GitHub stable. Stable 0.7.98 is published at `4e9cbf1b71acc29d5ccb4148fda47938c023d781`.
+- Repository: `hajosattila/ncore-makeup-extra`. Continue on `testing`, tracking `origin` at `refs/heads/testing`. The current application is 0.7.98.1, from `3f51ffcc4b5a64f2ac50c257536d753f51278918`. Verify the remote checkpoint and working tree before starting.
+- Accepted and published on GitHub: New Year 2027 greeting, implemented in testing at `dc96e3fb637094027daef68e35bf180af8ef7ba9` and released as stable 0.7.98 at `4e9cbf1b71acc29d5ccb4148fda47938c023d781`. Greasy Fork was last verified at 0.7.97. Publishing there requires separate approval.
+- The greeting runs on authenticated pages from December 31, 2026 at 00:00 until January 4, 2027 at 00:00 in the browser's local time. Its storage marker is independent of the application version, and the automatic changelog waits for the greeting to close. Routed Chromium verified all 48 combinations of six themes, HU/EN, both list views and 1280/360 px viewports. Targeted checks covered boundaries, authentication, dismissal, reloads and updates, keyboard focus, reduced motion, expiration and changelog order using synthetic fixtures.
+- Testing-only WIP: the standalone grouped-cover IMDb width fix at `c08ed63cfcd730e6fcc1cda344d546b136ea810c` is present in 0.7.98.1 and awaits live acceptance for this branch. See BUG-002 below. The feature freeze remains in effect.
 
-The browser extension project is permanently **DISCONTINUED**. The project remains userscript-only.
-
-## Snapshot and continuation
-Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.98. Desktop development continues on `testing`.
-Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
-
-| Branch | Purpose / baseline |
-| --- | --- |
-| main | Stable desktop v0.7.98, release `4e9cbf1` |
-| testing | Desktop testing 0.7.98.1, with the independent IMDb width work |
-| feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
-| feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
-| theme/mobile | Separate mobile userscript, remote `d91b516`, prior inspection `83985f6` |
-
-The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
+The browser extension is permanently discontinued. The project remains userscript-only. Historical per-theme desktop branches remain consolidated in testing.
 
 ## Released desktop state
 - Main v0.7.96 ships the eight accepted Security & Reliability Audit fixes.
@@ -43,11 +29,10 @@ The former desktop theme branches remain consolidated. `theme/brutecore`, `theme
 - Streaming buttons use compact single-line uppercase labels. Sports hiding uses local title keywords, not native inverse-tag search.
 - Unsupported themes show no Makeup UI.
 
-## Experimental desktop work
-- The testing script tracks the stable application baseline. The previous testing tip (`ed938c3`) and experimental Mousy work remain in its history and on `feature/cinema-view`.
-- Cinema View development is paused on `feature/cinema-view` (remote `2abba56`, application baseline 0.7.96.7 at `964d926`). Migrate its interface to the shared localization API when it is ready for integration. Cinema View integration into `testing` requires explicit approval.
+## Independent Cinema View work
 
-- Phase 00 recovery is complete on `experiment/mafab-synopsis` at `b883bcc006805569f39986da3c9e2820fb62741a`. The 0.7.96.7.8 userscript matches the archive export byte for byte. The B+ modal was visually accepted at 0.7.96.7.7. The recovery passed Chromium fixtures for six themes, HU/EN and two viewport widths, plus parser and adapter checks. See the recovery branch’s PROJECT_STATE.md for Phase 03 entry and verification limits. Series Modal implementation has not started. Keep real Mafab fixtures outside Git. Live integration, release and automated Mafab access remain out of scope.
+- `experiment/mafab-synopsis` carries Phase 03.9, application 0.7.96.7.15, at `a0ee8726a9ed5e715ce6cb50350330b77b48def4`. Visual validation on live nCore is pending. The experiment records BUG-002 as closed for its own context. Follow that branch's PROJECT_STATE.md for scope, acceptance and next steps if explicitly resuming Cinema work.
+- Preserve the historical `feature/cinema-view` track and its experimental Mousy work. Cinema integration into shared desktop testing requires approval. Keep real Mafab fixtures outside Git. Live Mafab integration remains on hold, and Magnet support is in the backlog.
 
 ## Performance audit status
 - The accepted implementation phase is complete in stable 0.7.94. The user confirmed live nCore testing of testing 0.7.93.5. The release includes local group eligibility updates (PERF-001), conditional technical tag processing (PERF-002), indexed IMDb group lookups and row-level search updates (PERF-003), unchanged settings write suppression (PERF-005), and removal of the extra detail title scan (PERF-006).
@@ -134,16 +119,10 @@ The mobile userscript is an independent development track. User wants optional P
 - The Code Quality & Technical Debt audit is closed for this release. CQ-002 through CQ-005 and the deferred PERF and REL findings remain deferred. The accepted Legal & Transparency documentation, inherited MIT notice and private reporting guidance remain in force. Outstanding legal and runtime questions remain open.
 - Testing was synchronized in `8f73406` with channel-specific metadata. BUG-002 is the subsequent testing-only application change. The feature freeze and separate development tracks remain in effect.
 
-## BUG-002 — IMDb bar spacing in grouped cover view
-- Testing 0.7.97.2 lets the bar use the grid's automatic width so its margins are included in the allocated column. The earlier ellipsis and non-shrinking rating rules from `dc58ee6` remain in place. The grid alignment was introduced in `8747598` and revised in `4d01837`.
-- A routed Chromium fixture modeled a page-supplied full-width IMDb bar and reproduced an 8 px overlap before the fix. The fix passed 36 combinations of six themes, HU/EN, and 640/1024/1440 px, with unchanged short-title geometry in the comparison. The referenced screenshot was unavailable in the workspace. Keep BUG-002 open until live nCore acceptance.
+## BUG-002 — standalone grouped-cover IMDb bar width
 
-- The maintainer reported that the gap remained too small on live nCore. Testing 0.7.97.3 (`bfef134`) adds an 8 px grid column gap only when the IMDb bar and action buttons are present. A Chromium layout fixture measured 6 px before and 14 px after, with intact ratings and unchanged short-title geometry in 12 cases at 480–1440 px of row width. A full-userscript Chromium fixture passed all 36 combinations of six theme branches, HU/EN and 640/1024/1440 px, using synthetic native rows and a full-width IMDb rule. At a 320 px row width in the isolated layout fixture, existing controls can exhaust the available space. Live nCore verification is pending.
+- The grid column gap in `bfef134` improved spacing in fixtures. Live testing found long titles could still fill the available track. The current width cap in `c08ed63` sizes the bar to content with an initial 80% track cap on wider rows. The cap relaxes on narrow tracks and includes both margins. The rating retains its intrinsic width and the actions keep their grid placement.
+- Routed Chromium verified 36 combinations of six themes, HU/EN and 640/1024/1440 px, including ellipsis, rating visibility, action placement and unchanged short-title geometry. An earlier isolated fixture showed that existing controls can exhaust space at a 320 px row width.
+- Next: use testing 0.7.98.1 on authenticated nCore with the reported long original title in grouped cover view. Check truncation, rating visibility and spacing beside the action buttons at several widths. Record live acceptance before any promotion. Stable publication requires separate approval.
 
-- Live acceptance of 0.7.97.3 failed because long titles still filled the available track. Testing 0.7.97.4 (`c08ed63`) sizes the bar to its content with an initial 80% track cap on wider rows. The cap relaxes on narrow tracks and includes both margins. The rating keeps its intrinsic width and the actions retain their grid placement. A full-userscript Chromium fixture passed 36 combinations of six theme branches, HU/EN, and 640/1024/1440 px, checking the width cap, rating, ellipsis, action position, and short-title geometry. BUG-002 remains open pending live acceptance.
-
-## Next steps
-- Validate BUG-002 live in testing 0.7.97.4 with the reported long original title in grouped cover view. Check title truncation, rating visibility, and the space between the capped bar and action buttons at several widths. Stable publication requires separate approval.
-- Record the empty related-release and expired-session response shapes if observed.
-
-Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile work requires an explicit request.
+If observed, capture the empty related-release and expired-session response shapes for the deferred parser investigation. Keep mobile and experimental Mousy work independent.
