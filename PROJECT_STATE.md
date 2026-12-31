@@ -1,22 +1,21 @@
 # Project state
 
-## Workflow 1.2.1 continuation checkpoint
+## Stable desktop 0.7.98
 
-- Repository: `hajosattila/ncore-makeup-extra`; state branch: `main`; remote ref: `refs/heads/main`.
-- Verified pre-state-update checkpoint: `f41aa024b458d4fb8b4a38605f6b1f271394de0d`. The subsequent state-only commit extends this checkpoint; verify the live remote ref and ancestry on ENTRY. Do not treat the latest tip alone as proof of a prior EXIT checkpoint.
-- This is a documentation migration, not a new implementation task or acceptance decision. Existing branch-specific status and pending work below remain authoritative. Resume an explicit EXIT handoff on its recorded branch; defaults apply only to fresh tasks.
-
+- Repository: `hajosattila/ncore-makeup-extra`. Stable branch: `main`, tracking `refs/heads/main` on origin. Desktop development continues on `testing`.
+- The maintainer approved the New Year 2027 greeting on GitHub stable after review of testing 0.7.97.5 (`dc96e3fb637094027daef68e35bf180af8ef7ba9`). Stable uses the same seasonal storage key, local time window and changelog scheduling. Scope is limited to the greeting and release notes.
+- Review next: maintain the independent experimental tracks. Greasy Fork synchronization requires separate approval.
 
 The browser extension project is permanently **DISCONTINUED**. The project remains userscript-only.
 
 ## Snapshot and continuation
-Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.97. Desktop development continues on `testing`.
+Repository: hajosattila/ncore-makeup-extra. This snapshot describes stable desktop v0.7.98. Desktop development continues on `testing`.
 Verify remote refs before continuing; commit IDs below are reference points, not permanent branch heads.
 
 | Branch | Purpose / baseline |
 | --- | --- |
-| main | Stable desktop v0.7.97 |
-| testing | Desktop testing 0.7.97.1, synchronized to the stable functional baseline |
+| main | Stable desktop v0.7.98 |
+| testing | Desktop testing retains its channel identity and the independent IMDb width work |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, last inspected `83985f6` |

@@ -1,5 +1,11 @@
 # nCore Makeup Extra – Changelog
 
+## 0.7.98 – New Year greeting
+
+### Improvement
+
+- A Hungarian and English New Year greeting for signed-in users, from December 31, 2026 until midnight at the start of January 4, 2027, local time. It appears once per storage profile.
+
 ## 0.7.97 – Sports filtering and more reliable IMDb years
 
 ### Improvement

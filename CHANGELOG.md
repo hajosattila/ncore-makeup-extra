@@ -2,6 +2,12 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.98 – Újévi köszöntő
+
+### Finomítás
+
+- Magyar és angol újévi köszöntő a bejelentkezett felhasználóknak, 2026. december 31-től 2027. január 4. 00:00-ig, helyi idő szerint. A köszöntő tárolási profilonként egyszer jelenik meg.
+
 ## 0.7.97 – Sportfilter és megbízhatóbb IMDb-évszámok
 
 ### Finomítás
