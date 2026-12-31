@@ -3,13 +3,13 @@
 ## Stable desktop 0.7.99
 
 - The maintainer accepted BUG-002 on testing 0.7.98.1 and approved stable publication on GitHub and Greasy Fork. The stable change limits the grouped-cover IMDb bar width and preserves spacing beside the action buttons.
-- Greasy Fork listing 610270 awaits publication and verification of 0.7.99.
+- GitHub stable 0.7.99 was published and its remote commit was verified. The release is complete.
 
 ## Stable desktop 0.7.98
 
 - Repository: `hajosattila/ncore-makeup-extra`. Stable branch: `main`, tracking `refs/heads/main` on origin. Desktop development continues on `testing`.
 - The maintainer approved the New Year 2027 greeting on GitHub stable after review of testing 0.7.97.5 (`dc96e3fb637094027daef68e35bf180af8ef7ba9`). Stable uses the same seasonal storage key, local time window and changelog scheduling. Scope is limited to the greeting and release notes.
-- Review next: maintain the independent experimental tracks. Greasy Fork synchronization requires separate approval.
+- Review next: maintain the independent experimental tracks.
 
 The browser extension project is permanently **DISCONTINUED**. The project remains userscript-only.
 
@@ -127,14 +127,13 @@ The mobile userscript is an independent development track. User wants optional P
 ## Phase 06 documentation publication
 - The maintainer accepted Phase 05.1 and approved publication of the bilingual disclaimer, desktop privacy notice, security guidance, third-party notices, development transparency, README links and permanent guardrails, plus the full inherited Victoare MIT comment outside the userscript metadata. Stable and testing retain their respective application versions and behavior. The feature freeze continues. No additional maintainer copyright notice was approved.
 - GitHub reports that private vulnerability reporting is disabled. Public guidance directs users to request a private channel without disclosing sensitive details. No security setting was changed.
-- Greasy Fork listing 610270 serves 0.7.96 with MIT metadata, the same script body as the pre-publication stable GitHub file, and Greasy Fork install and update URLs. Its description credits the upstream project and links to the stable MIT license. The served script lacks the full inherited notice. This publication updates GitHub only. Any Greasy Fork update requires separate approval.
-- Open: nCore terms and authorization, IMDb endpoint permissions, GDPR controller roles, artwork/screenshots/trademarks, Ko-fi obligations, userscript-manager runtime behavior and mandatory liability rules. The Greasy Fork notice remains outstanding.
+- At the time of Phase 06, Greasy Fork listing 610270 served 0.7.96 with MIT metadata, the same script body as the pre-publication stable GitHub file, and Greasy Fork install and update URLs. Its description credited the upstream project and linked to the stable MIT license. The served script lacked the full inherited notice; this publication updated GitHub only.
+- Open: nCore terms and authorization, IMDb endpoint permissions, GDPR controller roles, artwork/screenshots/trademarks, Ko-fi obligations, userscript-manager runtime behavior and mandatory liability rules.
 
 ## Phase 06.1 distribution follow-up
 - The GitHub API now reports private vulnerability reporting enabled. The bilingual policy points to the private form and retains the non-sensitive fallback. No repository security settings were changed.
-- Greasy Fork listing 610270 still serves 0.7.96 with platform-specific update URLs. Its executable body matches stable GitHub after removal of the inherited MIT comment from the GitHub copy. A matching Greasy Fork payload with only that comment added was prepared. Publication requires an authenticated maintainer session and remains pending. The platform documents a warning for unchanged versions when code changes. Stop if submission requires a version or metadata change.
-- The maintainer accepted the completed GitHub documentation and private security reporting work and closed this workstream. Greasy Fork synchronization is explicitly deferred to the next regular stable release. The Phase 06 legal and runtime questions remain unresolved, and the feature freeze continues.
-- Pending tasks for that regular stable release: publish the complete inherited Victoare MIT notice with the Greasy Fork userscript and synchronize the Hungarian and English documentation links to the stable GitHub pages. Verify the served script and listing after synchronization.
+- During Phase 06.1, Greasy Fork listing 610270 still served 0.7.96 with platform-specific update URLs. Its executable body matched stable GitHub after removal of the inherited MIT comment from the GitHub copy. A matching payload with only that comment added was prepared.
+- The maintainer accepted the completed GitHub documentation and private security reporting work and closed this workstream. The Phase 06 legal and runtime questions remain unresolved, and the feature freeze continues.
 
 ## Stable desktop 0.7.97
 - Released the accepted Supercars keyword and CQ-001 cache-read recovery. Live acceptance was recorded on testing before release. The user confirmed the sports matches and accepted that *Secrets of the Supercars* may also be filtered.
