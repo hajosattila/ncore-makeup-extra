@@ -53,16 +53,12 @@
 
 ## Testing and Release Workflow
 
-- The project owner alone manages Greasy Fork and the automatic synchronization between GitHub and Greasy Fork.
-- Never initiate a Greasy Fork publication, sign in, request authentication or access, change settings, or automatically check its version or synchronization status.
-- A release is complete once GitHub publication succeeds and is verified. Greasy Fork is outside the release workflow and must never be tracked as a pending release task or blocker.
-
 - On the existing non-production development branch selected or designated for the task, implement, validate, commit and push in-scope changes without separate approval. Use the established development branch when appropriate; switch to a clearly designated existing branch only when safe, otherwise ask. Preserve independent tracks and unrelated work.
 - Before pushing changes for user testing through an existing version-based update mechanism, increment the version according to project conventions and verify the update target. Documentation-only changes must not bump application versions.
 - After a development push, report the commit, version if applicable, checks, limitations and the simplest test method. Continue remaining requested work without waiting for release approval; manual user testing is optional unless project rules require it, and must not be claimed unless confirmed.
 - Publishing application changes to main, production, or a stable release requires explicit approval for that destination and change (e.g. "mehet main-be"). Plain "mehet", routine acknowledgements and session labels are not release approval. Explicitly requested documentation-only pushes do not authorize an application release.
 - If only main exists, follow the established workflow: prepare and validate changes locally, and obtain release approval before publishing application changes. Do not create branches automatically.
-- After release approval, follow the existing project-specific versioning, changelog, and synchronization rules. Preserve unrelated experimental changes.
+- After release approval, follow the existing project-specific versioning and changelog rules. Preserve unrelated experimental changes. A release is complete once publication to GitHub succeeds and is verified.
 - Do not introduce beta versioning, new branches, CI/CD workflows or additional testing infrastructure without explicit approval. Use existing checks and report their limitations.
 - Record pending releases and relevant commits and verification limits in PROJECT_STATE.md at necessary handoffs.
 

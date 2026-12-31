@@ -123,6 +123,6 @@ The mobile userscript is an independent development track. User wants optional P
 
 - The grid column gap in `bfef134` improved spacing in fixtures. Live testing found long titles could still fill the available track. The current width cap in `c08ed63` sizes the bar to content with an initial 80% track cap on wider rows. The cap relaxes on narrow tracks and includes both margins. The rating retains its intrinsic width and the actions keep their grid placement.
 - Routed Chromium verified 36 combinations of six themes, HU/EN and 640/1024/1440 px, including ellipsis, rating visibility, action placement and unchanged short-title geometry. An earlier isolated fixture showed that existing controls can exhaust space at a 320 px row width.
-- The maintainer accepted BUG-002 on testing 0.7.98.1. No additional live test results were supplied. GitHub stable 0.7.99 was published and its remote commit was verified. The release is complete. The project owner manages Greasy Fork synchronization under the release rules in AGENTS.md.
+- The maintainer accepted BUG-002 on testing 0.7.98.1. No additional live test results were supplied. GitHub stable 0.7.99 was published and its remote commit was verified. The release is complete.
 
 If observed, capture the empty related-release and expired-session response shapes for the deferred parser investigation. Keep mobile and experimental Mousy work independent.
