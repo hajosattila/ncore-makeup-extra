@@ -8,7 +8,7 @@
 
 ## Stable desktop 0.7.99
 
-- The maintainer accepted BUG-002 on testing 0.7.98.1 and approved stable publication on GitHub and Greasy Fork. The stable change limits the grouped-cover IMDb bar width and preserves spacing beside the action buttons.
+- The maintainer accepted BUG-002 on testing 0.7.98.1 and approved stable publication on GitHub. The stable change limits the grouped-cover IMDb bar width and preserves spacing beside the action buttons.
 - GitHub stable 0.7.99 was published and its remote commit was verified. The release is complete.
 
 ## Stable desktop 0.7.98
@@ -146,8 +146,9 @@ The mobile userscript is an independent development track. User wants optional P
 - The Code Quality & Technical Debt audit is closed for this release. CQ-002 through CQ-005 and the deferred PERF and REL findings remain deferred. The accepted Legal & Transparency documentation, inherited MIT notice and private reporting guidance remain in force. Outstanding legal and runtime questions remain open.
 - Stable and testing share the same executable baseline with channel-specific version and links. The feature freeze and separate development tracks remain in effect.
 
+- Greasy Fork synchronization completed for 0.7.97. Listing 610270 reported MIT and served the same userscript body as the GitHub stable release, including the complete inherited Victoare MIT notice. The public Hungarian and English descriptions linked to the corresponding stable GitHub documentation.
+
 ## Next steps
-- Greasy Fork synchronization completed for 0.7.97. Listing 610270 reports MIT and serves the same userscript body as the GitHub stable release, including the complete inherited Victoare MIT notice. The public Hungarian and English descriptions link to the corresponding stable GitHub documentation. Independent legal and technical questions remain open.
 - Record the empty related-release and expired-session response shapes if observed.
 
 Do not release experimental Mousy support incidentally. Continue using one shared desktop test branch; mobile work requires an explicit request.
