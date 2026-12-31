@@ -1,5 +1,11 @@
 # Project state
 
+## Workflow 1.2.2 checkpoint
+
+- Repository: `hajosattila/ncore-makeup-extra`; state branch: `testing`; remote ref: `refs/heads/testing`.
+- Verified pre-migration remote tip: `8f42ffead72c0aa917168f307070e3880594737a`. This documentation-only commit extends that tip. Explicit EXIT checkpoints remain authoritative for RESUME; verify the live ref and ancestry.
+- Implementation, versions, acceptance and pending work are unchanged. Only documentation and remote metadata are verified by this migration.
+
 ## Active handoff — desktop testing
 
 - Repository: `hajosattila/ncore-makeup-extra`. Continue on `testing`, tracking `refs/heads/testing` on origin. Testing 0.7.99.1 follows GitHub stable 0.7.99 (`a98437de4ebb33f9a5fa92d2e27aafbb7484677f`). Prior verified testing checkpoint: `9caa3019c8d75b66202650fe970087b310a89299`.
