@@ -1,5 +1,11 @@
 # Project state
 
+## Workflow 1.2.2 checkpoint
+
+- Repository: `hajosattila/ncore-makeup-extra`; state branch: `main`; remote ref: `refs/heads/main`.
+- Verified pre-migration remote tip: `e4d072e70f15f5a4e58b2688d8f4a316f2e874b5`. This documentation-only commit extends that tip. Explicit EXIT checkpoints remain authoritative for RESUME; verify the live ref and ancestry.
+- Implementation, versions, acceptance and pending work are unchanged. Only documentation and remote metadata are verified by this migration.
+
 ## Stable desktop 0.7.99
 
 - The maintainer accepted BUG-002 on testing 0.7.98.1 and approved stable publication on GitHub and Greasy Fork. The stable change limits the grouped-cover IMDb bar width and preserves spacing beside the action buttons.
