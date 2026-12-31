@@ -1,11 +1,11 @@
 # Project state
 
-## Workflow 1.2.1 continuation checkpoint
+## Workflow 1.2.2 checkpoint
 
 - Repository: `hajosattila/ncore-makeup-extra`; state branch: `theme/mobile`; remote ref: `refs/heads/theme/mobile`.
-- Verified pre-state-update checkpoint: `f854e2ae01f70a3c38c35fa5106550a82ae6f9a0`. The subsequent state-only commit extends this checkpoint; verify the live remote ref and ancestry on ENTRY. Do not treat the latest tip alone as proof of a prior EXIT checkpoint.
-- This is a documentation migration, not a new implementation task or acceptance decision. Existing branch-specific status and pending work below remain authoritative. Resume an explicit EXIT handoff on its recorded branch; defaults apply only to fresh tasks.
-
+- Verified pre-migration remote tip: `77012dc2a561df098b407514cf6a59478ae3208b`. This documentation-only commit extends that tip. Explicit EXIT checkpoints remain authoritative for RESUME; verify the live ref and ancestry.
+- Earlier recorded checkpoint: `f854e2ae01f70a3c38c35fa5106550a82ae6f9a0`.
+- Implementation, versions, acceptance and pending work are unchanged. Only documentation and remote metadata are verified by this migration.
 
 ## Current track
 
