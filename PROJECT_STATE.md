@@ -1,11 +1,11 @@
 # Project state
 
-## Workflow 1.2.1 continuation checkpoint
+## Testing continuation
 
-- Repository: `hajosattila/ncore-makeup-extra`; state branch: `testing`; remote ref: `refs/heads/testing`.
-- Verified pre-state-update checkpoint: `1e227863e8b079b0f1d2c208175a1cf3edfff488`. The subsequent state-only commit extends this checkpoint; verify the live remote ref and ancestry on ENTRY. Do not treat the latest tip alone as proof of a prior EXIT checkpoint.
-- This is a documentation migration, not a new implementation task or acceptance decision. Existing branch-specific status and pending work below remain authoritative. Resume an explicit EXIT handoff on its recorded branch; defaults apply only to fresh tasks.
-
+- Repository: `hajosattila/ncore-makeup-extra`. Continue on `testing`, tracking `refs/heads/testing` on origin. The New Year 2027 greeting is in testing 0.7.97.5 and awaiting maintainer visual approval.
+- The seasonal greeting runs on pages with native signed-in navigation from December 31, 2026 at 00:00 until January 4, 2027 at 00:00 in the browser's local time. A dedicated storage key records first display and dismissal independently of the userscript version. The changelog's automatic notice runs after the modal closes. The greeting uses theme tokens, system fonts and CSS decoration.
+- Routed Chromium verified 48 combinations of six themes, HU/EN, both list layouts and 1280/360 px viewports. Targeted checks passed for date boundaries, signed-out navigation, primary button, close button, Escape, keyboard focus, reload, version changes, automatic expiry, reduced motion and changelog sequencing. The review images use synthetic page fixtures.
+- Next: maintainer visual review. Stable 0.7.98 is the proposed release version during the active window, subject to explicit approval. The existing stable release is 0.7.97.
 
 The browser extension project is permanently **DISCONTINUED**. The project remains userscript-only.
 
@@ -16,7 +16,7 @@ Verify remote refs before continuing; commit IDs below are reference points, not
 | Branch | Purpose / baseline |
 | --- | --- |
 | main | Stable desktop v0.7.97, release `fd7c7c7`, verified documentation tip `d01449b` |
-| testing | Desktop testing 0.7.97.4, BUG-002 open pending live acceptance |
+| testing | Desktop testing 0.7.97.5, seasonal greeting awaiting visual approval |
 | feature/i18n | Integrated localization feature, final feature build 0.7.88.7 |
 | feature/cinema-view | Isolated Cinema View experiment; retains the prior testing history |
 | theme/mobile | Separate mobile userscript, remote `d91b516`, prior inspection `83985f6` |
