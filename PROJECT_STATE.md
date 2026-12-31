@@ -1,12 +1,15 @@
 # Project state
 
+<!-- workflow-exit: 2026-12-31T12:52:12.974736Z | testing -->
+
 ## Active handoff — desktop testing
 
-- Repository: `hajosattila/ncore-makeup-extra`. Continue on `testing`, tracking `refs/heads/testing` on origin. Testing 0.7.99.1 follows GitHub stable 0.7.99 (`a98437de4ebb33f9a5fa92d2e27aafbb7484677f`). Testing was synchronized in `2c9fb2b9136bdc80644a16c37ec3d9914e1efca3`. The verified pre-EXIT documentation checkpoint is `c6cf74b05bec14033ac42946deff846ec5fef5c4`.
+- Repository: `hajosattila/ncore-makeup-extra`. Continue on `testing`, tracking `refs/heads/testing` on origin. Testing 0.7.99.1 follows GitHub stable 0.7.99 (`a98437de4ebb33f9a5fa92d2e27aafbb7484677f`). Testing was synchronized in `2c9fb2b9136bdc80644a16c37ec3d9914e1efca3`.
 - Accepted and published on GitHub: New Year 2027 greeting, implemented in testing at `dc96e3fb637094027daef68e35bf180af8ef7ba9` and released as stable 0.7.98 at `4e9cbf1b71acc29d5ccb4148fda47938c023d781`.
 - The greeting runs on authenticated pages from December 31, 2026 at 00:00 until January 4, 2027 at 00:00 in the browser's local time. Its storage marker is independent of the application version, and the automatic changelog waits for the greeting to close. Routed Chromium verified all 48 combinations of six themes, HU/EN, both list views and 1280/360 px viewports. Targeted checks covered boundaries, authentication, dismissal, reloads and updates, keyboard focus, reduced motion, expiration and changelog order using synthetic fixtures.
 - Released in stable 0.7.99: the standalone grouped-cover IMDb width fix at `c08ed63cfcd730e6fcc1cda344d546b136ea810c` was accepted on testing 0.7.98.1 and is included in testing 0.7.99.1. See BUG-002 below. The feature freeze remains in effect.
-- The GitHub-only release completion rule was aligned and verified across all six active branches. This EXIT verifies documentation scope and Git refs; no new application or live-site tests were run. There is no pending release or authorized implementation task.
+- No work in progress, pending release, or authorized implementation task. The next objective is to capture the empty related-release and expired-session response shapes if observed. The parser investigation remains deferred.
+- This EXIT verifies Git refs, documentation scope, and the userscript version and update metadata. No application or live-site tests were run.
 
 The browser extension is permanently discontinued. The project remains userscript-only. Historical per-theme desktop branches remain consolidated in testing.
 
@@ -126,4 +129,4 @@ The mobile userscript is an independent development track. User wants optional P
 - Routed Chromium verified 36 combinations of six themes, HU/EN and 640/1024/1440 px, including ellipsis, rating visibility, action placement and unchanged short-title geometry. An earlier isolated fixture showed that existing controls can exhaust space at a 320 px row width.
 - The maintainer accepted BUG-002 on testing 0.7.98.1. No additional live test results were supplied. GitHub stable 0.7.99 was published and its remote commit was verified. The release is complete.
 
-If observed, capture the empty related-release and expired-session response shapes for the deferred parser investigation. Keep mobile and experimental Mousy work independent.
+Keep mobile and experimental Mousy work independent.
