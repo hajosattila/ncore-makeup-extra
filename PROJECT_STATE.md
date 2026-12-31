@@ -1,11 +1,11 @@
 # Project state
 
-## Workflow 1.2.1 continuation checkpoint
+## Workflow 1.2.2 checkpoint
 
 - Repository: `hajosattila/ncore-makeup-extra`; state branch: `feature/i18n`; remote ref: `refs/heads/feature/i18n`.
-- Verified pre-state-update checkpoint: `e333eb16959069aeeae46337429e7ea410dcd6dd`. The subsequent state-only commit extends this checkpoint; verify the live remote ref and ancestry on ENTRY. Do not treat the latest tip alone as proof of a prior EXIT checkpoint.
-- This is a documentation migration, not a new implementation task or acceptance decision. Existing branch-specific status and pending work below remain authoritative. Resume an explicit EXIT handoff on its recorded branch; defaults apply only to fresh tasks.
-
+- Verified pre-migration remote tip: `6a7cd71f4a9b1bb9ac4158439b08d71f729f41ce`. This documentation-only commit extends that tip. Explicit EXIT checkpoints remain authoritative for RESUME; verify the live ref and ancestry.
+- Earlier recorded checkpoint: `e333eb16959069aeeae46337429e7ea410dcd6dd`.
+- Implementation, versions, acceptance and pending work are unchanged. Only documentation and remote metadata are verified by this migration.
 
 The browser extension project is permanently **DISCONTINUED**. The project remains userscript-only.
 
