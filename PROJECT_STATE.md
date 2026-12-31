@@ -3,8 +3,17 @@
 ## Phase 03 checkpoint and continuation
 
 - Repository: `hajosattila/ncore-makeup-extra`. Continue on `experiment/mafab-synopsis`, tracking `refs/heads/experiment/mafab-synopsis` on origin.
-- Phase 03.5.3 Compact Tabs E+ visual polish is implemented in 0.7.96.7.12 and awaiting maintainer visual validation (WIP). Phase 00 is complete at recovery checkpoint `b883bcc006805569f39986da3c9e2820fb62741a`. Movie Modal B+ remains the accepted overview reference. BUG-002 is closed per the maintainer's prior live validation.
-- Review next: compare live Series Modal E+ navigation against the Compact Tabs reference and check dynamic range selection in both modals. Mafab live integration is on hold, Magnet is backlog, and the browser extension is discontinued.
+- Phase 03.7 Context-Aware Cinema View is implemented in 0.7.96.7.13 and awaiting maintainer visual validation (WIP). Phase 00 is complete at recovery checkpoint `b883bcc006805569f39986da3c9e2820fb62741a`. Movie Modal B+ remains the accepted overview reference. BUG-002 is closed per the maintainer's prior live validation.
+- Review next: verify live native movie and series searches, mixed categories, provider switching and native control restoration. Mafab live integration is on hold, Magnet is backlog, and the browser extension is discontinued.
+
+## Phase 03.7 — Context-Aware Cinema View
+
+- Cinema is the third layout card. Its URL marker follows compatible provider shortcuts and native results navigation while the last Cover or Wide List choice remains stored. Unsupported pages show a localized disabled card and keep the standard layout.
+- Native availability uses recognized media category filters or trusted native row category links and icons. Broad native searches with unrecognized categories fall back to the full standard list. Discovery keeps its existing ranking and bounded incremental paging. If an incremental page includes another category, Cinema exposes a link to that page in the standard layout.
+- Discovery shows the provider and hides the native search panel and pager. The type filter uses native category data when every visible title is reliably typed and both types occur. Standard Cinema retains native search controls, order and pagination. Discovery hashes are honored only for the expected shortcut query.
+- Only Cinema results expand, up to 1600 px and seven columns. Posters retain the existing aspect ratio and cache behavior. Missing or failed posters use a themed placeholder when coverless results are enabled. Page navigation cancels obsolete Cinema pagination, caption and dialog requests.
+
+- Routed Chromium checks passed for all six themes in HU/EN at 640, 1024, 1280 and 1760 px. Additional cases covered all layout transitions, provider continuity and standard-layout entry, native form and pager navigation, mixed categories, obsolete fetch cancellation, browser history and reload, missing and failed posters, coverless preferences, blocklist and sports rules. The 36 Series Modal and 36 Movie Modal baseline comparisons passed, along with private local synopsis checks. Screenshots use synthetic result rows and posters. Actual authenticated nCore markup and rendering await live visual validation.
 
 ## Phase 03.5.3 — Compact Tabs E+ visual polish
 
@@ -37,7 +46,7 @@ Phase 01 synchronized desktop testing 0.7.96.3 onto Cinema View (`026a663`). Ver
 | main | Stable desktop 0.7.96 (`8ce8643`) |
 | testing | Desktop testing 0.7.96.3 (`78ef836`) with CQ-001 accepted after five live regression checks |
 | feature/cinema-view | Independent desktop feature build 0.7.96.7, application commit `964d926` |
-| experiment/mafab-synopsis | Series Modal E+ 0.7.96.7.12, awaiting live visual validation |
+| experiment/mafab-synopsis | Context-Aware Cinema View 0.7.96.7.13, awaiting live visual validation |
 | theme/mobile | Separate mobile userscript |
 
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.

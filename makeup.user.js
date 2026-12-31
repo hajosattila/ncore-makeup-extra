@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (Mafab local prototype)
 // @name:en      nCore Makeup Extra (Mafab local prototype)
 // @namespace    urn:ncore-makeup-extra:mafab-local-prototype
-// @version      0.7.96.7.12
+// @version      0.7.96.7.13
 // @description  Local Cinema View prototype with synthetic Mafab synopsis fixtures.
 // @description:en Local Cinema View prototype with synthetic Mafab synopsis fixtures.
 // @description:hu Helyi Cinema View-prototípus szintetikus Mafab-szinopszismintákkal.
@@ -67,7 +67,7 @@
   if (isSpooky && !isTorrents && !isForum && !isRequests && !spookySitePages.includes(location.pathname)) return;
 
   // BEGIN GENERATED LOCALES
-  const translations = {"en":{"blocklist.conflict":"The blocklist changed while you were editing. Your draft is still here. Compare it with the saved rules and merge the changes you want before saving again.","blocklist.currentRules":"Currently saved rules","blocklist.empty":"The blocklist is empty.","blocklist.heading":"Blocklist","blocklist.hide":"Hide title","blocklist.invalidStorage":"Stored blocklist data has an invalid format. Blocklist edits are paused and the original data is preserved.","blocklist.keepDraft":"Keep draft and continue editing","blocklist.manualOnly":"Only manual blocklist rules are saved.","blocklist.manualRules":"Manual rules","blocklist.noResults":"No matching blocklist entries.","blocklist.open":"Blocklist ▾","blocklist.partialWrite":"The blocklist was only partially saved. Check it before retrying.","blocklist.readError":"Could not read the blocklist. Editing is paused until it can be read.","blocklist.restore":"Restore","blocklist.ruleHint":"One keyword or IMDb ID per line","blocklist.save":"Save","blocklist.search":"Search the blocklist","blocklist.searchPlaceholder":"Title, year or IMDb ID","blocklist.unknownTitle":"Unknown title","blocklist.writeError":"Could not save the blocklist.","changelog.back":"Back to what’s new","changelog.change":"Change","changelog.changes":"Changes","changelog.feature":"New feature","changelog.fix":"Bug fix","changelog.full":"Full changelog","changelog.heading":"Changelog","changelog.improvement":"Improvement","changelog.notice":"Makeup changelog","changelog.whatsNew":"What’s new","cinema.credits.cast":"Cast","cinema.credits.country":"Country","cinema.credits.director":"Director","cinema.credits.hideCast":"Hide cast","cinema.credits.showCast":"Show cast","cinema.resolution.other":"Other","cinema.series.all":"All","cinema.series.complete":"Complete series","cinema.series.count":"{displayed} releases","cinema.series.current":"Releases available in the current results.","cinema.series.details":"Title details","cinema.series.download":"Download","cinema.series.downloadFailed":"Could not load the download link. Try again.","cinema.series.downloadLoading":"Loading the download link…","cinema.series.downloadMissing":"This release has no available download link.","cinema.series.empty":"No releases to display.","cinema.series.episodes":"Episodes","cinema.series.failed":"Could not load related releases. Current results are shown.","cinema.series.filters":"Filter releases","cinema.series.loaded":"Current results and related releases. The list may be incomplete.","cinema.series.loading":"Loading related releases…","cinema.series.multi":"Multi-season packs","cinema.series.oneRelease":"1 release","cinema.series.other":"Unclassified releases","cinema.series.otherRelease":"Other release","cinema.series.otherResolutions":"Filter other resolutions","cinema.series.pack":"Full season","cinema.series.peers":"Leechers","cinema.series.releases":"Available releases","cinema.series.resolutions":"Resolution","cinema.series.season":"Season {season}","cinema.series.seasonReleases":"Season releases","cinema.series.seasons":"Seasons and packs","cinema.series.seeders":"Seeders","cinema.series.soon":"Coming soon","cinema.series.specials":"Specials","cinema.series.torrent":"Torrent details","cinema.synopsis.importResult":"Mafab fixtures loaded: {loaded} · Rejected: {rejected}","common.close":"Close","details.thanks":"Thanks ({count})","layout.covers":"Cover view","layout.heading":"Layout","layout.wideList":"Wide list","list.cover":"Cover","list.filteredEmpty":"The filters hide all results on this page.","releases.any":"Any","releases.discHint":"Likely a full disc based on the release name.","releases.dynamicRange":"Range","releases.edition":"Edition","releases.episode":"Episode","releases.filters":"Filters","releases.fullDisc":"Full disc","releases.fullSeason":"Full season","releases.loadError":"Couldn’t load more releases. Try again.","releases.loaded":{"one":"{count} new release loaded.","other":"{count} new releases loaded."},"releases.loading":"Loading…","releases.matchCount":{"one":"{matched} / {count} release","other":"{matched} / {count} releases"},"releases.noneAdded":"No new releases.","releases.reset":"Reset","releases.resolution":"Resolution","releases.season":"Season","releases.showLess":"Hide extra releases","releases.showMore":"More releases","releases.source":"Source","releases.team":"Release group","settings.blocklist":"Enable blocklist","settings.blocklistHint":"Hide content matching the blocklist.","settings.categories":"Settings categories","settings.directLinks":"Direct links","settings.directLinksHint":"Opens the destination directly instead of redirecting.","settings.filtersTab":"Filters","settings.heading":"Settings","settings.hideAds":"Hide ads and promotions","settings.hideAdsHint":"Hide advertisements and promotions on the site.","settings.hideCoverless":"Only show results with covers","settings.hideCoverlessHint":"Hide results without cover images.","settings.hideSports":"Hide sports","settings.hideSportsHint":"Filters locally using sports keywords in release names.","settings.info":"About {label}","settings.interfaceTab":"Interface","settings.languageEn":"English","settings.languageHu":"Hungarian","settings.languageSwitch":"Switch language to {language}","settings.readError":"Could not read some Makeup settings. Defaults are in use.","settings.releaseFilters":"Enable release filters","settings.releaseFiltersHint":"Filter releases by technical attributes.","settings.unavailable":"Unavailable in this view. Your setting is saved.","settings.updateNotices":"Update notifications","settings.updateNoticesHint":"Show notifications about new script versions.","settings.watchDiscovery":"Show streaming shortcuts","settings.watchDiscoveryHint":"The buttons open provider-specific nCore searches and rank newer, more active releases higher.","settings.writeError":"Could not save the Makeup setting.","support.action":"Support","support.form":"Ko-fi support form","support.heading":"Support development","support.invitation":"Want a mobile view?","support.mobile":"Support its development!","support.openKofi":"Open on Ko-fi","watch.heading":"What to watch?"},"hu":{"blocklist.conflict":"A tiltólista szerkesztés közben megváltozott. A piszkozatod megmaradt. Vesd össze a közben mentett szabályokkal, és egyesítsd a kívánt változtatásokat, mielőtt újra mented.","blocklist.currentRules":"Közben mentett szabályok","blocklist.empty":"Üres a tiltólista.","blocklist.heading":"Tiltólista","blocklist.hide":"Tartalom elrejtése","blocklist.invalidStorage":"A tárolt tiltólista-adat formátuma érvénytelen. A tiltólista módosításai szünetelnek, az eredeti adat megmaradt.","blocklist.keepDraft":"Piszkozat megtartása és szerkesztés folytatása","blocklist.manualOnly":"Csak kézi tiltószabályok vannak mentve.","blocklist.manualRules":"Kézi szabályok","blocklist.noResults":"Nincs találat a tiltólistában.","blocklist.open":"Tiltólista ▾","blocklist.partialWrite":"A tiltólista csak részben mentődött. Újrapróbálkozás előtt ellenőrizd.","blocklist.readError":"Nem sikerült beolvasni a tiltólistát. Addig nem módosítható.","blocklist.restore":"Visszaállítás","blocklist.ruleHint":"Kulcsszó vagy IMDb-azonosító, soronként egy","blocklist.save":"Mentés","blocklist.search":"Keresés a tiltólistában","blocklist.searchPlaceholder":"Cím, év vagy IMDb-azonosító","blocklist.unknownTitle":"Ismeretlen cím","blocklist.writeError":"Nem sikerült menteni a tiltólistát.","changelog.back":"Vissza az újdonságokhoz","changelog.change":"Változás","changelog.changes":"Változások","changelog.feature":"Új funkció","changelog.fix":"Hibajavítás","changelog.full":"Teljes változásnapló","changelog.heading":"Változásnapló","changelog.improvement":"Finomítás","changelog.notice":"Makeup változásnapló","changelog.whatsNew":"Újdonságok","cinema.credits.cast":"Szereplők","cinema.credits.country":"Ország","cinema.credits.director":"Rendező","cinema.credits.hideCast":"Szereplőlista összecsukása","cinema.credits.showCast":"Teljes szereplőlista","cinema.resolution.other":"Egyéb","cinema.series.all":"Összes","cinema.series.complete":"Teljes sorozat","cinema.series.count":"{displayed} kiadás","cinema.series.current":"Az aktuális találatokban elérhető kiadások.","cinema.series.details":"Tartalom részletei","cinema.series.download":"Letöltés","cinema.series.downloadFailed":"A letöltési link betöltése sikertelen. Próbáld újra.","cinema.series.downloadLoading":"Letöltési link betöltése…","cinema.series.downloadMissing":"Ehhez a kiadáshoz nincs elérhető letöltési link.","cinema.series.empty":"Nincs megjeleníthető kiadás.","cinema.series.episodes":"Epizódok","cinema.series.failed":"A további kiadások nem tölthetők be. Az aktuális találatok láthatók.","cinema.series.filters":"Kiadások szűrése","cinema.series.loaded":"A találatok és a kapcsolódó kiadások. A lista nem feltétlenül teljes.","cinema.series.loading":"További kiadások betöltése…","cinema.series.multi":"Többévados csomagok","cinema.series.oneRelease":"1 kiadás","cinema.series.other":"Egyéb kiadások","cinema.series.otherRelease":"Egyéb kiadás","cinema.series.otherResolutions":"Egyéb felbontások szűrése","cinema.series.pack":"Teljes évad","cinema.series.peers":"Leecherek","cinema.series.releases":"Elérhető kiadások","cinema.series.resolutions":"Felbontásválasztó","cinema.series.season":"{season}. évad","cinema.series.seasonReleases":"Évadszintű kiadások","cinema.series.seasons":"Évadok és csomagok","cinema.series.seeders":"Seederek","cinema.series.soon":"Hamarosan","cinema.series.specials":"Különkiadások","cinema.series.torrent":"Torrent adatlapja","cinema.synopsis.importResult":"Betöltött Mafab-fixture-ök: {loaded} · Elutasítva: {rejected}","common.close":"Bezárás","details.thanks":"Megköszönték ({count})","layout.covers":"Borítós nézet","layout.heading":"Elrendezés","layout.wideList":"Széles lista","list.cover":"Borító","list.filteredEmpty":"A szűrők az összes itteni találatot elrejtik.","releases.any":"Mindegy","releases.discHint":"Valószínűleg teljes lemez a kiadás neve alapján.","releases.dynamicRange":"Dinamika","releases.edition":"Kiadás","releases.episode":"Epizód","releases.filters":"Szűrők","releases.fullDisc":"Teljes lemez","releases.fullSeason":"Teljes évad","releases.loadError":"Nem sikerült betölteni a további kiadásokat. Próbáld újra.","releases.loaded":{"other":"Új kiadások betöltve: {count}"},"releases.loading":"Betöltés…","releases.matchCount":{"other":"{matched} / {count} kiadás"},"releases.noneAdded":"Nincs új kiadás.","releases.reset":"Alaphelyzet","releases.resolution":"Felbontás","releases.season":"Évad","releases.showLess":"További kiadások elrejtése","releases.showMore":"További kiadások","releases.source":"Forrás","releases.team":"Release group","settings.blocklist":"Tiltólista alkalmazása","settings.blocklistHint":"A tiltólistán szereplő tartalmak elrejtése.","settings.categories":"Beállítási kategóriák","settings.directLinks":"Közvetlen linkek","settings.directLinksHint":"Átirányítás helyett közvetlenül a céloldalt nyitja meg.","settings.filtersTab":"Szűrés","settings.heading":"Beállítások","settings.hideAds":"Hirdetések és felhívások elrejtése","settings.hideAdsHint":"Az oldalon megjelenő hirdetések és felhívások elrejtése.","settings.hideCoverless":"Csak borítós találatok","settings.hideCoverlessHint":"Borító nélküli találatok elrejtése.","settings.hideSports":"Sporttartalmak elrejtése","settings.hideSportsHint":"Helyi szűrés a kiadás nevében található sportkulcsszavak alapján.","settings.info":"Információ – {label}","settings.interfaceTab":"Felület","settings.languageEn":"Angol","settings.languageHu":"Magyar","settings.languageSwitch":"Váltás erre a nyelvre: {language}","settings.readError":"Néhány Makeup-beállítás nem olvasható. Helyettük az alapértékek érvényesek.","settings.releaseFilters":"Kiadásszűrők használata","settings.releaseFiltersHint":"Kiadások szűrése technikai jellemzőik alapján.","settings.unavailable":"Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.","settings.updateNotices":"Frissítési értesítések","settings.updateNoticesHint":"Értesítés a script új verzióiról.","settings.watchDiscovery":"Streaminggombok megjelenítése","settings.watchDiscoveryHint":"A gombok szolgáltatónként nCore-keresést nyitnak, és az újabb, aktívabb kiadásokat előre sorolják.","settings.writeError":"Nem sikerült menteni a Makeup-beállítást.","support.action":"Támogatás","support.form":"Ko-fi támogatási űrlap","support.heading":"Fejlesztés támogatása","support.invitation":"Szeretnél mobilnézetet?","support.mobile":"Támogasd a fejlesztését!","support.openKofi":"Megnyitás a Ko-fi oldalán","watch.heading":"Mit nézzek ma?"}};
+  const translations = {"en":{"blocklist.conflict":"The blocklist changed while you were editing. Your draft is still here. Compare it with the saved rules and merge the changes you want before saving again.","blocklist.currentRules":"Currently saved rules","blocklist.empty":"The blocklist is empty.","blocklist.heading":"Blocklist","blocklist.hide":"Hide title","blocklist.invalidStorage":"Stored blocklist data has an invalid format. Blocklist edits are paused and the original data is preserved.","blocklist.keepDraft":"Keep draft and continue editing","blocklist.manualOnly":"Only manual blocklist rules are saved.","blocklist.manualRules":"Manual rules","blocklist.noResults":"No matching blocklist entries.","blocklist.open":"Blocklist ▾","blocklist.partialWrite":"The blocklist was only partially saved. Check it before retrying.","blocklist.readError":"Could not read the blocklist. Editing is paused until it can be read.","blocklist.restore":"Restore","blocklist.ruleHint":"One keyword or IMDb ID per line","blocklist.save":"Save","blocklist.search":"Search the blocklist","blocklist.searchPlaceholder":"Title, year or IMDb ID","blocklist.unknownTitle":"Unknown title","blocklist.writeError":"Could not save the blocklist.","changelog.back":"Back to what’s new","changelog.change":"Change","changelog.changes":"Changes","changelog.feature":"New feature","changelog.fix":"Bug fix","changelog.full":"Full changelog","changelog.heading":"Changelog","changelog.improvement":"Improvement","changelog.notice":"Makeup changelog","changelog.whatsNew":"What’s new","cinema.credits.cast":"Cast","cinema.credits.country":"Country","cinema.credits.director":"Director","cinema.credits.hideCast":"Hide cast","cinema.credits.showCast":"Show cast","cinema.grid.all":"All","cinema.grid.empty":"No results to display.","cinema.grid.end":"No more results.","cinema.grid.loading":"Loading more results…","cinema.grid.mixedPage":"The next page also contains other content types.","cinema.grid.more":"More results","cinema.grid.movies":"Movies","cinema.grid.nativePage":"Open in standard layout","cinema.grid.open":"{title} – Title details","cinema.grid.pageError":"The next page could not be loaded.","cinema.grid.retry":"Retry","cinema.grid.series":"Series","cinema.grid.type":"Content type","cinema.grid.unknown":"Unknown title","cinema.resolution.other":"Other","cinema.series.all":"All","cinema.series.complete":"Complete series","cinema.series.count":"{displayed} releases","cinema.series.current":"Releases available in the current results.","cinema.series.details":"Title details","cinema.series.download":"Download","cinema.series.downloadFailed":"Could not load the download link. Try again.","cinema.series.downloadLoading":"Loading the download link…","cinema.series.downloadMissing":"This release has no available download link.","cinema.series.empty":"No releases to display.","cinema.series.episodes":"Episodes","cinema.series.failed":"Could not load related releases. Current results are shown.","cinema.series.filters":"Filter releases","cinema.series.loaded":"Current results and related releases. The list may be incomplete.","cinema.series.loading":"Loading related releases…","cinema.series.multi":"Multi-season packs","cinema.series.oneRelease":"1 release","cinema.series.other":"Unclassified releases","cinema.series.otherRelease":"Other release","cinema.series.otherResolutions":"Filter other resolutions","cinema.series.pack":"Full season","cinema.series.peers":"Leechers","cinema.series.releases":"Available releases","cinema.series.resolutions":"Resolution","cinema.series.season":"Season {season}","cinema.series.seasonReleases":"Season releases","cinema.series.seasons":"Seasons and packs","cinema.series.seeders":"Seeders","cinema.series.soon":"Coming soon","cinema.series.specials":"Specials","cinema.series.torrent":"Torrent details","cinema.synopsis.importResult":"Mafab fixtures loaded: {loaded} · Rejected: {rejected}","common.close":"Close","details.thanks":"Thanks ({count})","layout.cinema":"Cinema","layout.cinemaUnavailable":"Cinema is available on movie and series results pages.","layout.covers":"Cover view","layout.heading":"Layout","layout.wideList":"Wide list","list.cover":"Cover","list.filteredEmpty":"The filters hide all results on this page.","releases.any":"Any","releases.discHint":"Likely a full disc based on the release name.","releases.dynamicRange":"Range","releases.edition":"Edition","releases.episode":"Episode","releases.filters":"Filters","releases.fullDisc":"Full disc","releases.fullSeason":"Full season","releases.loadError":"Couldn’t load more releases. Try again.","releases.loaded":{"one":"{count} new release loaded.","other":"{count} new releases loaded."},"releases.loading":"Loading…","releases.matchCount":{"one":"{matched} / {count} release","other":"{matched} / {count} releases"},"releases.noneAdded":"No new releases.","releases.reset":"Reset","releases.resolution":"Resolution","releases.season":"Season","releases.showLess":"Hide extra releases","releases.showMore":"More releases","releases.source":"Source","releases.team":"Release group","settings.blocklist":"Enable blocklist","settings.blocklistHint":"Hide content matching the blocklist.","settings.categories":"Settings categories","settings.directLinks":"Direct links","settings.directLinksHint":"Opens the destination directly instead of redirecting.","settings.filtersTab":"Filters","settings.heading":"Settings","settings.hideAds":"Hide ads and promotions","settings.hideAdsHint":"Hide advertisements and promotions on the site.","settings.hideCoverless":"Only show results with covers","settings.hideCoverlessHint":"Hide results without cover images.","settings.hideSports":"Hide sports","settings.hideSportsHint":"Filters locally using sports keywords in release names.","settings.info":"About {label}","settings.interfaceTab":"Interface","settings.languageEn":"English","settings.languageHu":"Hungarian","settings.languageSwitch":"Switch language to {language}","settings.readError":"Could not read some Makeup settings. Defaults are in use.","settings.releaseFilters":"Enable release filters","settings.releaseFiltersHint":"Filter releases by technical attributes.","settings.unavailable":"Unavailable in this view. Your setting is saved.","settings.updateNotices":"Update notifications","settings.updateNoticesHint":"Show notifications about new script versions.","settings.watchDiscovery":"Show streaming shortcuts","settings.watchDiscoveryHint":"The buttons open provider-specific nCore searches and rank newer, more active releases higher.","settings.writeError":"Could not save the Makeup setting.","support.action":"Support","support.form":"Ko-fi support form","support.heading":"Support development","support.invitation":"Want a mobile view?","support.mobile":"Support its development!","support.openKofi":"Open on Ko-fi","watch.heading":"What to watch?"},"hu":{"blocklist.conflict":"A tiltólista szerkesztés közben megváltozott. A piszkozatod megmaradt. Vesd össze a közben mentett szabályokkal, és egyesítsd a kívánt változtatásokat, mielőtt újra mented.","blocklist.currentRules":"Közben mentett szabályok","blocklist.empty":"Üres a tiltólista.","blocklist.heading":"Tiltólista","blocklist.hide":"Tartalom elrejtése","blocklist.invalidStorage":"A tárolt tiltólista-adat formátuma érvénytelen. A tiltólista módosításai szünetelnek, az eredeti adat megmaradt.","blocklist.keepDraft":"Piszkozat megtartása és szerkesztés folytatása","blocklist.manualOnly":"Csak kézi tiltószabályok vannak mentve.","blocklist.manualRules":"Kézi szabályok","blocklist.noResults":"Nincs találat a tiltólistában.","blocklist.open":"Tiltólista ▾","blocklist.partialWrite":"A tiltólista csak részben mentődött. Újrapróbálkozás előtt ellenőrizd.","blocklist.readError":"Nem sikerült beolvasni a tiltólistát. Addig nem módosítható.","blocklist.restore":"Visszaállítás","blocklist.ruleHint":"Kulcsszó vagy IMDb-azonosító, soronként egy","blocklist.save":"Mentés","blocklist.search":"Keresés a tiltólistában","blocklist.searchPlaceholder":"Cím, év vagy IMDb-azonosító","blocklist.unknownTitle":"Ismeretlen cím","blocklist.writeError":"Nem sikerült menteni a tiltólistát.","changelog.back":"Vissza az újdonságokhoz","changelog.change":"Változás","changelog.changes":"Változások","changelog.feature":"Új funkció","changelog.fix":"Hibajavítás","changelog.full":"Teljes változásnapló","changelog.heading":"Változásnapló","changelog.improvement":"Finomítás","changelog.notice":"Makeup változásnapló","changelog.whatsNew":"Újdonságok","cinema.credits.cast":"Szereplők","cinema.credits.country":"Ország","cinema.credits.director":"Rendező","cinema.credits.hideCast":"Szereplőlista összecsukása","cinema.credits.showCast":"Teljes szereplőlista","cinema.grid.all":"Összes","cinema.grid.empty":"Nincs megjeleníthető találat.","cinema.grid.end":"Nincs több találat.","cinema.grid.loading":"További találatok betöltése…","cinema.grid.mixedPage":"A következő oldalon más tartalomtípusok is vannak.","cinema.grid.more":"További találatok","cinema.grid.movies":"Filmek","cinema.grid.nativePage":"Megnyitás a normál nézetben","cinema.grid.open":"{title} – Tartalom részletei","cinema.grid.pageError":"A következő oldal nem tölthető be.","cinema.grid.retry":"Újrapróbálkozás","cinema.grid.series":"Sorozatok","cinema.grid.type":"Tartalomtípus","cinema.grid.unknown":"Ismeretlen cím","cinema.resolution.other":"Egyéb","cinema.series.all":"Összes","cinema.series.complete":"Teljes sorozat","cinema.series.count":"{displayed} kiadás","cinema.series.current":"Az aktuális találatokban elérhető kiadások.","cinema.series.details":"Tartalom részletei","cinema.series.download":"Letöltés","cinema.series.downloadFailed":"A letöltési link betöltése sikertelen. Próbáld újra.","cinema.series.downloadLoading":"Letöltési link betöltése…","cinema.series.downloadMissing":"Ehhez a kiadáshoz nincs elérhető letöltési link.","cinema.series.empty":"Nincs megjeleníthető kiadás.","cinema.series.episodes":"Epizódok","cinema.series.failed":"A további kiadások nem tölthetők be. Az aktuális találatok láthatók.","cinema.series.filters":"Kiadások szűrése","cinema.series.loaded":"A találatok és a kapcsolódó kiadások. A lista nem feltétlenül teljes.","cinema.series.loading":"További kiadások betöltése…","cinema.series.multi":"Többévados csomagok","cinema.series.oneRelease":"1 kiadás","cinema.series.other":"Egyéb kiadások","cinema.series.otherRelease":"Egyéb kiadás","cinema.series.otherResolutions":"Egyéb felbontások szűrése","cinema.series.pack":"Teljes évad","cinema.series.peers":"Leecherek","cinema.series.releases":"Elérhető kiadások","cinema.series.resolutions":"Felbontásválasztó","cinema.series.season":"{season}. évad","cinema.series.seasonReleases":"Évadszintű kiadások","cinema.series.seasons":"Évadok és csomagok","cinema.series.seeders":"Seederek","cinema.series.soon":"Hamarosan","cinema.series.specials":"Különkiadások","cinema.series.torrent":"Torrent adatlapja","cinema.synopsis.importResult":"Betöltött Mafab-fixture-ök: {loaded} · Elutasítva: {rejected}","common.close":"Bezárás","details.thanks":"Megköszönték ({count})","layout.cinema":"Cinema","layout.cinemaUnavailable":"A Cinema filmes és sorozatos találati oldalakon érhető el.","layout.covers":"Borítós nézet","layout.heading":"Elrendezés","layout.wideList":"Széles lista","list.cover":"Borító","list.filteredEmpty":"A szűrők az összes itteni találatot elrejtik.","releases.any":"Mindegy","releases.discHint":"Valószínűleg teljes lemez a kiadás neve alapján.","releases.dynamicRange":"Dinamika","releases.edition":"Kiadás","releases.episode":"Epizód","releases.filters":"Szűrők","releases.fullDisc":"Teljes lemez","releases.fullSeason":"Teljes évad","releases.loadError":"Nem sikerült betölteni a további kiadásokat. Próbáld újra.","releases.loaded":{"other":"Új kiadások betöltve: {count}"},"releases.loading":"Betöltés…","releases.matchCount":{"other":"{matched} / {count} kiadás"},"releases.noneAdded":"Nincs új kiadás.","releases.reset":"Alaphelyzet","releases.resolution":"Felbontás","releases.season":"Évad","releases.showLess":"További kiadások elrejtése","releases.showMore":"További kiadások","releases.source":"Forrás","releases.team":"Release group","settings.blocklist":"Tiltólista alkalmazása","settings.blocklistHint":"A tiltólistán szereplő tartalmak elrejtése.","settings.categories":"Beállítási kategóriák","settings.directLinks":"Közvetlen linkek","settings.directLinksHint":"Átirányítás helyett közvetlenül a céloldalt nyitja meg.","settings.filtersTab":"Szűrés","settings.heading":"Beállítások","settings.hideAds":"Hirdetések és felhívások elrejtése","settings.hideAdsHint":"Az oldalon megjelenő hirdetések és felhívások elrejtése.","settings.hideCoverless":"Csak borítós találatok","settings.hideCoverlessHint":"Borító nélküli találatok elrejtése.","settings.hideSports":"Sporttartalmak elrejtése","settings.hideSportsHint":"Helyi szűrés a kiadás nevében található sportkulcsszavak alapján.","settings.info":"Információ – {label}","settings.interfaceTab":"Felület","settings.languageEn":"Angol","settings.languageHu":"Magyar","settings.languageSwitch":"Váltás erre a nyelvre: {language}","settings.readError":"Néhány Makeup-beállítás nem olvasható. Helyettük az alapértékek érvényesek.","settings.releaseFilters":"Kiadásszűrők használata","settings.releaseFiltersHint":"Kiadások szűrése technikai jellemzőik alapján.","settings.unavailable":"Ebben a nézetben nem elérhető. A korábbi beállítás megmarad.","settings.updateNotices":"Frissítési értesítések","settings.updateNoticesHint":"Értesítés a script új verzióiról.","settings.watchDiscovery":"Streaminggombok megjelenítése","settings.watchDiscoveryHint":"A gombok szolgáltatónként nCore-keresést nyitnak, és az újabb, aktívabb kiadásokat előre sorolják.","settings.writeError":"Nem sikerült menteni a Makeup-beállítást.","support.action":"Támogatás","support.form":"Ko-fi támogatási űrlap","support.heading":"Fejlesztés támogatása","support.invitation":"Szeretnél mobilnézetet?","support.mobile":"Támogasd a fejlesztését!","support.openKofi":"Megnyitás a Ko-fi oldalán","watch.heading":"Mit nézzek ma?"}};
   // END GENERATED LOCALES
   const languageKey = 'makeupLanguage';
   const languageModes = ['auto', ...Object.keys(translations)];
@@ -114,20 +114,18 @@
   if (savedView === 'original') writePreference(viewKey, currentView);
   if (!existingInstallation) writePreference(migrationKey, true);
   const originalView = currentView === 'original';
-  const wideList = currentView === 'list';
   function viewCapabilities(view) {
     return {
-      releaseFilters: view === 'covers',
+      releaseFilters: view === 'covers' || view === 'cinema',
       blocklist: view !== 'original',
       watchDiscovery: true,
       hideSports: true,
       updateNotices: true,
-      hideCoverless: view === 'covers',
+      hideCoverless: view === 'covers' || view === 'cinema',
       hideAds: true,
       directLinks: true,
     };
   }
-  const capabilities = viewCapabilities(currentView);
   const hideAdsKey = 'hideAdBanners';
   const directLinksKey = 'directLinksEnabled';
   const hideCoverlessKey = 'hideCoverless';
@@ -206,7 +204,7 @@
   ];
   const watchTrendingHash = 'makeup-trending';
   const icon = path => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">' + path + '</svg>';
-  let cinemaToggle;
+  let cinemaChoice;
   const cinemaHash = 'makeup-cinema';
   const sportsHash = 'makeup-hide-sport';
   const hashParts = url => url.hash.slice(1).split('&').filter(Boolean);
@@ -231,21 +229,57 @@
     }
     history.replaceState(history.state, '', legacySportUrl.href);
   }
+  const pagingParams = ['oldal', 'page', 'start', 'offset'];
   function isWatchSearch(url) {
+    const query = url.searchParams;
     return url.origin === location.origin && url.pathname === '/torrents.php' &&
-      !url.searchParams.has('action') &&
-      url.searchParams.get('miben') === 'name' &&
-      watchProviders.some(({ query }) => url.searchParams.get('mire')?.toUpperCase() === query) &&
-      (!url.searchParams.has('miszerint') || url.searchParams.get('miszerint') === 'fid') &&
-      url.searchParams.get('hogyan') !== 'ASC';
+      query.get('miben') === 'name' && watchProviders.some(provider => query.get('mire')?.toUpperCase() === provider.query) &&
+      (!query.has('tipus') || query.get('tipus') === 'all_own') &&
+      (!query.has('miszerint') || query.get('miszerint') === 'fid') &&
+      (!query.has('hogyan') || query.get('hogyan') === 'DESC') &&
+      [...query.keys()].every(key => ['mire', 'miben', 'tipus', 'miszerint', 'hogyan', ...pagingParams].includes(key));
   }
-  const watchTrending = savedWatchDiscovery && isWatchSearch(new URL(location.href)) &&
-    hasHash(new URL(location.href), watchTrendingHash);
-  if (savedWatchDiscovery && isWatchSearch(new URL(location.href))) {
-    window.addEventListener('hashchange', () => {
-      if (hasHash(new URL(location.href), watchTrendingHash) !== watchTrending) location.reload();
-    });
+
+  function cinemaCategoryType(category) {
+    const key = category.toLowerCase().replace(/_(?:hun|eng)$/, '');
+    if (/^(?:xvid|sd|dvd|hd|uhd|cam|bluray)ser$/.test(key) || ['series', 'sorozat'].includes(key)) return 'TVSeries';
+    if (['xvid', 'sd', 'dvd', 'dvd9', 'hd', 'uhd', 'cam', 'bluray', 'movie', 'film'].includes(key)) return 'Movie';
+    if (/^(?:mp3|flac|lossless|music|game|iso|rip|console|ebook|book|xxx|adult|app|appz|prog|mobil|mobile|misc)(?:_|$)/.test(key)) return 'other';
   }
+
+  function cinemaRowType(row) {
+    const icon = row.querySelector('.box_alap_img img');
+    const href = parseUrl(icon?.closest('a[href]')?.getAttribute('href'), location.origin);
+    const category = href?.origin === location.origin && href.pathname === '/torrents.php' && href.searchParams.get('tipus');
+    const iconPath = mediaUrl(icon?.getAttribute('src'), 'icon');
+    const iconName = iconPath && new URL(iconPath).pathname.split('/').at(-1).split('.')[0];
+    return cinemaCategoryType(category || '') || cinemaCategoryType(iconName || '');
+  }
+
+  function canUseCinema(url, list, discovery) {
+    if (!list || url.pathname !== '/torrents.php' || url.searchParams.has('action')) return false;
+    const types = [...url.searchParams.getAll('tipus'), ...url.searchParams.getAll('tipus[]')]
+      .flatMap(value => value.split(',')).map(value => value.trim()).filter(value => value && !['all', 'all_own'].includes(value));
+    if (types.some(value => !['Movie', 'TVSeries'].includes(cinemaCategoryType(value)))) return false;
+    const rows = [...list.querySelectorAll(':scope > .box_torrent')];
+    if (rows.some(row => !torrentId(row.querySelector('a[onclick^="torrent("]')) || cinemaRowType(row) === 'other')) return false;
+    if (discovery || types.length) return true;
+    return rows.length > 0 && rows.every(row => ['Movie', 'TVSeries'].includes(cinemaRowType(row)));
+  }
+
+  const searchPage = new URL(location.href);
+  const watchTrending = savedWatchDiscovery && isWatchSearch(searchPage) && hasHash(searchPage, watchTrendingHash);
+  const cinemaAvailable = canUseCinema(searchPage, document.querySelector('.box_torrent_all'), watchTrending);
+  const cinemaActive = cinemaAvailable && hasHash(searchPage, cinemaHash);
+  const cinemaDiscovery = cinemaActive && watchTrending;
+  const selectedLayout = cinemaActive ? 'cinema' : currentView;
+  const wideList = selectedLayout === 'list';
+  const capabilities = viewCapabilities(selectedLayout);
+  window.addEventListener('hashchange', () => {
+    const url = new URL(location.href);
+    const discovery = savedWatchDiscovery && isWatchSearch(url) && hasHash(url, watchTrendingHash);
+    if (discovery !== watchTrending || (cinemaAvailable && hasHash(url, cinemaHash) !== cinemaActive)) location.reload();
+  });
   const savedReleaseFilters = readBooleanPreference(releaseFiltersKey, true);
   const hideAds = savedHideAds && capabilities.hideAds;
   const hideCoverless = savedHideCoverless && capabilities.hideCoverless;
@@ -685,7 +719,7 @@
     }
     .makeup-view-choices {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 0;
       border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
       border-radius: 6px;
@@ -712,6 +746,8 @@
       overflow-wrap: anywhere;
       transition: background-color .15s, color .15s;
     }
+    .makeup-options-panel .makeup-view-choice[aria-disabled="true"] { opacity: .58; cursor: not-allowed; }
+    .makeup-view-context { margin: 4px 0 0; font-size: 11px; }
     .makeup-options-panel .makeup-view-choice + .makeup-view-choice {
       border-inline-start: 1px solid color-mix(in srgb, #eee 22%, transparent);
     }
@@ -1110,7 +1146,7 @@
   const header = theme === 'brutecore'
     ? document.getElementById('fej_fejlec_bg') || banner
     : banner;
-  const spookyHeading = isSpooky && document.querySelector(isDetails ? '#details1 > .fobox_fej' : '#torrents1 > .fobox_fej');
+  const spookyHeading = isSpooky && !cinemaDiscovery && document.querySelector(isDetails ? '#details1 > .fobox_fej' : '#torrents1 > .fobox_fej');
   const infoBar = document.getElementById('infosav_extra');
   let headerControl;
   if (theme) {
@@ -1190,7 +1226,7 @@
     const controls = document.createElement('section');
     controls.className = 'makeup-view-controls';
     function resetViewPreview() {
-      updateSettingAvailability(currentView);
+      updateSettingAvailability(selectedLayout);
     }
     function hidePreviewOutsideViews(event) {
       if (!event.target.closest('.makeup-view-choice')) resetViewPreview();
@@ -1219,6 +1255,7 @@
     const views = [
       ['covers', t('layout.covers'), '<path fill="currentColor" stroke="none" opacity=".7" d="M7 8h13v12H7zm0 17h13v12H7zm0 17h13v12H7z"/><path d="M27 9h66m-66 5h47m-47 4h59m-59 8h61m-61 5h44m-44 4h62m-62 8h66m-66 5h43m-43 4h58"/>'],
       ['list', t('layout.wideList'), '<path d="M7 9h86M7 14h75M7 19h85M7 28h86M7 33h73M7 38h86M7 46h86M7 51h80M7 56h86"/>'],
+      ['cinema', t('layout.cinema'), '<path d="M10 10h22v31H10zm29 0h22v31H39zm29 0h22v31H68zM10 48h18m11 0h18m11 0h18"/>'],
     ];
     const menuRestoreKey = url => 'ncore-makeup-menu-restore:' + url.pathname + url.search;
     let restoreControl;
@@ -1263,12 +1300,22 @@
       choice.className = 'makeup-toggle makeup-view-choice';
       choice.innerHTML = '<svg viewBox="0 0 100 62" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1" y="1" width="98" height="60" rx="4"/>' + symbol + '</svg><span></span>';
       choice.lastElementChild.textContent = title;
-      choice.setAttribute('aria-pressed', String(currentView === key));
-      choice.addEventListener('pointerenter', () => updateSettingAvailability(key));
-      choice.addEventListener('focus', () => updateSettingAvailability(key));
+      choice.dataset.layout = key;
+      choice.setAttribute('aria-pressed', String(selectedLayout === key));
+      const unavailable = key === 'cinema' && !cinemaAvailable;
+      if (key === 'cinema') cinemaChoice = choice;
+      if (unavailable) {
+        choice.setAttribute('aria-disabled', 'true');
+        choice.setAttribute('aria-describedby', 'makeup-cinema-context');
+      }
+      choice.addEventListener('pointerenter', () => { if (!unavailable) updateSettingAvailability(key); });
+      choice.addEventListener('focus', () => { if (!unavailable) updateSettingAvailability(key); });
       choice.addEventListener('click', event => {
-        if (!event.isTrusted || currentView === key) return;
-        if (!writePreference(viewKey, key)) return;
+        if (!event.isTrusted || unavailable || selectedLayout === key) return;
+        if (key !== 'cinema' && key !== currentView && !writePreference(viewKey, key)) return;
+        const url = new URL(location.href);
+        setHash(url, cinemaHash, key === 'cinema');
+        if (url.href !== location.href) history.pushState(history.state, '', url.href);
         reloadWithMenu('view:' + key);
       });
       restoreMenu('view:' + key, panel);
@@ -1282,6 +1329,13 @@
       if (!choices.contains(event.relatedTarget)) resetViewPreview();
     });
     controls.append(choices);
+    if (!cinemaAvailable) {
+      const hint = document.createElement('p');
+      hint.id = 'makeup-cinema-context';
+      hint.className = 'makeup-view-context';
+      hint.textContent = t('layout.cinemaUnavailable');
+      controls.append(hint);
+    }
 
     const watchHeading = document.createElement('h2');
     watchHeading.id = 'makeup-watch-heading';
@@ -1301,6 +1355,7 @@
         hogyan: 'DESC',
       }).toString();
       setHash(url, watchTrendingHash, true);
+      setHash(url, cinemaHash, cinemaActive);
       const choice = document.createElement('a');
       choice.className = 'makeup-watch-choice';
       choice.href = url.href;
@@ -1325,16 +1380,6 @@
     const settingsHeading = document.createElement('h2');
     settingsHeading.textContent = t('settings.heading');
     controls.append(settingsHeading);
-    if (watchTrending) {
-      cinemaToggle = document.createElement('button');
-      cinemaToggle.type = 'button';
-      cinemaToggle.className = 'makeup-button makeup-cinema-toggle';
-      cinemaToggle.textContent = 'Cinema (TEST)';
-      cinemaToggle.hidden = true;
-      cinemaToggle.setAttribute('aria-pressed', 'false');
-      cinemaToggle.setAttribute('aria-controls', 'makeup-cinema');
-      settingsHeading.append(' ', cinemaToggle);
-    }
     const infoIcon = icon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8v1"/>');
     const unavailableText = t('settings.unavailable');
     const settingRows = [];
@@ -4057,10 +4102,9 @@
     const value = row.querySelector(selector)?.textContent.trim().replace(/[\s.,]/g, '') || '';
     return /^\d+$/.test(value) ? Number(value) : 0;
   }
-  const watchPage = new URL(location.href);
+  const watchPage = searchPage;
   const pagerSelector = '#pager_top a[href], #pager_bottom a[href]';
-  const pagingParams = ['oldal', 'page', 'start', 'offset'];
-  if (watchTrending) updateWatchPager(hasHash(watchPage, cinemaHash));
+  if (watchTrending || cinemaActive) updateCinemaPager();
 
   function watchPagerUrl(link, base) {
     let candidate;
@@ -4090,28 +4134,30 @@
     return url;
   }
 
-  function updateWatchPager(active) {
+  function updateCinemaPager() {
     for (const link of document.querySelectorAll(pagerSelector)) {
       const url = watchPagerUrl(link, watchPage);
       if (!url) continue;
-      setHash(url, watchTrendingHash, true);
-      setHash(url, cinemaHash, active);
+      setHash(url, watchTrendingHash, watchTrending);
+      setHash(url, cinemaHash, cinemaActive);
       link.href = url.href;
     }
   }
 
   function readTorrentRow(row) {
     const link = row.querySelector(releaseLink);
+    const cinemaMetadata = cinemaActive ? readCinemaMetadata(row) : undefined;
     return {
       row,
       id: torrentId(link),
       imdbId: (row.querySelector('.infolink')?.getAttribute('href') || '')
-        .match(/\/(ev\d{7}\/\d{4}(?:-\d)?|(?:ch|co|ev|nm|tt)\d{7,})/i)?.[1]?.toLowerCase() || '',
+        .match(/\/(ev\d{7}\/\d{4}(?:-\d)?|(?:ch|co|ev|nm|tt)\d{7,})/i)?.[1]?.toLowerCase() || cinemaMetadata?.imdbId || '',
       cover: mediaUrl(row.querySelector('img.infobar_ico')?.getAttribute('onmouseover')?.match(/'([^']*)'/)?.[1], 'cover'),
       title: link ? link.title || link.textContent.trim() : '',
       uploaded: Date.parse((row.querySelector('.box_feltoltve2')?.innerHTML || '').replace(/<br\s*\/?>/i, 'T')),
       leechers: watchTrending ? watchPeerCount(row, '.box_l2') : 0,
-      cinemaMetadata: watchTrending ? readCinemaMetadata(row) : undefined,
+      cinemaMetadata,
+      cinemaType: cinemaActive ? cinemaRowType(row) : undefined,
     };
   }
   const torrentRows = $originalRows.get().map(row => ({
@@ -4120,6 +4166,7 @@
   }));
 
   const torrentIds = new Set(torrentRows.map((torrent) => torrent.id));
+  const cinemaRowOrder = cinemaActive && !watchTrending ? new Map(torrentRows.map(({ id }, index) => [id, index])) : undefined;
   const hasCovers = !wideList && torrentRows.some(torrent => torrent.imdbId || torrent.cover);
   const $browser = $list.closest('.lista_all').addClass('makeup-browser').toggleClass('makeup-has-covers', hasCovers).toggleClass('makeup-wide-list', wideList);
   const $headings = $browser.children('.box_alcimek_all');
@@ -4284,17 +4331,17 @@
   }
   $list.append($empty);
   if (blocklistEnabled) {
-    if (wideList && $header.length) $header.append($blocklistFallback);
+    if ((wideList || cinemaActive) && $header.length) $header.append($blocklistFallback);
     else $list.append($blocklistFallback);
   }
-  const cinemaVersions = watchTrending ? createCinemaResource(60_000, 20, readOtherVersions, 10000, result => result.complete) : undefined;
-  const cinemaDetails = watchTrending ? createCinemaResource(30 * 60_000, 24, readCinemaDetails) : undefined;
+  const cinemaVersions = cinemaActive ? createCinemaResource(60_000, 20, readOtherVersions, 10000, result => result.complete) : undefined;
+  const cinemaDetails = cinemaActive ? createCinemaResource(30 * 60_000, 24, readCinemaDetails) : undefined;
   const cinemaMetadataPriority = new WeakMap();
   const cinemaSources = { fallback: 0, release: 1, catalog: 2, structured: 3, storedNative: 4, native: 5 };
-  const cinema = cinemaToggle ? createCinemaView() : undefined;
+  const cinema = cinemaActive ? createCinemaView() : undefined;
   refreshSportsVisibility = refreshTorrentList;
   refreshTorrentList();
-  if (cinema && hasHash(watchPage, cinemaHash)) cinema.setActive(true);
+  cinema?.paging?.start();
 
   function normalizeTitle(title) {
     return title.normalize('NFD').toLowerCase().replace(/\p{M}+/gu, '')
@@ -4587,7 +4634,7 @@
     const anchoredHere = activeBlocklistButton?.parentElement === $blocklistFallback[0];
     const hasVisibleTrigger = groups.some(group => group.hasBlocklistTrigger && !group.element.hidden);
     const hasBlocklistState = blocklist || blocklistStorageWarning || blocklistSaveWarning;
-    $blocklistFallback.prop('hidden', !wideList && !anchoredHere && (hasVisibleTrigger || !hasBlocklistState));
+    $blocklistFallback.prop('hidden', !cinemaActive && !wideList && !anchoredHere && (hasVisibleTrigger || !hasBlocklistState));
   }
 
   function usableCover(cover) {
@@ -4616,7 +4663,7 @@
       activeFilters = selectedReleaseFilters(group);
     }
     const filtering = activeFilters.length > 0;
-    if (watchTrending) {
+    if (cinemaActive) {
       group.cinemaEntries = [...allowedEntries].filter(entry => matchesReleaseFilters(entry, activeFilters));
       group.cinemaFilters = activeFilters;
     }
@@ -4772,15 +4819,18 @@
   function createCinemaView() {
     const style = document.createElement('style');
     style.textContent = `
-      .makeup-cinema-toggle { margin-inline-start: 4px; }
-      .makeup-cinema-toggle[aria-pressed="true"] { border-color: var(--makeup-options-accent, currentColor); }
-      .makeup-list .makeup-browser.makeup-cinema-active > .box_alcimek_all,
-      .makeup-cinema-active .box_torrent_all > :is(.makeup-group, .makeup-empty),
+      .makeup-cinema-discovery #torrents1:not(:has(.makeup-options, .box_torrent_all)),
+      .makeup-cinema-discovery :is(#pager_top, #pager_bottom) { display: none; }
+      .makeup-cinema-discovery .makeup-browser.makeup-cinema-active > .box_alcimek_all,
+      .makeup-browser.makeup-cinema-active > .box_alcimek_all:not(:has(a[href], button, select, input)),
+      .box_torrent_all.makeup-cinema-active > :is(.makeup-group, .makeup-empty),
       #makeup-cinema[hidden] { display: none; }
+      .makeup-browser.makeup-cinema-active, .box_torrent_all.makeup-cinema-active { overflow: visible; }
       #makeup-cinema {
         box-sizing: border-box;
-        width: 100%;
-        padding: 0 16px;
+        width: var(--makeup-cinema-width, 100%);
+        margin-left: var(--makeup-cinema-offset, 0px);
+        padding: 0 12px;
         container-type: inline-size;
         --makeup-cinema-surface: color-mix(in srgb, var(--makeup-filter-surface, #373737) 53%, #111214);
         --makeup-cinema-accent: var(--makeup-options-accent, #e4ba65);
@@ -4803,20 +4853,40 @@
         color: var(--makeup-cinema-muted);
         text-align: center;
       }
+      .makeup-cinema-discovery-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 16px;
+        padding: 12px 0 16px;
+        color: var(--makeup-cinema-text);
+        font: 400 14px/1.35 system-ui, sans-serif;
+      }
+      .makeup-cinema-discovery-header h2 { margin: 0; font-size: 19px; }
+      .makeup-cinema-types { display: flex; flex-wrap: wrap; gap: 6px; }
+      .makeup-cinema-types[hidden] { display: none; }
+      .makeup-cinema-types button[aria-pressed="true"] {
+        color: var(--makeup-cinema-accent);
+        border-color: var(--makeup-cinema-accent);
+      }
       .makeup-cinema-grid {
         display: grid;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, max(142px, (100% - 96px) / 7)), 1fr));
         gap: 20px 16px;
       }
-      @container (max-width: 760px) {
-        .makeup-cinema-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      }
-      @container (max-width: 620px) {
-        .makeup-cinema-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      }
-      @container (max-width: 450px) {
+      @container (max-width: 470px) {
         .makeup-cinema-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
+      .makeup-cinema-poster-placeholder {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: color-mix(in srgb, var(--makeup-cinema-accent) 52%, var(--makeup-cinema-muted));
+        background: linear-gradient(160deg, var(--makeup-cinema-hover), var(--makeup-cinema-surface));
+      }
+      .makeup-cinema-poster-placeholder svg { width: 24%; max-width: 40px; opacity: .7; }
       .makeup-cinema-card {
         min-width: 0;
         color: var(--makeup-cinema-text);
@@ -4824,6 +4894,7 @@
         text-align: start;
       }
       .makeup-cinema-poster {
+        position: relative;
         box-sizing: border-box;
         display: block;
         width: 100%;
@@ -5399,42 +5470,93 @@
     const section = document.createElement('section');
     section.id = 'makeup-cinema';
     section.dataset.makeupOptionsTheme = theme;
-    section.hidden = true;
-    section.setAttribute('aria-label', 'Cinema View');
+    section.lang = locale;
+    section.setAttribute('aria-label', t('layout.cinema'));
     const captions = createCinemaCaptionLoader(section);
     const dialog = createCinemaDialog(captions);
     const empty = document.createElement('p');
     empty.className = 'makeup-cinema-empty';
-    empty.textContent = 'Egyelőre nincs megjeleníthető találat.';
+    empty.textContent = t('cinema.grid.empty');
     empty.hidden = true;
-    section.append(dialog.element, empty);
-    $list[0].append(section);
-    const view = { section, dialog, captions, empty, cards: new Map(), extra: new Map(), metadata: new Map() };
-    const paging = createCinemaPaging(view);
-    cinemaToggle.hidden = false;
-    function setActive(active) {
-      section.hidden = !active;
-      cinemaToggle.setAttribute('aria-pressed', String(active));
-      $browser.toggleClass('makeup-cinema-active', active);
-      const url = new URL(location.href);
-      setHash(url, cinemaHash, active);
-      if (url.href !== location.href) history.replaceState(history.state, '', url.href);
-      updateWatchPager(active);
-      if (active) {
-        renderCinemaCards(view);
-        paging.start();
-      } else {
-        captions.stop();
-        paging.stop();
-        dialog.element.close();
-        section.querySelector('.makeup-cinema-grid')?.remove();
-        view.cards.clear();
-        view.extra.clear();
-        view.metadata.clear();
+    const grid = document.createElement('div');
+    grid.className = 'makeup-cinema-grid';
+    const view = { section, dialog, captions, empty, grid, cards: new Map(), extra: new Map(), metadata: new Map() };
+    if (cinemaDiscovery) {
+      document.body.classList.add('makeup-cinema-discovery');
+      const heading = document.createElement('div');
+      heading.className = 'makeup-cinema-discovery-header';
+      const provider = document.createElement('h2');
+      provider.textContent = watchProviders.find(({ query }) => params.get('mire')?.toUpperCase() === query).name;
+      const types = document.createElement('div');
+      types.className = 'makeup-cinema-types';
+      types.setAttribute('role', 'group');
+      types.setAttribute('aria-label', t('cinema.grid.type'));
+      types.hidden = true;
+      for (const [type, label] of [['', t('cinema.grid.all')], ['Movie', t('cinema.grid.movies')], ['TVSeries', t('cinema.grid.series')]]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'makeup-button';
+        button.dataset.type = type;
+        button.textContent = label;
+        button.addEventListener('click', () => {
+          view.type = type;
+          renderCinemaCards(view);
+        });
+        types.append(button);
       }
+      heading.append(provider, types);
+      section.append(heading);
+      view.types = types;
+    } else {
+      const search = document.getElementById('torrents1');
+      search?.addEventListener('submit', event => {
+        const form = event.target;
+        const submitter = event.submitter;
+        const method = submitter?.getAttribute('formmethod') || form.method;
+        const action = parseUrl(submitter?.getAttribute('formaction') || form.action, location.href);
+        if (method.toLowerCase() !== 'get' || action?.origin !== location.origin ||
+          action.pathname !== '/torrents.php' || action.searchParams.has('action')) return;
+        setHash(action, watchTrendingHash, false);
+        setHash(action, cinemaHash, true);
+        if (submitter?.hasAttribute('formaction')) submitter.formAction = action.href;
+        else form.action = action.href;
+      }, true);
+      document.addEventListener('click', event => {
+        if (!event.isTrusted) return;
+        const link = event.target.closest('#torrents1 a[href], .box_alcimek_all a[href]');
+        if (!link || link.closest('#pager_top, #pager_bottom')) return;
+        const url = parseUrl(link.href);
+        if (url?.origin !== location.origin || url.pathname !== '/torrents.php' || url.searchParams.has('action')) return;
+        if (!['tipus', 'miszerint', 'mire', 'tags'].some(key => url.searchParams.has(key))) return;
+        setHash(url, watchTrendingHash, false);
+        setHash(url, cinemaHash, true);
+        link.href = url.href;
+      }, true);
     }
-    view.setActive = setActive;
-    cinemaToggle.addEventListener('click', () => setActive(section.hidden));
+    section.append(grid, empty, dialog.element);
+    $browser.addClass('makeup-cinema-active');
+    const anchor = $list[0];
+    anchor.classList.add('makeup-cinema-active');
+    anchor.append(section);
+    function sizeGrid() {
+      const viewport = document.documentElement.clientWidth;
+      const width = Math.max(0, Math.min(1600, viewport - 24));
+      const padding = parseFloat(getComputedStyle(anchor).paddingLeft) || 0;
+      const origin = anchor.getBoundingClientRect().left + window.scrollX + anchor.clientLeft + padding;
+      section.style.setProperty('--makeup-cinema-width', width + 'px');
+      section.style.setProperty('--makeup-cinema-offset', ((viewport - width) / 2 - origin) + 'px');
+    }
+    const observer = new ResizeObserver(sizeGrid);
+    observer.observe(document.documentElement);
+    observer.observe(anchor);
+    sizeGrid();
+    if (cinemaDiscovery) view.paging = createCinemaPaging(view);
+    window.addEventListener('pagehide', () => {
+      captions.stop();
+      dialog.cancel();
+      if (dialog.element.open) dialog.element.close();
+    });
+    window.addEventListener('pageshow', event => { if (event.persisted) renderCinemaCards(view); });
     return view;
   }
 
@@ -5475,7 +5597,11 @@
     const more = document.createElement('button');
     more.type = 'button';
     more.className = 'makeup-button';
-    footer.append(status, more);
+    const nativePage = document.createElement('a');
+    nativePage.className = 'makeup-button';
+    nativePage.textContent = t('cinema.grid.nativePage');
+    nativePage.hidden = true;
+    footer.append(status, more, nativePage);
     view.section.append(footer);
 
     const seen = new Set([cinemaPageKey(watchPage)]);
@@ -5508,7 +5634,7 @@
       status.textContent = message;
       more.hidden = !next;
       more.disabled = Boolean(pending);
-      more.textContent = failed ? 'Újrapróbálkozás' : 'További találatok';
+      more.textContent = t(failed ? 'cinema.grid.retry' : 'cinema.grid.more');
     }
 
     async function load() {
@@ -5518,7 +5644,7 @@
       failed = false;
       const url = next;
       const key = cinemaPageKey(url);
-      update('További találatok betöltése…');
+      update(t('cinema.grid.loading'));
       try {
         const response = await fetch(url, { signal: request.signal, credentials: 'same-origin', redirect: 'error' });
         if (!response.ok || cinemaPageKey(response.url) !== key) throw new Error('Unexpected Cinema page response');
@@ -5528,6 +5654,17 @@
         template.innerHTML = html;
         const list = template.content.querySelector('.box_torrent_all');
         if (!list) throw new Error('Missing torrent results');
+        if (!canUseCinema(url, list, true)) {
+          const destination = new URL(url);
+          setHash(destination, cinemaHash, false);
+          nativePage.href = destination.href;
+          nativePage.hidden = false;
+          next = undefined;
+          pending = undefined;
+          observer?.disconnect();
+          update(t('cinema.grid.mixedPage'));
+          return;
+        }
         const torrents = [...list.querySelectorAll(':scope > .box_torrent')].map(readTorrentRow);
         torrents.sort(createWatchComparator(torrents));
         for (const torrent of torrents) {
@@ -5554,7 +5691,7 @@
         next = nextCinemaPage(template.content, url, seen);
         renderCinemaCards(view);
         pending = undefined;
-        update(next ? '' : 'Nincs több találat.');
+        update(next ? '' : t('cinema.grid.end'));
         observer?.unobserve(footer);
         nearby = false;
         if (next) observer?.observe(footer);
@@ -5562,7 +5699,7 @@
         if (request.signal.aborted) return;
         pending = undefined;
         failed = true;
-        update('A következő oldal nem tölthető be.');
+        update(t('cinema.grid.pageError'));
       }
     }
 
@@ -5572,8 +5709,11 @@
       observer?.disconnect();
       window.removeEventListener('scroll', maybeLoad);
       nearby = false;
-      pending?.abort();
-      pending = undefined;
+      if (pending) {
+        pending.abort();
+        pending = undefined;
+        update();
+      }
     }
     function resume() {
       if (view.section.hidden || !next) return;
@@ -5581,22 +5721,14 @@
       window.addEventListener('scroll', maybeLoad, { passive: true });
     }
     window.addEventListener('pagehide', pause);
-    window.addEventListener('pageshow', event => { if (event.persisted) { update(); resume(); } });
+    window.addEventListener('pageshow', event => { if (event.persisted) resume(); });
     return {
       start() {
         next = nextCinemaPage(document, watchPage, seen);
         update();
         resume();
       },
-      stop() {
-        pause();
-        seen.clear();
-        seen.add(cinemaPageKey(watchPage));
-        next = undefined;
-        failed = false;
-        automaticLoads = 0;
-        update();
-      },
+
     };
   }
 
@@ -5604,13 +5736,8 @@
     return /^tt\d{7,}$/.test(imdbId) ? imdbId : 'release:' + id;
   }
 
-  function renderCinemaCards({ section, dialog, captions, empty, cards, extra, metadata }) {
-    let grid = section.querySelector('.makeup-cinema-grid');
-    if (!grid) {
-      grid = document.createElement('div');
-      grid.className = 'makeup-cinema-grid';
-      section.prepend(grid);
-    }
+  function renderCinemaCards(view) {
+    const { grid, dialog, captions, empty, cards, extra, metadata, types } = view;
     const films = new Map();
     const settings = new Map();
     function add(entry, filters) {
@@ -5623,10 +5750,14 @@
       if (!films.has(key)) films.set(key, { imdbId: key, metadata: shared, entries: new Map(), filters });
       films.get(key).entries.set(id, entry);
     }
+    const visibleEntries = [];
     for (const group of groups) {
       if (group.imdbId) settings.set(group.imdbId, group.cinemaFilters);
-      for (const entry of group.cinemaEntries) add(entry, group.cinemaFilters);
+      for (const entry of group.cinemaEntries) visibleEntries.push([entry, group.cinemaFilters]);
     }
+    if (cinemaRowOrder) visibleEntries.sort(([a], [b]) =>
+      (cinemaRowOrder.get(a.cinema.id) ?? Infinity) - (cinemaRowOrder.get(b.cinema.id) ?? Infinity));
+    for (const [entry, filters] of visibleEntries) add(entry, filters);
     for (const [id, entry] of extra) {
       const { imdbId, normalizedTitle } = entry;
       if (torrentIds.has(id) || blockedIds.has(imdbId) || !allowedReleaseTitle(normalizedTitle)) continue;
@@ -5634,14 +5765,31 @@
       if (matchesReleaseFilters(entry, filters)) add(entry, filters);
     }
 
+    for (const [key, film] of films) {
+      film.entries = [...film.entries.values()];
+      const coverEntry = film.entries.find(entry => usableCover(entry.cover));
+      if (hideCoverless && !coverEntry && !usableCover(film.metadata.poster)) {
+        films.delete(key);
+        continue;
+      }
+      film.entry = coverEntry || film.entries[0];
+      const knownTypes = new Set(film.entries.map(entry => entry.cinema.contentType).filter(Boolean));
+      film.catalogType = knownTypes.size === 1 ? [...knownTypes][0] : undefined;
+    }
+    if (types) {
+      const present = new Set([...films.values()].map(film => film.catalogType));
+      const filterAvailable = !present.has(undefined) && present.has('Movie') && present.has('TVSeries');
+      if (!filterAvailable) view.type = '';
+      for (const button of types.children) {
+        button.setAttribute('aria-pressed', String(button.dataset.type === (view.type || '')));
+      }
+      types.hidden = !filterAvailable;
+    }
     let cursor = grid.firstChild;
     const retained = new Set();
     const newCards = document.createDocumentFragment();
     for (const [key, film] of films) {
-      film.entries = [...film.entries.values()];
-      const coverEntry = film.entries.find(entry => usableCover(entry.cover));
-      if (hideCoverless && !coverEntry) continue;
-      film.entry = coverEntry || film.entries[0];
+      if (view.type && film.catalogType !== view.type) continue;
       const card = cards.get(key) || createCinemaCard(dialog);
       captions.restoreYear(film);
       card.update(film);
@@ -5888,36 +6036,39 @@
     element.append(poster, caption);
     let current;
     let imageSource;
-    let failedPoster;
     let previousTitle = null;
     let previousYear;
+    const placeholder = document.createElement('span');
+    placeholder.className = 'makeup-cinema-poster-placeholder';
+    placeholder.setAttribute('aria-hidden', 'true');
+    placeholder.innerHTML = icon('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m8-18v18M4 9h4m-4 6h4m8-6h4m-4 6h4"/>');
+    poster.append(placeholder);
     function refreshCaption() {
-      const source = [current.metadata.poster, current.entry.cover].find(url => url !== failedPoster && usableCover(url));
+      const source = [current.metadata.poster, ...current.entries.map(entry => entry.cover)]
+        .find(usableCover);
       if (source !== imageSource) {
         imageSource = source;
-        poster.replaceChildren();
+        poster.replaceChildren(placeholder);
         if (source) {
           const image = createImage(undefined, '');
           image.loading = 'lazy';
           image.decoding = 'async';
+          image.addEventListener('load', () => { if (imageSource === source) placeholder.remove(); }, { once: true });
           image.addEventListener('error', () => {
-            image.remove();
-            if (source === imageSource && source !== current.entry.cover && usableCover(current.entry.cover)) {
-              failedPoster = source;
-              imageSource = undefined;
-              refreshCaption();
-            }
+            if (source !== imageSource) return;
+            failedCovers.add(source);
+            refreshTorrentList();
           }, { once: true });
           image.src = source;
           poster.append(image);
         }
       }
-      const title = cinemaDisplayTitle(current.metadata) || 'Ismeretlen cím';
+      const title = cinemaDisplayTitle(current.metadata) || t('cinema.grid.unknown');
       const year = current.metadata.year || current.metadata.releaseYear;
       if (previousTitle === title && previousYear === year) return;
       previousTitle = title;
       previousYear = year;
-      poster.setAttribute('aria-label', title ? title + ' – Tartalom részletei' : 'Tartalom részletei');
+      poster.setAttribute('aria-label', t('cinema.grid.open', { title }));
       caption.replaceChildren();
       if (title) {
         const label = document.createElement('strong');
@@ -6269,7 +6420,7 @@
       request?.abort();
       clearPointerFocus();
       refreshOpenSynopsis = undefined;
-      (invoker?.isConnected ? invoker : cinemaToggle)?.focus({ preventScroll: true });
+      (invoker?.isConnected ? invoker : cinemaChoice)?.focus({ preventScroll: true });
       invoker = undefined;
       dialog.refresh = undefined;
       captions.resume();
@@ -6494,7 +6645,7 @@
         dialog.refresh(button);
       }).catch(() => { /* Keep the year optional. */ });
     }
-    const dialog = { element, open };
+    const dialog = { element, open, cancel: () => request?.abort() };
     return dialog;
   }
 
@@ -7941,13 +8092,14 @@
       cover: torrent.cover,
       tags,
       normalizedTitle,
-      cinema: watchTrending ? cinemaEntryData(torrent, tags ?? releaseTags(torrent.title, normalizedTitle)) : undefined,
+      cinema: cinemaActive ? cinemaEntryData(torrent, tags ?? releaseTags(torrent.title, normalizedTitle)) : undefined,
     });
   }
 
   function cinemaEntryData(torrent, tags = releaseTags(torrent.title)) {
     return {
       id: torrent.id,
+      contentType: torrent.cinemaType,
       metadata: { ...cinemaReleaseMetadata(torrent.title), ...(torrent.cinemaMetadata || readCinemaMetadata(torrent.row)) },
       release: torrent.cinemaRelease || readCinemaRelease(torrent.row, torrent.id, torrent.title, tags, torrent.detail),
     };
@@ -8055,8 +8207,9 @@
       $row.find(column).text(source.querySelector(column)?.textContent.trim() || '');
     }
     const detail = $('<div class="torrent_lenyilo" style="display:none">').attr('id', id)[0];
-    const cinemaRelease = watchTrending ? readCinemaRelease(source, id, title, releaseTags(title)) : undefined;
-    const cinemaMetadata = watchTrending ? readCinemaMetadata(source) : undefined;
-    return { row: $row[0], detail, title, id, cinemaRelease, cinemaMetadata };
+    const cinemaRelease = cinemaActive ? readCinemaRelease(source, id, title, releaseTags(title)) : undefined;
+    const cinemaMetadata = cinemaActive ? readCinemaMetadata(source) : undefined;
+    return { row: $row[0], detail, title, id, cinemaRelease, cinemaMetadata,
+      cinemaType: cinemaActive ? cinemaRowType(source) : undefined };
   }
 })();
