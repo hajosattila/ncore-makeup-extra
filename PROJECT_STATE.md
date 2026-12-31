@@ -1,9 +1,9 @@
 # Project state
 
-## Workflow 1.2.2 checkpoint
+## Workflow 1.2.3 — checkpoint reference
 
 - Repository: `hajosattila/ncore-makeup-extra`; state branch: `feature/cinema-view`; remote ref: `refs/heads/feature/cinema-view`.
-- Verified pre-migration remote tip: `1b4de435d05c54077ccbf478d820e1fe73d6b1e8`. This documentation-only commit extends that tip. Explicit EXIT checkpoints remain authoritative for RESUME; verify the live ref and ancestry.
+- Verified pre-1.2.2 migration remote tip: `1b4de435d05c54077ccbf478d820e1fe73d6b1e8`. The 1.2.2 documentation migration extended that tip. Explicit EXIT checkpoints remain authoritative for RESUME; verify the live ref and ancestry.
 - Earlier recorded checkpoint: `1c054c5d833bd66c7c0cc074c6318196cc51cfa8`.
 - Implementation, versions, acceptance and pending work are unchanged. Only documentation and remote metadata are verified by this migration.
 
