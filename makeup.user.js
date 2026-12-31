@@ -2,7 +2,7 @@
 // @name         nCore Makeup Extra (Mafab local prototype)
 // @name:en      nCore Makeup Extra (Mafab local prototype)
 // @namespace    urn:ncore-makeup-extra:mafab-local-prototype
-// @version      0.7.96.7.14
+// @version      0.7.96.7.15
 // @description  Local Cinema View prototype with synthetic Mafab synopsis fixtures.
 // @description:en Local Cinema View prototype with synthetic Mafab synopsis fixtures.
 // @description:hu Helyi Cinema View-prototípus szintetikus Mafab-szinopszismintákkal.
@@ -4834,12 +4834,10 @@
         margin-left: var(--makeup-cinema-offset, 0px);
         padding: 0 0 16px;
         container-type: inline-size;
-        border-radius: 8px;
-        background: var(--makeup-cinema-surface);
-        --makeup-cinema-surface: color-mix(in srgb, var(--makeup-filter-surface, #373737) 53%, #111214);
+        --makeup-cinema-surface: var(--makeup-options-panel, var(--makeup-filter-surface, Canvas));
         --makeup-cinema-accent: var(--makeup-options-accent, #e4ba65);
-        --makeup-cinema-text: #f2f1ee;
-        --makeup-cinema-muted: #c7c4c0;
+        --makeup-cinema-text: currentColor;
+        --makeup-cinema-muted: color-mix(in srgb, currentColor 76%, transparent);
       }
       .makeup-cinema-pagination {
         display: flex;
@@ -4857,7 +4855,7 @@
         color: var(--makeup-cinema-muted);
         text-align: center;
       }
-      .makeup-cinema-discovery-header, .makeup-cinema-native-controls {
+      .makeup-cinema-native-controls {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -4867,7 +4865,26 @@
         color: var(--makeup-cinema-text);
         font: 400 14px/1.35 system-ui, sans-serif;
       }
-      .makeup-cinema-discovery-header h2 { margin: 0; font-size: 19px; }
+      .makeup-cinema-discovery-header {
+        display: grid;
+        grid-template-areas: "provider types actions";
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: 12px;
+        margin: 0 16px 26px;
+        padding-top: 8px;
+        border-bottom: 1px solid color-mix(in srgb, var(--makeup-options-border, currentColor) 38%, transparent);
+        color: var(--makeup-cinema-text);
+        font: 400 14px/1.35 system-ui, sans-serif;
+      }
+      .makeup-cinema-discovery-header h2 {
+        grid-area: provider;
+        margin: 0;
+        overflow-wrap: anywhere;
+        font-size: 26px;
+        font-weight: 600;
+        line-height: 1.2;
+      }
       .makeup-cinema-header-actions {
         display: flex;
         flex-wrap: wrap;
@@ -4876,7 +4893,26 @@
         gap: 6px 12px;
         margin-inline-start: auto;
       }
-      .makeup-cinema-types, .makeup-cinema-sort > div { display: flex; flex-wrap: wrap; gap: 6px; }
+      .makeup-cinema-discovery-header > .makeup-cinema-header-actions { grid-area: actions; }
+      .makeup-cinema-types {
+        grid-area: types;
+        align-self: stretch;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0 12px;
+      }
+      .makeup-cinema-sort > div { display: flex; flex-wrap: wrap; gap: 6px; }
+      @container (max-width: 580px) {
+        .makeup-cinema-discovery-header {
+          grid-template-areas: "provider actions";
+          grid-template-columns: minmax(0, 1fr) auto;
+        }
+        .makeup-cinema-discovery-header:has(.makeup-cinema-types:not([hidden])) {
+          grid-template-areas: "provider actions" "types types";
+          row-gap: 6px;
+        }
+      }
       .makeup-cinema-sort summary { cursor: pointer; }
       .makeup-cinema-sort > div { padding-top: 6px; }
       #makeup-cinema #torrents1 {
@@ -4896,18 +4932,42 @@
       #makeup-cinema .makeup-blocklist-fallback { margin: 0; padding: 0; }
       #makeup-cinema .makeup-blocklist-panel { max-width: min(94vw, 100cqi - 32px); }
       .makeup-cinema-types[hidden] { display: none; }
-      .makeup-cinema-types button[aria-pressed="true"] {
+      #makeup-cinema .makeup-cinema-types button {
+        position: relative;
+        padding: 12px 10px;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--makeup-cinema-muted);
+        font-weight: 400;
+      }
+      #makeup-cinema .makeup-cinema-types button:is(:hover, [aria-pressed="true"]) {
         color: var(--makeup-cinema-accent);
-        border-color: var(--makeup-cinema-accent);
+      }
+      .makeup-cinema-types button[aria-pressed="true"]::after {
+        position: absolute;
+        inset: auto 0 -1px;
+        height: 2px;
+        background: currentColor;
+        content: "";
+      }
+      .makeup-cinema-types button:focus-visible {
+        outline: 2px solid var(--makeup-cinema-accent);
+        outline-offset: -2px;
       }
       .makeup-cinema-grid {
+        --makeup-cinema-column-gap: 22px;
         display: grid;
         margin-inline: 16px;
-        grid-template-columns: repeat(auto-fill, minmax(min(100%, max(142px, (100% - 96px) / 7)), 1fr));
-        gap: 20px 16px;
+        grid-template-columns: repeat(auto-fill, minmax(
+          min(100%, max(142px, (100% - 6 * var(--makeup-cinema-column-gap)) / 7)), 1fr));
+        gap: 20px var(--makeup-cinema-column-gap);
       }
       @container (max-width: 470px) {
-        .makeup-cinema-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .makeup-cinema-grid {
+          --makeup-cinema-column-gap: 14px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
       .makeup-cinema-poster-placeholder {
         position: absolute;
@@ -4965,7 +5025,7 @@
         box-sizing: border-box;
         display: flex;
         flex-direction: column;
-        min-height: 64px;
+        min-height: 70px;
         gap: 4px;
         padding: 8px 0 0;
         overflow-wrap: anywhere;
@@ -4975,11 +5035,11 @@
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 2;
         overflow: hidden;
-        font-size: 14px;
-        line-height: 18px;
+        font-size: 16px;
+        line-height: 20px;
         font-weight: 600;
       }
-      .makeup-cinema-caption > .makeup-cinema-meta { line-height: 16px; }
+      .makeup-cinema-caption > .makeup-cinema-meta { font-size: 14px; line-height: 18px; }
       .makeup-cinema-meta {
         display: flex;
         align-items: center;
@@ -5542,8 +5602,7 @@
         });
         types.append(button);
       }
-      actions.append(types);
-      heading.append(provider, actions);
+      heading.append(provider, types, actions);
       section.append(heading);
       view.types = types;
     } else {

@@ -3,8 +3,15 @@
 ## Phase 03 checkpoint and continuation
 
 - Repository: `hajosattila/ncore-makeup-extra`. Continue on `experiment/mafab-synopsis`, tracking `refs/heads/experiment/mafab-synopsis` on origin.
-- Phase 03.8 Cinema View visual integration is implemented in 0.7.96.7.14 and awaiting maintainer visual validation (WIP). Phase 00 is complete at recovery checkpoint `b883bcc006805569f39986da3c9e2820fb62741a`. Movie Modal B+ remains the accepted overview reference. BUG-002 is closed per the maintainer's prior live validation.
-- Review next: compare live native search and streaming Discovery at desktop widths, verify the integrated controls and confirm the reported sports example on the original search. Mafab live integration is on hold, Magnet is backlog, and the browser extension is discontinued.
+- Phase 03.9 Cinema View visual refinement is implemented in 0.7.96.7.15 and awaiting maintainer visual validation (WIP). Phase 00 is complete at recovery checkpoint `b883bcc006805569f39986da3c9e2820fb62741a`. Movie Modal B+ remains the accepted overview reference. BUG-002 is closed per the maintainer's prior live validation.
+- Review next: compare the transparent live Cinema surface, centered Discovery filters, and shared poster grid with the accepted design on nCore. Mafab live integration is on hold, Magnet is backlog, and the browser extension is discontinued.
+
+## Phase 03.9 — Cinema View visual refinement
+
+- The Cinema surface uses the page background while retaining the 1600 CSS px cap and a maximum of seven columns. Discovery uses a 26 px provider title, truly centered type filters, and the blocklist on the right. The type buttons retain their existing pressed state and keyboard focus, with a theme-colored underline aligned to the full-width divider. At narrow widths the filters move below the title and blocklist.
+- Both Cinema modes use 22 px desktop column gaps, 2:3 posters, 16 px titles limited to two lines, and 14 px secondary years. The caption reserves space for the second line so long titles leave the following row aligned. The Discovery divider is 26 px above the posters.
+
+- Chromium verified native and Discovery geometry across all six themes in HU/EN at 640, 1024, 1280, 1920 and 2560 CSS px, with additional streaming checks at 420 px. Long captions, exact centering, keyboard filter selection, and layout, paging and blocklist interactions passed. The 36 Movie Modal and 36 Series Modal baseline comparisons and private local Mafab checks passed. The two rendered screenshots use routed synthetic results. Live nCore visual acceptance is pending.
 
 ## Phase 03.8 — Cinema visual integration
 
@@ -54,7 +61,7 @@ Phase 01 synchronized desktop testing 0.7.96.3 onto Cinema View (`026a663`). Ver
 | main | Stable desktop 0.7.96 (`8ce8643`) |
 | testing | Desktop testing 0.7.96.3 (`78ef836`) with CQ-001 accepted after five live regression checks |
 | feature/cinema-view | Independent desktop feature build 0.7.96.7, application commit `964d926` |
-| experiment/mafab-synopsis | Cinema visual integration 0.7.96.7.14, awaiting live visual validation |
+| experiment/mafab-synopsis | Cinema visual refinement 0.7.96.7.15, awaiting live visual validation |
 | theme/mobile | Separate mobile userscript |
 
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
