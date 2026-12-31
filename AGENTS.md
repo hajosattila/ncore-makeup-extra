@@ -19,7 +19,7 @@
 ## Development and Release
 - On the designated existing non-production branch, implement, validate, commit and push authorized work without separate approval. Before distributing a test build through version-based updates, increment the test version per project conventions and verify its update target. Documentation-only changes do not bump application versions.
 - Application publication to main/production/stable requires explicit approval for that destination and change; a generic acknowledgement or EXIT is not release approval. If only main exists, prepare and validate locally until release is approved. Do not create remote branches, new versioning schemes or CI/test infrastructure without approval.
-- Follow approved project versioning and changelog conventions. Release completion requires successful GitHub publication and verification. External publication, synchronization or verification is a separate task only when explicitly requested; it is not a release dependency.
+- Follow approved project versioning and changelog conventions. Release completion requires only successful GitHub publication and verification.
 - Report checks and limitations; never claim manual acceptance or live testing without evidence. Use actual running-project screenshots for visual verification, not synthetic previews.
 
 ## Checkpoints and Handoff
