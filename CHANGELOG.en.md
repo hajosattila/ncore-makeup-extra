@@ -1,5 +1,11 @@
 # nCore Makeup Extra – Changelog
 
+## 0.7.99 – IMDb bar in grouped cover view
+
+### Bug fix
+
+- Long IMDb titles truncate earlier, leaving more room for the rating and action buttons.
+
 ## 0.7.98 – New Year greeting
 
 ### Improvement

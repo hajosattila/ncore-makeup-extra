@@ -1,5 +1,10 @@
 # Project state
 
+## Stable desktop 0.7.99
+
+- The maintainer accepted BUG-002 on testing 0.7.98.1 and approved stable publication on GitHub and Greasy Fork. The stable change limits the grouped-cover IMDb bar width and preserves spacing beside the action buttons.
+- Greasy Fork listing 610270 awaits publication and verification of 0.7.99.
+
 ## Stable desktop 0.7.98
 
 - Repository: `hajosattila/ncore-makeup-extra`. Stable branch: `main`, tracking `refs/heads/main` on origin. Desktop development continues on `testing`.

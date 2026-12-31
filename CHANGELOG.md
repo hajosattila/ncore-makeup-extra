@@ -2,6 +2,12 @@
 
 [Teljes Git-előzmény](https://github.com/hajosattila/ncore-makeup-extra/commits/main/)
 
+## 0.7.99 – IMDb-sáv a csoportosított borítónézetben
+
+### Hibajavítás
+
+- A hosszú IMDb-címek hamarabb rövidülnek, így több hely marad az értékelésnek és a műveletgomboknak.
+
 ## 0.7.98 – Újévi köszöntő
 
 ### Finomítás
