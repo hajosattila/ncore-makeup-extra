@@ -3,7 +3,7 @@
 ## Active handoff — desktop testing
 
 - Repository: `hajosattila/ncore-makeup-extra`. Continue on `testing`, tracking `refs/heads/testing` on origin. Testing 0.7.99.1 follows GitHub stable 0.7.99 (`a98437de4ebb33f9a5fa92d2e27aafbb7484677f`). Prior verified testing checkpoint: `9caa3019c8d75b66202650fe970087b310a89299`.
-- Accepted and published on GitHub: New Year 2027 greeting, implemented in testing at `dc96e3fb637094027daef68e35bf180af8ef7ba9` and released as stable 0.7.98 at `4e9cbf1b71acc29d5ccb4148fda47938c023d781`. Greasy Fork was last verified at 0.7.97. Publishing there requires separate approval.
+- Accepted and published on GitHub: New Year 2027 greeting, implemented in testing at `dc96e3fb637094027daef68e35bf180af8ef7ba9` and released as stable 0.7.98 at `4e9cbf1b71acc29d5ccb4148fda47938c023d781`.
 - The greeting runs on authenticated pages from December 31, 2026 at 00:00 until January 4, 2027 at 00:00 in the browser's local time. Its storage marker is independent of the application version, and the automatic changelog waits for the greeting to close. Routed Chromium verified all 48 combinations of six themes, HU/EN, both list views and 1280/360 px viewports. Targeted checks covered boundaries, authentication, dismissal, reloads and updates, keyboard focus, reduced motion, expiration and changelog order using synthetic fixtures.
 - Released in stable 0.7.99: the standalone grouped-cover IMDb width fix at `c08ed63cfcd730e6fcc1cda344d546b136ea810c` is present in 0.7.98.1 and has been accepted by the maintainer. See BUG-002 below. The feature freeze remains in effect.
 
@@ -123,6 +123,6 @@ The mobile userscript is an independent development track. User wants optional P
 
 - The grid column gap in `bfef134` improved spacing in fixtures. Live testing found long titles could still fill the available track. The current width cap in `c08ed63` sizes the bar to content with an initial 80% track cap on wider rows. The cap relaxes on narrow tracks and includes both margins. The rating retains its intrinsic width and the actions keep their grid placement.
 - Routed Chromium verified 36 combinations of six themes, HU/EN and 640/1024/1440 px, including ellipsis, rating visibility, action placement and unchanged short-title geometry. An earlier isolated fixture showed that existing controls can exhaust space at a 320 px row width.
-- The maintainer accepted BUG-002 on testing 0.7.98.1. No additional live test results were supplied. The maintainer approved stable publication on GitHub and Greasy Fork. GitHub stable is published. Greasy Fork awaits authenticated publication and verification.
+- The maintainer accepted BUG-002 on testing 0.7.98.1. No additional live test results were supplied. GitHub stable 0.7.99 was published and its remote commit was verified. The release is complete. The project owner manages Greasy Fork synchronization under the release rules in AGENTS.md.
 
 If observed, capture the empty related-release and expired-session response shapes for the deferred parser investigation. Keep mobile and experimental Mousy work independent.

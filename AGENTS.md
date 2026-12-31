@@ -53,6 +53,10 @@
 
 ## Testing and Release Workflow
 
+- The project owner alone manages Greasy Fork and the automatic synchronization between GitHub and Greasy Fork.
+- Never initiate a Greasy Fork publication, sign in, request authentication or access, change settings, or automatically check its version or synchronization status.
+- A release is complete once GitHub publication succeeds and is verified. Greasy Fork is outside the release workflow and must never be tracked as a pending release task or blocker.
+
 - On the existing non-production development branch selected or designated for the task, implement, validate, commit and push in-scope changes without separate approval. Use the established development branch when appropriate; switch to a clearly designated existing branch only when safe, otherwise ask. Preserve independent tracks and unrelated work.
 - Before pushing changes for user testing through an existing version-based update mechanism, increment the version according to project conventions and verify the update target. Documentation-only changes must not bump application versions.
 - After a development push, report the commit, version if applicable, checks, limitations and the simplest test method. Continue remaining requested work without waiting for release approval; manual user testing is optional unless project rules require it, and must not be claimed unless confirmed.
