@@ -111,6 +111,7 @@
   "cinema.grid.series": "Series",
   "cinema.grid.movies": "Movies",
   "cinema.grid.all": "All",
+  "cinema.grid.sort": "Sort results",
   "cinema.grid.type": "Content type",
   "cinema.credits.cast": "Cast",
   "cinema.credits.country": "Country",

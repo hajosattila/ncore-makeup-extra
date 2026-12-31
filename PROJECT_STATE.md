@@ -3,8 +3,16 @@
 ## Phase 03 checkpoint and continuation
 
 - Repository: `hajosattila/ncore-makeup-extra`. Continue on `experiment/mafab-synopsis`, tracking `refs/heads/experiment/mafab-synopsis` on origin.
-- Phase 03.7 Context-Aware Cinema View is implemented in 0.7.96.7.13 and awaiting maintainer visual validation (WIP). Phase 00 is complete at recovery checkpoint `b883bcc006805569f39986da3c9e2820fb62741a`. Movie Modal B+ remains the accepted overview reference. BUG-002 is closed per the maintainer's prior live validation.
-- Review next: verify live native movie and series searches, mixed categories, provider switching and native control restoration. Mafab live integration is on hold, Magnet is backlog, and the browser extension is discontinued.
+- Phase 03.8 Cinema View visual integration is implemented in 0.7.96.7.14 and awaiting maintainer visual validation (WIP). Phase 00 is complete at recovery checkpoint `b883bcc006805569f39986da3c9e2820fb62741a`. Movie Modal B+ remains the accepted overview reference. BUG-002 is closed per the maintainer's prior live validation.
+- Review next: compare live native search and streaming Discovery at desktop widths, verify the integrated controls and confirm the reported sports example on the original search. Mafab live integration is on hold, Magnet is backlog, and the browser extension is discontinued.
+
+## Phase 03.8 — Cinema visual integration
+
+- One responsive Cinema surface spans up to 1600 CSS px and contains the toolbar, controls, grid and pagination. Discovery groups its provider, type choices and existing blocklist trigger in one header. Native Cinema embeds the original search and pagers, and retains linked native table sorting in a compact disclosure. The original results shell is hidden in Cinema. Standard layout reloads use the native document structure.
+- Availability is evaluated from raw native result categories before personal filters. Broad media-only results remain eligible. Mixed and unverified broad results retain the full standard list. The accepted layout cards, modals and provider ranking are preserved.
+- A routed baseline reproduction showed Match of the Day with sports filtering enabled. Both title pipelines applied the filter, whose input was the release name and whose vocabulary omitted the programme. Cinema now checks the exact catalogue label or the programme name followed by a date or episodic marker in the release name. Similar titles stay eligible. The live screenshot identifies the programme but does not expose the original release name; Chromium uses synthetic rows.
+
+- Chromium passed integrated geometry checks in native and Discovery modes at 640, 1024, 1280, 1920 and 2560 CSS px across all six themes in HU/EN. Targeted checks covered raw mixed eligibility, menu and layout restoration, native sort/navigation, keyboard focus, manual blocklist hide/restore, obsolete requests, and sports filtering on initial and streamed results. The 36 Movie Modal and 36 Series Modal baseline comparisons passed. Sports-policy checks run with `node --test scripts/check-cinema-sports.mjs`. Screenshots use routed synthetic rows and poster artwork. Authenticated nCore and the original sports result await live revalidation.
 
 ## Phase 03.7 — Context-Aware Cinema View
 
@@ -46,7 +54,7 @@ Phase 01 synchronized desktop testing 0.7.96.3 onto Cinema View (`026a663`). Ver
 | main | Stable desktop 0.7.96 (`8ce8643`) |
 | testing | Desktop testing 0.7.96.3 (`78ef836`) with CQ-001 accepted after five live regression checks |
 | feature/cinema-view | Independent desktop feature build 0.7.96.7, application commit `964d926` |
-| experiment/mafab-synopsis | Context-Aware Cinema View 0.7.96.7.13, awaiting live visual validation |
+| experiment/mafab-synopsis | Cinema visual integration 0.7.96.7.14, awaiting live visual validation |
 | theme/mobile | Separate mobile userscript |
 
 The former desktop theme branches remain consolidated. `theme/brutecore`, `theme/default`, `theme/spooky`, `theme/mousy` were removed; their full histories are ancestors of testing through `e353918`. Earlier `test`, `experimental`, and `feature/mobile-layout` are obsolete. Do not recreate them. Main was not changed by consolidation.
