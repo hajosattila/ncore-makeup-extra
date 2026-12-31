@@ -1,9 +1,9 @@
 # Project state
 
-## Workflow 1.2.2 checkpoint
+## Workflow 1.2.3 — checkpoint reference
 
 - Repository: `hajosattila/ncore-makeup-extra`; state branch: `feature/i18n`; remote ref: `refs/heads/feature/i18n`.
-- Verified pre-migration remote tip: `6a7cd71f4a9b1bb9ac4158439b08d71f729f41ce`. This documentation-only commit extends that tip. Explicit EXIT checkpoints remain authoritative for RESUME; verify the live ref and ancestry.
+- Verified pre-1.2.2 migration remote tip: `6a7cd71f4a9b1bb9ac4158439b08d71f729f41ce`. The 1.2.2 documentation migration extended that tip. Explicit EXIT checkpoints remain authoritative for RESUME; verify the live ref and ancestry.
 - Earlier recorded checkpoint: `e333eb16959069aeeae46337429e7ea410dcd6dd`.
 - Implementation, versions, acceptance and pending work are unchanged. Only documentation and remote metadata are verified by this migration.
 
