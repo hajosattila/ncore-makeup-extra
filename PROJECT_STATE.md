@@ -8,7 +8,7 @@
 - Accepted and published on GitHub: New Year 2027 greeting, implemented in testing at `dc96e3fb637094027daef68e35bf180af8ef7ba9` and released as stable 0.7.98 at `4e9cbf1b71acc29d5ccb4148fda47938c023d781`.
 - The greeting runs on authenticated pages from December 31, 2026 at 00:00 until January 4, 2027 at 00:00 in the browser's local time. Its storage marker is independent of the application version, and the automatic changelog waits for the greeting to close. Routed Chromium verified all 48 combinations of six themes, HU/EN, both list views and 1280/360 px viewports. Targeted checks covered boundaries, authentication, dismissal, reloads and updates, keyboard focus, reduced motion, expiration and changelog order using synthetic fixtures.
 - Released in stable 0.7.99: the standalone grouped-cover IMDb width fix at `c08ed63cfcd730e6fcc1cda344d546b136ea810c` was accepted on testing 0.7.98.1 and is included in testing 0.7.99.1. See BUG-002 below. The feature freeze remains in effect.
-- No work in progress, pending release, or authorized implementation task. The next objective is to capture the empty related-release and expired-session response shapes if observed. The parser investigation remains deferred.
+- BUG-003 remains open pending live comparison with the userscript disabled and enabled. No release is pending. Capture the empty related-release and expired-session response shapes if observed. The parser investigation remains deferred.
 - This EXIT verifies Git refs, documentation scope, and the userscript version and update metadata. No application or live-site tests were run.
 
 The browser extension is permanently discontinued. The project remains userscript-only. Historical per-theme desktop branches remain consolidated in testing.
@@ -122,6 +122,14 @@ The mobile userscript is an independent development track. User wants optional P
 - Released the accepted Supercars keyword and CQ-001 cache-read recovery. Live acceptance was recorded on testing before release. The user confirmed the sports matches and accepted that *Secrets of the Supercars* may also be filtered.
 - The Code Quality & Technical Debt audit is closed for this release. CQ-002 through CQ-005 and the deferred PERF and REL findings remain deferred. The accepted Legal & Transparency documentation, inherited MIT notice and private reporting guidance remain in force. Outstanding legal and runtime questions remain open.
 - Testing was synchronized in `8f73406` with channel-specific metadata. BUG-002 was subsequently tested and released in stable 0.7.99. The feature freeze and separate development tracks remain in effect.
+
+## BUG-003 — Unexpected torrent category (OPEN)
+
+- Reported: Clip results appeared with only HD movies and HD series in Hungarian and English enabled in native nCore settings. The referenced screenshot, `scrn_20270102_144151.webp`, was unavailable. The cloud browser reached the nCore sign-in page, so the authenticated comparison is pending.
+- The standard list takes its rows from the native response and leaves category controls and explicit category parameters to nCore. NME does not map category IDs for the standard list. The legacy sports URL migration can remove its own tag parameters and preserves category parameters. Discovery shortcuts issue a separate native search with `tipus=all_own`. Discovery paging adds its hash without changing the category query.
+- In grouped cover view, opening additional releases or the release filters can fetch `other_versions` by IMDb and torrent ID independently of the current search. A routed fixture confirmed that a Clip row returned by that endpoint can appear even when the initial response contains only HD rows. The live endpoint behavior and its relevance to this report remain unverified.
+- Ten routed Chromium cases compared the script disabled and enabled in cover and wide-list layouts, using simulated configured and unrestricted native responses, an explicit category search, and the optional sports filter. The native form submitted the same category parameters. The test's response data and category IDs were synthetic. No runtime change was made.
+- Next evidence: compare the same torrent-list URL and settings with NME off and on before opening any groups. Record the category link or icon and request parameters, whether the Clip appears in the initial response, and whether it first appears after a Discovery shortcut or related-release expansion.
 
 ## BUG-002 — standalone grouped-cover IMDb bar width
 
